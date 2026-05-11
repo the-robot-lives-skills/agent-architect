@@ -26,6 +26,17 @@
 
 ---
 
+## Asset Prompt Payload
+
+Every prompt in this library includes a structured YAML payload for automated generation and evaluation. See [`skills/shared/asset-prompt-payload-schema.md`](../../../shared/asset-prompt-payload-schema.md) for the full schema specification.
+
+Each prompt block contains:
+- **`prompt`** — generation text, negative prompt, style, and per-tool hints
+- **`requirements`** — dimensions, format, transparency, color space, DPI, product targets
+- **`eval`** — weighted scoring criteria with pass thresholds and hard-reject rules
+
+---
+
 ## Prompt Structure
 
 ### Basic Formula
@@ -63,6 +74,85 @@ realistic, gross, dirty, complex background, photorealistic, dark colors
 - Add "plush toy style" for softer look
 - Add "emoji style" for simpler, bolder look
 
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Kawaii cartoon style illustration, cute [SUBJECT] with big sparkly eyes, [ACTION/EXPRESSION], soft pastel colors, simple clean lines, adorable aesthetic, white background, sticker design"
+  negative: "realistic, gross, dirty, complex background, photorealistic, dark colors"
+  style: kawaii
+  tool_hints:
+    dalle3:
+      quality: hd
+      size: 1024x1024
+    midjourney:
+      params: "--ar 1:1 --style raw --niji 6"
+    flux:
+      guidance_scale: 7.5
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "5:6"
+  format: png
+  transparency: required
+  color_space: sRGB
+  max_colors: null
+  dpi: 300
+  product_targets:
+    - sticker
+    - mug
+    - t-shirt
+
+eval:
+  pass_threshold: 3.0
+  required_pass:
+    - relevance
+    - print_ready
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Matches kawaii aesthetic — cute, round, expressive"
+      fail_signals:
+        - "wrong subject"
+        - "not kawaii style"
+        - "scary or unsettling"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Centered subject, clean negative space, balanced"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Sharp lines, no artifacts, correct resolution"
+      fail_signals:
+        - "visible artifacts"
+        - "blurry lines"
+        - "jagged edges"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Clean edges for die-cut, works at sticker and mug scale"
+      fail_signals:
+        - "background not fully transparent/white"
+        - "colors too subtle for print"
+        - "text artifacts"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Soft pastel palette, age-appropriate, gift-worthy"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Instant 'aww' reaction, share-worthy cuteness"
+  reject_if:
+    - "copyrighted characters"
+    - "gibberish text"
+    - "anatomical errors"
+    - "watermarks or signatures"
+```
+
 ---
 
 ### 2. Vintage/Retro
@@ -86,6 +176,81 @@ modern, digital, smooth gradients, 3D, neon colors, clean digital
 - 1980s: "synthwave, neon grid, retro futurism"
 - 1990s: "grunge, bold primary colors, geometric shapes"
 
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Vintage [DECADE] style illustration, [SUBJECT], halftone dot shading, limited color palette [LIST 3-4 COLORS], aged paper texture, retro aesthetic, worn vintage poster style"
+  negative: "modern, digital, smooth gradients, 3D, neon colors, clean digital"
+  style: vintage
+  tool_hints:
+    dalle3:
+      quality: hd
+      size: 1024x1792
+    midjourney:
+      params: "--ar 2:3 --style raw --v 6"
+    stable_diffusion:
+      cfg_scale: 8.0
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "5:6"
+  format: png
+  transparency: preferred
+  color_space: sRGB
+  max_colors: 4
+  dpi: 300
+  product_targets:
+    - t-shirt
+    - poster
+    - premium-apparel
+
+eval:
+  pass_threshold: 3.5
+  required_pass:
+    - relevance
+    - print_ready
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Authentic period aesthetic — halftone, limited palette, aged feel"
+      fail_signals:
+        - "looks modern/digital"
+        - "wrong decade feel"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Poster-worthy layout, strong focal point"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Intentional texture vs. unintentional artifacts"
+      fail_signals:
+        - "unintentional digital artifacts"
+        - "resolution too low"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Limited palette prints well, halftone reads at print scale"
+      fail_signals:
+        - "too many colors for screen printing"
+        - "halftone too fine for print"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Appeals to design-conscious, nostalgia-seeking audience"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Premium feel, would hang on a wall or wear proudly"
+  reject_if:
+    - "copyrighted characters"
+    - "gibberish text"
+    - "watermarks or signatures"
+```
+
 ---
 
 ### 3. Minimalist/Flat Vector
@@ -107,6 +272,81 @@ detailed, textured, gradients, 3D, shading, complex, realistic, ornate
 - Add "Swiss design style" for ultra-clean
 - Add "line art only" for single-color designs
 - Add "duotone" for two-color dramatic effect
+
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Minimalist flat vector illustration, simple geometric [SUBJECT], clean lines, limited palette [2-4 COLORS], negative space, modern graphic design, no gradients, bold shapes"
+  negative: "detailed, textured, gradients, 3D, shading, complex, realistic, ornate"
+  style: minimalist
+  tool_hints:
+    dalle3:
+      quality: hd
+      size: 1024x1024
+    recraft:
+      style: vector_illustration
+    flux:
+      guidance_scale: 8.0
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "1:1"
+  format: png
+  transparency: required
+  color_space: sRGB
+  max_colors: 4
+  dpi: 300
+  product_targets:
+    - t-shirt
+    - tech-accessories
+    - sticker
+
+eval:
+  pass_threshold: 3.5
+  required_pass:
+    - relevance
+    - print_ready
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "True minimalism — geometric, clean, intentional negative space"
+      fail_signals:
+        - "too detailed"
+        - "has gradients or textures"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Strong use of negative space, balanced geometry"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Crisp vector-quality lines, no aliasing artifacts"
+      fail_signals:
+        - "fuzzy edges"
+        - "anti-aliasing artifacts"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Limited colors work for screen printing, scales perfectly"
+      fail_signals:
+        - "too many colors"
+        - "fine details lost at print size"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Modern, professional, design-conscious aesthetic"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Clever concept communicated with minimal elements"
+  reject_if:
+    - "copyrighted characters"
+    - "gibberish text"
+    - "watermarks or signatures"
+```
 
 ---
 
@@ -130,6 +370,79 @@ clean, professional, subtle, sophisticated, high quality, polished
 - Add "rage comic style" for classic internet
 - Add "surreal meme style" for absurdist
 
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Internet meme style, [SUBJECT] with exaggerated [EXPRESSION], impact font text \"[TEXT]\", reaction image format, white border, slightly deep-fried/jpeg artifacts, viral meme aesthetic"
+  negative: "clean, professional, subtle, sophisticated, high quality, polished"
+  style: meme
+  tool_hints:
+    dalle3:
+      quality: standard
+      size: 1024x1024
+    flux:
+      guidance_scale: 6.0
+
+requirements:
+  dimensions:
+    min_width: 3000
+    min_height: 3000
+    aspect_ratio: "1:1"
+  format: png
+  transparency: none
+  color_space: sRGB
+  max_colors: null
+  dpi: 300
+  product_targets:
+    - sticker
+    - t-shirt
+    - casual-apparel
+
+eval:
+  pass_threshold: 3.0
+  required_pass:
+    - relevance
+    - stopping_power
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Recognizable meme format, internet culture literate"
+      fail_signals:
+        - "doesn't read as a meme"
+        - "humor falls flat"
+    composition:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Meme-appropriate layout — text placement, reaction framing"
+    technical:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Intentional low-fi vs. unintentional artifacts"
+      fail_signals:
+        - "unreadable text"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Text legible on product, colors print well"
+      fail_signals:
+        - "text too small for print"
+        - "colors wash out"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Hits the right internet culture tone for target niche"
+    stopping_power:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Laugh-out-loud funny, would share on social media"
+  reject_if:
+    - "copyrighted characters"
+    - "offensive content"
+    - "completely illegible text"
+    - "watermarks or signatures"
+```
+
 ---
 
 ### 5. Fine Art Parody
@@ -147,6 +460,80 @@ clean, professional, subtle, sophisticated, high quality, polished
 
 **Best for:** Posters, canvas prints, premium products
 **Audience:** Art lovers, ironic humor appreciators
+
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "[ART MOVEMENT] painting parody style, [SUBJECT] depicted as classical [PAINTING TYPE], dramatic lighting, ornate frame border, satirical fine art, museum quality reproduction aesthetic, oil painting texture"
+  negative: "modern, digital, flat, simple, cartoon"
+  style: fine-art-parody
+  tool_hints:
+    midjourney:
+      params: "--ar 3:4 --style raw --v 6"
+    dalle3:
+      quality: hd
+      size: 1024x1792
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 6000
+    aspect_ratio: "3:4"
+  format: png
+  transparency: none
+  color_space: sRGB
+  max_colors: null
+  dpi: 300
+  product_targets:
+    - poster
+    - canvas-print
+    - premium-apparel
+
+eval:
+  pass_threshold: 3.5
+  required_pass:
+    - relevance
+    - composition
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Convincing art movement pastiche with clear parody element"
+      fail_signals:
+        - "doesn't reference the art movement"
+        - "parody element unclear"
+    composition:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Museum-quality composition, dramatic lighting, classical framing"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Painterly texture, high detail, no digital artifacts"
+      fail_signals:
+        - "looks AI-generated rather than painted"
+        - "inconsistent style"
+    print_ready:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Rich colors for canvas/poster, detail holds at print size"
+      fail_signals:
+        - "muddy colors"
+        - "detail lost at poster scale"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Smart humor — parody is clever, not crude"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Gallery-worthy presentation, conversation starter"
+  reject_if:
+    - "copyrighted artwork reproduced too faithfully"
+    - "gibberish text"
+    - "watermarks or signatures"
+    - "anatomical errors in classical figures"
+```
 
 ---
 
@@ -166,6 +553,81 @@ clean, professional, subtle, sophisticated, high quality, polished
 **Best for:** T-shirts, stickers, all products
 **Audience:** Broad appeal, cartoon lovers
 
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "[STYLE] cartoon illustration, [SUBJECT], bold outlines, vibrant colors, [EXPRESSION/ACTION], comic book aesthetic, dynamic pose, clean vector style"
+  negative: "realistic, photographic, subtle, muted, watercolor"
+  style: cartoon
+  tool_hints:
+    dalle3:
+      quality: hd
+      size: 1024x1024
+    midjourney:
+      params: "--ar 1:1 --style raw"
+    flux:
+      guidance_scale: 7.0
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "1:1"
+  format: png
+  transparency: required
+  color_space: sRGB
+  max_colors: null
+  dpi: 300
+  product_targets:
+    - t-shirt
+    - sticker
+    - all-products
+
+eval:
+  pass_threshold: 3.0
+  required_pass:
+    - relevance
+    - print_ready
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Matches specified cartoon sub-style, dynamic and expressive"
+      fail_signals:
+        - "wrong cartoon style"
+        - "static or lifeless pose"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Dynamic pose, clear focal point, good use of space"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Bold clean outlines, consistent line weight, vibrant fills"
+      fail_signals:
+        - "inconsistent line weights"
+        - "muddy colors"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Bold outlines hold at all sizes, colors print vibrantly"
+      fail_signals:
+        - "lines too thin for print"
+        - "background not transparent"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Broad appeal, matches intended cartoon sub-genre"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Eye-catching, fun, would wear/display proudly"
+  reject_if:
+    - "copyrighted characters"
+    - "gibberish text"
+    - "watermarks or signatures"
+```
+
 ---
 
 ### 7. Hand-Drawn/Sketch
@@ -182,6 +644,78 @@ digital perfect, smooth, computer generated, symmetrical, clean
 
 **Best for:** T-shirts (authentic feel), notebooks
 **Audience:** Art appreciators, authenticity seekers
+
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Hand-drawn sketch illustration, [SUBJECT], pencil/ink line art, authentic hand-drawn feel, slight imperfections, artist sketchbook style, [SIMPLE/DETAILED] linework"
+  negative: "digital perfect, smooth, computer generated, symmetrical, clean"
+  style: hand-drawn
+  tool_hints:
+    midjourney:
+      params: "--ar 1:1 --style raw --v 6"
+    stable_diffusion:
+      cfg_scale: 7.0
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "1:1"
+  format: png
+  transparency: required
+  color_space: sRGB
+  max_colors: 2
+  dpi: 300
+  product_targets:
+    - t-shirt
+    - notebook
+    - tote-bag
+
+eval:
+  pass_threshold: 3.0
+  required_pass:
+    - relevance
+    - print_ready
+  criteria:
+    relevance:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Convincingly hand-drawn — imperfections feel intentional"
+      fail_signals:
+        - "looks digitally generated"
+        - "too perfect/symmetrical"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Sketchbook-natural layout, organic placement"
+    technical:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Line quality consistent, appropriate detail level"
+      fail_signals:
+        - "inconsistent line style"
+        - "unintentional smudging"
+    print_ready:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Lines thick enough for print, works as single-color"
+      fail_signals:
+        - "lines too fine for screen printing"
+        - "background not clean"
+    brand_fit:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Authentic, artisanal feel — not mass-produced looking"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Unique handmade quality stands out from digital designs"
+  reject_if:
+    - "copyrighted characters"
+    - "gibberish text"
+    - "watermarks or signatures"
+```
 
 ---
 
@@ -201,6 +735,86 @@ Bold typography design, text "[TEXT]" in [FONT STYLE], [COLOR SCHEME], graphic i
 
 **Best for:** Statement t-shirts, activist wear
 **Audience:** Message-driven buyers
+
+**Asset Prompt Payload:**
+```yaml
+prompt:
+  text: "Bold typography design, text \"[TEXT]\" in [FONT STYLE], [COLOR SCHEME], graphic impact, poster style, [ADDITIONAL ELEMENTS IF ANY], t-shirt print layout"
+  negative: "subtle, small text, serif, delicate, handwritten"
+  style: bold-typography
+  tool_hints:
+    ideogram:
+      style_type: design
+    recraft:
+      style: vector_illustration
+    dalle3:
+      quality: hd
+      size: 1024x1024
+
+requirements:
+  dimensions:
+    min_width: 4500
+    min_height: 5400
+    aspect_ratio: "5:6"
+  format: png
+  transparency: required
+  color_space: sRGB
+  max_colors: 3
+  dpi: 300
+  product_targets:
+    - t-shirt
+    - poster
+    - hoodie
+
+eval:
+  pass_threshold: 3.5
+  required_pass:
+    - relevance
+    - text_legibility
+  criteria:
+    relevance:
+      weight: 0.20
+      scale: [1, 5]
+      description: "Bold, impactful typography that communicates the message"
+      fail_signals:
+        - "text not prominent"
+        - "wrong font style"
+    text_legibility:
+      weight: 0.25
+      scale: [1, 5]
+      description: "Text is perfectly readable, correct spelling, clean rendering"
+      fail_signals:
+        - "misspelled words"
+        - "garbled characters"
+        - "text too small"
+    composition:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Text hierarchy clear, supporting elements balanced"
+    technical:
+      weight: 0.10
+      scale: [1, 5]
+      description: "Sharp edges, no rendering artifacts on letterforms"
+      fail_signals:
+        - "fuzzy letterforms"
+        - "inconsistent kerning"
+    print_ready:
+      weight: 0.15
+      scale: [1, 5]
+      description: "High contrast, reads on colored garments, clean knockout"
+      fail_signals:
+        - "low contrast against garment"
+        - "fine details in text lost at print size"
+    stopping_power:
+      weight: 0.15
+      scale: [1, 5]
+      description: "Message hits immediately, would make someone laugh or nod"
+  reject_if:
+    - "misspelled text"
+    - "gibberish characters"
+    - "copyrighted fonts"
+    - "watermarks or signatures"
+```
 
 ---
 
@@ -434,6 +1048,8 @@ Before using a generated image:
 - [ ] Works at small size (stickers)
 - [ ] Works at large size (posters)
 
+> **Automated alternative:** Use the `eval` block in the asset prompt payload to run this checklist programmatically. The `reject_if` rules cover items 1, 3, and 4. The `criteria` scores cover items 2, 5, 6, 7, and 8. See [`skills/shared/asset-prompt-payload-schema.md`](../../../shared/asset-prompt-payload-schema.md).
+
 ---
 
-*Version: 0.1.0*
+*Version: 0.2.0*

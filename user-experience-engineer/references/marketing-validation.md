@@ -505,6 +505,8 @@ When evaluating stock images or generated assets, score on:
 
 **Threshold:** Score 3+ on all criteria. Score 4+ on Relevance and Stopping Power for ads.
 
+> **Structured eval:** For automated generation pipelines, use the **asset prompt payload** schema which encodes these criteria as machine-readable YAML with weighted scores, fail signals, and hard-reject rules. See [`skills/shared/asset-prompt-payload-schema.md`](../../../shared/asset-prompt-payload-schema.md). The criteria above map to the `eval.criteria` block in the payload schema.
+
 ### 6.4 Stock Image Sources
 
 **Premium (paid):**
