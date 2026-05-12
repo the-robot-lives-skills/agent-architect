@@ -15,6 +15,8 @@ The styleguide-engine is a Next.js 15 static-export app that generates interacti
 
 This document is the primary integration path between the UX Engineer skill and the engine. It replaces standalone HTML template generation.
 
+> **New to the engine?** Start with [styleguide-setup-guide.md](styleguide-setup-guide.md) for end-to-end setup instructions, workflow selection (engine viewer vs project-local), and the codefre.sh reference implementation. This document covers YAML extraction from a completed markdown style guide.
+
 ---
 
 ## 2. Scaffolding a New Project

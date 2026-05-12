@@ -162,6 +162,7 @@ Format-specific implementations:
 | Production web app | Next.js | `outputs/nextjs.md` |
 | Marketing/conversion page | Landing Pages | `outputs/landing-pages.md` |
 | Visual style guide | Engine Style Guide | `outputs/engine-styleguide.md` |
+| Style guide setup (end-to-end) | Setup Guide | `outputs/styleguide-setup-guide.md` |
 | Production web app | styleguide-starter | Copy and customize |
 | Visual direction | SVG Mockups | `outputs/svg-mockups.md` |
 | Brand identity / logos | SVG Logos | `outputs/svg-logos.md` |
@@ -293,7 +294,8 @@ Engine output: `outputs/engine-styleguide.md` (YAML extraction, theme templates,
 4. Reference [styles/examples/](references/styles/examples/) for worked examples
 5. Validate against [eval/rubrics.md](references/eval/rubrics.md)
 6. Convert to engine YAML via [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md)
-7. Preview with `./serve-project.sh {project-name}`
+7. Set up the engine: [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
+8. Preview with `./serve-project.sh {project-name}`
 
 ### Creating a Logo
 1. Read [outputs/svg-logos.md](references/outputs/svg-logos.md) (logo types, principles, templates)
@@ -340,6 +342,7 @@ Engine output: `outputs/engine-styleguide.md` (YAML extraction, theme templates,
 | **Running a design sprint** | `process/design-sprint.md` + `process/quality-gates.md` |
 | **Building a style guide** | `process/style-guide-construction.md` + `styles/examples/` |
 | **Engine style guide** | `outputs/engine-styleguide.md` |
+| **Engine setup (end-to-end)** | `outputs/styleguide-setup-guide.md` |
 | **Feedback iteration** | `process/iteration.md` |
 
 All reference paths are relative to `references/`.
@@ -402,6 +405,7 @@ All reference paths are relative to `references/`.
 - [nextjs.md](references/outputs/nextjs.md) — Next.js App Router patterns, components, forms, deployment
 - [html-css.md](references/outputs/html-css.md) — Vanilla HTML/CSS, design tokens, utility classes, responsive patterns
 - [engine-styleguide.md](references/outputs/engine-styleguide.md) — Styleguide engine integration: YAML extraction from markdown, theme templates, symlink convention, dev server
+- [styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) — End-to-end setup: two workflows (engine viewer vs project-local), codefre.sh reference implementation, setup checklist, common pitfalls
 - [landing-pages.md](references/outputs/landing-pages.md) — Conversion-focused templates, A/B testing, analytics integration
 - [p5js.md](references/outputs/p5js.md) — Interactive prototyping, animations, gesture handling
 - [textual-tui.md](references/outputs/textual-tui.md) — Python TUI components, forms, themes, terminal patterns
