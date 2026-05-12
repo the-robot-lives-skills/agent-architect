@@ -260,11 +260,84 @@ Apply the color, typography, and spacing decisions to interactive controls.
    - Subject, mood, lighting, composition, aspect ratio
    - Format as stock photo search queries (e.g., "diverse team collaborating at whiteboard, natural light, warm tones, 3:2")
    - Also format as AI generation prompts if applicable (e.g., "isometric illustration of a robotic arm assembling circuits, flat design, cyan and orange palette, white background")
-2. Define **iconography conventions** — style, stroke weight, size, source library
-3. Define **illustration approach** (if applicable)
-4. Document **logo usage rules** (if not covered in §00)
+2. For each image asset, include a **structured asset prompt payload** (see [`skills/shared/asset-prompt-payload-schema.md`](../../../../shared/asset-prompt-payload-schema.md)) with:
+   - `prompt` — generation text, negative prompt, style slug, per-tool hints
+   - `requirements` — dimensions, format, transparency, color space, DPI, product targets
+   - `eval` — weighted scoring criteria for automated grading/approval of generated images
+3. Define **iconography conventions** — style, stroke weight, size, source library
+4. Define **illustration approach** (if applicable)
+5. Document **logo usage rules** (if not covered in §00)
 
-**Output:** Asset guidelines with search-ready image descriptions.
+**Example asset payload for a hero image:**
+```yaml
+- id: hero-team-collab-001
+  prompt:
+    text: "diverse engineering team reviewing dashboard on large monitor, natural office lighting, warm tones, shallow depth of field, over-the-shoulder angle"
+    negative: "staged, stock photo feel, empty office, cold lighting"
+    style: photography
+    tool_hints:
+      dalle3:
+        quality: hd
+        size: 1792x1024
+      midjourney:
+        params: "--ar 16:9 --style raw"
+  requirements:
+    dimensions:
+      min_width: 1920
+      min_height: 1080
+      aspect_ratio: "16:9"
+    format: jpg
+    transparency: none
+    color_space: sRGB
+    dpi: 72
+    product_targets:
+      - hero-image
+  eval:
+    pass_threshold: 3.5
+    required_pass:
+      - relevance
+      - web_ready
+    criteria:
+      relevance:
+        weight: 0.25
+        scale: [1, 5]
+        description: "Shows authentic team collaboration with technology"
+        fail_signals:
+          - "empty or staged feel"
+          - "wrong subject matter"
+      composition:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Clear focal point, rule of thirds, depth"
+      technical:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Sharp, correct white balance, no artifacts"
+        fail_signals:
+          - "blurry"
+          - "color cast"
+      web_ready:
+        weight: 0.20
+        scale: [1, 5]
+        description: "Correct dimensions, has text overlay space, compresses well"
+        fail_signals:
+          - "no clear text placement area"
+          - "too busy for overlay"
+      brand_fit:
+        weight: 0.10
+        scale: [1, 5]
+        description: "Warm, approachable, matches brand color palette"
+      stopping_power:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Genuine feel, would click through to learn more"
+    reject_if:
+      - "obvious AI artifacts (hands, faces)"
+      - "watermarks"
+      - "identifiable copyrighted content"
+```
+
+**Output:** Asset guidelines with search-ready image descriptions and structured eval payloads.
 
 > **Engine output:** Optional — advanced CSS snippets or design-sections. Base theme provides defaults.
 

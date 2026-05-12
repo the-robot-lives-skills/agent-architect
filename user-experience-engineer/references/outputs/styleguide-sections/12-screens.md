@@ -65,6 +65,90 @@ For every placeholder image in a screen, provide a **search-ready description** 
 - **AI generation example:** `"isometric illustration of a robotic arm assembling circuits, flat design, cyan and orange palette on dark background, 1:1 square"`
 - **Be specific enough to get useful results** — "person at computer" is too vague; "senior developer reviewing pull request on ultrawide monitor, dark IDE theme, over-the-shoulder angle, shallow DOF" returns something usable
 
+#### Asset Prompt Payload
+
+In addition to the `data-image-brief` attribute, each image placeholder should have a companion **asset prompt payload** block in a `<!-- asset-payload -->` HTML comment or in a separate YAML section at the end of the screen specification. This payload enables automated generation and evaluation of images. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../../shared/asset-prompt-payload-schema.md) for the full schema.
+
+**Example — screen image with eval payload:**
+
+```html
+<div class="hero-image"
+     data-image-brief="senior developer reviewing pull request on ultrawide monitor, dark IDE theme, over-the-shoulder angle, shallow DOF"
+     alt="Developer reviewing code on a wide monitor in a modern office">
+  <img src="placeholder-hero.jpg" />
+</div>
+```
+
+```yaml
+# Companion asset-prompt-payload for hero-image above
+- id: screen-dashboard-hero-001
+  prompt:
+    text: "senior developer reviewing pull request on ultrawide monitor, dark IDE theme, over-the-shoulder angle, shallow depth of field, modern office, natural lighting"
+    negative: "staged, stock photo, empty desk, flat lighting"
+    style: photography
+    tool_hints:
+      dalle3:
+        quality: hd
+        size: 1792x1024
+      midjourney:
+        params: "--ar 16:9 --style raw"
+  requirements:
+    dimensions:
+      min_width: 1920
+      min_height: 1080
+      aspect_ratio: "16:9"
+    format: jpg
+    transparency: none
+    color_space: sRGB
+    dpi: 72
+    product_targets:
+      - hero-image
+      - og-card
+  eval:
+    pass_threshold: 3.5
+    required_pass:
+      - relevance
+      - web_ready
+    criteria:
+      relevance:
+        weight: 0.25
+        scale: [1, 5]
+        description: "Shows authentic developer at work, correct environment"
+        fail_signals:
+          - "wrong activity"
+          - "not a developer context"
+      composition:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Over-the-shoulder framing, depth, clear subject"
+      technical:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Sharp focus on screen, natural bokeh, correct exposure"
+        fail_signals:
+          - "blurry"
+          - "wrong white balance"
+      web_ready:
+        weight: 0.20
+        scale: [1, 5]
+        description: "16:9 aspect, has text overlay zone, compresses to <200KB"
+        fail_signals:
+          - "no overlay space"
+          - "aspect ratio wrong"
+      brand_fit:
+        weight: 0.10
+        scale: [1, 5]
+        description: "Matches dark theme aesthetic, modern tech feel"
+      stopping_power:
+        weight: 0.15
+        scale: [1, 5]
+        description: "Feels real and aspirational, not generic stock"
+    reject_if:
+      - "obvious AI artifacts (hands, faces, screen text)"
+      - "watermarks"
+      - "copyrighted IDE or code visible"
+```
+
 ## Best Practices
 
 - **Start with the most important screen.** The dashboard, the hub, the home view — whatever users see most goes first.
