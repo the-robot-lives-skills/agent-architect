@@ -1,6 +1,6 @@
 # Skills
 
-A collection of 31 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
+A collection of 32 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
 
 Skills are **self-contained**: each can be invoked independently via `/skill-name` in Claude Code. They reference each other but don't require each other.
 
@@ -82,6 +82,12 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [trl-threat-modeler](threat-modeler/) | Defensive security analysis using STRIDE, PASTA, and OWASP — threat modeling, compliance, hardening |
 | [trl-metal-graphics-dev](metal-graphics-dev/) | GPU-accelerated macOS/iOS apps with Apple Metal — shaders, render/compute pipelines, profiling |
 | [trl-plugin-architect](plugin-architect/) | Design plugin architectures for extensible software — extension points, registries, lifecycle management, SDK generation |
+
+### Elixir Framework Reference
+
+| Skill | Description |
+|-------|-------------|
+| [trl-noizu-frameworks](noizu-frameworks/) | Comprehensive reference for the Noizu Elixir ecosystem — 13 libraries covering GenAI/LLM providers, entity persistence, distributed worker pools, cache invalidation, vector databases, and utilities |
 
 ### Documentation, Professional Services & Meta
 
