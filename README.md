@@ -1,6 +1,6 @@
 # Skills
 
-A collection of 22 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
+A collection of 29 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
 
 Skills are **self-contained**: each can be invoked independently via `/skill-name` in Claude Code. They reference each other but don't require each other.
 
@@ -48,12 +48,21 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 **Flow:** `mcp-builder` (coordinate) → `mcp-architect` (design) → `mcp-forge` (build)
 
-### Mobile Engineering
+### AI & Agent Engineering
+
+| Skill | Description |
+|-------|-------------|
+| [agentic-harness-engineer](agentic-harness-engineer/) | Design, implement, evaluate, and security-harden LLM agentic systems — from architecture through production deployment |
+| [rapid-prototype](rapid-prototype/) | Rapid prototyping and feasibility validation — from idea to working demo to go/no-go recommendation in a single session |
+| [research-and-development](research-and-development/) | Design and execute structured R&D workflows: hypothesis formation, experiment design, data collection, analysis, and publication |
+
+### Mobile & Desktop Engineering
 
 | Skill | Description |
 |-------|-------------|
 | [ios-mobile-engineer](ios-mobile-engineer/) | Production-ready iOS apps from concept through App Store submission using SwiftUI and Swift |
 | [android-mobile](android-mobile/) | Production-ready Android apps using Kotlin, Jetpack Compose, and Material Design 3 |
+| [osx-design-and-develop](osx-design-and-develop/) | Production-ready macOS desktop apps using SwiftUI — menu bar apps, document-based apps, multi-window, Mac App Store and notarized distribution |
 
 ### Design & Frontend
 
@@ -61,6 +70,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 |-------|-------------|
 | [user-experience-engineer](user-experience-engineer/) | Design and implement UIs from brief through production — web, terminal, SVG mockups, logos |
 | [seo-guru](seo-guru/) | Audit and optimize for search engines and AI answer engines (GEO, AEO, schema markup, llms.txt) |
+| [tui-engineer](tui-engineer/) | Design and build terminal UIs across Rust, Go, C/C++, TypeScript, Java, and shell — dashboards, forms, wizards, and interactive CLI tools |
 
 ### Backend & Infrastructure
 
@@ -69,12 +79,14 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [dba-db-designer-and-tuning](dba-db-designer-and-tuning/) | Database schema design, query optimization, migration planning, and PostgreSQL tuning |
 | [threat-modeler](threat-modeler/) | Defensive security analysis using STRIDE, PASTA, and OWASP — threat modeling, compliance, hardening |
 | [metal-graphics-dev](metal-graphics-dev/) | GPU-accelerated macOS/iOS apps with Apple Metal — shaders, render/compute pipelines, profiling |
+| [plugin-architect](plugin-architect/) | Design plugin architectures for extensible software — extension points, registries, lifecycle management, SDK generation |
 
-### Documentation & Meta
+### Documentation, Professional Services & Meta
 
 | Skill | Description |
 |-------|-------------|
 | [technical-writer](technical-writer/) | Author, proof-edit, and review technical docs — READMEs, API references, onboarding guides, runbooks |
+| [proposal-writer](proposal-writer/) | Draft, structure, and refine professional proposals and statements of work for consulting and freelance engagements |
 | [skill-engineer](skill-engineer/) | Design, build, and validate new skills from requirements through production-ready scaffolds |
 
 ## Skill Structure
