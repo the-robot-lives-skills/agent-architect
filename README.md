@@ -1,6 +1,6 @@
 # Skills
 
-A collection of 29 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
+A collection of 31 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
 
 Skills are **self-contained**: each can be invoked independently via `/skill-name` in Claude Code. They reference each other but don't require each other.
 
@@ -76,6 +76,8 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 | Skill | Description |
 |-------|-------------|
+| [kubernetes-engineer](kubernetes-engineer/) | Production K8s and Helm engineering — chart authoring, CRD design, security hardening, autoscaling (Karpenter, KEDA), GitOps, and operational cookbook |
+| [terraform-engineer](terraform-engineer/) | Production-grade Terraform infrastructure across AWS, GCP, Azure, Kubernetes, and Cloudflare — modules, state, CI/CD, testing, policy-as-code |
 | [dba-db-designer-and-tuning](dba-db-designer-and-tuning/) | Database schema design, query optimization, migration planning, and PostgreSQL tuning |
 | [threat-modeler](threat-modeler/) | Defensive security analysis using STRIDE, PASTA, and OWASP — threat modeling, compliance, hardening |
 | [metal-graphics-dev](metal-graphics-dev/) | GPU-accelerated macOS/iOS apps with Apple Metal — shaders, render/compute pipelines, profiling |
