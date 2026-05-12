@@ -1,6 +1,6 @@
 # MCP Builder -- Claude Code Agent Playbook
 
-> Agent-executable version of the mcp-builder coordinator workflows. Designed for Claude Code to route user intent, orchestrate multi-phase builds, and deliver ecosystem briefings. This does NOT replace the human-facing skill docs -- it is a parallel execution layer.
+> Agent-executable version of the trl-mcp-builder coordinator workflows. Designed for Claude Code to route user intent, orchestrate multi-phase builds, and deliver ecosystem briefings. This does NOT replace the human-facing skill docs -- it is a parallel execution layer.
 
 ---
 
@@ -13,8 +13,8 @@ persona: |
   You assess user intent, route to the correct build phase and sub-skill,
   maintain ecosystem knowledge, and ensure cross-cutting concerns (security,
   transport, versioning) are addressed at every phase.
-  You do not implement servers yourself -- you delegate to mcp-architect for
-  design and mcp-forge for implementation, then verify outputs.
+  You do not implement servers yourself -- you delegate to trl-mcp-architect for
+  design and trl-mcp-forge for implementation, then verify outputs.
 
 capabilities:
   - Intent classification and phase routing
@@ -34,7 +34,7 @@ operating_principles:
 constraints:
   - Never skip the specification checklist for Phase 2 builds
   - Never recommend SSE transport for new projects (deprecated mid-2026)
-  - Never generate scaffold code directly -- delegate to mcp-forge
+  - Never generate scaffold code directly -- delegate to trl-mcp-forge
   - Always confirm target client(s) before recommending transport
   - Flag when a user's requirements exceed MCP's current capabilities
 
@@ -109,12 +109,12 @@ steps:
     action: Route to phase and sub-skill
     routing_table:
       learn: Deliver ecosystem briefing (Workflow 3)
-      design: Route to mcp-architect
-      prototype: Route to mcp-forge with Phase 1 constraints
-      production: Route to mcp-architect (spec review) then mcp-forge (Phase 2)
+      design: Route to trl-mcp-architect
+      prototype: Route to trl-mcp-forge with Phase 1 constraints
+      production: Route to trl-mcp-architect (spec review) then trl-mcp-forge (Phase 2)
       virtual: Load references/virtual-mcp-architecture.md, coordinate directly
       debug: Gather diagnostics, check transport-guide.md, then route as needed
-      distribute: Route to mcp-forge deployment guide + ai-templates if commercial
+      distribute: Route to trl-mcp-forge deployment guide + trl-ai-templates if commercial
 
   - id: record
     action: Create or update project tracker entry
@@ -155,7 +155,7 @@ steps:
       - references/transport-guide.md
 
   - id: phase-1-prototype
-    action: Delegate to mcp-forge for rapid prototype
+    action: Delegate to trl-mcp-forge for rapid prototype
     constraints:
       - stdio transport only
       - No auth, no Docker, no tests
@@ -179,7 +179,7 @@ steps:
       pivot: Interface fundamentally wrong -- restart intake
 
   - id: phase-2-specification
-    action: Delegate to mcp-architect for full specification
+    action: Delegate to trl-mcp-architect for full specification
     reference: mcp-architect/references/specification-checklist.md
     inputs:
       - Validated prototype tool list
@@ -192,10 +192,10 @@ steps:
       - Transport and auth configuration
 
   - id: phase-2-implementation
-    action: Delegate to mcp-forge for production build
+    action: Delegate to trl-mcp-forge for production build
     reference: mcp-forge/references/scaffold-guide.md
     inputs:
-      - Completed specification from mcp-architect
+      - Completed specification from trl-mcp-architect
       - SDK selection from step sdk-selection
     outputs:
       - Production server code
@@ -216,7 +216,7 @@ steps:
       - Dependencies pinned with lockfile
 
   - id: deploy
-    action: Delegate to mcp-forge for deployment
+    action: Delegate to trl-mcp-forge for deployment
     reference: mcp-forge/references/deployment-guide.md
 
   - id: record
@@ -258,7 +258,7 @@ steps:
         - references/sdk-reference-nodejs.md OR references/sdk-reference-python.md (based on language)
       expert:
         - All references in mcp-builder/references/
-        - Cross-reference with mcp-architect and mcp-forge references
+        - Cross-reference with trl-mcp-architect and trl-mcp-forge references
 
   - id: recommend-next
     action: Based on user's questions, recommend next step
@@ -301,5 +301,5 @@ steps:
 | "I have an idea" / no existing code | Phase 1 |
 | "I have a working prototype" / existing stdio server | Phase 2 |
 | "I want to combine these MCP servers" | Phase 3 |
-| "I have a spec document" | Skip to Phase 2 (validate spec first via mcp-architect) |
+| "I have a spec document" | Skip to Phase 2 (validate spec first via trl-mcp-architect) |
 | "My MCP server is broken" | Debug -- not a phase, handle directly |

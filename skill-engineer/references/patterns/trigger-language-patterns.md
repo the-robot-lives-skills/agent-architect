@@ -28,7 +28,7 @@ Each clause serves a distinct function:
 
 ## Dissecting Real Trigger Descriptions
 
-### Example 1: ai-templates
+### Example 1: trl-ai-templates
 
 ```yaml
 description: >
@@ -57,7 +57,7 @@ description: >
 
 ---
 
-### Example 2: user-experience-engineer
+### Example 2: trl-user-experience-engineer
 
 ```yaml
 description: >
@@ -91,7 +91,7 @@ description: >
 
 ---
 
-### Example 3: monetization-strategy
+### Example 3: trl-monetization-strategy
 
 ```yaml
 description: >
@@ -211,7 +211,7 @@ Write five realistic user messages that should invoke this skill. Verify each ma
 ### Should NOT Match (5)
 
 Write five realistic user messages that should NOT invoke this skill, but that are topically adjacent. Verify none of your trigger clauses would match them. Include at least:
-- One request for an adjacent skill (e.g., for SEO Guru: an ai-templates request)
+- One request for an adjacent skill (e.g., for SEO Guru: an trl-ai-templates request)
 - One generic request that sounds relevant but isn't ("I want to make money online")
 - One request that uses a keyword from your trigger but in a different context
 - Two requests from a completely different domain

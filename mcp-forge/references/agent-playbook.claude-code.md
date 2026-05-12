@@ -217,8 +217,8 @@ outputs:
 
 ## Cross-References
 
-- For spec design before implementation: **mcp-architect** (`references/specification-checklist.md`)
-- For SDK API details: **mcp-builder** (`references/sdk-reference-nodejs.md`, `references/sdk-reference-python.md`)
-- For transport selection: **mcp-builder** (`references/transport-guide.md`)
-- For security hardening: **mcp-builder** (`references/security-checklist.md`)
-- For packaging as digital product: **ai-templates** (`references/templates-reference.md`)
+- For spec design before implementation: **trl-mcp-architect** (`references/specification-checklist.md`)
+- For SDK API details: **trl-mcp-builder** (`references/sdk-reference-nodejs.md`, `references/sdk-reference-python.md`)
+- For transport selection: **trl-mcp-builder** (`references/transport-guide.md`)
+- For security hardening: **trl-mcp-builder** (`references/security-checklist.md`)
+- For packaging as digital product: **trl-ai-templates** (`references/templates-reference.md`)

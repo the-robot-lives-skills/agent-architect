@@ -1,6 +1,6 @@
 # Market Intelligence — Claude Code Agent Playbook
 
-> Alternate agent-executable version of market-intelligence operational workflows. Designed for Claude Code to run niche discovery, validation scoring, audience profiling, and competitive analysis. This does NOT replace the human-facing reference files — it's a parallel execution layer.
+> Alternate agent-executable version of trl-market-intelligence operational workflows. Designed for Claude Code to run niche discovery, validation scoring, audience profiling, and competitive analysis. This does NOT replace the human-facing reference files — it's a parallel execution layer.
 
 ---
 

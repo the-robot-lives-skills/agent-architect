@@ -9,7 +9,7 @@ How to design advisory cross-references between skills so agents navigate the ec
 Use blockquotes for cross-references embedded in the body of SKILL.md:
 
 ```markdown
-> For niche research and market validation, see **market-intelligence**
+> For niche research and market validation, see **trl-market-intelligence**
 > (`references/niche-discovery.md` for discovery,
 > `references/niche-research-templates.md` for scoring).
 > Use it before this skill to validate demand.
@@ -39,13 +39,13 @@ Use a bullet list at the bottom of SKILL.md for the full Related Skills section:
 ```markdown
 ## Related Skills
 
-- **market-intelligence** — Validate a niche before building a product.
+- **trl-market-intelligence** — Validate a niche before building a product.
   Use before this skill.
-- **monetization-strategy** — Choose which stream to pursue.
+- **trl-monetization-strategy** — Choose which stream to pursue.
   Entry point to the system.
-- **conversion-engineer** — Coordinate multiple streams into a portfolio.
+- **trl-conversion-engineer** — Coordinate multiple streams into a portfolio.
   Use after this skill, once a product is live.
-- **user-experience-engineer** — Design landing pages and product pages.
+- **trl-user-experience-engineer** — Design landing pages and product pages.
   Cross-cutting; call it from within any phase of this skill.
 ```
 
@@ -87,7 +87,7 @@ A niche is viable if it has high search volume and low competition...
 Validate your niche before building. Quick check: search volume exists,
 at least 3 paid competitors, you can produce 10 ideas immediately.
 
-> For full methodology, see **market-intelligence**
+> For full methodology, see **trl-market-intelligence**
 > (`references/niche-discovery.md`).
 ```
 
@@ -97,9 +97,9 @@ at least 3 paid competitors, you can produce 10 ideas immediately.
 
 The skill dependency graph must be a **directed acyclic graph** — no circular references.
 
-**Valid:** `monetization-strategy → ai-templates → market-intelligence`
+**Valid:** `trl-monetization-strategy → trl-ai-templates → trl-market-intelligence`
 
-**Invalid:** `ai-templates → market-intelligence → ai-templates`
+**Invalid:** `trl-ai-templates → trl-market-intelligence → trl-ai-templates`
 
 **How to check for cycles:**
 1. Draw the reference graph: each skill as a node, each cross-reference as a directed edge
@@ -111,7 +111,7 @@ The skill dependency graph must be a **directed acyclic graph** — no circular 
 - "Use X after this skill" → X is downstream
 - "Use X from within any phase" → X is a utility (cross-cutting, acceptable in many directions)
 
-Cross-cutting utility skills (like `user-experience-engineer`) can be referenced by many skills pointing at them, but the utility skill should not reference those calling skills back.
+Cross-cutting utility skills (like `trl-user-experience-engineer`) can be referenced by many skills pointing at them, but the utility skill should not reference those calling skills back.
 
 ---
 
@@ -164,7 +164,7 @@ ls /path/to/skills/referenced-skill/
 
 ```markdown
 # Bad — this is a hard dependency, not advisory
-> Before using this skill, you MUST run market-intelligence and complete
+> Before using this skill, you MUST run trl-market-intelligence and complete
 > the full niche scoring process. This skill will not produce valid output
 > without niche validation data.
 ```
@@ -175,22 +175,22 @@ A cross-reference says "this other skill can help." A hard dependency says "you 
 
 ```markdown
 # Bad — no context, agent can't decide whether to follow the reference
-> See also: market-intelligence, conversion-engineer, user-experience-engineer.
+> See also: trl-market-intelligence, trl-conversion-engineer, trl-user-experience-engineer.
 ```
 
 ```markdown
 # Good — each reference has a reason and a timing signal
-> For niche validation before building, see **market-intelligence**.
+> For niche validation before building, see **trl-market-intelligence**.
 > For coordinating this product into a multi-stream portfolio, see
-> **conversion-engineer** after launch.
-> For landing page design at any phase, see **user-experience-engineer**.
+> **trl-conversion-engineer** after launch.
+> For landing page design at any phase, see **trl-user-experience-engineer**.
 ```
 
 ### Dead Links
 
 ```markdown
 # Bad — file doesn't exist
-> See **ai-templates** (`references/pricing-strategy.md`) for pricing guidance.
+> See **trl-ai-templates** (`references/pricing-strategy.md`) for pricing guidance.
 ```
 
 Dead links are silent failures. The agent reads the reference, tries to load the file, finds nothing, and either halts or produces degraded output. Always verify.
@@ -199,11 +199,11 @@ Dead links are silent failures. The agent reads the reference, tries to load the
 
 ```markdown
 # Bad — every paragraph ends with a reference
-Every design decision starts with user research. > See user-experience-engineer.
-Then you validate the niche. > See market-intelligence.
-Then you build the product. > See ai-templates.
-Then you write copy. > See content-publishing.
-Then you optimize the page. > See seo-guru.
+Every design decision starts with user research. > See trl-user-experience-engineer.
+Then you validate the niche. > See trl-market-intelligence.
+Then you build the product. > See trl-ai-templates.
+Then you write copy. > See trl-content-publishing.
+Then you optimize the page. > See trl-seo-guru.
 ```
 
 References should appear where the user genuinely needs to diverge. If every step points somewhere else, the skill has no independent value — it's just a routing table.

@@ -1,5 +1,5 @@
 ---
-name: android-mobile
+name: trl-android-mobile
 description: >
   Design and build production-ready Android mobile applications using Kotlin, Jetpack Compose, and Material Design 3.
   Use this skill when the user wants to build an Android app, design mobile UI screens, set up a Kotlin project,
@@ -44,10 +44,10 @@ This skill provides a complete methodology for building Android apps that ship. 
 - **Migrating from Views to Compose** — Incremental adoption strategy for existing projects
 - **Android performance optimization** — Profiling, reducing APK size, improving startup time
 
-> For web UI design and landing pages, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For web UI design and landing pages, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
 > For backend API design that mobile apps consume, see the project's backend documentation.
-> For app marketing and niche validation, see **market-intelligence** (`references/niche-discovery.md`).
-> For ASO content optimization, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For app marketing and niche validation, see **trl-market-intelligence** (`references/niche-discovery.md`).
+> For ASO content optimization, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
 
 ## Android Technology Stack
 
@@ -321,12 +321,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **user-experience-engineer** — Design system, wireframes, and visual direction before implementing in Compose
-- **market-intelligence** — Validate app niche and audience before building
-- **seo-guru** — ASO optimization for Play Store discoverability
-- **content-publishing** — App marketing through technical content and tutorials
-- **ai-templates** — Package app templates or starter kits as digital products
-- **mcp-builder** — Build MCP servers that mobile apps can interact with via API
+- **trl-user-experience-engineer** — Design system, wireframes, and visual direction before implementing in Compose
+- **trl-market-intelligence** — Validate app niche and audience before building
+- **trl-seo-guru** — ASO optimization for Play Store discoverability
+- **trl-content-publishing** — App marketing through technical content and tutorials
+- **trl-ai-templates** — Package app templates or starter kits as digital products
+- **trl-mcp-builder** — Build MCP servers that mobile apps can interact with via API
 
 ## Bundled Resources
 

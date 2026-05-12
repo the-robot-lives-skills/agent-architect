@@ -1,7 +1,7 @@
 # Category: LLM and Prompt
 
 ## Overview
-Use tools in this category when a skill needs to evaluate prompt quality, route requests across providers, apply curated prompt patterns, or manage cost and latency across multiple LLM backends. This category is essential for ai-templates skills and any skill that generates or optimizes prompts as a core output.
+Use tools in this category when a skill needs to evaluate prompt quality, route requests across providers, apply curated prompt patterns, or manage cost and latency across multiple LLM backends. This category is essential for trl-ai-templates skills and any skill that generates or optimizes prompts as a core output.
 
 ## MCP Services
 
@@ -14,7 +14,7 @@ Use tools in this category when a skill needs to evaluate prompt quality, route 
 - **Deployment**: Self-hosted local stdio; requires API keys for each enabled provider
 - **Key features**: Provider fallback, result deduplication, source attribution; Exa for semantic/neural search, Brave for privacy-first, Tavily for RAG-optimized results
 - **Security considerations**: Each provider key is stored in env vars. Kagi is tied to a personal account — avoid using in shared environments. Queries are sent to external providers; do not include PII or secrets in search terms.
-- **When to use**: Skills that need multi-source research (market-intelligence, seo-guru, content-publishing). Prefer when a single provider's coverage is insufficient.
+- **When to use**: Skills that need multi-source research (trl-market-intelligence, trl-seo-guru, trl-content-publishing). Prefer when a single provider's coverage is insufficient.
 - **When to avoid**: Simple single-provider searches where direct API calls suffice; cost-sensitive environments where multiple provider calls per query are prohibitive
 
 ## CLI Tools
@@ -37,7 +37,7 @@ Use tools in this category when a skill needs to evaluate prompt quality, route 
   - CI/CD integration via `promptfoo eval --ci` with pass/fail exit codes
   - Web UI for result visualization (`promptfoo view`)
 - **Security considerations**: Red team probes generate adversarial inputs — run against non-production endpoints. Eval results may contain sensitive completions; treat output files as potentially sensitive.
-- **When to use**: Any skill that ships prompts as a product (ai-templates). Run evals before publishing a prompt library. Use in CI to catch prompt regressions after model updates.
+- **When to use**: Any skill that ships prompts as a product (trl-ai-templates). Run evals before publishing a prompt library. Use in CI to catch prompt regressions after model updates.
 - **When to avoid**: Quick one-off prompt testing where mental evaluation suffices; environments where npm is not available
 
 ### Fabric
@@ -49,7 +49,7 @@ Use tools in this category when a skill needs to evaluate prompt quality, route 
   - Custom pattern directory (`~/.config/fabric/patterns/`)
   - Provider-agnostic: supports Ollama, OpenAI, Anthropic, Groq
 - **Security considerations**: Prompts are sent to whichever provider is configured. Local models via Ollama keep data on-device. No telemetry in the core tool.
-- **When to use**: content-publishing skill for drafting; ai-templates skill for pattern inspiration; rapid prototyping of prompt structures before formalizing in Promptfoo. Best when you want proven patterns rather than inventing from scratch.
+- **When to use**: trl-content-publishing skill for drafting; trl-ai-templates skill for pattern inspiration; rapid prototyping of prompt structures before formalizing in Promptfoo. Best when you want proven patterns rather than inventing from scratch.
 - **When to avoid**: Production automated pipelines (no structured output guarantees); when you need assertion-based quality control (use Promptfoo instead)
 
 ### LiteLLM
@@ -62,7 +62,7 @@ Use tools in this category when a skill needs to evaluate prompt quality, route 
   - Can serve as an MCP gateway — wrap LiteLLM proxy as an MCP server endpoint
   - Fallback routing: try model A, fall back to model B on error or latency threshold
 - **Security considerations**: Proxy mode listens on a local port by default — do not expose to public internet without auth. API keys stored in env vars or a `.env` file; never hardcode.
-- **When to use**: Skills that need provider flexibility without rewriting call logic. Essential for ai-templates skill when packaging prompts that should work across models. Use proxy mode to give a team a single endpoint with centralized key management.
+- **When to use**: Skills that need provider flexibility without rewriting call logic. Essential for trl-ai-templates skill when packaging prompts that should work across models. Use proxy mode to give a team a single endpoint with centralized key management.
 - **When to avoid**: Single-provider projects where abstraction adds unnecessary complexity; environments where Python is not available (prefer OpenRouter API directly)
 
 ## Selection Guide

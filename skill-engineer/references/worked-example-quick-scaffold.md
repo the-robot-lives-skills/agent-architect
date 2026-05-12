@@ -1,6 +1,6 @@
 # Worked Example: Quick Scaffold (Fast-Path)
 
-This example demonstrates the fast-path through the skill-engineer workflow — what happens when a user provides enough information upfront to skip the full interactive discovery phase.
+This example demonstrates the fast-path through the trl-skill-engineer workflow — what happens when a user provides enough information upfront to skip the full interactive discovery phase.
 
 ---
 
@@ -59,7 +59,7 @@ The only remaining gap is a worked example scenario, which will be generated as 
 
 ## 3. Archetype Selection
 
-The skill-engineer selects an archetype based on the use case pattern before generating any files.
+The trl-skill-engineer selects an archetype based on the use case pattern before generating any files.
 
 **Candidate archetypes:**
 
@@ -214,8 +214,8 @@ After receiving the scaffold, the user does the following:
 
 5. **Create a realistic worked example** — the stub at `worked-example-react-library.md` needs a real scenario: a specific repo, a realistic git log excerpt, and the generated changelog output so users can see the skill in action.
 
-6. **Run the quality audit** — use `references/quality-checklist.md` from the skill-engineer skill to verify the scaffold is complete before publishing.
+6. **Run the quality audit** — use `references/quality-checklist.md` from the trl-skill-engineer skill to verify the scaffold is complete before publishing.
 
 ---
 
-*This worked example is part of the skill-engineer reference library. See `discovery-workflow.md` for the full interactive path and `scaffold-specification.md` for the exact output format rules.*
+*This worked example is part of the trl-skill-engineer reference library. See `discovery-workflow.md` for the full interactive path and `scaffold-specification.md` for the exact output format rules.*

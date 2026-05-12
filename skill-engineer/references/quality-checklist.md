@@ -39,15 +39,15 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 - [ ] Description avoids false positives — test with 5+ non-matching scenarios
 - [ ] Uses the full trigger formula: **what** (capability) + **when** (context) + **implicit** (unstated synonyms) + **keywords** (surface terms)
 - [ ] No trigger competition with existing skills — verify no overlap with each:
-  - [ ] `ai-templates` — AI product building, prompt packaging, Gumroad launches
-  - [ ] `content-publishing` — newsletters, technical writing, Substack, audience building
-  - [ ] `conversion-engineer` — multi-stream portfolio strategy, passive income systems
-  - [ ] `market-intelligence` — niche research, validation, competitor analysis
-  - [ ] `monetization-strategy` — income stream selection, revenue roadmaps
-  - [ ] `print-on-demand` — merch, POD platforms, physical product design
-  - [ ] `seo-guru` — SEO audits, GEO, AEO, schema markup, llms.txt
-  - [ ] `user-experience-engineer` — UI design, landing pages, wireframes, style guides
-  - [ ] `skill-engineer` — skill creation, evaluation, scaffold, ecosystem conventions
+  - [ ] `trl-ai-templates` — AI product building, prompt packaging, Gumroad launches
+  - [ ] `trl-content-publishing` — newsletters, technical writing, Substack, audience building
+  - [ ] `trl-conversion-engineer` — multi-stream portfolio strategy, passive income systems
+  - [ ] `trl-market-intelligence` — niche research, validation, competitor analysis
+  - [ ] `trl-monetization-strategy` — income stream selection, revenue roadmaps
+  - [ ] `trl-print-on-demand` — merch, POD platforms, physical product design
+  - [ ] `trl-seo-guru` — SEO audits, GEO, AEO, schema markup, llms.txt
+  - [ ] `trl-user-experience-engineer` — UI design, landing pages, wireframes, style guides
+  - [ ] `trl-skill-engineer` — skill creation, evaluation, scaffold, ecosystem conventions
 - [ ] Description length is 3–8 lines (too short = poor coverage, too long = noisy)
 
 **Remediation:** Rewrite description using the trigger formula. Score recall and precision with 10 test prompts before finalizing.
@@ -113,7 +113,7 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 
 - [ ] Mentally run the agent playbook against 3 distinct test scenarios — all produce coherent output
 - [ ] Score with `skill-scoring-rubric.md` — must achieve **7.0+ / 10**
-- [ ] Self-bootstrap test (if applicable): skill-engineer skill can evaluate itself using this checklist
+- [ ] Self-bootstrap test (if applicable): trl-skill-engineer skill can evaluate itself using this checklist
 - [ ] Peer review: someone unfamiliar with the skill can pick it up and execute a workflow without asking questions
 
 **Remediation:** If score is below 7.0, identify the lowest-scoring rubric dimension and address it before re-scoring. Do not ship on a waiver.

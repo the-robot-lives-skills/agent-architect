@@ -103,7 +103,7 @@ Based on your answers above, rate each stream:
 
 ## Part 6: Immediate Next Steps
 
-1. [ ] Run market-intelligence niche discovery for chosen stream
+1. [ ] Run trl-market-intelligence niche discovery for chosen stream
 2. [ ] Complete stream-specific skill dependency check
 3. [ ] Generate implementation roadmap
 4. [ ]

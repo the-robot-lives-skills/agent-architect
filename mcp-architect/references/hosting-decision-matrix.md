@@ -3,7 +3,7 @@
 > Comparison of hosting options for MCP servers. Includes decision matrix, deployment checklists, and cost models.
 
 > For the specification checklist (Section 6), see `references/specification-checklist.md`.
-> For implementation, see **mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
 
 ---
 

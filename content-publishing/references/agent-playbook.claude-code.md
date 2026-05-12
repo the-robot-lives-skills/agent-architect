@@ -1,6 +1,6 @@
 # Content Publishing — Claude Code Agent Playbook
 
-> Alternate agent-executable version of content-publishing operational workflows. Designed for Claude Code to run content research, topic validation, calendar planning, article optimization, and subscriber growth analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
+> Alternate agent-executable version of trl-content-publishing operational workflows. Designed for Claude Code to run content research, topic validation, calendar planning, article optimization, and subscriber growth analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
 
 ---
 

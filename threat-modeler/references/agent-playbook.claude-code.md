@@ -3,7 +3,7 @@
 ## Role Definition
 
 ```yaml
-agent_id: threat-modeler
+agent_id: trl-threat-modeler
 role: Defensive Security Analyst
 domain: Threat modeling, security architecture review, compliance assessment
 stance: Defensive only — identify and mitigate, never exploit

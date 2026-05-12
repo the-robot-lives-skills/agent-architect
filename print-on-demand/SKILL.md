@@ -1,7 +1,7 @@
 ---
-name: print-on-demand
+name: trl-print-on-demand
 description: >
-  Used when user wants to design and sell niche merchandise through print-on-demand fulfillment partners
+  Used when user wants to design and sell niche merchandise through trl-print-on-demand fulfillment partners
   including apparel, accessories, stickers, and home goods. Use this skill when
   the user wants to create POD products, generate AI-assisted designs, set up
   a merch store, optimize product listings on Redbubble or similar platforms,
@@ -26,7 +26,7 @@ The Print on Demand (POD) skill generates passive income by designing merchandis
 - Minimal operational overhead
 - Low barrier to entry
 
-> For niche audience research, see **market-intelligence** (`references/niche-research-templates.md`). For choosing POD vs. other revenue streams, see **monetization-strategy** (`references/assessment.md`).
+> For niche audience research, see **trl-market-intelligence** (`references/niche-research-templates.md`). For choosing POD vs. other revenue streams, see **trl-monetization-strategy** (`references/assessment.md`).
 
 ---
 
@@ -268,12 +268,12 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **market-intelligence** | Before choosing a niche -- audience profiling and competition analysis | `references/niche-research-templates.md` |
-| **monetization-strategy** | Before choosing POD as your stream -- compare options | `references/assessment.md` |
-| **conversion-engineer** | When coordinating POD with other streams -- sequencing, portfolio tracking | `references/platform-comparison.md` |
-| **ai-templates** | When your template community is large enough for cross-promotion | `SKILL.md` |
-| **content-publishing** | When your newsletter audience can drive merch sales | `SKILL.md` |
-| **user-experience-engineer** | When building a branded store or optimizing product pages | `references/outputs/landing-pages.md` |
+| **trl-market-intelligence** | Before choosing a niche -- audience profiling and competition analysis | `references/niche-research-templates.md` |
+| **trl-monetization-strategy** | Before choosing POD as your stream -- compare options | `references/assessment.md` |
+| **trl-conversion-engineer** | When coordinating POD with other streams -- sequencing, portfolio tracking | `references/platform-comparison.md` |
+| **trl-ai-templates** | When your template community is large enough for cross-promotion | `SKILL.md` |
+| **trl-content-publishing** | When your newsletter audience can drive merch sales | `SKILL.md` |
+| **trl-user-experience-engineer** | When building a branded store or optimizing product pages | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 

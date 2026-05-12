@@ -3,7 +3,7 @@
 > Implementation patterns for auth in MCP servers. Covers no-auth, API key, OAuth 2.0, JWT, and per-tool authorization.
 
 > For the specification checklist (Section 3), see `references/specification-checklist.md`.
-> For implementation, see **mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
 
 ---
 

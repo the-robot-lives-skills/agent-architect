@@ -1,5 +1,5 @@
 ---
-name: content-publishing
+name: trl-content-publishing
 description: >
   Build authority and recurring revenue through technical writing, newsletters,
   tutorials, and educational content. Use this skill when the user wants to start
@@ -154,7 +154,7 @@ Required: Defensible thesis, evidence, balanced perspective, actionable takeaway
 3. Mine developer communities (HN, Reddit, Twitter, YouTube)
 4. Identify content gaps in existing coverage
 
-> For keyword research methodology (seed expansion, intent classification, difficulty assessment), see **market-intelligence** `references/keyword-research.md`.
+> For keyword research methodology (seed expansion, intent classification, difficulty assessment), see **trl-market-intelligence** `references/keyword-research.md`.
 
 ### Phase 2: Validation & Planning
 1. Score topic demand (search volume, community interest, competition quality)
@@ -445,12 +445,12 @@ Fair use is a defense, not a right. It is evaluated on four factors:
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **market-intelligence** | Before choosing topics -- keyword research and niche validation | `references/keyword-research.md` |
-| **monetization-strategy** | Before choosing Content Publishing as your stream | `references/assessment.md` |
-| **conversion-engineer** | When coordinating content with other streams -- sequencing, cross-promotion | `references/platform-comparison.md` |
-| **ai-templates** | When you have products to promote through your content | `SKILL.md` |
-| **print-on-demand** | When your audience is large enough for branded merch | `SKILL.md` |
-| **user-experience-engineer** | When designing subscriber landing pages or newsletter UX | `references/outputs/landing-pages.md` |
+| **trl-market-intelligence** | Before choosing topics -- keyword research and niche validation | `references/keyword-research.md` |
+| **trl-monetization-strategy** | Before choosing Content Publishing as your stream | `references/assessment.md` |
+| **trl-conversion-engineer** | When coordinating content with other streams -- sequencing, cross-promotion | `references/platform-comparison.md` |
+| **trl-ai-templates** | When you have products to promote through your content | `SKILL.md` |
+| **trl-print-on-demand** | When your audience is large enough for branded merch | `SKILL.md` |
+| **trl-user-experience-engineer** | When designing subscriber landing pages or newsletter UX | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 

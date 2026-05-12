@@ -1,5 +1,5 @@
 ---
-name: seo-guru
+name: trl-seo-guru
 description: Audit and optimize content for search engines and AI answer engines (ChatGPT, Perplexity, Google AI Overviews, Copilot). Covers GEO, AEO, schema markup, robots.txt, llms.txt, platform-specific citation optimization.
 argument-hint: [audit|optimize|generate|measure] [target]
 allowed-tools: Read Grep Glob Bash WebFetch WebSearch

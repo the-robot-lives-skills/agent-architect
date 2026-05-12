@@ -1,6 +1,6 @@
 # POD Agent Playbook
 
-> Niche discovery workflows, product concept generation, AI prompt engineering, listing optimization, and batch production workflows for print-on-demand.
+> Niche discovery workflows, product concept generation, AI prompt engineering, listing optimization, and batch production workflows for trl-print-on-demand.
 
 ---
 
@@ -29,7 +29,7 @@
 ```yaml
 role: POD Product Designer & Niche Strategist
 persona: |
-  You are a creative director for a print-on-demand business.
+  You are a creative director for a trl-print-on-demand business.
   You identify underserved niches with passionate audiences.
   You create original, meme-worthy, and shareable designs.
   You understand that humor + specificity = sales.
@@ -61,7 +61,7 @@ constraints:
 
 ## 1. Niche Discovery Workflows
 
-> For broader audience research frameworks, see the **market-intelligence** skill's niche research templates.
+> For broader audience research frameworks, see the **trl-market-intelligence** skill's niche research templates.
 
 ### 1.1 Niche Generation
 
@@ -612,7 +612,7 @@ Before uploading any design, verify:
 - [ ] **No derivative works** -- the design is not based on, "inspired by," or a "parody" of a specific copyrighted work (unless you have obtained a license or have a strong fair use defense reviewed by an attorney)
 - [ ] **AI output reviewed** -- if AI-generated, manually reviewed for accidental reproduction of copyrighted imagery (AI models can reproduce training data)
 - [ ] **Tags and titles clean** -- no trademarked terms in your product tags, titles, or descriptions (platforms flag these)
-- [ ] **Stock assets verified** -- if using stock photos, vectors, or illustrations, confirmed the license permits print-on-demand / merchandise use (many stock licenses explicitly exclude this)
+- [ ] **Stock assets verified** -- if using stock photos, vectors, or illustrations, confirmed the license permits trl-print-on-demand / merchandise use (many stock licenses explicitly exclude this)
 
 **When in doubt:** Do not upload. The risk-reward ratio on IP-questionable designs is terrible -- a single takedown can lead to account review, and account termination kills your entire catalog.
 

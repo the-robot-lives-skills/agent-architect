@@ -1,5 +1,5 @@
 ---
-name: kb-digest
+name: trl-kb-digest
 description: >
   Synthesize research into knowledge digests calibrated to any complexity level, from
   ELI5 through doctoral depth, with source citations and cross-references. Use this
@@ -16,7 +16,7 @@ Synthesize research into knowledge digests calibrated to any complexity level �
 
 ## Overview
 
-KB Digest is the synthesis engine of the knowledge base system. Given sources (from kb-research or provided directly), it produces knowledge digests at a specified complexity level, with proper citations and cross-references. It provides:
+KB Digest is the synthesis engine of the knowledge base system. Given sources (from trl-kb-research or provided directly), it produces knowledge digests at a specified complexity level, with proper citations and cross-references. It provides:
 
 - **Complexity-calibrated output** — Seven distinct levels from ELI5 through thesis depth
 - **Source-grounded synthesis** — Every claim traced to specific sources; no unsupported assertions
@@ -43,9 +43,9 @@ KB Digest is the synthesis engine of the knowledge base system. Given sources (f
 - **Explainer generation** — Produce content at a specific audience level for publication
 - **Cross-referencing** — Map connections between topics, sources, or findings
 
-> For finding the sources to synthesize, see **kb-research**.
-> For sequencing topics into a learning path, see **kb-curriculum**.
-> For the full orchestrated workflow, see **kb**.
+> For finding the sources to synthesize, see **trl-kb-research**.
+> For sequencing topics into a learning path, see **trl-kb-curriculum**.
+> For the full orchestrated workflow, see **trl-kb**.
 
 ## Complexity Levels
 
@@ -168,7 +168,7 @@ Topic B ──[requires]──→ Topic D
 Topic C ──[extends]──→ Topic E
 ```
 
-Map these relationships explicitly in the output. This structure feeds directly into kb-curriculum for prerequisite mapping and into future knowledge management tools.
+Map these relationships explicitly in the output. This structure feeds directly into trl-kb-curriculum for prerequisite mapping and into future knowledge management tools.
 
 ### Contradiction Resolution
 
@@ -183,17 +183,17 @@ When sources disagree:
 
 ### "Explain X at Level Y"
 1. Name the topic and target level (or describe your audience)
-2. kb-digest calibrates to the level and synthesizes from available knowledge
-3. If sources are needed, dispatches to kb-research first
+2. trl-kb-digest calibrates to the level and synthesizes from available knowledge
+3. If sources are needed, dispatches to trl-kb-research first
 
 ### "Synthesize These Sources"
-1. Provide a list of sources or point to kb-research output
-2. kb-digest inventories, extracts themes, and builds a narrative
+1. Provide a list of sources or point to trl-kb-research output
+2. trl-kb-digest inventories, extracts themes, and builds a narrative
 3. Returns synthesis with consensus, contested points, and gaps
 
 ### "What Don't We Know About X?"
 1. Name the topic — this triggers Level 7 (Inquiry) mode
-2. kb-digest maps the boundary of known/unknown
+2. trl-kb-digest maps the boundary of known/unknown
 3. Returns an open-questions brief with citation provenance
 
 ## Reference Guide
@@ -207,9 +207,9 @@ When sources disagree:
 
 ## Related Skills
 
-- **kb** — Orchestrator that dispatches kb-digest alongside kb-research and kb-curriculum
-- **kb-research** — Provides the sources that kb-digest synthesizes
-- **kb-curriculum** — Uses digest output to build learning paths
+- **trl-kb** — Orchestrator that dispatches trl-kb-digest alongside trl-kb-research and trl-kb-curriculum
+- **trl-kb-research** — Provides the sources that trl-kb-digest synthesizes
+- **trl-kb-curriculum** — Uses digest output to build learning paths
 
 ## Bundled Resources
 

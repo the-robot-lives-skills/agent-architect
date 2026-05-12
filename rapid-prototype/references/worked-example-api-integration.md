@@ -1,6 +1,6 @@
 # Worked Example: Third-Party Weather API Integration
 
-A complete walkthrough of the rapid-prototype process, evaluating whether a weather API meets latency and reliability requirements for a real-time dashboard feature.
+A complete walkthrough of the trl-rapid-prototype process, evaluating whether a weather API meets latency and reliability requirements for a real-time dashboard feature.
 
 ---
 

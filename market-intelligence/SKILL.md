@@ -1,5 +1,5 @@
 ---
-name: market-intelligence
+name: trl-market-intelligence
 description: >
   Identify, validate, and score underserved niches and audiences across any monetization
   stream. Use this skill whenever the user mentions niche research, market validation,
@@ -207,12 +207,12 @@ For your chosen niche, develop a complete profile covering:
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **monetization-strategy** | Before researching niches -- choose your income stream first | `references/assessment.md` |
-| **conversion-engineer** | After validation -- execute on your validated niche across streams | `references/portfolio-strategy.md` |
-| **ai-templates** | After scoring 7.0+ -- build digital products in your validated niche | `SKILL.md` |
-| **content-publishing** | After scoring 7.0+ -- build authority through writing in your niche | `SKILL.md` |
-| **print-on-demand** | After scoring 7.0+ -- design niche merchandise | `SKILL.md` |
-| **user-experience-engineer** | When building landing pages or product pages for your validated audience | `references/outputs/landing-pages.md` |
+| **trl-monetization-strategy** | Before researching niches -- choose your income stream first | `references/assessment.md` |
+| **trl-conversion-engineer** | After validation -- execute on your validated niche across streams | `references/portfolio-strategy.md` |
+| **trl-ai-templates** | After scoring 7.0+ -- build digital products in your validated niche | `SKILL.md` |
+| **trl-content-publishing** | After scoring 7.0+ -- build authority through writing in your niche | `SKILL.md` |
+| **trl-print-on-demand** | After scoring 7.0+ -- design niche merchandise | `SKILL.md` |
+| **trl-user-experience-engineer** | When building landing pages or product pages for your validated audience | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 

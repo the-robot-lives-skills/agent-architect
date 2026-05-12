@@ -208,7 +208,7 @@ steps:
     action: schedule
     by_stream:
       ai_templates:
-        weeks_1_2: "Niche research + validation (market-intelligence skill)"
+        weeks_1_2: "Niche research + validation (trl-market-intelligence skill)"
         weeks_3_4: "Product scoping + requirements"
         weeks_5_8: "Development sprint (core product)"
         weeks_9_10: "Testing + polish + sales page"
@@ -280,7 +280,7 @@ steps:
       | [risk] | [H/M/L] | [action] |
 
       ### When to Add a Second Stream
-      - [Specific criteria from conversion-engineer]
+      - [Specific criteria from trl-conversion-engineer]
 ```
 
 ---

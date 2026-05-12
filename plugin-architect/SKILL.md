@@ -1,5 +1,5 @@
 ---
-name: plugin-architect
+name: trl-plugin-architect
 description: >
   Design and implement plugin architectures for extensible software systems: define extension points,
   build plugin registries, create lifecycle management, and scaffold plugin projects for any host
@@ -47,10 +47,10 @@ Plugin systems are how software survives contact with users who need it to do th
 - **Reviewing an existing plugin architecture** — Audit for security, DX, and evolution risks
 - **Designing host-guest protocols** — API contracts, capability negotiation, versioning strategies
 
-> For securing plugin boundaries against adversarial extensions, see **threat-modeler** (`SKILL.md`).
-> For designing the plugin management UI, see **user-experience-engineer** (`SKILL.md`).
-> For building an MCP server that exposes plugin capabilities, see **mcp-architect** (`SKILL.md`).
-> For CLI-based plugin management interfaces, see **tui-engineer** (`SKILL.md`).
+> For securing plugin boundaries against adversarial extensions, see **trl-threat-modeler** (`SKILL.md`).
+> For designing the plugin management UI, see **trl-user-experience-engineer** (`SKILL.md`).
+> For building an MCP server that exposes plugin capabilities, see **trl-mcp-architect** (`SKILL.md`).
+> For CLI-based plugin management interfaces, see **trl-tui-engineer** (`SKILL.md`).
 
 ## Plugin Architecture Patterns
 
@@ -262,13 +262,13 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **threat-modeler** — Deep security analysis of plugin trust boundaries, capability models, and adversarial extension scenarios
-- **mcp-architect** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
-- **tui-engineer** — CLI-based plugin management interfaces (`plugin install`, `plugin list`, `plugin enable`)
-- **user-experience-engineer** — Plugin marketplace UI, settings panels, extension management screens
-- **agentic-harness-engineer** — Agent tool systems are plugin architectures; shared patterns for registration, sandboxing, and lifecycle
-- **skill-engineer** — Skills are a form of plugin for AI agents; meta-level pattern sharing
-- **dba-db-designer-and-tuning** — Schema design for plugin metadata storage, registry tables, and state persistence
+- **trl-threat-modeler** — Deep security analysis of plugin trust boundaries, capability models, and adversarial extension scenarios
+- **trl-mcp-architect** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
+- **trl-tui-engineer** — CLI-based plugin management interfaces (`plugin install`, `plugin list`, `plugin enable`)
+- **trl-user-experience-engineer** — Plugin marketplace UI, settings panels, extension management screens
+- **trl-agentic-harness-engineer** — Agent tool systems are plugin architectures; shared patterns for registration, sandboxing, and lifecycle
+- **trl-skill-engineer** — Skills are a form of plugin for AI agents; meta-level pattern sharing
+- **trl-dba-db-designer-and-tuning** — Schema design for plugin metadata storage, registry tables, and state persistence
 
 ## Bundled Resources
 

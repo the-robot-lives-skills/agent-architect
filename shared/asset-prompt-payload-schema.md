@@ -114,7 +114,7 @@ For hero images, OG cards, and landing page assets, replace `print_ready` with `
 
 ## Usage
 
-### In Prompt Libraries (print-on-demand, content assets)
+### In Prompt Libraries (trl-print-on-demand, content assets)
 
 Each style template includes a complete YAML payload block after the prompt text:
 
@@ -167,10 +167,10 @@ Image briefs in `data-image-brief` attributes are paired with a YAML eval block:
 
 | Skill | File | How Payload Is Used |
 |-------|------|---------------------|
-| `print-on-demand` | `references/prompt-library.md` | Each style template + example session includes full payload |
-| `user-experience-engineer` | `references/process/style-guide-construction.md` | Step 10 asset guidelines spec includes payload format |
-| `user-experience-engineer` | `references/outputs/styleguide-sections/12-screens.md` | Screen image briefs include payload alongside `data-image-brief` |
-| `user-experience-engineer` | `references/marketing-validation.md` | Section 6.3 rubric maps to eval criteria |
+| `trl-print-on-demand` | `references/prompt-library.md` | Each style template + example session includes full payload |
+| `trl-user-experience-engineer` | `references/process/style-guide-construction.md` | Step 10 asset guidelines spec includes payload format |
+| `trl-user-experience-engineer` | `references/outputs/styleguide-sections/12-screens.md` | Screen image briefs include payload alongside `data-image-brief` |
+| `trl-user-experience-engineer` | `references/marketing-validation.md` | Section 6.3 rubric maps to eval criteria |
 
 ---
 

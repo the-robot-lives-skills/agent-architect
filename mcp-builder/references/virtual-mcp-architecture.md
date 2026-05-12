@@ -331,6 +331,6 @@ When a Virtual MCP tool proves valuable enough to justify a real server:
 
 1. Extract the Published tool interface from the Virtual MCP contract
 2. Use the interface as the specification input for Phase 2 (skip Phase 1 -- the interface is already validated through use)
-3. Build the real server via **mcp-forge**
+3. Build the real server via **trl-mcp-forge**
 4. Update the Virtual MCP to route to the new real server as a Backing tool
 5. Eventually retire the Virtual MCP once all tools are promoted

@@ -15,7 +15,7 @@
 - [ ] Constraints noted
 - [ ] Profile summary written
 
-### Resource Discovery (kb-research)
+### Resource Discovery (trl-kb-research)
 - [ ] Book search dispatched
 - [ ] Article search dispatched
 - [ ] Paper search dispatched
@@ -24,7 +24,7 @@
 - [ ] Bibliography assembled
 - [ ] All resources verified or marked with confidence level
 
-### Curriculum Design (kb-curriculum)
+### Curriculum Design (trl-kb-curriculum)
 - [ ] Pedagogical framework(s) selected
 - [ ] Prerequisites mapped
 - [ ] Difficulty levels assigned
@@ -33,7 +33,7 @@
 - [ ] Time estimates calculated
 - [ ] Learning plan document complete
 
-### Digest Generation (kb-digest)
+### Digest Generation (trl-kb-digest)
 - [ ] Target complexity level identified
 - [ ] Sources inventoried
 - [ ] Themes extracted

@@ -300,7 +300,7 @@ When adjacent expertise is detected:
 
 ## Profile Schema
 
-The structured format that downstream sub-skills consume. The orchestrator produces this and passes it to kb-research, kb-curriculum, and kb-digest.
+The structured format that downstream sub-skills consume. The orchestrator produces this and passes it to trl-kb-research, trl-kb-curriculum, and trl-kb-digest.
 
 ```yaml
 learner_profile:

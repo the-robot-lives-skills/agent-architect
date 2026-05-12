@@ -1,7 +1,7 @@
 # Rapid Prototype — Project Tracker
 
 ## Skill Metadata
-- **Name**: rapid-prototype
+- **Name**: trl-rapid-prototype
 - **Domain**: Software prototyping and feasibility validation
 - **Target Date**: —
 - **Status**: Discovery / Architecture / Scaffold / Content / Validation

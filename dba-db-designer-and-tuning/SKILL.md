@@ -1,5 +1,5 @@
 ---
-name: dba-db-designer-and-tuning
+name: trl-dba-db-designer-and-tuning
 description: >
   Design database schemas, optimize queries, plan migrations, and tune
   PostgreSQL performance for production workloads. Use this skill when the
@@ -48,9 +48,9 @@ This skill covers the full lifecycle of database work that falls on application 
 - **Designing JSONB schemas** — Semi-structured data in PostgreSQL: when to use JSONB vs relational, indexing strategies, query patterns
 - **Debugging ORM-generated queries** — ORM producing N+1 queries, inefficient joins, or unnecessary subqueries
 
-> For building MCP tools that interact with databases, see **skill-engineer** (`references/mcp-catalog/data-and-databases.md`).
-> For SEO optimization of database-related technical documentation, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
-> For publishing database design tutorials and articles, see **content-publishing** (`SKILL.md`).
+> For building MCP tools that interact with databases, see **trl-skill-engineer** (`references/mcp-catalog/data-and-databases.md`).
+> For SEO optimization of database-related technical documentation, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For publishing database design tutorials and articles, see **trl-content-publishing** (`SKILL.md`).
 
 ## Database Design Process
 
@@ -367,11 +367,11 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 ## Related Skills
 
-- **skill-engineer** — Meta-skill for designing, building, and validating new skills; includes the MCP/tool catalog with database tooling
-- **content-publishing** — Write database design tutorials, migration guides, and PostgreSQL optimization articles
-- **seo-guru** — Optimize technical database documentation for search engines and AI answer engines
-- **mcp-builder** — Build MCP tools that interact with databases for schema introspection or query analysis
-- **user-experience-engineer** — Design admin dashboards and database management UIs
+- **trl-skill-engineer** — Meta-skill for designing, building, and validating new skills; includes the MCP/tool catalog with database tooling
+- **trl-content-publishing** — Write database design tutorials, migration guides, and PostgreSQL optimization articles
+- **trl-seo-guru** — Optimize technical database documentation for search engines and AI answer engines
+- **trl-mcp-builder** — Build MCP tools that interact with databases for schema introspection or query analysis
+- **trl-user-experience-engineer** — Design admin dashboards and database management UIs
 
 ## Bundled Resources
 

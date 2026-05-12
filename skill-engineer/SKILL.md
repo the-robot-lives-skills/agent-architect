@@ -1,5 +1,5 @@
 ---
-name: skill-engineer
+name: trl-skill-engineer
 description: >
   Design, build, and validate AI agent skills from requirements through
   production-ready scaffolds. Use this skill when the user wants to create
@@ -48,9 +48,9 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 - **Integrating NPL into a skill** — Determine if NPL adds value and how to reference it
 - **Scaffolding quickly** — Provide a detailed brief and skip straight to generation
 
-> For niche validation before building a skill-based product, see **market-intelligence** (`references/niche-discovery.md`).
-> For landing pages and product pages for a published skill, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For SEO optimization of skill documentation, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For niche validation before building a skill-based product, see **trl-market-intelligence** (`references/niche-discovery.md`).
+> For landing pages and product pages for a published skill, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For SEO optimization of skill documentation, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
 
 ## Skill Anatomy
 
@@ -176,11 +176,11 @@ Five structural patterns cover most skill designs:
 
 | Archetype | Example | Structure | Best For |
 |-----------|---------|-----------|----------|
-| **Catalog** | seo-guru | Heavy KB, numbered files, light process | Reference-heavy domains |
-| **Workflow** | ai-templates | Phased process, moderate KB | Step-by-step methodologies |
-| **Service** | user-experience-engineer | Deep reference library, cross-cutting | Multi-format output skills |
-| **Strategy** | monetization-strategy | Decision framework, light execution | Advisory/analytical skills |
-| **Meta** | skill-engineer | Teaches a practice, generates artifacts | Self-referential tools |
+| **Catalog** | trl-seo-guru | Heavy KB, numbered files, light process | Reference-heavy domains |
+| **Workflow** | trl-ai-templates | Phased process, moderate KB | Step-by-step methodologies |
+| **Service** | trl-user-experience-engineer | Deep reference library, cross-cutting | Multi-format output skills |
+| **Strategy** | trl-monetization-strategy | Decision framework, light execution | Advisory/analytical skills |
+| **Meta** | trl-skill-engineer | Teaches a practice, generates artifacts | Self-referential tools |
 
 > For detailed archetype specifications, see [references/patterns/skill-structure-patterns.md](references/patterns/skill-structure-patterns.md).
 
@@ -320,12 +320,12 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 ## Related Skills
 
-- **user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
-- **market-intelligence** — Validate niche demand before building a skill-based product
-- **ai-templates** — Package skills as sellable digital products (prompt libraries, workflow templates)
-- **content-publishing** — Write tutorials and articles that demonstrate skill capabilities
-- **seo-guru** — Optimize skill documentation for discoverability in search and AI engines
-- **conversion-engineer** — Coordinate skill-based products into a multi-stream portfolio
+- **trl-user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
+- **trl-market-intelligence** — Validate niche demand before building a skill-based product
+- **trl-ai-templates** — Package skills as sellable digital products (prompt libraries, workflow templates)
+- **trl-content-publishing** — Write tutorials and articles that demonstrate skill capabilities
+- **trl-seo-guru** — Optimize skill documentation for discoverability in search and AI engines
+- **trl-conversion-engineer** — Coordinate skill-based products into a multi-stream portfolio
 
 ## Bundled Resources
 

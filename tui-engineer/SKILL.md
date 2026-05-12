@@ -1,5 +1,5 @@
 ---
-name: tui-engineer
+name: trl-tui-engineer
 description: >
   Design, build, and ship terminal user interfaces across Rust (ratatui),
   Go (bubbletea/lipgloss), C/C++ (ncurses/FTXUI), TypeScript (Ink), Java
@@ -48,8 +48,8 @@ This skill bridges terminal UI design thinking with multi-language implementatio
 - **Debugging rendering issues** — Unicode alignment, color fallback, resize handling, SSH compatibility
 - **Setting up build tooling** — CI/CD for TUI projects, cross-compilation, release packaging
 
-> For web-based UIs and design systems, see **user-experience-engineer**.
-> For MCP server scaffolding that might need a TUI admin panel, see **mcp-builder**.
+> For web-based UIs and design systems, see **trl-user-experience-engineer**.
+> For MCP server scaffolding that might need a TUI admin panel, see **trl-mcp-builder**.
 > For CLI argument parsing (not TUI), prefer the framework's native CLI library (clap, cobra, commander).
 
 ## Supported Stacks
@@ -206,10 +206,10 @@ All paths relative to `references/`.
 
 ## Related Skills
 
-- **user-experience-engineer** — Web UI design, landing pages, brand identity; complementary to TUI for non-terminal interfaces
-- **skill-engineer** — Meta-skill for designing and validating new skills; used to build this skill
-- **mcp-builder** — MCP server scaffolding; TUI can serve as admin/debug interface for MCP servers
-- **content-publishing** — Write tutorials about TUI development for audience building
+- **trl-user-experience-engineer** — Web UI design, landing pages, brand identity; complementary to TUI for non-terminal interfaces
+- **trl-skill-engineer** — Meta-skill for designing and validating new skills; used to build this skill
+- **trl-mcp-builder** — MCP server scaffolding; TUI can serve as admin/debug interface for MCP servers
+- **trl-content-publishing** — Write tutorials about TUI development for audience building
 
 ## Bundled Resources
 

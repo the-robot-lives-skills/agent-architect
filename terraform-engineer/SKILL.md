@@ -1,5 +1,5 @@
 ---
-name: terraform-engineer
+name: trl-terraform-engineer
 description: >
   Design, implement, test, and maintain production-grade Terraform infrastructure
   across AWS, GCP, Azure, Kubernetes, Cloudflare, and 30+ providers. Use this
@@ -59,8 +59,8 @@ This skill transforms infrastructure requirements into well-structured, tested, 
 
 > For Kubernetes manifest management post-cluster-creation, the parent repo uses Helm charts directly — see `CLAUDE.md` in the repo root.
 > For secrets management in Kubernetes, see the parent repo's Infisical patterns (`docs/secret-management.md`).
-> For database schema design within provisioned databases, see **dba-db-designer-and-tuning**.
-> For security architecture review of the overall system, see **threat-modeler**.
+> For database schema design within provisioned databases, see **trl-dba-db-designer-and-tuning**.
+> For security architecture review of the overall system, see **trl-threat-modeler**.
 
 ## Anti-Scope
 
@@ -354,11 +354,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **threat-modeler** — Security review of infrastructure architectures, compliance mapping
-- **dba-db-designer-and-tuning** — Database schema design and optimization for provisioned databases
-- **mcp-architect** — When Terraform provisions infrastructure that MCP servers run on
-- **skill-engineer** — For creating new Terraform-adjacent skills (e.g., cloud-cost-optimizer)
-- **user-experience-engineer** — Dashboards and visualizations for infrastructure state
+- **trl-threat-modeler** — Security review of infrastructure architectures, compliance mapping
+- **trl-dba-db-designer-and-tuning** — Database schema design and optimization for provisioned databases
+- **trl-mcp-architect** — When Terraform provisions infrastructure that MCP servers run on
+- **trl-skill-engineer** — For creating new Terraform-adjacent skills (e.g., cloud-cost-optimizer)
+- **trl-user-experience-engineer** — Dashboards and visualizations for infrastructure state
 
 ## Bundled Resources
 

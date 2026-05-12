@@ -1,5 +1,5 @@
 ---
-name: user-experience-engineer
+name: trl-user-experience-engineer
 description: >
   Design and implement production-ready user interfaces from brief through
   implementation across web, terminal, and specification formats. Use this skill
@@ -346,12 +346,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **conversion-engineer** — Coordinate multi-stream income portfolio using UX deliverables
-- **market-intelligence** — Identify and validate niches before designing
-- **monetization-strategy** — Choose income stream before building
-- **ai-templates** — Build AI-powered digital products with UX-optimized landing pages
-- **content-publishing** — Build authority through content with consistent visual identity
-- **print-on-demand** — Design merchandise with brand-consistent visual systems
+- **trl-conversion-engineer** — Coordinate multi-stream income portfolio using UX deliverables
+- **trl-market-intelligence** — Identify and validate niches before designing
+- **trl-monetization-strategy** — Choose income stream before building
+- **trl-ai-templates** — Build AI-powered digital products with UX-optimized landing pages
+- **trl-content-publishing** — Build authority through content with consistent visual identity
+- **trl-print-on-demand** — Design merchandise with brand-consistent visual systems
 
 ## Bundled Resources
 

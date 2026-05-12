@@ -1,6 +1,6 @@
 # POD Image Prompt Library
 
-> Reusable prompt patterns, style templates, and generation techniques for print-on-demand designs.
+> Reusable prompt patterns, style templates, and generation techniques for trl-print-on-demand designs.
 
 ---
 

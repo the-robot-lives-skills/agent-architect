@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| Skill name | proposal-writer |
+| Skill name | trl-proposal-writer |
 | Domain | consulting / freelance |
 | Version | 1.0.0 |
 | Last updated | 2026-05-12 |

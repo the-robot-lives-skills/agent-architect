@@ -1,5 +1,5 @@
 ---
-name: kb-research
+name: trl-kb-research
 description: >
   Find and evaluate learning resources across books, articles, academic papers, and
   open-access materials using parallel subagent searches. Use this skill when the user
@@ -42,9 +42,9 @@ KB Research is the resource-hunting engine of the knowledge base system. It disp
 - **Open-access search** — "Find free resources on X" — PDFs, open textbooks, MOOCs
 - **Annotated bibliography** — Resources with synopses, difficulty ratings, and cross-references
 
-> For sequencing discovered resources into a learning path, see **kb-curriculum**.
-> For synthesizing resource content into a digest, see **kb-digest**.
-> For the full orchestrated workflow (profile → research → curriculum → digest), see **kb**.
+> For sequencing discovered resources into a learning path, see **trl-kb-curriculum**.
+> For synthesizing resource content into a digest, see **trl-kb-digest**.
+> For the full orchestrated workflow (profile → research → curriculum → digest), see **trl-kb**.
 
 ## Search Strategy
 
@@ -162,17 +162,17 @@ Each entry includes a confidence marker:
 
 ### Find Books on a Topic
 1. State the topic and optionally the difficulty level or audience
-2. kb-research dispatches book-focused subagents
+2. trl-kb-research dispatches book-focused subagents
 3. Returns annotated bibliography with ISBNs, synopses, difficulty ratings
 
 ### Comprehensive Literature Survey
 1. State the topic and scope (broad survey or focused subtopic)
-2. kb-research dispatches all source-type agents in parallel
+2. trl-kb-research dispatches all source-type agents in parallel
 3. Returns categorized bibliography: books, articles, papers, open-access, courses
 
 ### Quick Resource Check
 1. Ask "What are the key resources on X?"
-2. kb-research does a targeted search (2-3 queries) and returns top 5-10 results
+2. trl-kb-research does a targeted search (2-3 queries) and returns top 5-10 results
 3. Faster but less comprehensive than a full survey
 
 ## Reference Guide
@@ -186,9 +186,9 @@ Each entry includes a confidence marker:
 
 ## Related Skills
 
-- **kb** — Orchestrator that dispatches kb-research alongside kb-curriculum and kb-digest
-- **kb-curriculum** — Takes research output and sequences it into a learning path
-- **kb-digest** — Takes research output and synthesizes it into a complexity-adapted digest
+- **trl-kb** — Orchestrator that dispatches trl-kb-research alongside trl-kb-curriculum and trl-kb-digest
+- **trl-kb-curriculum** — Takes research output and sequences it into a learning path
+- **trl-kb-digest** — Takes research output and synthesizes it into a complexity-adapted digest
 
 ## Bundled Resources
 

@@ -1,6 +1,6 @@
 # Plugin Architect — Claude Code Agent Playbook
 
-> Agent-executable version of plugin-architect workflows. Designed for Claude Code
+> Agent-executable version of trl-plugin-architect workflows. Designed for Claude Code
 > to run extension point design, registry architecture, lifecycle implementation,
 > and SDK scaffolding. This does NOT replace the human-facing documentation
 > — it's a parallel execution layer.

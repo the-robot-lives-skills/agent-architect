@@ -1,5 +1,5 @@
 ---
-name: kb
+name: trl-kb
 description: >
   Gather, organize, and structure knowledge into learning paths, annotated bibliographies,
   and research digests at any complexity level. Use this skill when the user wants to
@@ -45,32 +45,32 @@ The Knowledge Base skill is the knowledge-gathering backbone of the skill ecosys
 - **Preparing to teach** — Organize knowledge for delivery to others, including lesson plans and resource guides
 - **Scouting a new domain** — Quick orientation: "What do I need to know about X? Where do I start?"
 
-> For publishing curated knowledge as articles or courses, see **content-publishing** (`references/content-strategy.md`).
-> For validating whether a curated learning path has audience demand, see **market-intelligence** (`references/niche-discovery.md`).
-> For optimizing published learning paths for discoverability, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For publishing curated knowledge as articles or courses, see **trl-content-publishing** (`references/content-strategy.md`).
+> For validating whether a curated learning path has audience demand, see **trl-market-intelligence** (`references/niche-discovery.md`).
+> For optimizing published learning paths for discoverability, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
 
 ## Sub-Skill Architecture
 
-`kb` is an orchestrator that coordinates three focused sub-skills:
+`trl-kb` is an orchestrator that coordinates three focused sub-skills:
 
 | Sub-Skill | Purpose | Standalone? |
 |-----------|---------|-------------|
-| **kb-research** | Parallel resource discovery — articles, PDFs, books, ISBNs, synopses | Yes |
-| **kb-curriculum** | Learning path design — sequencing, prerequisites, milestones, difficulty calibration | Yes |
-| **kb-digest** | Research synthesis — cross-referencing, gap analysis, complexity-adapted output | Yes |
+| **trl-kb-research** | Parallel resource discovery — articles, PDFs, books, ISBNs, synopses | Yes |
+| **trl-kb-curriculum** | Learning path design — sequencing, prerequisites, milestones, difficulty calibration | Yes |
+| **trl-kb-digest** | Research synthesis — cross-referencing, gap analysis, complexity-adapted output | Yes |
 
 ### Orchestration Flow
 
 ```mermaid
 graph TD
-    A[User Request] --> B[kb Orchestrator]
+    A[User Request] --> B[trl-kb Orchestrator]
     B --> B1[Profile Learner]
     B1 --> B2[Classify Request]
     B2 --> B3[Dispatch Sub-Skills]
     
-    B3 --> R[kb-research<br/>Find resources]
-    B3 --> C[kb-curriculum<br/>Sequence learning path]
-    B3 --> D[kb-digest<br/>Synthesize at target complexity]
+    B3 --> R[trl-kb-research<br/>Find resources]
+    B3 --> C[trl-kb-curriculum<br/>Sequence learning path]
+    B3 --> D[trl-kb-digest<br/>Synthesize at target complexity]
     
     R --> O[Combined Output]
     C --> O
@@ -89,10 +89,10 @@ The orchestrator classifies incoming requests and dispatches accordingly:
 | Request Type | Sub-Skills Used | Example |
 |---|---|---|
 | "I want to learn X" | All three | "I want to learn calculus from scratch" |
-| "Find resources on X" | kb-research only | "Find me the best books on distributed systems" |
-| "Create a learning path for X" | kb-research → kb-curriculum | "Design a 6-month ML curriculum" |
-| "Explain X at level Y" | kb-digest (+ kb-research if sources needed) | "Explain quantum entanglement at a graduate level" |
-| "What should I read about X?" | kb-research | "What are the essential papers on transformer architectures?" |
+| "Find resources on X" | trl-kb-research only | "Find me the best books on distributed systems" |
+| "Create a learning path for X" | trl-kb-research → trl-kb-curriculum | "Design a 6-month ML curriculum" |
+| "Explain X at level Y" | trl-kb-digest (+ trl-kb-research if sources needed) | "Explain quantum entanglement at a graduate level" |
+| "What should I read about X?" | trl-kb-research | "What are the essential papers on transformer architectures?" |
 | "Prepare a study guide on X" | All three | "Build a study guide for the AWS Solutions Architect exam" |
 
 ## Learner Profiling
@@ -156,7 +156,7 @@ Every resource in a bibliography follows this structure:
 
 The skill draws on established learning theory to structure knowledge effectively:
 
-| Framework | Application in kb | When to Use |
+| Framework | Application in trl-kb | When to Use |
 |---|---|---|
 | **Bloom's Taxonomy** | Sequence topics by cognitive level: remember → understand → apply → analyze → evaluate → create | Default for most learning paths |
 | **Gardner's Multiple Intelligences** | Diversify resource types (visual, verbal, kinesthetic, logical) to match learner strengths | When learner specifies preferences or struggles with one format |
@@ -177,16 +177,16 @@ The skill draws on established learning theory to structure knowledge effectivel
 ### "Find Me Resources on X"
 1. Name the subject area
 2. Optionally: specify resource types (books only, papers only, free resources only)
-3. kb-research dispatches subagents and returns an annotated bibliography
+3. trl-kb-research dispatches subagents and returns an annotated bibliography
 
 ### "Explain X at Y Level"
 1. Name the topic and target complexity (ELI5, beginner, expert, thesis-level)
-2. kb-digest synthesizes from known sources or dispatches kb-research first if needed
+2. trl-kb-digest synthesizes from known sources or dispatches trl-kb-research first if needed
 3. Returns a calibrated digest with source citations
 
 ### "Build a Curriculum for X"
 1. Define the domain and target outcome ("proficient in X within Y months")
-2. kb-research gathers resources, kb-curriculum sequences them into a phased plan
+2. trl-kb-research gathers resources, trl-kb-curriculum sequences them into a phased plan
 3. Returns learning plan + bibliography + progress tracker
 
 ## Reference Guide
@@ -198,19 +198,19 @@ The skill draws on established learning theory to structure knowledge effectivel
 | **Choosing pedagogical frameworks** | `references/pedagogical-frameworks.md` |
 | **Formatting output artifacts** | `references/output-formats.md` |
 | **End-to-end walkthrough** | `references/worked-example-calculus.md` |
-| **Resource discovery strategies** | See `kb-research` skill |
-| **Curriculum design methods** | See `kb-curriculum` skill |
-| **Complexity-adapted synthesis** | See `kb-digest` skill |
+| **Resource discovery strategies** | See `trl-kb-research` skill |
+| **Curriculum design methods** | See `trl-kb-curriculum` skill |
+| **Complexity-adapted synthesis** | See `trl-kb-digest` skill |
 
 ## Related Skills
 
-- **kb-research** — Sub-skill for parallel resource discovery (articles, PDFs, books with ISBNs)
-- **kb-curriculum** — Sub-skill for learning path design and pedagogical sequencing
-- **kb-digest** — Sub-skill for research synthesis at variable complexity levels
-- **content-publishing** — Publish curated knowledge as articles, newsletters, or courses
-- **market-intelligence** — Validate audience demand for a curated learning product
-- **seo-guru** — Optimize published learning paths for search and AI engine discoverability
-- **user-experience-engineer** — Design interfaces for knowledge products (landing pages, course pages)
+- **trl-kb-research** — Sub-skill for parallel resource discovery (articles, PDFs, books with ISBNs)
+- **trl-kb-curriculum** — Sub-skill for learning path design and pedagogical sequencing
+- **trl-kb-digest** — Sub-skill for research synthesis at variable complexity levels
+- **trl-content-publishing** — Publish curated knowledge as articles, newsletters, or courses
+- **trl-market-intelligence** — Validate audience demand for a curated learning product
+- **trl-seo-guru** — Optimize published learning paths for search and AI engine discoverability
+- **trl-user-experience-engineer** — Design interfaces for knowledge products (landing pages, course pages)
 
 ## Bundled Resources
 

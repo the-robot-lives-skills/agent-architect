@@ -45,7 +45,7 @@ The description serves dual purpose: human-readable summary AND Claude Code skil
 5. **When to Use This Skill** — Bullet list of scenarios with bold labels
 6. **Cross-Reference Blockquotes** — Advisory pointers to related skills:
    ```
-   > For niche research, see **market-intelligence** (`references/niche-discovery.md`).
+   > For niche research, see **trl-market-intelligence** (`references/niche-discovery.md`).
    ```
 7. **Core Content Sections** — Domain-specific material using tables, workflows, phases
 8. **Quick Start Guides** — 2-4 numbered paths for common entry points
@@ -67,12 +67,12 @@ The skill system is organized into layers, each answering a different question:
 
 | Layer | Skill | Question Answered |
 |-------|-------|-------------------|
-| **Strategy** | monetization-strategy | What to build? |
-| **Validation** | market-intelligence | Where to build it? (niche) |
-| **Orchestration** | conversion-engineer | When to build it? (sequencing) |
-| **Execution** | ai-templates, content-publishing, print-on-demand | How to build it? |
-| **Discovery** | seo-guru | How do people find it? |
-| **Service** | user-experience-engineer | What does it look like? |
+| **Strategy** | trl-monetization-strategy | What to build? |
+| **Validation** | trl-market-intelligence | Where to build it? (niche) |
+| **Orchestration** | trl-conversion-engineer | When to build it? (sequencing) |
+| **Execution** | trl-ai-templates, trl-content-publishing, trl-print-on-demand | How to build it? |
+| **Discovery** | trl-seo-guru | How do people find it? |
+| **Service** | trl-user-experience-engineer | What does it look like? |
 
 When adding a new skill, consider where it fits in this hierarchy:
 - Does it add a new execution stream? → Execution layer peer
@@ -134,13 +134,13 @@ Each `skills/{name}/SKILL.md` is automatically invocable as `/{name}` in Claude 
 
 | Pattern | Purpose | Examples |
 |---------|---------|---------|
-| `agent-playbook.md` | Human-facing playbook (non-Claude) | ai-templates, content-publishing |
+| `agent-playbook.md` | Human-facing playbook (non-Claude) | trl-ai-templates, trl-content-publishing |
 | Domain-specific guides | Skill-specific deep dives | `keyword-research.md`, `writing-craft.md` |
 | `project-tracker.md` (in assets/) | Progress tracking template | 5 of 8 skills |
 
 ### Subdirectory Organization
 
-When references/ exceeds ~10 files, organize into subdirectories by topic. The user-experience-engineer skill demonstrates this with 5 subdirectories:
+When references/ exceeds ~10 files, organize into subdirectories by topic. The trl-user-experience-engineer skill demonstrates this with 5 subdirectories:
 
 | Subdirectory | Contents |
 |-------------|----------|

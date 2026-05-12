@@ -1,5 +1,5 @@
 ---
-name: metal-graphics-dev
+name: trl-metal-graphics-dev
 description: >
   Design and develop GPU-accelerated macOS applications using Apple's Metal API,
   including shader authoring, render/compute pipelines, and performance profiling.
@@ -48,8 +48,8 @@ This skill covers the full lifecycle of Metal-based graphics and compute applica
 - **Integrating Metal with SwiftUI** — Representable wrappers, frame synchronization, input handling
 - **Building a game engine** — ECS integration, scene graph rendering, asset pipelines, mesh loading
 
-> For UI design and layout of the application shell around a Metal view, see **user-experience-engineer** (`references/outputs/nextjs.md` or `references/outputs/svg-mockups.md`).
-> For SEO and discoverability of a published graphics tool or game, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For UI design and layout of the application shell around a Metal view, see **trl-user-experience-engineer** (`references/outputs/nextjs.md` or `references/outputs/svg-mockups.md`).
+> For SEO and discoverability of a published graphics tool or game, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
 
 ## Metal API Architecture
 
@@ -345,10 +345,10 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **user-experience-engineer** — Design the application UI shell, controls, and chrome around Metal views
-- **skill-engineer** — Meta-skill used to create this skill; useful for extending it
-- **ai-templates** — Package Metal shader libraries or compute utilities as sellable templates
-- **content-publishing** — Write tutorials about Metal development to build authority
+- **trl-user-experience-engineer** — Design the application UI shell, controls, and chrome around Metal views
+- **trl-skill-engineer** — Meta-skill used to create this skill; useful for extending it
+- **trl-ai-templates** — Package Metal shader libraries or compute utilities as sellable templates
+- **trl-content-publishing** — Write tutorials about Metal development to build authority
 
 ## Bundled Resources
 

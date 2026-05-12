@@ -1,6 +1,6 @@
 # Worked Example: Building the `api-debugger` Skill
 
-A full interactive walkthrough of the skill-engineer doing its complete job — from vague user request through validated, shippable skill. Follow this example when building any new skill.
+A full interactive walkthrough of the trl-skill-engineer doing its complete job — from vague user request through validated, shippable skill. Follow this example when building any new skill.
 
 ---
 
@@ -29,7 +29,7 @@ A full interactive walkthrough of the skill-engineer doing its complete job — 
 
 ## 2. Discovery Session
 
-Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user responds. Completeness score is tracked after each exchange.
+Full transcript of the trl-skill-engineer Q&A. The trl-skill-engineer asks; the user responds. Completeness score is tracked after each exchange.
 
 ---
 
@@ -37,7 +37,7 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** You mentioned request failures, wrong responses, and performance problems — that's a good start. Let me ask about the people using this skill. Are you building it for yourself, a team, or a broader audience? And what's their typical experience level with HTTP and REST APIs?
+**trl-skill-engineer:** You mentioned request failures, wrong responses, and performance problems — that's a good start. Let me ask about the people using this skill. Are you building it for yourself, a team, or a broader audience? And what's their typical experience level with HTTP and REST APIs?
 
 **User:** Mostly backend developers on my team. They know the basics — status codes, headers, REST conventions — but they're not deep on HTTP internals like connection pooling or TLS handshake details.
 
@@ -47,7 +47,7 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** Good. Let's get specific about use cases. You mentioned three broad categories. Can you give me 4–6 concrete scenarios — the kind where someone actually reaches for this skill? Real situations, not categories.
+**trl-skill-engineer:** Good. Let's get specific about use cases. You mentioned three broad categories. Can you give me 4–6 concrete scenarios — the kind where someone actually reaches for this skill? Real situations, not categories.
 
 **User:** Sure. The most common ones:
 1. "My API returns 500 errors intermittently — happens maybe 1 in 50 requests"
@@ -56,7 +56,7 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 4. "I'm getting CORS errors in production but not locally"
 5. "The API returns different data than the docs say — like a field is missing or has the wrong type"
 
-**skill-engineer:** Those are concrete and useful. One more: do you hit third-party APIs, or only internal services you control?
+**trl-skill-engineer:** Those are concrete and useful. One more: do you hit third-party APIs, or only internal services you control?
 
 **User:** Both. We call Stripe, Sendgrid, and a few others. But most of the debugging happens with our own services.
 
@@ -66,11 +66,11 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** Now the boundary question: what should this skill explicitly NOT do? This matters because "API debugging" could bleed into a lot of adjacent territory.
+**trl-skill-engineer:** Now the boundary question: what should this skill explicitly NOT do? This matters because "API debugging" could bleed into a lot of adjacent territory.
 
 **User:** It shouldn't design APIs — that's an architecture question. It also shouldn't write API tests. We have a separate testing skill for that. And it definitely shouldn't manage or rotate API keys — that's a security/ops concern.
 
-**skill-engineer:** Agreed. What about documentation — if the API docs are wrong or missing, does the skill help fix them?
+**trl-skill-engineer:** Agreed. What about documentation — if the API docs are wrong or missing, does the skill help fix them?
 
 **User:** No. It should help identify that the docs are wrong, but fixing them is out of scope.
 
@@ -80,11 +80,11 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** Constraints. Do you run this skill in Claude Teams, Claude.ai desktop, or through the API? And does this need to work in multi-agent setups, or is a single linear workflow okay?
+**trl-skill-engineer:** Constraints. Do you run this skill in Claude Teams, Claude.ai desktop, or through the API? And does this need to work in multi-agent setups, or is a single linear workflow okay?
 
 **User:** Claude Teams. Linear is fine — one conversation, one problem at a time.
 
-**skill-engineer:** Any context window concerns? Do your API logs tend to be large?
+**trl-skill-engineer:** Any context window concerns? Do your API logs tend to be large?
 
 **User:** Sometimes. Log dumps can get big. The skill should know when to ask for snippets instead of full files.
 
@@ -94,11 +94,11 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** Tools. Does your team use any MCP servers — anything like browser-tools for request inspection, or GitHub MCP for checking recent changes?
+**trl-skill-engineer:** Tools. Does your team use any MCP servers — anything like browser-tools for request inspection, or GitHub MCP for checking recent changes?
 
 **User:** We have browser-tools MCP set up. And yes, GitHub MCP is available — that would actually be useful for checking when something changed around a deploy.
 
-**skill-engineer:** Good. Should the skill use those proactively, or only suggest them when needed?
+**trl-skill-engineer:** Good. Should the skill use those proactively, or only suggest them when needed?
 
 **User:** Proactively if they'd help. Don't ask permission for obvious tools.
 
@@ -108,9 +108,9 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 
 ---
 
-**skill-engineer:** Two final questions. What other skills should this cross-reference? And what does "good output" look like — what would a great debugging response include?
+**trl-skill-engineer:** Two final questions. What other skills should this cross-reference? And what does "good output" look like — what would a great debugging response include?
 
-**User:** Cross-references: the testing-and-qa skill (since we might recommend writing a test to reproduce the issue), and maybe seo-guru since we're thinking about public API documentation. For quality — a good debug response should classify the error, give a probable root cause, suggest a concrete fix, and include diagnostic commands I can actually run.
+**User:** Cross-references: the testing-and-qa skill (since we might recommend writing a test to reproduce the issue), and maybe trl-seo-guru since we're thinking about public API documentation. For quality — a good debug response should classify the error, give a probable root cause, suggest a concrete fix, and include diagnostic commands I can actually run.
 
 ---
 
@@ -128,7 +128,7 @@ Full transcript of the skill-engineer Q&A. The skill-engineer asks; the user res
 | Anti-Scope | No API design, no API tests, no key rotation, no doc fixes |
 | Constraints | Claude Teams, linear workflow, ask for log snippets not full dumps |
 | Tools | browser-tools MCP (proactive), GitHub MCP (for deploy correlation) |
-| Cross-Refs | testing-and-qa, seo-guru |
+| Cross-Refs | testing-and-qa, trl-seo-guru |
 | Quality Baseline | Error classification + probable root cause + concrete fix + runnable diagnostic commands |
 
 ---
@@ -274,7 +274,7 @@ description: >
   failures, or endpoint latency.
 cross_references:
   - testing-and-qa
-  - seo-guru
+  - trl-seo-guru
 tools:
   - browser-tools MCP (request inspection)
   - GitHub MCP (deploy correlation)
@@ -431,7 +431,7 @@ steps:
 | Reference Depth | 20% | 7 | 1.40 | File tree is complete; `diagnostic-procedures.md` needs more fill-out |
 | Worked Example Quality | 20% | 8 | 1.60 | `worked-example-500-errors.md` is the right choice; covers most common case |
 | Structural Compliance | 15% | 9 | 1.35 | Frontmatter complete, archetype correct, anti_scope defined |
-| Cross-Reference Accuracy | 10% | 8 | 0.80 | testing-and-qa and seo-guru are correctly identified; no phantom refs |
+| Cross-Reference Accuracy | 10% | 8 | 0.80 | testing-and-qa and trl-seo-guru are correctly identified; no phantom refs |
 | Self-Containment | 10% | 9 | 0.90 | Can be invoked without other skills; tool integration is optional not required |
 | Agent Playbook Quality | 10% | 7 | 0.70 | One workflow shown is solid; needs 1–2 more (auth-focused, performance-focused) |
 | **Total** | **100%** | | **7.95** | |
@@ -458,7 +458,7 @@ Score 7.95 clears the 7.0 threshold. The skill is shippable at v0.1.0.
 
 ## 8. Lessons Learned
 
-What this example teaches about running the skill-engineer workflow.
+What this example teaches about running the trl-skill-engineer workflow.
 
 ---
 
@@ -490,7 +490,7 @@ Run all five should-match scenarios against a draft trigger before finalizing. I
 
 The browser-tools MCP and GitHub MCP integrations weren't in the initial request. They emerged from a direct question: "Does your team use any MCP servers?" The user said yes, and described how they'd be useful.
 
-If the skill-engineer had assumed tool integrations based on "API debugging often involves browser inspection," it might have included tools the team doesn't use, or missed the GitHub MCP's value for deploy correlation (which is non-obvious).
+If the trl-skill-engineer had assumed tool integrations based on "API debugging often involves browser inspection," it might have included tools the team doesn't use, or missed the GitHub MCP's value for deploy correlation (which is non-obvious).
 
 Let tool integration emerge from discovery.
 

@@ -3,7 +3,7 @@
 > Patterns for connecting MCP servers to databases, file systems, and external APIs. Covers read-only vs read-write, connection management, sandboxing, caching, and data ownership.
 
 > For the specification checklist (Section 4), see `references/specification-checklist.md`.
-> For implementation, see **mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
 
 ---
 

@@ -299,7 +299,7 @@ async def test_server_starts():
 
 ## 4. Contract Tests
 
-Validate that tool schemas match a specification document. Useful when the spec is defined in mcp-architect and the implementation must conform.
+Validate that tool schemas match a specification document. Useful when the spec is defined in trl-mcp-architect and the implementation must conform.
 
 ### TypeScript
 

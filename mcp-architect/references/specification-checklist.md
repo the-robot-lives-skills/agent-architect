@@ -1,9 +1,9 @@
 # MCP Server Specification Checklist
 
-> The core artifact of the mcp-architect skill. Walk through all 8 sections before writing implementation code. Each section includes mandatory questions, decision criteria, red flags, and "Done" criteria.
+> The core artifact of the trl-mcp-architect skill. Walk through all 8 sections before writing implementation code. Each section includes mandatory questions, decision criteria, red flags, and "Done" criteria.
 
-> For ecosystem context, see **mcp-builder** (`references/mcp-ecosystem-overview.md`).
-> For implementation, see **mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For ecosystem context, see **trl-mcp-builder** (`references/mcp-ecosystem-overview.md`).
+> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
 
 ---
 

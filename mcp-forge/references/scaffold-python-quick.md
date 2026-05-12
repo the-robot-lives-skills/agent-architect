@@ -2,7 +2,7 @@
 
 Complete, runnable Python MCP server using FastMCP v3.2.4 with stdio transport. Copy these files, run `uv sync && python server.py`.
 
-> For spec design before scaffolding, see **mcp-architect** (`references/specification-checklist.md`).
+> For spec design before scaffolding, see **trl-mcp-architect** (`references/specification-checklist.md`).
 
 ## Files
 

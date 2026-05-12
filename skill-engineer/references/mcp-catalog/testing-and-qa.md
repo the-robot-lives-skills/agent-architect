@@ -1,7 +1,7 @@
 # Category: Testing and QA
 
 ## Overview
-Use tools in this category when a skill needs to verify behavior, catch regressions, validate LLM tool calls, or measure system performance under load. Common skill design scenarios: skill-engineer (validate MCP tool behavior with Promptfoo), user-experience-engineer (E2E and visual regression for landing pages), AI templates (red-team prompt pipelines), content publishing (verify rendered output across browsers).
+Use tools in this category when a skill needs to verify behavior, catch regressions, validate LLM tool calls, or measure system performance under load. Common skill design scenarios: trl-skill-engineer (validate MCP tool behavior with Promptfoo), trl-user-experience-engineer (E2E and visual regression for landing pages), AI templates (red-team prompt pipelines), content publishing (verify rendered output across browsers).
 
 ## MCP Services
 
@@ -26,7 +26,7 @@ Use tools in this category when a skill needs to verify behavior, catch regressi
 - **Deployment**: `npm install -g promptfoo` or `npx promptfoo`; runs locally; no external API calls except to the LLMs/MCPs under test
 - **Key features**: Multi-model evaluation, MCP tool call testing, YAML test configs, assertion library (contains, regex, JSON schema, LLM-graded), red-team attack suite, HTML/JSON report output, CI integration
 - **Security considerations**: Runs locally. API keys for LLMs under test are required but stay local. Red-team mode sends adversarial prompts to the model — use isolated test environments.
-- **When to use**: Validating MCP servers built in AI templates skill. A/B testing prompt variations in content-publishing skill. Red-teaming LLM pipelines before production. Any time you ship a prompt or MCP tool and need regression coverage.
+- **When to use**: Validating MCP servers built in AI templates skill. A/B testing prompt variations in trl-content-publishing skill. Red-teaming LLM pipelines before production. Any time you ship a prompt or MCP tool and need regression coverage.
 - **When to avoid**: Browser/UI testing (use Playwright). Load/performance testing (use k6). When tests need to run in a browser context.
 
 ### k6 MCP

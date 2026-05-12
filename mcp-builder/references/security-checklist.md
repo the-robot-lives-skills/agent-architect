@@ -2,7 +2,7 @@
 
 Security controls for MCP server development, organized by phase. Every item should be explicitly addressed (passed, deferred with rationale, or marked not-applicable).
 
-> For threat model templates, see **mcp-architect** (`assets/threat-model-template.md`). For transport-specific security details, see [transport-guide.md](transport-guide.md).
+> For threat model templates, see **trl-mcp-architect** (`assets/threat-model-template.md`). For transport-specific security details, see [transport-guide.md](transport-guide.md).
 
 ---
 
@@ -264,7 +264,7 @@ Security controls for MCP server development, organized by phase. Every item sho
 
 For a structured threat modeling exercise during Phase 2, use the threat model template.
 
-> See **mcp-architect** (`assets/threat-model-template.md`) for the full template.
+> See **trl-mcp-architect** (`assets/threat-model-template.md`) for the full template.
 
 Key sections of a threat model:
 1. **Assets:** What are we protecting? (API keys, user data, server resources)

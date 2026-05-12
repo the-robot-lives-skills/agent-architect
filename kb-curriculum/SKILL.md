@@ -1,5 +1,5 @@
 ---
-name: kb-curriculum
+name: trl-kb-curriculum
 description: >
   Design structured learning paths with prerequisite mapping, difficulty calibration,
   and milestone-based progression using established pedagogical frameworks. Use this
@@ -16,7 +16,7 @@ Design structured learning paths with prerequisite mapping, difficulty calibrati
 
 ## Overview
 
-KB Curriculum takes a set of topics and resources (often from kb-research) and transforms them into a coherent, sequenced learning path. It applies pedagogical frameworks to determine what to learn first, how to assess progress, and how to calibrate difficulty to the learner. It provides:
+KB Curriculum takes a set of topics and resources (often from trl-kb-research) and transforms them into a coherent, sequenced learning path. It applies pedagogical frameworks to determine what to learn first, how to assess progress, and how to calibrate difficulty to the learner. It provides:
 
 - **Prerequisite mapping** — Builds dependency graphs between topics (learn X before Y)
 - **Difficulty calibration** — Rates each resource and topic on a consistent scale, calibrated to the learner
@@ -43,9 +43,9 @@ KB Curriculum takes a set of topics and resources (often from kb-research) and t
 - **Sequencing resources** — Given a bibliography, determine the optimal reading order
 - **Calibrating difficulty** — Rate resources and topics relative to a specific learner
 
-> For finding the resources to sequence, see **kb-research**.
-> For synthesizing curriculum content into digestible explanations, see **kb-digest**.
-> For the full orchestrated workflow, see **kb**.
+> For finding the resources to sequence, see **trl-kb-research**.
+> For synthesizing curriculum content into digestible explanations, see **trl-kb-digest**.
+> For the full orchestrated workflow, see **trl-kb**.
 
 ## Pedagogical Frameworks
 
@@ -140,17 +140,17 @@ graph LR
 
 ### Design a Learning Path
 1. Provide the subject area, target outcome, and learner context
-2. kb-curriculum selects frameworks and maps prerequisites
+2. trl-kb-curriculum selects frameworks and maps prerequisites
 3. Returns phased plan with milestones, time estimates, and resource sequencing
 
 ### Sequence a Bibliography
-1. Provide a list of resources (or let kb-research find them first)
-2. kb-curriculum analyzes prerequisites and difficulty levels
+1. Provide a list of resources (or let trl-kb-research find them first)
+2. trl-kb-curriculum analyzes prerequisites and difficulty levels
 3. Returns optimal reading order with rationale
 
 ### Estimate Study Time
 1. Provide subject, target depth, and available hours/week
-2. kb-curriculum projects timeline with phase breakdown
+2. trl-kb-curriculum projects timeline with phase breakdown
 3. Returns calendar-mapped plan with buffer built in
 
 ## Reference Guide
@@ -164,9 +164,9 @@ graph LR
 
 ## Related Skills
 
-- **kb** — Orchestrator that dispatches kb-curriculum alongside kb-research and kb-digest
-- **kb-research** — Provides the resources that kb-curriculum sequences
-- **kb-digest** — Synthesizes curriculum content into explanations at target complexity
+- **trl-kb** — Orchestrator that dispatches trl-kb-curriculum alongside trl-kb-research and trl-kb-digest
+- **trl-kb-research** — Provides the resources that trl-kb-curriculum sequences
+- **trl-kb-digest** — Synthesizes curriculum content into explanations at target complexity
 
 ## Bundled Resources
 

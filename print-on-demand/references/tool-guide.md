@@ -1,6 +1,6 @@
 # AI Image Generator Tool Guide
 
-> Selecting and using AI image generators for print-on-demand designs. Covers DALL-E 3, Midjourney, Stable Diffusion, Flux, Ideogram, and Recraft — when to use which, strengths per POD use case, and the full post-processing pipeline.
+> Selecting and using AI image generators for trl-print-on-demand designs. Covers DALL-E 3, Midjourney, Stable Diffusion, Flux, Ideogram, and Recraft — when to use which, strengths per POD use case, and the full post-processing pipeline.
 
 ---
 

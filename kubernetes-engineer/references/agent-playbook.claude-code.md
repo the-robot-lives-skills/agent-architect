@@ -1,6 +1,6 @@
 # Kubernetes Engineer — Claude Code Agent Playbook
 
-> Alternate agent-executable version of kubernetes-engineer operational workflows.
+> Alternate agent-executable version of trl-kubernetes-engineer operational workflows.
 > Machine-readable YAML step definitions for Claude Code automation.
 
 ---

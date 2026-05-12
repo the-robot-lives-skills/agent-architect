@@ -1,6 +1,6 @@
 # Rapid Prototype — Claude Code Agent Playbook
 
-> Agent-executable version of rapid-prototype workflows. Designed for Claude Code
+> Agent-executable version of trl-rapid-prototype workflows. Designed for Claude Code
 > to run timeboxed spike-and-evaluate sessions. This does NOT replace the human-facing
 > documentation — it's a parallel execution layer.
 

@@ -1,6 +1,6 @@
 # Cross-Promotion Playbook
 
-> Concrete tactics for promoting between AI Templates, Content Publishing, and Print on Demand. The conversion-engineer's core operational manual: when to cross-promote, what to say, and how to avoid being annoying.
+> Concrete tactics for promoting between AI Templates, Content Publishing, and Print on Demand. The trl-conversion-engineer's core operational manual: when to cross-promote, what to say, and how to avoid being annoying.
 
 ---
 
@@ -401,7 +401,7 @@ For tracking which bridge drove a conversion:
 
 ---
 
-*This is the conversion-engineer's core operational manual. For portfolio-level strategy and monthly reviews, see [portfolio-strategy.md](portfolio-strategy.md). For platform pricing and fees, see [platform-comparison.md](platform-comparison.md).*
+*This is the trl-conversion-engineer's core operational manual. For portfolio-level strategy and monthly reviews, see [portfolio-strategy.md](portfolio-strategy.md). For platform pricing and fees, see [platform-comparison.md](platform-comparison.md).*
 
 ---
 

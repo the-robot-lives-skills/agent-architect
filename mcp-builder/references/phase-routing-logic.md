@@ -66,14 +66,14 @@ When a user expresses multiple intents (e.g., "build and deploy an MCP server"):
 
 **Phase 2 sub-phases:**
 
-1. **Specification review** (mcp-architect)
+1. **Specification review** (trl-mcp-architect)
    - Formalize tool schemas from prototype
    - Define error taxonomy
    - Specify auth model
    - Run security threat model
    - Output: complete specification document
 
-2. **Implementation** (mcp-forge)
+2. **Implementation** (trl-mcp-forge)
    - Generate production scaffold from specification
    - Implement tool handlers with full error handling
    - Add automated tests
@@ -81,7 +81,7 @@ When a user expresses multiple intents (e.g., "build and deploy an MCP server"):
    - Package in Docker
    - Set up CI/CD
 
-3. **Security audit** (mcp-builder coordinator)
+3. **Security audit** (trl-mcp-builder coordinator)
    - Run `references/security-checklist.md` against implementation
    - Verify all checklist items pass or are explicitly deferred with rationale
 
@@ -104,17 +104,17 @@ When a user expresses multiple intents (e.g., "build and deploy an MCP server"):
 
 **Phase 3 sub-phases:**
 
-1. **Interface design** (mcp-architect)
+1. **Interface design** (trl-mcp-architect)
    - Define the Published tool catalog
    - Map Published tools to Backing tools (real MCP servers) and Stub tools (future)
    - Define version contracts
 
-2. **Composition** (mcp-builder coordinator)
+2. **Composition** (trl-mcp-builder coordinator)
    - Set up the tool routing layer
    - Implement the self-governance protocol
    - Configure self-audit methodology
 
-3. **Validation** (mcp-builder coordinator)
+3. **Validation** (trl-mcp-builder coordinator)
    - Run contract check against all Published tools
    - Verify Backing tools are accessible
    - Execute self-audit report
@@ -127,7 +127,7 @@ Users frequently move between phases non-linearly. Handle these transitions expl
 
 ### Forge-to-Architect Feedback Loop
 
-**Trigger:** During Phase 2 implementation (mcp-forge), a gap is discovered in the specification.
+**Trigger:** During Phase 2 implementation (trl-mcp-forge), a gap is discovered in the specification.
 
 **Examples:**
 - Tool handler reveals an edge case the spec did not address
@@ -137,8 +137,8 @@ Users frequently move between phases non-linearly. Handle these transitions expl
 
 **Action:**
 1. Pause implementation at the current tool
-2. Route back to mcp-architect with the specific gap description
-3. mcp-architect updates the specification
+2. Route back to trl-mcp-architect with the specific gap description
+3. trl-mcp-architect updates the specification
 4. Resume implementation from the modified spec
 5. Do NOT restart implementation from scratch -- only re-implement affected tools
 
@@ -165,7 +165,7 @@ Users frequently move between phases non-linearly. Handle these transitions expl
 **Action:**
 1. Extract the Published tool interface from the Virtual MCP contract
 2. Use it as the specification input for Phase 2 (skip Phase 1 -- the interface is already validated)
-3. Build the real server via mcp-forge
+3. Build the real server via trl-mcp-forge
 4. Update the Virtual MCP to use the new real server as a Backing tool
 
 ---

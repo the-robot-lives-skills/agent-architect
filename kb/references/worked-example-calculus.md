@@ -1,6 +1,6 @@
 # Worked Example: "I Want to Learn Calculus From Scratch"
 
-This document walks through the complete `kb` skill execution for a real request, showing every step from intake to final output. It serves as both a reference for how the skill operates and a template for the quality of output expected.
+This document walks through the complete `trl-kb` skill execution for a real request, showing every step from intake to final output. It serves as both a reference for how the skill operates and a template for the quality of output expected.
 
 ---
 
@@ -71,10 +71,10 @@ This is a **Workflow 1: Full Knowledge Base** request:
 
 ```mermaid
 sequenceDiagram
-    participant O as kb Orchestrator
-    participant R as kb-research
-    participant D as kb-digest
-    participant C as kb-curriculum
+    participant O as trl-kb Orchestrator
+    participant R as trl-kb-research
+    participant D as trl-kb-digest
+    participant C as trl-kb-curriculum
 
     O->>O: Profile learner (complete)
     O->>R: Find calculus resources (ML focus, re-learner)
@@ -89,7 +89,7 @@ sequenceDiagram
 
 ---
 
-## Step 3: kb-research Results
+## Step 3: trl-kb-research Results
 
 ### Dispatch Prompt
 
@@ -245,7 +245,7 @@ sequenceDiagram
 
 ---
 
-## Step 4: kb-curriculum Results
+## Step 4: trl-kb-curriculum Results
 
 ### Dispatch Prompt
 
@@ -401,7 +401,7 @@ If you can answer "yes" to all four milestones, you have achieved the stated goa
 
 ---
 
-## Step 5: kb-digest Results
+## Step 5: trl-kb-digest Results
 
 ### Dispatch Prompt
 

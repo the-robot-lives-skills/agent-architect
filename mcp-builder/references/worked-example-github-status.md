@@ -147,7 +147,7 @@ Restart Claude Desktop. Test each tool:
 
 ### Step 1: Apply the Architect Checklist
 
-> See **mcp-architect** (`references/specification-checklist.md`) for the full checklist.
+> See **trl-mcp-architect** (`references/specification-checklist.md`) for the full checklist.
 
 Key specification decisions:
 

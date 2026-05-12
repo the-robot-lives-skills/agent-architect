@@ -1,6 +1,6 @@
 # Portfolio Project Tracker
 
-> Portfolio-level tracking template for the conversion-engineer. Tracks performance across all three streams (AI Templates, Content Publishing, Print on Demand) with monthly columns, quarterly rollups, and decision triggers.
+> Portfolio-level tracking template for the trl-conversion-engineer. Tracks performance across all three streams (AI Templates, Content Publishing, Print on Demand) with monthly columns, quarterly rollups, and decision triggers.
 
 ---
 
@@ -207,7 +207,7 @@ Use these thresholds to make portfolio decisions. Check monthly.
 |---------|-----------|--------|
 | Primary stream stable | RPH > $15 for 3+ months with < 10h/week | Consider secondary stream |
 | Audience request | Multiple requests for adjacent products | Evaluate adjacent stream |
-| Revenue milestone | Total portfolio > $1K/month | Review expansion streams (see monetization-strategy) |
+| Revenue milestone | Total portfolio > $1K/month | Review expansion streams (see trl-monetization-strategy) |
 
 ---
 

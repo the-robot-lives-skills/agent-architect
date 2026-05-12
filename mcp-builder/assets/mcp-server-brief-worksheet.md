@@ -195,5 +195,5 @@ After completing this worksheet:
 
 1. Review with the phase routing logic (`mcp-builder/references/phase-routing-logic.md`)
 2. If starting from scratch, begin with Phase 1 (prototype)
-3. If you have a clear spec, run it through **mcp-architect** first
+3. If you have a clear spec, run it through **trl-mcp-architect** first
 4. Add this project to the project tracker (`mcp-builder/assets/project-tracker.md`)

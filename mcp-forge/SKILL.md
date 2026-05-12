@@ -1,5 +1,5 @@
 ---
-name: mcp-forge
+name: trl-mcp-forge
 description: >
   Implementation engineer for MCP servers. Scaffolds runnable projects across
   three phases: quick prototype (stdio, minimal), production build (Docker,
@@ -14,7 +14,7 @@ description: >
 
 # MCP Forge
 
-Implementation and scaffolding engine for MCP servers. Takes specifications (from **mcp-architect** or ad-hoc requirements) and produces runnable code.
+Implementation and scaffolding engine for MCP servers. Takes specifications (from **trl-mcp-architect** or ad-hoc requirements) and produces runnable code.
 
 ## Overview
 
@@ -24,7 +24,7 @@ MCP Forge generates complete, runnable project scaffolds across three tiers of m
 - **Phase 2 -- Production Scaffold.** Hardened server with Streamable HTTP transport, structured logging, rate limiting, Docker packaging, CI/CD pipeline, unit and integration tests. Ready for deployment.
 - **Phase 3 -- Virtual MCP.** An agent-based composition layer that presents a unified tool interface over multiple backing MCP servers. Includes version contracts, self-audit, and the NPL three-tier discovery pattern.
 
-> For spec design before scaffolding, see **mcp-architect** (`references/specification-checklist.md`).
+> For spec design before scaffolding, see **trl-mcp-architect** (`references/specification-checklist.md`).
 
 ## Core Philosophy
 
@@ -122,7 +122,7 @@ NPL three-tier pattern: `references/npl-three-tier-integration.md`
 ### Path C: Virtual MCP
 
 1. Identify backing MCP servers or CLI tools to compose
-2. Define published tool interface (use **mcp-architect** for spec)
+2. Define published tool interface (use **trl-mcp-architect** for spec)
 3. Write version contract from `assets/version-contract-template.md`
 4. Implement agent definition per `references/virtual-mcp-implementation.md`
 5. Run self-audit per `references/virtual-mcp-self-audit.md`
@@ -151,16 +151,16 @@ NPL three-tier pattern: `references/npl-three-tier-integration.md`
 
 | Skill | Relationship | Key File |
 |---|---|---|
-| **mcp-builder** | Parent coordinator -- routes users here | `mcp-builder/SKILL.md` |
-| **mcp-architect** | Provides spec input consumed by forge | `mcp-architect/references/specification-checklist.md` |
-| **ai-templates** | Package MCP servers as sellable products | `ai-templates/references/templates-reference.md` |
-| **skill-engineer** | Build Claude Code skills that invoke MCP tools | `skill-engineer/references/mcp-tool-catalog.md` |
+| **trl-mcp-builder** | Parent coordinator -- routes users here | `mcp-builder/SKILL.md` |
+| **trl-mcp-architect** | Provides spec input consumed by forge | `mcp-architect/references/specification-checklist.md` |
+| **trl-ai-templates** | Package MCP servers as sellable products | `ai-templates/references/templates-reference.md` |
+| **trl-skill-engineer** | Build Claude Code skills that invoke MCP tools | `skill-engineer/references/mcp-tool-catalog.md` |
 
 ## Bundled Resources
 
 ### References
 
-- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) -- Agent role definition and implementation workflows. Read when operating as the mcp-forge agent.
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) -- Agent role definition and implementation workflows. Read when operating as the trl-mcp-forge agent.
 - [scaffold-nodejs-quick.md](references/scaffold-nodejs-quick.md) -- Phase 1 TypeScript scaffold with complete runnable files. Read when generating a quick Node.js prototype.
 - [scaffold-nodejs-production.md](references/scaffold-nodejs-production.md) -- Phase 2 TypeScript scaffold with tests, Docker, CI/CD. Read when generating a production Node.js server.
 - [scaffold-python-quick.md](references/scaffold-python-quick.md) -- Phase 1 Python/FastMCP scaffold with complete runnable files. Read when generating a quick Python prototype.

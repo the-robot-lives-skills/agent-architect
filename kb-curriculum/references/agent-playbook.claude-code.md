@@ -1,6 +1,6 @@
 # KB Curriculum — Claude Code Agent Playbook
 
-> Agent-executable version of kb-curriculum operational workflows. Designed for Claude Code to run curriculum design, resource sequencing, time estimation, and prerequisite mapping. This is a parallel execution layer for agent-driven curriculum generation.
+> Agent-executable version of trl-kb-curriculum operational workflows. Designed for Claude Code to run curriculum design, resource sequencing, time estimation, and prerequisite mapping. This is a parallel execution layer for agent-driven curriculum generation.
 
 ---
 
@@ -22,7 +22,7 @@ capabilities:
   - Milestone and assessment design using Bloom's verbs
   - Realistic time estimation with buffer and pacing models
   - Phase design with review and reinforcement points
-  - Resource sequencing from bibliographies (kb-research output)
+  - Resource sequencing from bibliographies (trl-kb-research output)
 
 operating_principles:
   - Prerequisites are non-negotiable — never sequence a topic before its dependencies
@@ -42,7 +42,7 @@ constraints:
 inputs:
   - Topic area and target learning outcome
   - Learner profile (current knowledge, goals, available time)
-  - Resource list (from kb-research, user-provided bibliography, or both)
+  - Resource list (from trl-kb-research, user-provided bibliography, or both)
   - Constraints (deadline, certification target, max budget)
 
 outputs:
@@ -79,7 +79,7 @@ steps:
     description: >
       Gather the three required inputs: topic area, learner profile,
       and resource list. If any are missing, prompt the user or
-      delegate to kb-research for resource discovery.
+      delegate to trl-kb-research for resource discovery.
     required:
       - topic: What subject or skill area?
       - outcome: What should the learner be able to do after completing this?
@@ -90,7 +90,7 @@ steps:
           preferred_formats: Books, video courses, interactive, mixed?
       - resources: List of books, courses, articles, tutorials
     if_resources_missing: >
-      Delegate to kb-research skill to build a resource list first.
+      Delegate to trl-kb-research skill to build a resource list first.
       "I need resources before I can sequence them. Let me find
       appropriate materials for [TOPIC] at [LEVEL]."
 
@@ -566,9 +566,9 @@ graph TD
 
 ## Integration with Other KB Skills
 
-### Receiving Input from kb-research
+### Receiving Input from trl-kb-research
 
-When kb-research provides a resource list, it arrives in this format:
+When trl-kb-research provides a resource list, it arrives in this format:
 
 ```yaml
 resources:
@@ -583,11 +583,11 @@ resources:
     topics: [topic1, topic2, topic3]
 ```
 
-kb-curriculum consumes this and produces the sequenced curriculum.
+trl-kb-curriculum consumes this and produces the sequenced curriculum.
 
-### Handing Off to kb-digest
+### Handing Off to trl-kb-digest
 
-After curriculum design, kb-digest can produce summaries of individual resources at the appropriate complexity level for the learner. The handoff includes:
+After curriculum design, trl-kb-digest can produce summaries of individual resources at the appropriate complexity level for the learner. The handoff includes:
 
 ```yaml
 digest_request:
@@ -614,7 +614,7 @@ common_errors:
   - error: "Insufficient resources for scope"
     cause: The topic area requires more resources than were provided
     fix: >
-      Flag the gap to the user. Offer to delegate to kb-research
+      Flag the gap to the user. Offer to delegate to trl-kb-research
       for additional resource discovery in the specific subtopic area.
 
   - error: "Timeline exceeds stated constraints"

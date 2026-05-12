@@ -1,5 +1,5 @@
 ---
-name: mcp-architect
+name: trl-mcp-architect
 description: >
   Checklist-driven specification and design for MCP servers. Use this skill when
   the user wants to plan an MCP server, design a tool surface, review security
@@ -24,9 +24,9 @@ MCP Architect is the **specification phase** of MCP server development. Before a
 - Security threat model worksheet
 
 **Position in the pipeline:**
-1. **mcp-builder** (parent) -- ecosystem context, SDK reference, protocol facts
-2. **mcp-architect** (this skill) -- specification, design, security review
-3. **mcp-forge** -- implementation scaffolds, testing, deployment
+1. **trl-mcp-builder** (parent) -- ecosystem context, SDK reference, protocol facts
+2. **trl-mcp-architect** (this skill) -- specification, design, security review
+3. **trl-mcp-forge** -- implementation scaffolds, testing, deployment
 
 ## Core Philosophy
 
@@ -133,10 +133,10 @@ You need to decide between stdio and Streamable HTTP.
 
 ## Related Skills
 
-- **mcp-builder** -- Parent skill. Ecosystem overview, SDK reference, protocol facts. Start here if you need orientation on MCP itself.
-- **mcp-forge** -- Takes a completed spec and produces implementation scaffolds, tests, and deployment configs.
-- **ai-templates** -- If the MCP server is a commercial product, use ai-templates for packaging, pricing, and launch strategy.
-- **skill-engineer** -- If the MCP server will be wrapped as a Claude Code skill, use skill-engineer for the skill scaffold.
+- **trl-mcp-builder** -- Parent skill. Ecosystem overview, SDK reference, protocol facts. Start here if you need orientation on MCP itself.
+- **trl-mcp-forge** -- Takes a completed spec and produces implementation scaffolds, tests, and deployment configs.
+- **trl-ai-templates** -- If the MCP server is a commercial product, use trl-ai-templates for packaging, pricing, and launch strategy.
+- **trl-skill-engineer** -- If the MCP server will be wrapped as a Claude Code skill, use trl-skill-engineer for the skill scaffold.
 
 ## Bundled Resources
 

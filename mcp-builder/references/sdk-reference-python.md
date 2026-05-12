@@ -623,4 +623,4 @@ httpx>=0.27.0
 uvicorn>=0.34.0
 ```
 
-> For specification design before building, see **mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **mcp-forge** (`references/scaffold-guide.md`).
+> For specification design before building, see **trl-mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **trl-mcp-forge** (`references/scaffold-guide.md`).

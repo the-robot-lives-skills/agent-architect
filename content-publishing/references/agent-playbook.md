@@ -97,7 +97,7 @@ flowchart TD
 
 ## 2. Trend Research Workflows
 
-> For keyword research methodology (search volume, long-tail mining, keyword clustering), use the **market-intelligence** skill instead of duplicating that work here. This section covers trend discovery and community mining that feeds into keyword research.
+> For keyword research methodology (search volume, long-tail mining, keyword clustering), use the **trl-market-intelligence** skill instead of duplicating that work here. This section covers trend discovery and community mining that feeds into keyword research.
 
 ### 2.1 Web Search Research
 

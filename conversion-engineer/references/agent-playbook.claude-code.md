@@ -1,6 +1,6 @@
 # Conversion Engineer — Claude Code Agent Playbook
 
-> Alternate agent-executable version of the conversion-engineer operational workflows. Designed for Claude Code to run structured portfolio reviews, cross-promotion audits, and stream rebalancing. This does NOT replace the human-facing skill docs — it's a parallel execution layer.
+> Alternate agent-executable version of the trl-conversion-engineer operational workflows. Designed for Claude Code to run structured portfolio reviews, cross-promotion audits, and stream rebalancing. This does NOT replace the human-facing skill docs — it's a parallel execution layer.
 
 ---
 
@@ -443,7 +443,7 @@ steps:
     action: assess
     description: >
       Check whether expansion streams are warranted.
-      Reference monetization-strategy SKILL.md "Expansion Streams" section.
+      Reference trl-monetization-strategy SKILL.md "Expansion Streams" section.
     criteria:
       - email_subscribers > 500
       - core_stream_revenue > 1000_per_month

@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] Learner profile received/inferred
-- [ ] Resource list received (from kb-research or user)
+- [ ] Resource list received (from trl-kb-research or user)
 - [ ] Pedagogical framework(s) selected
 - [ ] Prerequisite dependencies mapped
 - [ ] Topics assigned difficulty levels

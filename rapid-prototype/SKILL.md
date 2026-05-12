@@ -1,5 +1,5 @@
 ---
-name: rapid-prototype
+name: trl-rapid-prototype
 description: >
   Rapid prototyping and feasibility validation for software concepts — from idea to working demo to go/no-go recommendation in a single session. Use this skill when the user wants to spike a feature, build a proof of concept, validate technical feasibility, test whether an API or library works for their use case, build a throwaway demo, evaluate a technology choice, or produce a go/no-go recommendation with documented findings — even if they don't say "prototype." Also trigger when users mention spike, feasibility study, proof of concept, POC, technical spike, throwaway code, quick demo, can-we-do-this, or sanity check.
 ---
@@ -35,9 +35,9 @@ This skill transforms vague "could we...?" questions into concrete answers backe
 - **Integration check** — Need to prove two systems can talk to each other before designing the full integration
 - **Learning spike** — New domain or technology; build something small to develop intuition
 
-> For market validation of a product concept, see **market-intelligence** (`references/niche-discovery.md`).
-> For building a production-ready version after go, see **ai-templates** or the relevant execution skill.
-> For full architecture planning after feasibility is confirmed, see the Plan agent or **skill-engineer** for skill-shaped outputs.
+> For market validation of a product concept, see **trl-market-intelligence** (`references/niche-discovery.md`).
+> For building a production-ready version after go, see **trl-ai-templates** or the relevant execution skill.
+> For full architecture planning after feasibility is confirmed, see the Plan agent or **trl-skill-engineer** for skill-shaped outputs.
 
 ## Prototype Workflow
 
@@ -226,12 +226,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **market-intelligence** — Validate market demand before prototyping a product concept
-- **ai-templates** — Build production digital products after a go decision
-- **user-experience-engineer** — Design interfaces for concepts that pass feasibility
-- **skill-engineer** — Meta-skill for when the prototype is itself a skill
-- **threat-modeler** — Security assessment for prototypes that touch sensitive systems
-- **dba-db-designer-and-tuning** — Database design guidance for prototypes with data persistence needs
+- **trl-market-intelligence** — Validate market demand before prototyping a product concept
+- **trl-ai-templates** — Build production digital products after a go decision
+- **trl-user-experience-engineer** — Design interfaces for concepts that pass feasibility
+- **trl-skill-engineer** — Meta-skill for when the prototype is itself a skill
+- **trl-threat-modeler** — Security assessment for prototypes that touch sensitive systems
+- **trl-dba-db-designer-and-tuning** — Database design guidance for prototypes with data persistence needs
 
 ## Bundled Resources
 

@@ -1,5 +1,5 @@
 ---
-name: osx-design-and-develop
+name: trl-osx-design-and-develop
 description: >
   Design and build production-ready macOS desktop applications using SwiftUI and Swift,
   from concept through Mac App Store submission or notarized direct distribution. Use
@@ -54,10 +54,10 @@ This skill covers the complete macOS app lifecycle. macOS SwiftUI shares foundat
 - **Distributing outside the App Store** — Notarization, Sparkle auto-updates, DMG/pkg creation
 - **Migrating AppKit to SwiftUI** — Incremental adoption in existing Cocoa apps
 
-> For iOS-specific development, see **ios-mobile-engineer** — shares SwiftUI foundations but diverges on navigation, lifecycle, and distribution.
-> For GPU-accelerated graphics on macOS, see **metal-graphics-dev** — covers Metal shaders, compute pipelines, and CAMetalLayer.
-> For web UI design principles that inform desktop layout, see **user-experience-engineer** (`references/core-philosophy.md`).
-> For validating your app idea before building, see **market-intelligence** (`references/niche-discovery.md`).
+> For iOS-specific development, see **trl-ios-mobile-engineer** — shares SwiftUI foundations but diverges on navigation, lifecycle, and distribution.
+> For GPU-accelerated graphics on macOS, see **trl-metal-graphics-dev** — covers Metal shaders, compute pipelines, and CAMetalLayer.
+> For web UI design principles that inform desktop layout, see **trl-user-experience-engineer** (`references/core-philosophy.md`).
+> For validating your app idea before building, see **trl-market-intelligence** (`references/niche-discovery.md`).
 
 ## Web/iOS-to-macOS Concept Map
 
@@ -354,13 +354,13 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **ios-mobile-engineer** — Shared SwiftUI foundations; use for iOS-specific patterns (push notifications, App Clips, HealthKit)
-- **metal-graphics-dev** — GPU-accelerated rendering on macOS; use when your Mac app needs custom graphics pipelines
-- **user-experience-engineer** — Desktop UI design principles, wireframing, accessibility audits
-- **plugin-architect** — If your Mac app needs an extension/plugin system
-- **tui-engineer** — If building a CLI companion alongside the Mac app
-- **market-intelligence** — Validate your Mac app idea and identify the target audience
-- **seo-guru** — Optimize Mac App Store listing (ASO)
+- **trl-ios-mobile-engineer** — Shared SwiftUI foundations; use for iOS-specific patterns (push notifications, App Clips, HealthKit)
+- **trl-metal-graphics-dev** — GPU-accelerated rendering on macOS; use when your Mac app needs custom graphics pipelines
+- **trl-user-experience-engineer** — Desktop UI design principles, wireframing, accessibility audits
+- **trl-plugin-architect** — If your Mac app needs an extension/plugin system
+- **trl-tui-engineer** — If building a CLI companion alongside the Mac app
+- **trl-market-intelligence** — Validate your Mac app idea and identify the target audience
+- **trl-seo-guru** — Optimize Mac App Store listing (ASO)
 
 ## Bundled Resources
 

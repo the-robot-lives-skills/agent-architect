@@ -1,5 +1,5 @@
 ---
-name: conversion-engineer
+name: trl-conversion-engineer
 description: >
   Strategic coordinator for building a passive income portfolio across three
   complementary digital product streams: AI Templates, Content Publishing, and
@@ -21,7 +21,7 @@ Strategic coordinator for building and managing a multi-stream passive income po
 
 This skill orchestrates three independent income streams into a coherent portfolio strategy. Each stream has its own dedicated skill for execution — this coordinator handles **selection, sequencing, synergies, and portfolio-level decisions**.
 
-> For choosing your first stream, see **monetization-strategy** (`references/assessment.md`). This skill assumes you've already decided to build and want to plan execution.
+> For choosing your first stream, see **trl-monetization-strategy** (`references/assessment.md`). This skill assumes you've already decided to build and want to plan execution.
 
 **Core Purpose:**
 - Coordinate across AI Templates, Content Publishing, and Print on Demand
@@ -43,7 +43,7 @@ Generate and monetize prompt libraries, automation workflows, and developer tool
 | Y1 ceiling (top quartile) | $5,000/month |
 | Best for | Technical expertise, prompt engineering, automation |
 
-> For execution details, see **ai-templates** (`SKILL.md` for overview, `references/templates-reference.md` for launch frameworks).
+> For execution details, see **trl-ai-templates** (`SKILL.md` for overview, `references/templates-reference.md` for launch frameworks).
 
 ### 2. Content Publishing
 Build authority and recurring revenue through technical writing, newsletters, and courses.
@@ -56,7 +56,7 @@ Build authority and recurring revenue through technical writing, newsletters, an
 | Y1 ceiling (top quartile) | $2,500/month |
 | Best for | Writing ability, teaching, authority building |
 
-> For execution details, see **content-publishing** (`SKILL.md` for overview, `references/content-calendar.md` for planning).
+> For execution details, see **trl-content-publishing** (`SKILL.md` for overview, `references/content-calendar.md` for planning).
 
 ### 3. Print on Demand
 Design and sell niche merchandise through print fulfillment partners.
@@ -69,7 +69,7 @@ Design and sell niche merchandise through print fulfillment partners.
 | Y1 ceiling (top quartile) | $1,000/month |
 | Best for | Creative/design skills, niche audience understanding |
 
-> For execution details, see **print-on-demand** (`SKILL.md` for overview, `references/prompt-library.md` for AI image generation).
+> For execution details, see **trl-print-on-demand** (`SKILL.md` for overview, `references/prompt-library.md` for AI image generation).
 
 ## Stream Synergies
 
@@ -123,12 +123,12 @@ Focus 100% on AI Templates to $5K/month. All effort on validation, build, scale.
 ## Quick Start
 
 ### Week 1: Foundation
-1. Choose primary stream (use **monetization-strategy** if undecided)
+1. Choose primary stream (use **trl-monetization-strategy** if undecided)
 2. Set up platform accounts for chosen stream
 3. Initialize project tracker from stream skill assets
 
 ### Weeks 2-4: First Product
-1. Run market research (use **market-intelligence**)
+1. Run market research (use **trl-market-intelligence**)
 2. Create and launch first product using stream skill workflows
 3. Optimize listing with keywords and preview assets
 
@@ -152,12 +152,12 @@ Focus 100% on AI Templates to $5K/month. All effort on validation, build, scale.
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **monetization-strategy** | Before this skill -- decide which stream to start with | `references/assessment.md` |
-| **market-intelligence** | Before building any product -- validate niche demand | `references/niche-discovery.md` |
-| **ai-templates** | When executing AI template products within your portfolio | `SKILL.md` + `references/templates-reference.md` |
-| **content-publishing** | When executing content strategy within your portfolio | `SKILL.md` + `references/content-calendar.md` |
-| **print-on-demand** | When executing POD products within your portfolio | `SKILL.md` + `references/prompt-library.md` |
-| **user-experience-engineer** | When designing landing pages, mockups, or brand identity for any stream | `references/outputs/landing-pages.md` |
+| **trl-monetization-strategy** | Before this skill -- decide which stream to start with | `references/assessment.md` |
+| **trl-market-intelligence** | Before building any product -- validate niche demand | `references/niche-discovery.md` |
+| **trl-ai-templates** | When executing AI template products within your portfolio | `SKILL.md` + `references/templates-reference.md` |
+| **trl-content-publishing** | When executing content strategy within your portfolio | `SKILL.md` + `references/content-calendar.md` |
+| **trl-print-on-demand** | When executing POD products within your portfolio | `SKILL.md` + `references/prompt-library.md` |
+| **trl-user-experience-engineer** | When designing landing pages, mockups, or brand identity for any stream | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 

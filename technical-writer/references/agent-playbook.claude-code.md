@@ -1,6 +1,6 @@
 # Technical Writer — Claude Code Agent Playbook
 
-> Agent-executable version of technical-writer workflows. Designed for Claude Code to author, proof-edit, and review documentation with structured quality gates.
+> Agent-executable version of trl-technical-writer workflows. Designed for Claude Code to author, proof-edit, and review documentation with structured quality gates.
 
 ---
 

@@ -50,8 +50,8 @@ Even if they don't say "SEO", trigger when they say:
 - "AI answer engines / SGE / featured snippets"
 Also trigger when: auditing existing content for search performance.
 Do NOT trigger when: the user wants to improve conversion rate on traffic they already have
-  (→ use conversion-engineer), or improve writing quality without a ranking goal
-  (→ use content-publishing).
+  (→ use trl-conversion-engineer), or improve writing quality without a ranking goal
+  (→ use trl-content-publishing).
 ```
 
 ### Trigger Hygiene Rules
@@ -168,8 +168,8 @@ Constraints are as important as capabilities. An agent without explicit constrai
 Write constraints in two categories:
 
 **Scope constraints** — what the skill doesn't cover:
-- "Does not write new content from scratch (→ content-publishing)"
-- "Does not make design decisions (→ user-experience-engineer)"
+- "Does not write new content from scratch (→ trl-content-publishing)"
+- "Does not make design decisions (→ trl-user-experience-engineer)"
 
 **Quality constraints** — how the agent maintains integrity:
 - "Does not recommend tactics that violate platform guidelines"
@@ -220,7 +220,7 @@ Notes: [what broke and why]
 For a skill scoped to "keyword research":
 
 - "Help me spy on my competitor's keywords" — should trigger
-- "Help me write better headlines" — should NOT trigger (→ content-publishing)
+- "Help me write better headlines" — should NOT trigger (→ trl-content-publishing)
 - "What keywords should I use in my code comments?" — should NOT trigger
 - "My Google rankings dropped after an update" — boundary case; decide and document
 

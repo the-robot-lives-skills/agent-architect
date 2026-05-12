@@ -164,9 +164,9 @@ Named skills from the existing catalog with a clear handoff direction (feeds int
 - Handoff direction is unclear — establish whether the skill is a starting point, a middle step, or an endpoint
 
 **Example — api-debugger:**
-- **Receives from:** `market-intelligence` (when validating whether an API integration is the right approach before building)
-- **Feeds into:** `content-publishing` (when turning debugging sessions into tutorials or postmortems)
-- **Parallel:** `seo-guru` (both operate independently but may be invoked together for API-powered content projects)
+- **Receives from:** `trl-market-intelligence` (when validating whether an API integration is the right approach before building)
+- **Feeds into:** `trl-content-publishing` (when turning debugging sessions into tutorials or postmortems)
+- **Parallel:** `trl-seo-guru` (both operate independently but may be invoked together for API-powered content projects)
 - **Boundary handoff:** When the issue is credential management, redirect to secrets management (not yet a skill — note as gap)
 
 ---
@@ -329,9 +329,9 @@ When scoring reaches 8/8, or when the user approves moving forward, generate thi
   - Optional: httpie, Postman collection import
   - MCP: none
 - Cross-References:
-  - Receives from: market-intelligence
-  - Feeds into: content-publishing
-  - Parallel: seo-guru
+  - Receives from: trl-market-intelligence
+  - Feeds into: trl-content-publishing
+  - Parallel: trl-seo-guru
 - Quality Criteria:
   - Good: User can state root cause in one sentence after reading output
   - Good: Diagnostic output references specific fields, headers, or status codes
@@ -363,7 +363,7 @@ When scoring reaches 8/8, or when the user approves moving forward, generate thi
 **Make assumptions** when:
 
 - Constraints are standard and unstated. If no environment is specified, assume Claude Code. Document it.
-- Cross-references are inferable from the domain. If the skill is clearly downstream of `market-intelligence`, note the reference even if the user didn't mention it.
+- Cross-references are inferable from the domain. If the skill is clearly downstream of `trl-market-intelligence`, note the reference even if the user didn't mention it.
 - Tool requirements are implied by the use cases. If the skill diagnoses JSON payloads, assume `jq` is in play.
 
 **Always document assumptions explicitly** in the brief's `Assumptions` section, with the basis for each inference. Undocumented assumptions become bugs in the scaffold.

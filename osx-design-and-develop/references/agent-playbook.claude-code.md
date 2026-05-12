@@ -1,6 +1,6 @@
 # macOS Design and Develop — Claude Code Agent Playbook
 
-> Agent-executable version of osx-design-and-develop workflows. Designed for Claude Code
+> Agent-executable version of trl-osx-design-and-develop workflows. Designed for Claude Code
 > to scaffold macOS projects, build desktop UIs, implement multi-window apps, configure
 > sandboxing, and guide distribution. This does NOT replace the human-facing documentation
 > — it's a parallel execution layer.

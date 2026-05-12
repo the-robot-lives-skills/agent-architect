@@ -1,6 +1,6 @@
 # Scaffold Specification
 
-Exact output format for generated skills. Use this as the blueprint when the skill-engineer generates a new skill scaffold.
+Exact output format for generated skills. Use this as the blueprint when the trl-skill-engineer generates a new skill scaffold.
 
 ## Generated File Tree
 
@@ -45,7 +45,7 @@ The description field is the most critical part of the skill — it controls rou
 4. **Keywords** — "Also trigger when users mention..." followed by 4-8 domain terms
 
 **Quality checks:**
-- Does it catch someone asking obliquely? ("how do I make my site faster" → seo-guru)
+- Does it catch someone asking obliquely? ("how do I make my site faster" → trl-seo-guru)
 - Does it avoid false positives? (a casual mention of "design" shouldn't trigger UXE if it's about database design)
 - Is it specific enough? Generic descriptions compete with other skills
 
@@ -254,7 +254,7 @@ If the skill needs additional commands (e.g., a shortcut like `/quick-scaffold`)
 ---
 name: quick-scaffold
 description: >
-  Quick-scaffold a new skill from a brief. Shortcut for skill-engineer's fast path.
+  Quick-scaffold a new skill from a brief. Shortcut for trl-skill-engineer's fast path.
 ---
 
 {Command instructions here}

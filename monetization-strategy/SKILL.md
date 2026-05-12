@@ -1,5 +1,5 @@
 ---
-name: monetization-strategy
+name: trl-monetization-strategy
 description: >
   Strategic decision framework for choosing and planning passive income streams.
   Use this skill whenever someone is deciding between business models, comparing
@@ -159,7 +159,7 @@ Focus 100% on AI Templates to $5K/month. All effort on validation, build, scale.
 ## Red Flags
 
 **AI Templates:**
-- Oversaturated niches fail fast — validate with market-intelligence first
+- Oversaturated niches fail fast — validate with trl-market-intelligence first
 - High refund rates without proper scoping — test with buyers early
 - Platform competition growing — act fast on underserved niches
 
@@ -203,7 +203,7 @@ The three core streams (AI Templates, Content Publishing, POD) are the foundatio
 
 ### When to Revisit
 
-Add expansion streams to your portfolio review (see **conversion-engineer** `references/portfolio-strategy.md`) at the 6-month and 12-month marks. The criteria: you have a validated niche, an audience of 500+, and your core streams are generating $1K+/month.
+Add expansion streams to your portfolio review (see **trl-conversion-engineer** `references/portfolio-strategy.md`) at the 6-month and 12-month marks. The criteria: you have a validated niche, an audience of 500+, and your core streams are generating $1K+/month.
 
 ---
 
@@ -211,12 +211,12 @@ Add expansion streams to your portfolio review (see **conversion-engineer** `ref
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **market-intelligence** | After choosing a stream -- validate niche demand before building | `references/niche-discovery.md` |
-| **conversion-engineer** | When managing multiple streams -- sequencing, synergies, portfolio tracking | `references/portfolio-strategy.md` |
-| **ai-templates** | When building AI-powered digital products (your chosen stream) | `SKILL.md` |
-| **content-publishing** | When building authority through newsletters and writing | `SKILL.md` |
-| **print-on-demand** | When designing and selling niche merchandise | `SKILL.md` |
-| **user-experience-engineer** | When designing landing pages, products, or brand identity | `references/outputs/landing-pages.md` |
+| **trl-market-intelligence** | After choosing a stream -- validate niche demand before building | `references/niche-discovery.md` |
+| **trl-conversion-engineer** | When managing multiple streams -- sequencing, synergies, portfolio tracking | `references/portfolio-strategy.md` |
+| **trl-ai-templates** | When building AI-powered digital products (your chosen stream) | `SKILL.md` |
+| **trl-content-publishing** | When building authority through newsletters and writing | `SKILL.md` |
+| **trl-print-on-demand** | When designing and selling niche merchandise | `SKILL.md` |
+| **trl-user-experience-engineer** | When designing landing pages, products, or brand identity | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 

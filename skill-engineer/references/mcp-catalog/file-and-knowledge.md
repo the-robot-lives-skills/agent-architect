@@ -37,7 +37,7 @@ Use tools in this category when a skill needs to read/write files, navigate a kn
 - **Deployment**: Local stdio; requires Obsidian Local REST API plugin running
 - **Key features**: Graph-aware traversal (backlinks, forward links), tag-based filtering, full-text search, YAML frontmatter access
 - **Security considerations**: Accesses the full vault directory. Limit vault root to the intended scope. No external data transmission.
-- **When to use**: Skills that operate on a personal knowledge base, research corpus, or Zettelkasten. Excellent for content-publishing and market-intelligence skills working with accumulated notes.
+- **When to use**: Skills that operate on a personal knowledge base, research corpus, or Zettelkasten. Excellent for trl-content-publishing and trl-market-intelligence skills working with accumulated notes.
 - **When to avoid**: Team environments where Notion/Confluence is the canonical source; vaults without the REST API plugin installed
 
 ## CLI Tools
