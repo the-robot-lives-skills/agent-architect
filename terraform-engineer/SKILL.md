@@ -345,6 +345,7 @@ require approval → merge → terraform apply → post apply result
 | **Writing tests** | `testing-and-validation.md` |
 | **Building custom providers** | `custom-providers.md` |
 | **Infrastructure recipes** | `cookbooks/networking.md`, `cookbooks/kubernetes.md`, `cookbooks/databases.md` |
+| **Multi-cloud deployments** | `cookbooks/multi-cloud.md` |
 | **Refactoring/migration** | `refactoring-and-migration.md` |
 | **Security hardening** | `security-and-compliance.md` |
 | **Multi-environment patterns** | `best-practices.md` (Environment Separation section) |
@@ -386,6 +387,7 @@ All reference paths are relative to `references/`.
 - [databases.md](references/cookbooks/databases.md) — RDS, Cloud SQL, Azure DB, self-managed PostgreSQL, backup patterns
 - [serverless.md](references/cookbooks/serverless.md) — Lambda, Cloud Functions, Azure Functions, API Gateway
 - [multi-environment.md](references/cookbooks/multi-environment.md) — Directory-based, workspace, Terragrunt, account vending
+- [multi-cloud.md](references/cookbooks/multi-cloud.md) — AWS+GCP+Cloudflare coordinated deployments, DR failover, cross-cloud VPN, multi-cloud CI/CD
 
 **Worked Examples**:
 - [worked-example-eks-platform.md](references/worked-example-eks-platform.md) — End-to-end: VPC → EKS → RDS → monitoring → CI/CD
