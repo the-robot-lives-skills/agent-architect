@@ -105,7 +105,7 @@ Open http://localhost:3000 — the theme picker shows your theme(s) alongside th
 
 - The engine must be cloned (`styleguide-engine/` submodule initialized)
 - Node 22+, npm installed
-- `GITHUB_TOKEN` with `read:packages` scope for `@the-robot-lives/styleguide` dependency
+- `.npmrc` configured for Verdaccio (`npm.noizu.com`) for the `@noizu/styleguide` dependency
 - Engine dependencies installed: `cd styleguide-engine/app && npm install`
 
 ---
@@ -158,7 +158,6 @@ tar xzf skills/user-experience-engineer/assets/styleguide-starter.tar.gz \
   -C projects/{domain}/web
 
 cd projects/{domain}/web
-export GITHUB_TOKEN=$(gh auth token)
 npm install
 npm run regen
 npm run dev
@@ -176,7 +175,7 @@ The scaffold includes `frontend/src/config/theme-style-guide/` with all YAML fac
 
 **Option C: Manual setup** (when integrating into an existing Next.js project)
 
-1. Add `@the-robot-lives/styleguide` to `package.json`
+1. Add `@noizu/styleguide` to `package.json`
 2. Add webpack alias and tsconfig paths for `@styleguide-engine/`
 3. Create `src/config/theme-{slug}/` with the 3 required files
 4. Add `src/scripts/generate-css.ts` (calls `generateCSS()` from the package)
@@ -363,7 +362,7 @@ codefre.sh demonstrates the recommended setup pattern. Key aspects:
 ### Prerequisites
 
 - [ ] Node 22+ and npm installed
-- [ ] `GITHUB_TOKEN` env var with `read:packages` scope
+- [ ] `.npmrc` configured for Verdaccio (`npm.noizu.com`)
 - [ ] Engine submodule initialized (Workflow A) or starter extracted (Workflow B)
 - [ ] Engine dependencies installed (`npm install` in engine/app or project/web)
 
@@ -445,7 +444,7 @@ Most files **replace** the base theme's equivalent when present. These 5 keys **
 | Components look generic | Only seed vars defined, no component overrides | Add component-level vars (card-\*, btn-\*, etc.) to vars.yaml |
 | `serve-project.sh` fails | No `design/theme/` directory or no `theme-*` subdirs | Create the expected directory structure |
 | CSS snippets not scoped | Snippet body missing `html[data-design-theme="slug"]` prefix | Snippets are emitted verbatim — you must self-scope |
-| `npm run regen` fails | Missing GITHUB_TOKEN or npm not configured for GitHub Packages | `export GITHUB_TOKEN=$(gh auth token)` and check `.npmrc` |
+| `npm run regen` fails | npm not configured for Verdaccio registry | Ensure `.npmrc` points to `npm.noizu.com` for `@noizu` scope |
 
 ---
 

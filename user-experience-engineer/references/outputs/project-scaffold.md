@@ -168,7 +168,7 @@ When you need deeper detail, read in this order:
 
 - Docker running with `lets-go` compose stack (`docker compose up -d` from repo root)
 - `bin/` on PATH (handled by `.envrc` / direnv)
-- `@the-robot-lives/styleguide` package available via GitHub Packages (`GITHUB_TOKEN` set)
+- `@noizu/styleguide` package available via Verdaccio (`npm.noizu.com`)
 
 ## Quick Start
 
@@ -290,18 +290,14 @@ Creates `.env`, `backend/.env`, `frontend/.env` with generated secrets, correct 
 
 ### Set Up the Frontend
 
-The frontend is a Next.js 15 app using `@the-robot-lives/styleguide` for components and the design system.
+The frontend is a Next.js 15 app using `@noizu/styleguide` for components and the design system.
 
 1. **Install dependencies:**
    ```bash
    cd app/frontend && npm install
    ```
 
-2. **Configure `.npmrc`** for GitHub Packages (if not already done):
-   ```bash
-   cp .npmrc.template .npmrc
-   # Edit .npmrc to add your GITHUB_TOKEN
-   ```
+2. **Verify `.npmrc`** points to Verdaccio (`npm.noizu.com`) for the `@noizu` scope.
 
 3. **Run dev server:**
    ```bash
@@ -400,5 +396,5 @@ The scaffold is built from `start-app/` at the repo root. Changes to the templat
 
 **Template stack:**
 - **Backend:** Phoenix 1.8, Ecto, Guardian (JWT), Bandit, Postgres 16, Redis 7
-- **Frontend:** Next.js 15, React 19, Tailwind CSS 4, `@the-robot-lives/styleguide`
+- **Frontend:** Next.js 15, React 19, Tailwind CSS 4, `@noizu/styleguide`
 - **Infra:** nginx reverse proxy, Docker Compose on shared `lets-go_default` network
