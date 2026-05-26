@@ -7,12 +7,14 @@ description: >
   components, select a visual style, wireframe an interface, run an accessibility
   audit, generate Next.js or HTML/CSS code from designs, create SVG mockups,
   create SVG logos, prototype with p5.js, design terminal UIs, run a market
-  validation sprint, evaluate design quality, or hand off specifications to
-  developers — even if they don't say "UX" or "design." Also trigger when users
-  mention wireframes, mockups, style guides, design systems, conversion
-  optimization, WCAG compliance, responsive design, component libraries, design
-  sprints, Figma specs, logos, brand marks, logomarks, logotypes, or landing
-  page optimization.
+  validation sprint, evaluate design quality, generate user personas, write user
+  stories, extract screens and components from requirements, or hand off
+  specifications to developers — even if they don't say "UX" or "design." Also
+  trigger when users mention wireframes, mockups, style guides, design systems,
+  conversion optimization, WCAG compliance, responsive design, component
+  libraries, design sprints, Figma specs, logos, brand marks, logomarks,
+  logotypes, user stories, personas, screen inventories, or landing page
+  optimization.
 ---
 
 # User Experience Engineer
@@ -138,6 +140,7 @@ Design progresses from low to high fidelity:
 Brief → ASCII Wireframes → PlantUML Salt → Grayscale SVG → Color Mockups
   ↓
 Planning artifacts (md stage):
+  ├── Product management artifacts (personas, user stories, screens, components)
   └── Sitemap markdown (information architecture)
   ↓
 Format-specific implementations:
@@ -158,6 +161,7 @@ Format-specific implementations:
 | Need | Format | Reference |
 |------|--------|-----------|
 | Full-stack project (backend + frontend + infra) | Project Scaffold | `outputs/project-scaffold.md` |
+| Personas, stories, screens, components | Product Mgmt Artifacts | `outputs/product-management-artifacts.md` |
 | Information architecture | Sitemap Markdown | `outputs/sitemap.md` |
 | Production web app | Next.js | `outputs/nextjs.md` |
 | Marketing/conversion page | Landing Pages | `outputs/landing-pages.md` |
@@ -179,15 +183,27 @@ Format-specific implementations:
 ### 1. New Design Project (5-10 days)
 
 ```
-Brief → Interpret → Select Style → SITEMAP.md → Wireframe → Grayscale Mockup →
+Brief → Interpret → Personas & Stories → Screens & Components →
+Select Style → SITEMAP.md → Wireframe → Grayscale Mockup →
 Add Color → Pattern Application → Quality Eval → Generate Output → Handoff
 ```
 
-The sitemap markdown (`outputs/sitemap.md`) is created after style selection, before wireframing. It defines the information architecture — what pages exist, how they connect, and what components they use. Wireframes and mockups then flesh out each page the sitemap defines.
+Product management artifacts (personas, user stories, screens, components) are generated after brief interpretation and before style selection. They define WHAT the product does and WHO it serves — the sitemap and wireframes then define HOW it looks.
+
+See `outputs/product-management-artifacts.md` for the full three-phase pipeline.
 
 Start: `process/brief-interpretation.md` → Full sprint: `process/design-sprint.md`
 
-### 2. Market Validation Sprint (5 weeks)
+### 2. Product Management Artifacts (2-4 hours)
+
+```
+Read project → Normalize dirs → Generate Personas (5-10) →
+Generate User Stories (100) → Extract Screens → Extract Components → Validate
+```
+
+Start: `outputs/product-management-artifacts.md`
+
+### 3. Market Validation Sprint (5 weeks)
 
 ```
 Pitch → Personas → Positioning → Landing Page → Ad Creative →
@@ -196,7 +212,7 @@ Traffic Experiment → Measurement → Decision: Build/Pivot/Kill
 
 Start: `marketing-validation.md` → Landing page: `outputs/landing-pages.md`
 
-### 3. Accessibility Audit (5-10 hours)
+### 4. Accessibility Audit (5-10 hours)
 
 ```
 Automated Checks → Manual Keyboard Nav → Screen Reader Test →
@@ -205,7 +221,7 @@ Pattern Review → Documentation → Fixes → Re-test
 
 Start: `eval/accessibility-audit.md` → Patterns: `patterns/accessibility.md`
 
-### 4. Component Design (2-4 hours per component)
+### 5. Component Design (2-4 hours per component)
 
 ```
 Need Identification → Pattern Selection → Style Application →
@@ -214,7 +230,7 @@ Accessibility Review → Responsive Adaptation → Documentation
 
 Start: `patterns/components.md` → Style: `styles/<chosen>.md`
 
-### 5. New Project Scaffold (5 minutes)
+### 6. New Project Scaffold (5 minutes)
 
 ```
 init-proj-scaffold <project_dir> <slug> <elixir_module>
@@ -226,7 +242,7 @@ init-proj-scaffold <project_dir> <slug> <elixir_module>
 
 Start: `outputs/project-scaffold.md`
 
-### 6. Style Guide Construction (2-4 hours)
+### 7. Style Guide Construction (2-4 hours)
 
 > **Rendering target:** The styleguide-engine is the primary output for all style guides. See `outputs/engine-styleguide.md` for integration details.
 
@@ -260,10 +276,11 @@ Engine output: `outputs/engine-styleguide.md` (YAML extraction, theme templates,
 ### Scaffolding a New Project
 1. Run `init-proj-scaffold <domain> <slug> <ElixirModule>`
 2. `cd projects/<domain>/app && make init`
-3. Set up themes in `frontend/src/config/` → `make regen`
-4. Preview with `./serve-project.sh <domain>` (from repo root)
-5. `make build && make run` for full Docker stack
-6. See [outputs/project-scaffold.md](references/outputs/project-scaffold.md) for full details (includes agent runbook)
+3. Generate product management artifacts: personas → stories → screens → components (see [outputs/product-management-artifacts.md](references/outputs/product-management-artifacts.md))
+4. Set up themes in `frontend/src/config/` → `make regen`
+5. Preview with `./serve-project.sh <domain>` (from repo root)
+6. `make build && make run` for full Docker stack
+7. See [outputs/project-scaffold.md](references/outputs/project-scaffold.md) for full details (includes agent runbook)
 
 ### Designing a SaaS Product
 1. Read [core-philosophy.md](references/core-philosophy.md) (philosophy)
@@ -319,6 +336,7 @@ Engine output: `outputs/engine-styleguide.md` (YAML extraction, theme templates,
 | Task | Read These |
 |------|-----------|
 | **Scaffolding a new project** | `outputs/project-scaffold.md` |
+| **Generating personas, stories, screens** | `outputs/product-management-artifacts.md` |
 | **Starting any project** | `core-philosophy.md` |
 | **Choosing visual direction** | `styles/<industry-default>.md` |
 | **Understanding typography** | `typography.md` |
@@ -401,6 +419,7 @@ All reference paths are relative to `references/`.
 
 **Output Formats** (`references/outputs/`):
 - [project-scaffold.md](references/outputs/project-scaffold.md) — Full-stack project setup: `init-proj-scaffold` usage, template hydration, DB/Redis registration, post-scaffold backend + frontend + design system setup
+- [product-management-artifacts.md](references/outputs/product-management-artifacts.md) — Three-phase pipeline: personas & user stories → screen extraction → component library; generates `project-management/` tree as design input
 - [sitemap.md](references/outputs/sitemap.md) — Sitemap markdown: information architecture as a design artifact, translates to starter app's `/sitemap/page.tsx`
 - [nextjs.md](references/outputs/nextjs.md) — Next.js App Router patterns, components, forms, deployment
 - [html-css.md](references/outputs/html-css.md) — Vanilla HTML/CSS, design tokens, utility classes, responsive patterns

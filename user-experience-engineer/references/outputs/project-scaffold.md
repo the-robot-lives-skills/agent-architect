@@ -125,7 +125,19 @@ See `outputs/sitemap.md` §5 for the exact translation.
 make regen
 ```
 
-### Step 5: Verify
+### Step 5: Generate Product Management Artifacts
+
+After the scaffold is in place, generate the product management foundation:
+
+```
+Personas → User Stories → Screens → Components
+```
+
+This creates `projects/<domain>/project-management/` with personas, 100 user stories, screen inventory, and component library. These artifacts feed into the sitemap and inform wireframing.
+
+See `outputs/product-management-artifacts.md` for the full pipeline.
+
+### Step 6: Verify
 
 ```bash
 cd frontend && npm install && npm run dev
@@ -143,6 +155,7 @@ When you need deeper detail, read in this order:
 | Question | Read |
 |----------|------|
 | How does the scaffold script work? | This file §"What the Script Does" or `bin/init-proj-scaffold` directly |
+| How do I generate personas and stories? | `outputs/product-management-artifacts.md` |
 | How do I structure theme YAML? | `outputs/engine-styleguide.md` §5-6 (section-to-YAML mapping + templates) |
 | How do I convert SITEMAP.md to TSX? | `outputs/sitemap.md` §5 (translation process) |
 | What components can I import? | `outputs/engine-styleguide.md` §10 (component reference) |
