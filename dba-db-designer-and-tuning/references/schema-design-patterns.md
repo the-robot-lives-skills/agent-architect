@@ -165,10 +165,112 @@ CREATE INDEX idx_comments_pr ON comments(pull_request_id) WHERE pull_request_id 
 **When to use:** Small number of parent types (2-5). You want real FK constraints. You query by parent type, not across all comments generically.
 **Trade-off:** Adding a new parent type requires `ALTER TABLE ADD COLUMN`. Columns are mostly NULL. But you get referential integrity, which the "type + type_id" anti-pattern does not.
 
-#### The Anti-Pattern: `commentable_type` + `commentable_id`
+#### Option 4: Enum-Typed Dual-Key Poly Join (Preferred for extensible systems)
+
+When the number of parent/member types will grow and you need a single join table that can attach any entity to any other entity. Uses PostgreSQL enums for the type discriminator instead of free-text, giving compile-time type safety and preventing orphaned type strings.
 
 ```sql
--- DO NOT DO THIS
+-- Type-safe enums
+CREATE TYPE resource_type_enum AS ENUM ('organization', 'project');
+CREATE TYPE member_type_enum AS ENUM ('user', 'group');
+
+CREATE TABLE scoped_memberships (
+    id              UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    group_id        UUID NOT NULL REFERENCES groups(id),
+    resource_type   resource_type_enum NOT NULL,
+    resource_id     UUID NOT NULL,
+    member_type     member_type_enum NOT NULL,
+    member_id       UUID NOT NULL,
+    expires_at      TIMESTAMPTZ,
+    added_by        UUID REFERENCES users(id),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    -- One membership per entity pair per resource
+    CONSTRAINT uk_scoped_membership_resource_member
+        UNIQUE (resource_type, resource_id, member_type, member_id)
+);
+
+-- Composite indexes on (type, id) pairs for fast lookups
+CREATE INDEX idx_scoped_memberships_resource
+    ON scoped_memberships (resource_type, resource_id);
+CREATE INDEX idx_scoped_memberships_member
+    ON scoped_memberships (member_type, member_id);
+CREATE INDEX idx_scoped_memberships_expires
+    ON scoped_memberships (expires_at) WHERE expires_at IS NOT NULL;
+```
+
+**Query pattern — conditional LEFT JOIN on discriminator:**
+
+```sql
+SELECT sm.*, g.name AS role_name,
+       CASE WHEN sm.member_type = 'user' THEN u.email ELSE NULL END AS member_email,
+       CASE WHEN sm.member_type = 'user' THEN u.name  ELSE NULL END AS member_name
+FROM scoped_memberships sm
+JOIN groups g ON sm.group_id = g.id
+LEFT JOIN users u ON sm.member_type = 'user' AND sm.member_id = u.id
+WHERE sm.resource_type = 'organization' AND sm.resource_id = $1
+  AND (sm.expires_at IS NULL OR sm.expires_at > NOW())
+ORDER BY g.name, sm.created_at;
+```
+
+**Atomic operations via stored procedures:**
+
+```sql
+CREATE OR REPLACE FUNCTION add_scoped_member(
+    p_resource_type resource_type_enum,
+    p_resource_id   UUID,
+    p_user_id       UUID,
+    p_role_name     role_name_enum,
+    p_added_by      UUID DEFAULT NULL
+) RETURNS scoped_memberships LANGUAGE plpgsql AS $$
+DECLARE
+    v_group_id UUID;
+    v_result   scoped_memberships;
+BEGIN
+    SELECT id INTO v_group_id FROM groups WHERE name = p_role_name::text;
+    IF v_group_id IS NULL THEN
+        RAISE EXCEPTION 'Invalid role: %', p_role_name USING ERRCODE = 'P0002';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM scoped_memberships
+        WHERE resource_type = p_resource_type AND resource_id = p_resource_id
+          AND member_type = 'user' AND member_id = p_user_id
+    ) THEN
+        RAISE EXCEPTION 'User is already a member' USING ERRCODE = 'P0004';
+    END IF;
+    INSERT INTO scoped_memberships
+        (group_id, resource_type, resource_id, member_type, member_id, added_by)
+    VALUES
+        (v_group_id, p_resource_type, p_resource_id, 'user', p_user_id, p_added_by)
+    RETURNING * INTO v_result;
+    RETURN v_result;
+END; $$;
+```
+
+**Deterministic UUIDs for template entities** (no seeding required):
+
+```sql
+-- Predictable IDs computed from (type, name) — same in every environment
+SELECT uuid_generate_v5(uuid_ns_dns(), 'group:owner')  AS owner_group_id;
+SELECT uuid_generate_v5(uuid_ns_dns(), 'group:admin')  AS admin_group_id;
+SELECT uuid_generate_v5(uuid_ns_dns(), 'group:member') AS member_group_id;
+```
+
+**When to use:** You have an Elixir/Phoenix or similar framework with libraries that facilitate polymorphic joins. The number of parent types will grow over time. You need notes, tags, memberships, policies, or audit logs attachable to any entity type. You want a single generic table rather than N exclusive-FK columns.
+
+**Why this works where Rails polymorphic fails:**
+- PostgreSQL enums prevent type string drift — adding a new type requires `ALTER TYPE ... ADD VALUE`, which is an explicit, migration-tracked schema change
+- Composite indexes on `(type, id)` make lookups fast
+- Stored procedures enforce business rules atomically
+- Conditional LEFT JOINs on the discriminator keep queries clean
+- The UNIQUE constraint on `(resource_type, resource_id, member_type, member_id)` prevents duplicates
+
+**Trade-off:** No FK from `resource_id` to the actual parent table (same as Rails polymorphic). Mitigated by: enum type safety, application-layer validation, and cascade triggers that use the type discriminator for conditional cleanup. If you need hard FK integrity and have ≤5 parent types, use Option 3 (exclusive belongs-to) instead.
+
+#### The Naive Anti-Pattern: Free-Text `commentable_type` + `commentable_id`
+
+```sql
+-- DO NOT DO THIS — no enum, no type safety, no constraint on type values
 CREATE TABLE comments (
     id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     commentable_type  text NOT NULL,  -- 'Post', 'Issue', 'PullRequest'
@@ -177,7 +279,7 @@ CREATE TABLE comments (
 );
 ```
 
-This is Rails' `polymorphic: true`. It looks clean. It has zero referential integrity. You cannot create a foreign key from `commentable_id` to "whatever table `commentable_type` says." Orphaned rows are inevitable. Avoid in PostgreSQL; use exclusive belongs-to or CTI instead.
+This is Rails' `polymorphic: true`. It looks clean. It has zero referential integrity AND zero type safety. You cannot create a foreign key from `commentable_id` to "whatever table `commentable_type` says." Type strings drift. Orphaned rows are inevitable. If you must use dual-key polymorphism, use Option 4 with PostgreSQL enums, not free-text strings.
 
 ---
 

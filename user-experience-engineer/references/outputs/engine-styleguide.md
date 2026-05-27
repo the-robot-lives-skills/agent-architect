@@ -17,6 +17,17 @@ This document is the primary integration path between the UX Engineer skill and 
 
 > **New to the engine?** Start with [styleguide-setup-guide.md](styleguide-setup-guide.md) for end-to-end setup instructions, workflow selection (engine viewer vs project-local), and the codefre.sh reference implementation. This document covers YAML extraction from a completed markdown style guide.
 
+> **CRITICAL — Theme Hosting Rules:**
+>
+> Themes are **NEVER** manually copied or symlinked into `styleguide-engine/app/src/config/`. There are exactly two supported workflows:
+>
+> | Workflow | Theme YAML lives at | How it runs | When to use |
+> |----------|-------------------|-------------|-------------|
+> | **A: Engine Viewer** | `projects/{domain}/design/theme/theme-{slug}/` | `./serve-project.sh {domain}` (auto-symlinks) | Design exploration, no project frontend yet |
+> | **B: Project-Local** | `projects/{domain}/app/frontend/src/config/theme-{slug}/` | `npm run dev` inside the project frontend | Project has its own Next.js app (e.g., codefre.sh) |
+>
+> `serve-project.sh` manages symlinks automatically — you never touch the engine's `src/config/` directory. For Workflow B, the project imports `@the-robot-lives/styleguide` as an npm dependency and generates CSS locally. See [styleguide-setup-guide.md](styleguide-setup-guide.md) for full details.
+
 ---
 
 ## 2. Scaffolding a New Project

@@ -120,7 +120,8 @@ Verify the design against requirements before implementation.
 | **Surrogate key (UUID)** | Distributed systems, API-exposed IDs, multi-tenant | `id UUID DEFAULT gen_random_uuid() PRIMARY KEY` |
 | **Surrogate key (BIGSERIAL)** | Single-database, internal IDs, high insert volume | `id BIGSERIAL PRIMARY KEY` |
 | **Natural key** | Immutable domain identifiers (ISO codes, SSN where legal) | `country_code CHAR(2) PRIMARY KEY` |
-| **Polymorphic association** | Multiple parent types share a child table (comments on posts, tickets, etc.) | Prefer separate FK columns with check constraint: `CHECK (num_nonnulls(post_id, ticket_id) = 1)` over `(parent_type, parent_id)` |
+| **Polymorphic association (≤5 types)** | Multiple parent types share a child table, small fixed set | Exclusive belongs-to: separate FK columns with `CHECK (num_nonnulls(post_id, ticket_id) = 1)` + partial indexes |
+| **Polymorphic association (extensible)** | Memberships, notes, tags, policies attachable to any entity type; growing type set | Enum-typed dual-key poly join: `(resource_type_enum, resource_id)` with PG enums, composite indexes, stored procedures, conditional LEFT JOINs. See `schema-design-patterns.md` Option 4 |
 | **EAV (Entity-Attribute-Value)** | User-defined fields, plugin systems, truly dynamic schemas | Use JSONB column instead: `attributes JSONB DEFAULT '{}'::jsonb` with GIN index |
 | **Soft delete** | Audit trail, undo support, regulatory retention | `deleted_at TIMESTAMPTZ DEFAULT NULL` + partial index `WHERE deleted_at IS NULL` |
 | **Temporal / history table** | Full audit trail of changes, point-in-time queries | Range-based: `valid_during TSTZRANGE` with `EXCLUDE USING gist (entity_id WITH =, valid_during WITH &&)` |
