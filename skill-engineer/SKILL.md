@@ -307,6 +307,9 @@ Minimum standards for any skill to ship:
 | **Choosing skill structure** | `patterns/skill-structure-patterns.md` |
 | **Writing trigger descriptions** | `patterns/trigger-language-patterns.md` |
 | **Designing cross-references** | `patterns/cross-reference-patterns.md` |
+| **Choosing reasoning patterns** | `patterns/reasoning-pattern-selection.md` |
+| **Wiring prompt techniques** | `patterns/prompt-engineering-patterns.md` |
+| **Designing agent orchestration** | `patterns/agent-prompt-patterns.md` |
 | **Generating the scaffold** | `scaffold-specification.md` |
 | **Writing the agent playbook** | `agent-playbook.claude-code.md` (as format reference) |
 | **Finding MCP tools** | `mcp-catalog/index.md`, then specific category files |
@@ -345,6 +348,9 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - [skill-structure-patterns.md](references/patterns/skill-structure-patterns.md) — Five archetypes: catalog, workflow, service, strategy, meta
 - [trigger-language-patterns.md](references/patterns/trigger-language-patterns.md) — Effective trigger description engineering with examples
 - [cross-reference-patterns.md](references/patterns/cross-reference-patterns.md) — Advisory cross-reference design and DAG rules
+- [prompt-engineering-patterns.md](references/patterns/prompt-engineering-patterns.md) — 35 prompt engineering techniques catalog (reasoning, verification, interaction, safety, optimization) with academic sources
+- [reasoning-pattern-selection.md](references/patterns/reasoning-pattern-selection.md) — Decision matrix: match problem type to reasoning pattern, composability rules, anti-patterns
+- [agent-prompt-patterns.md](references/patterns/agent-prompt-patterns.md) — Agentic patterns: orchestration topologies, multi-agent reflexion, memory hierarchies, flow engineering
 
 **MCP & Tool Catalog** (`references/mcp-catalog/`):
 - [index.md](references/mcp-catalog/index.md) — Category overview, entry format, how to use the catalog

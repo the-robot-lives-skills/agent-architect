@@ -33,4 +33,4 @@
 
 - **Summary**: [summary.md](summary.md) -- condensed reference for all sources
 - **Index**: [index.md](index.md) -- master navigation with categorization
-- **Skill**: `.claude/commands/trl-seo-guru.md` -- the Claude Code slash command
+- **Skill**: `.claude/commands/seo-guru.md` -- the Claude Code slash command

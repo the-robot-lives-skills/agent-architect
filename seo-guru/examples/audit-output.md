@@ -1,4 +1,4 @@
-# Example: `/trl-seo-guru audit` Output
+# Example: `/seo-guru audit` Output
 
 ## Assumptions Table
 

@@ -9,7 +9,7 @@
 ## Quick Start
 
 - **New to this?** Read [summary.md](summary.md) first -- condensed reference for all 12 sources
-- **Need the skill?** Run `/trl-seo-guru` in Claude Code
+- **Need the skill?** Run `/seo-guru` in Claude Code
 - **Looking for sources?** See [00-sources-index.md](00-sources-index.md)
 
 ---

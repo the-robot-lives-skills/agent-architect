@@ -188,7 +188,45 @@ Write constraints in two categories:
 
 ---
 
-## 4. Prompt Testing Methodology
+## 4. Prompt Engineering Patterns for Agent Playbooks
+
+Agent playbooks need more than a persona — they need reasoning and verification patterns wired into their workflows. The right pattern depends on the problem type the skill handles.
+
+### Pattern Selection
+
+Match each workflow step to the appropriate reasoning pattern:
+
+| The Skill Handles... | Wire In This Pattern | Reference |
+|:---|:---|:---|
+| Ambiguous user requests | Rephrase & Respond, Flipped Interaction | [reasoning-pattern-selection.md](patterns/reasoning-pattern-selection.md) |
+| Factual claims / risk assessments | Chain of Verification (CoVe) | [prompt-engineering-patterns.md](patterns/prompt-engineering-patterns.md#21-chain-of-verification-cove) |
+| Multi-factor decisions | Graph of Thought | [prompt-engineering-patterns.md](patterns/prompt-engineering-patterns.md#14-graph-of-thought-got) |
+| Long output (2+ pages) | Skeleton of Thought | [prompt-engineering-patterns.md](patterns/prompt-engineering-patterns.md#18-skeleton-of-thought-sot) |
+| Untrusted input processing | Plan-Execute Security Gate | [prompt-engineering-patterns.md](patterns/prompt-engineering-patterns.md#43-plan-execute-security-gate) |
+| Multi-agent coordination | Meta-Prompting, Topology Selection | [agent-prompt-patterns.md](patterns/agent-prompt-patterns.md) |
+| Teaching / requirements gathering | Socratic / Maieutic Prompting | [prompt-engineering-patterns.md](patterns/prompt-engineering-patterns.md#33-socratic--maieutic-prompting) |
+
+### Pattern Composability
+
+Patterns stack. Common combos for different skill types:
+
+**Infrastructure skills (K8s, Terraform):** Step-Back → CoVe → GoT  
+**Discovery skills:** Flipped Interaction → RaR → Cognitive Verifier → SoT  
+**Safety-critical skills:** Plan-Execute → Constitutional AI → CoVe → Instruction Hierarchy  
+**Analytical skills:** Step-Back → Analogical → GoT → Self-Consistency  
+
+See [reasoning-pattern-selection.md](patterns/reasoning-pattern-selection.md) for the full composability guide and anti-patterns.
+
+### When NOT to Use a Pattern
+
+- Don't stack all patterns on every request — token bloat kills performance
+- Don't use explicit CoT with extended thinking models — redundant
+- Don't substitute persona for domain knowledge — personas activate behavior, not knowledge (use RAG)
+- Don't use Self-Consistency on simple lookups — K× cost for marginal gain
+
+---
+
+## 5. Prompt Testing Methodology
 
 A skill that hasn't been tested is a hypothesis. Test before shipping.
 
@@ -234,7 +272,7 @@ Every time you update trigger language or persona constraints:
 
 ---
 
-## 5. Knowledge Packaging
+## 6. Knowledge Packaging
 
 How domain knowledge is structured determines whether an LLM can use it effectively. Prose-heavy, narrative references produce worse agent behavior than structured, scannable ones.
 
@@ -313,7 +351,7 @@ Every reference file should include at least one worked example for the most com
 
 ---
 
-## 6. Common Failure Modes
+## 7. Common Failure Modes
 
 ### Over-Scoping
 
@@ -368,7 +406,7 @@ Every reference file should include at least one worked example for the most com
 
 ---
 
-## 7. Cross-Platform Considerations
+## 8. Cross-Platform Considerations
 
 Skills that bake in platform-specific assumptions break when run on a different host.
 

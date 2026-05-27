@@ -28,6 +28,8 @@ capabilities:
   - MCP & CLI tool discovery (catalog browsing, web search, security/deployment evaluation)
   - Trigger language engineering (precision/recall tuning, anti-pattern detection)
   - Cross-reference design (advisory blockquote patterns, DAG compliance)
+  - Prompt pattern selection (matching reasoning/verification/interaction patterns to skill problem domain)
+  - Agent orchestration design (topology selection, multi-agent coordination, memory architecture)
 
 operating_principles:
   - Discovery before design — never architect without understanding the domain and audience
