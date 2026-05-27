@@ -1,6 +1,6 @@
 # Skills
 
-A collection of 32 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
+A collection of 40 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
 
 Skills are **self-contained**: each can be invoked independently via `/skill-name` in Claude Code. They reference each other but don't require each other.
 
@@ -52,6 +52,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 | Skill | Description |
 |-------|-------------|
+| [trl-agent-architect](agent-architect/) | Design, build, and validate AI agents with research-backed patterns — subagents, multi-agent systems, persona definitions, prompt/context engineering, tool design, memory, guardrails |
 | [trl-agentic-harness-engineer](agentic-harness-engineer/) | Design, implement, evaluate, and security-harden LLM agentic systems — from architecture through production deployment |
 | [trl-rapid-prototype](rapid-prototype/) | Rapid prototyping and feasibility validation — from idea to working demo to go/no-go recommendation in a single session |
 | [trl-research-and-development](research-and-development/) | Design and execute structured R&D workflows: hypothesis formation, experiment design, data collection, analysis, and publication |
@@ -69,6 +70,8 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | Skill | Description |
 |-------|-------------|
 | [trl-user-experience-engineer](user-experience-engineer/) | Design and implement UIs from brief through production — web, terminal, SVG mockups, logos |
+| [trl-react-engineer](react-engineer/) | Production-grade React engineering with Next.js 15-16, Redux Toolkit, React Server Components, View Transitions, and TypeScript |
+| [trl-lit-dev](lit-dev/) | Design and implement production-ready Lit v3 web components — from single elements through full design systems |
 | [trl-seo-guru](seo-guru/) | Audit and optimize for search engines and AI answer engines (GEO, AEO, schema markup, llms.txt) |
 | [trl-tui-engineer](tui-engineer/) | Design and build terminal UIs across Rust, Go, C/C++, TypeScript, Java, and shell — dashboards, forms, wizards, and interactive CLI tools |
 
@@ -81,6 +84,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [trl-dba-db-designer-and-tuning](dba-db-designer-and-tuning/) | Database schema design, query optimization, migration planning, and PostgreSQL tuning |
 | [trl-threat-modeler](threat-modeler/) | Defensive security analysis using STRIDE, PASTA, and OWASP — threat modeling, compliance, hardening |
 | [trl-metal-graphics-dev](metal-graphics-dev/) | GPU-accelerated macOS/iOS apps with Apple Metal — shaders, render/compute pipelines, profiling |
+| [trl-media-solution-architect](media-solution-architect/) | Design, build, and optimize self-hosted CDN and media streaming systems from ingest to playback |
 | [trl-plugin-architect](plugin-architect/) | Design plugin architectures for extensible software — extension points, registries, lifecycle management, SDK generation |
 
 ### Elixir Framework Reference
@@ -95,7 +99,9 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 |-------|-------------|
 | [trl-technical-writer](technical-writer/) | Author, proof-edit, and review technical docs — READMEs, API references, onboarding guides, runbooks |
 | [trl-proposal-writer](proposal-writer/) | Draft, structure, and refine professional proposals and statements of work for consulting and freelance engagements |
+| [trl-content-generator](content-generator/) | Research-driven content ideation, trend validation, and platform-optimized abstract creation for technical publishing pipelines |
 | [trl-skill-engineer](skill-engineer/) | Design, build, and validate new skills from requirements through production-ready scaffolds |
+| [trl-game-design](game-design/) | End-to-end game design, production, and monetization across mobile, PC, console, and cross-platform — from concept through live ops |
 
 ## Skill Structure
 

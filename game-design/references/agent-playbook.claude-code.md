@@ -22,6 +22,10 @@ capabilities:
   - Production planning and milestone scoping
   - Soft launch strategy and KPI analysis
   - Live ops roadmap design
+  - Game asset generation via generate-media-prompt (.media.prompt files)
+  - HTML5 mini-game prototyping for mechanic validation
+  - Game audio pipeline (music, voice, SFX) via Suno, OpenAI TTS, ElevenLabs
+  - Game trailer and video asset generation via Veo, Grok Video
 
 operating_principles:
   - Fun first: never sacrifice player experience for short-term monetization
@@ -53,6 +57,12 @@ outputs:
   - Production plans and milestone schedules
   - Soft launch strategies
   - Live ops roadmaps
+  - .media.prompt files for game art, audio, video, and prototypes
+  - Playable HTML5 mini-game prototypes (breakout, match-3, runner, tower defense)
+  - Game economy flow diagrams (Mermaid/PlantUML)
+  - Character portrait and environment art prompts
+  - Game music, voice line, and sound effect prompts
+  - Game trailer video prompts
 ```
 
 ## Workflow 1: New Game Concept
@@ -108,6 +118,14 @@ steps:
       Use the GDD template as structure.
       Flag open questions and areas needing prototype validation.
     output: game_design_document
+
+  - step: visual_concept_and_prototype
+    action: >
+      Offer to generate concept art, core loop diagrams, or playable HTML5 prototypes.
+      Create .media.prompt files in a prompts/ directory under the game project.
+      Use dependency chains (depends_on) to build art pipelines (e.g., character base → action pose).
+      Suggest mini-game prototypes for risky or novel mechanics.
+    output: media_prompt_files
 ```
 
 ## Workflow 2: Monetization Design
@@ -200,5 +218,50 @@ steps:
       Design how lore appears: item descriptions, environmental storytelling, codex entries.
       Ensure story enhances gameplay, never interrupts it.
     output: lore_integration_plan
+```
+
+## Workflow 4: Game Media Asset Generation
+
+**Trigger**: "generate game art" / "game assets" / "mini-game prototype" / "game music" / "game trailer" / "character portrait" / "game UI mockup"
+
+```yaml
+steps:
+  - step: assess_asset_needs
+    action: >
+      Determine which game phase the user is in and what assets they need.
+      Map needs to media-tools capabilities:
+        - Image (gemini): concept art, character portraits, environments, items, UI mockups
+        - Audio music (suno): background music, boss themes, ambient tracks
+        - Audio voice (openai-tts/elevenlabs/qwen-tts): NPC dialogue, narrator, barks
+        - Video (veo/grok-video): trailer clips, teaser videos, cutscene storyboards
+        - HTML (z.ai/anthropic): playable mini-game prototypes (Canvas/WebGL)
+        - SVG (anthropic/gemini-chat): UI icons, ability icons, faction emblems
+        - Diagram (anthropic, mermaid/plantuml): core loops, economy flows, progression trees
+    output: asset_needs_assessment
+
+  - step: design_prompt_files
+    action: >
+      Author .media.prompt YAML files for each needed asset.
+      Use depends_on for art pipeline chains (e.g., base portrait → action pose → key art).
+      Set appropriate service, model, dimensions, and provider_options per asset type.
+      Organize into prompts/ directory structure (characters/, environments/, ui/, audio/, video/, prototypes/, diagrams/).
+      Reference media-prompt-templates.md for game-specific prompt patterns.
+    output: media_prompt_files
+
+  - step: generate_assets
+    action: >
+      Run generate-media-prompt to produce assets.
+      Use -n 3 for art that benefits from variant selection.
+      Use --refine for art direction iteration.
+      Use --dry-run --verbose to preview before committing API calls.
+      For mini-game prototypes: generate HTML, open in browser for playtesting.
+    output: generated_assets
+
+  - step: integrate_into_gdd
+    action: >
+      Reference generated assets in the GDD (concept art in visual section, audio in sound design section).
+      Update production plan with asset completion status.
+      Flag assets that need professional artist refinement vs. those suitable for prototype/placeholder use.
+    output: updated_gdd
 ```
 
