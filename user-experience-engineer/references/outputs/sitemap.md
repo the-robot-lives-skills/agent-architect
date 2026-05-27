@@ -102,7 +102,7 @@ graph TD
 **Rules for component tree diagrams:**
 - Node format: `ID["ComponentName\ndescription or content"]`
 - Show nesting via arrows (`-->`)
-- Name the actual component being used (from `@the-robot-lives/styleguide` or custom)
+- Name the actual component being used (from `@noizu/styleguide` or custom)
 - Include the content/purpose on the second line of the node label
 - Show navigation targets in CTA nodes (`→ /route`)
 
@@ -250,7 +250,7 @@ Before marking a sitemap as `approved`:
 - [ ] Every page definition has a component tree diagram
 - [ ] Every page definition appears in the page inventory table
 - [ ] Navigation relationships in the flow diagram match the navigation model
-- [ ] Component names match actual components from `@the-robot-lives/styleguide` or are clearly marked as custom
+- [ ] Component names match actual components from `@noizu/styleguide` or are clearly marked as custom
 - [ ] Data sources are identified for each page
 - [ ] Auth gates are documented if the app has authentication
 - [ ] The 3 starter pages (/, /styleguide, /sitemap) are present

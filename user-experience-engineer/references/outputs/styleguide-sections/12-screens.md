@@ -149,6 +149,56 @@ In addition to the `data-image-brief` attribute, each image placeholder should h
       - "copyrighted IDE or code visible"
 ```
 
+### Multi-Type Asset Briefs (v0.2)
+
+Beyond images, screens can include briefs for components, video, and audio assets. Each type has its own `data-*-brief` attribute and a companion `.prompt` file with a type-specific YAML payload. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../../shared/asset-prompt-payload-schema.md) for all four type schemas.
+
+**Component briefs** — for interactive elements that should be generated as Lit web component stubs:
+
+```html
+<sg-signup-modal data-component-brief="signup modal with email/password fields, dark theme, focus trap, Google OAuth option"
+                 data-asset-id="cmp-signup-modal-001">
+</sg-signup-modal>
+```
+
+**Video briefs** — for animated screen elements (hero animations, transitions, product demos):
+
+```html
+<div class="hero-animation"
+     data-video-brief="parallax hero animation, floating 3D shapes slowly rotate, 5s seamless loop, subtle motion"
+     data-asset-id="vid-hero-animation-001">
+  <video src="placeholder.mp4" autoplay loop muted></video>
+</div>
+```
+
+**Audio briefs** — for interaction sounds, notification tones, or ambient audio:
+
+```html
+<button class="cta-button"
+        data-audio-brief="satisfying click feedback, 0.2s, bright pop, major chord"
+        data-asset-id="aud-click-feedback-001">
+  Sign Up
+</button>
+```
+
+#### Cascading Asset Generation
+
+Assets can depend on each other via `depends_on` in their `.prompt` files. This enables cascading generation — generate a landing page screenshot, then use it as context for modal overlays, animated versions, or component stubs.
+
+**Example cascade for a static site demo:**
+
+```
+assets/
+├── landing-hero.png.prompt           # Tier 0: standalone screenshot
+├── signup-modal.png.prompt           # Tier 1: hero + modal overlay (depends on hero)
+├── hero-animation.mp4.prompt         # Tier 1: animated hero (depends on hero)
+└── signup-modal.ts.prompt            # Tier 2: Lit component (depends on modal screenshot)
+```
+
+The `generate-media-prompt` tool resolves these dependencies and processes them in topological order. See the asset-prompt-payload schema for the full `depends_on` specification and collapse modes (`file`, `inline`, `context`).
+
+---
+
 ## Best Practices
 
 - **Start with the most important screen.** The dashboard, the hub, the home view — whatever users see most goes first.

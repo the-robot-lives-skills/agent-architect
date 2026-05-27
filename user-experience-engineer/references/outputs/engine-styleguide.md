@@ -54,12 +54,9 @@ cd projects/{name}/web
 
 ### 2.2 Install and verify
 
-The starter requires a `.npmrc` with GitHub Packages auth (already included):
+The starter requires a `.npmrc` pointing at the Verdaccio registry (`npm.noizu.com`):
 
 ```bash
-# Set your GitHub token (needs read:packages scope)
-export GITHUB_TOKEN=$(gh auth token)
-
 npm install
 npm run regen    # Generate CSS from base theme
 npm run dev      # Start dev server → http://localhost:3000
@@ -73,8 +70,8 @@ Verify:
 
 ```
 projects/{name}/web/
-  .npmrc                           # GitHub Packages auth
-  package.json                     # @the-robot-lives/styleguide dependency
+  .npmrc                           # Verdaccio registry config
+  package.json                     # @noizu/styleguide dependency
   next.config.ts                   # webpack alias for @styleguide-engine/
   tsconfig.json                    # paths for @/ and @styleguide-engine/
   regen.sh                         # Convenience: rm cache + regenerate CSS
@@ -159,17 +156,36 @@ Each shows up in the `/styleguide` theme picker. This is optional — most proje
 Import components from the package:
 
 ```tsx
-// Primitives — use in any page
-import { StyleGuideBtn, StyleGuideCard, StyleGuideCardGrid } from "@the-robot-lives/styleguide/components";
+// Primitives — low-level design-token-driven building blocks
+import { StyleGuideBtn, StyleGuideCard, StyleGuideCardGrid } from "@noizu/styleguide/primitives";
 
-// Viewer components — for style guide pages
-import { ThemeConfigProvider, ButtonShowcase } from "@the-robot-lives/styleguide/viewer";
+// Showcases — full-section demos for the style guide viewer
+import { ButtonShowcase, TypographyShowcase } from "@noizu/styleguide/showcases";
+
+// Layout — page chrome, section orchestration, theme infrastructure
+import { LayoutBar, ThemeAwareSections, PageContent } from "@noizu/styleguide/layout";
+
+// Providers — React context for theme config and semantic selection
+import { ThemeConfigProvider, useThemeConfig } from "@noizu/styleguide/providers";
+
+// Viewers — inspect generated CSS and YAML config
+import { CssViewer, YamlConfigViewer } from "@noizu/styleguide/viewers";
+
+// Demos — interactive form field demos
+import { CheckboxRadioDemo, ToastsDemo } from "@noizu/styleguide/demos";
+
+// Sections — runtime section registry
+import { sectionRegistry } from "@noizu/styleguide/sections";
 
 // CSS generation — for build scripts and server components
-import { loadConfig, generateCSSSections } from "@the-robot-lives/styleguide/css-gen";
+import { loadConfig, generateCSSSections } from "@noizu/styleguide/css-gen";
 
 // Types
-import type { StyleGuideConfig } from "@the-robot-lives/styleguide/types";
+import type { StyleGuideConfig } from "@noizu/styleguide/types";
+
+// Backward-compatible catch-all (imports everything — no tree-shaking)
+// import { StyleGuideBtn, ButtonShowcase } from "@noizu/styleguide/components";  // primitives only
+// import { ThemeConfigProvider, CssViewer } from "@noizu/styleguide/viewer";     // all viewer groups
 ```
 
 All components consume CSS custom properties from the generated CSS. They work automatically once a theme is active.
@@ -243,7 +259,7 @@ graph TD
 ```
 
 Each node should name:
-- The **component** being used (from `@the-robot-lives/styleguide` or custom)
+- The **component** being used (from `@noizu/styleguide` or custom)
 - A brief **description** of what it renders in this context
 - **Nesting** that reflects the actual component hierarchy
 
@@ -278,7 +294,7 @@ The `design/SITEMAP.md` is the source of truth for "what pages exist and what th
 ## 4. Prerequisites
 
 - A completed markdown style guide (sections §00-§12) OR willingness to iterate directly in YAML
-- `GITHUB_TOKEN` env var with `read:packages` scope for npm install
+- `.npmrc` configured for Verdaccio (`npm.noizu.com`) — see §2.2
 - Node 22+, npm
 
 ---
@@ -637,16 +653,37 @@ After generating YAML:
 
 ## 10. Component Reference
 
-Components are provided by the `@the-robot-lives/styleguide` package (published to GitHub Packages). Import paths:
+Components are provided by the `@noizu/styleguide` package (published to Verdaccio at `npm.noizu.com`). The package exposes **grouped subpath imports** for tree-shaking — import only the group you need:
 
 ```tsx
-import { StyleGuideBtn, StyleGuideCard } from "@the-robot-lives/styleguide/components";
-import { ThemeConfigProvider, ButtonShowcase } from "@the-robot-lives/styleguide/viewer";
-import { generateCSS, loadConfig } from "@the-robot-lives/styleguide/css-gen";
-import type { StyleGuideConfig } from "@the-robot-lives/styleguide/types";
+import { StyleGuideBtn, StyleGuideCard } from "@noizu/styleguide/primitives";
+import { ButtonShowcase, ColorPalette } from "@noizu/styleguide/showcases";
+import { LayoutBar, ThemeAwareSections } from "@noizu/styleguide/layout";
+import { ThemeConfigProvider, useThemeConfig } from "@noizu/styleguide/providers";
+import { CssViewer, YamlConfigViewer } from "@noizu/styleguide/viewers";
+import { CheckboxRadioDemo, ToastsDemo } from "@noizu/styleguide/demos";
+import { sectionRegistry } from "@noizu/styleguide/sections";
+import { generateCSS, loadConfig } from "@noizu/styleguide/css-gen";
+import type { StyleGuideConfig } from "@noizu/styleguide/types";
 ```
 
-### 10.1 Primitives (`@the-robot-lives/styleguide/components`)
+**Available subpath exports:**
+
+| Subpath | Contents | Count |
+|---------|----------|-------|
+| `./primitives` | `StyleGuide*` design-system building blocks | 27 |
+| `./showcases` | `*Showcase` + previews + semantic selectors | 24 |
+| `./layout` | Page chrome, section orchestration, layout references | 17 |
+| `./providers` | ThemeConfigProvider, SemanticSelectionProvider + hooks | 4 |
+| `./viewers` | CssViewer, YamlConfigViewer, OverrideManager | 3 |
+| `./demos` | Interactive form demos | 8 |
+| `./sections` | sectionRegistry + SectionProps type | 2 |
+| `./css-gen` | CSS generation pipeline | 13 |
+| `./types` | TypeScript type definitions | * |
+| `./components` | Backward-compat catch-all (re-exports primitives) | 27 |
+| `./viewer` | Backward-compat catch-all (re-exports all viewer groups) | 58 |
+
+### 10.1 Primitives (`@noizu/styleguide/primitives`)
 
 Stateless, design-token-driven UI building blocks. Use in any page.
 
@@ -680,51 +717,21 @@ Stateless, design-token-driven UI building blocks. Use in any page.
 | `StyleGuideProductBranding` | Brand identity card (name, logo, intent, audience, tone, keywords) |
 | `StyleGuideStyleCard` | Hero header card with color bar and metadata grid |
 
-### 10.2 Viewer Components (`@the-robot-lives/styleguide/viewer`)
+### 10.2 Showcases (`@noizu/styleguide/showcases`)
 
-Style guide viewer layer — showcases, theme context, section orchestration. Used on the `/styleguide` page.
-
-**Context Providers**
-
-| Export | Purpose |
-|---|---|
-| `ThemeConfigProvider` | Wraps page with theme config + branding for all child components |
-| `useThemeConfig` | Hook to access active theme config from context |
-| `SemanticSelectionProvider` | Provides semantic class selection state across showcases |
-| `useSemanticSelection` | Hook to read/set selected semantic class |
-
-**Theme Infrastructure**
-
-| Component | Purpose |
-|---|---|
-| `IntroHero` | Theme-aware hero header from branding config |
-| `ThemeLogo` | Renders logo from branding (HTML/SVG/text) |
-| `ColorModeToggle` | Light/dark mode toggle (persists to cookie) |
-| `StyleCard` | Decorative brand card |
-
-**Section Orchestration**
-
-| Component | Purpose |
-|---|---|
-| `ThemeAwareSections` | Top-level renderer — renders all section groups from YAML config |
-| `ThemeAwareSectionContent` | Routes a section name to the correct showcase component |
-| `CollapsibleSection` | Numbered, collapsible section with anchor link |
-| `SectionGroup` | Collapsible group of related sections with table of contents |
-| `SubsectionTabs` | Tab navigation within a section |
-
-**Showcases** — each renders a complete style guide section with live examples:
+Full-section showcase components for the style guide viewer. Each renders a complete design system section with live examples.
 
 | Showcase | Section |
 |---|---|
+| `ButtonShowcase` | All button variants, states, sizes |
+| `CardShowcase` | Card variants with semantic class previews |
+| `FormsShowcase` | Form components, validation states, demos |
 | `ColorPalette` | Color swatches, semantic colors, contrast info |
 | `DesignTokens` | Token browser grouped by category |
 | `TypographyShowcase` | Type scale, font specimens, weight display |
 | `SpacingShowcase` | Spacing scale, grid visualizer, principles |
-| `ButtonShowcase` | All button variants, states, sizes |
-| `CardShowcase` | Card variants with semantic class previews |
-| `FormsShowcase` | Form components, validation states, demos |
-| `UIElementsShowcase` | Tabbed container for cards/buttons/forms/controls |
 | `StatusIndicatorShowcase` | Badges, alerts, toasts, progress |
+| `UIElementsShowcase` | Tabbed container for cards/buttons/forms/controls |
 | `NavigationShowcase` | Navbar, sidebar, tabs, breadcrumbs |
 | `ShellLayoutShowcase` | Shell wireframes with zone annotations |
 | `SiteLayoutShowcase` | Tabbed site layout wireframe demos |
@@ -736,20 +743,71 @@ Style guide viewer layer — showcases, theme context, section orchestration. Us
 | `SnippetShowcase` | CSS/JSX snippet cards with live preview |
 | `DesignSectionShowcase` | Design principle rows + component sections |
 
-**Layout & Reference**
+Also includes previews and semantic selectors:
+
+| Component | Purpose |
+|---|---|
+| `ButtonPreview` | Compact button preview card |
+| `CardPreview` | Compact card preview |
+| `SemanticClassSelect` | Dropdown for selecting a semantic class |
+| `SemanticClassSummary` | Summary view of semantic class tokens |
+| `SemanticClassReference` | Full semantic class reference card |
+
+### 10.3 Layout (`@noizu/styleguide/layout`)
+
+Page chrome, navigation, section orchestration, and layout reference components.
+
+**Theme Infrastructure**
+
+| Component | Purpose |
+|---|---|
+| `IntroHero` | Theme-aware hero header from branding config |
+| `ThemeLogo` | Renders logo from branding (HTML/SVG/text) |
+| `ColorModeToggle` | Light/dark mode toggle (persists to cookie) |
+| `StyleCard` | Decorative brand card |
+
+**Page Chrome**
 
 | Component | Purpose |
 |---|---|
 | `LayoutBar` | Floating control bar (layout, color mode, theme, viewport switching) |
 | `PageContent` | Root client wrapper with semantic selection state |
 | `SearchFilter` | Live DOM-filtering search bar |
+
+**Section Orchestration**
+
+| Component | Purpose |
+|---|---|
+| `ThemeAwareSections` | Top-level renderer — renders all section groups from YAML config |
+| `ThemeAwareSectionContent` | Routes a section name to the correct showcase component |
+| `CollapsibleSection` | Numbered, collapsible section with anchor link |
+| `SectionGroup` | Collapsible group of related sections with table of contents |
+| `SubsectionTabs` | Tab navigation within a section |
+
+**Layout Reference & Visualization**
+
+| Component | Purpose |
+|---|---|
 | `PageLayoutReference` | Layout reference with SVG wireframes |
 | `PageLayoutSummary` | Compact layout picker |
 | `ShellLayoutSummary` | Shell layout picker with mini wireframes |
 | `ShellChrome` | Interactive shell preview (navbar/sidebar/footer) |
 | `GridVisualizer` | SVG grid overlay showing columns and gutters |
 
-**Viewers**
+### 10.4 Providers (`@noizu/styleguide/providers`)
+
+React context providers for theme configuration and semantic selection.
+
+| Export | Purpose |
+|---|---|
+| `ThemeConfigProvider` | Wraps page with theme config + branding for all child components |
+| `useThemeConfig` | Hook to access active theme config from context |
+| `SemanticSelectionProvider` | Provides semantic class selection state across showcases |
+| `useSemanticSelection` | Hook to read/set selected semantic class |
+
+### 10.5 Viewers (`@noizu/styleguide/viewers`)
+
+Inspect and manage generated output.
 
 | Component | Purpose |
 |---|---|
@@ -757,17 +815,29 @@ Style guide viewer layer — showcases, theme context, section orchestration. Us
 | `YamlConfigViewer` | Monaco-backed editor for theme YAML config |
 | `OverrideManager` | Per-section config override editor |
 
-**Demos**
+### 10.6 Demos (`@noizu/styleguide/demos`)
+
+Interactive form field and interaction demos.
 
 | Component | Purpose |
 |---|---|
 | `CheckboxRadioDemo` | Interactive checkbox/switch/radio group demos |
 | `TextInputDemo`, `SelectDemo`, `TextareaDemo` | Individual form field demos |
 | `FormLayoutDemo` | Multi-field form layout demo |
+| `ValidationDemo` | Input validation state demo |
 | `FormValidationDemo` | Form with live validation states |
 | `ToastsDemo` | Toast notification trigger demos |
 
-### 10.3 CSS Generation (`@the-robot-lives/styleguide/css-gen`)
+### 10.7 Sections (`@noizu/styleguide/sections`)
+
+Runtime section registry that maps section keys to renderable components.
+
+| Export | Purpose |
+|---|---|
+| `sectionRegistry` | Map of section keys to showcase components |
+| `SectionProps` (type) | Props interface for section components |
+
+### 10.8 CSS Generation (`@noizu/styleguide/css-gen`)
 
 Build-time functions for generating CSS from YAML config. Used by `generate-css.ts` and the `/styleguide` server component.
 

@@ -125,7 +125,19 @@ See `outputs/sitemap.md` §5 for the exact translation.
 make regen
 ```
 
-### Step 5: Verify
+### Step 5: Generate Product Management Artifacts
+
+After the scaffold is in place, generate the product management foundation:
+
+```
+Personas → User Stories → Screens → Components
+```
+
+This creates `projects/<domain>/project-management/` with personas, 100 user stories, screen inventory, and component library. These artifacts feed into the sitemap and inform wireframing.
+
+See `outputs/product-management-artifacts.md` for the full pipeline.
+
+### Step 6: Verify
 
 ```bash
 cd frontend && npm install && npm run dev
@@ -143,6 +155,7 @@ When you need deeper detail, read in this order:
 | Question | Read |
 |----------|------|
 | How does the scaffold script work? | This file §"What the Script Does" or `bin/init-proj-scaffold` directly |
+| How do I generate personas and stories? | `outputs/product-management-artifacts.md` |
 | How do I structure theme YAML? | `outputs/engine-styleguide.md` §5-6 (section-to-YAML mapping + templates) |
 | How do I convert SITEMAP.md to TSX? | `outputs/sitemap.md` §5 (translation process) |
 | What components can I import? | `outputs/engine-styleguide.md` §10 (component reference) |
@@ -155,7 +168,7 @@ When you need deeper detail, read in this order:
 
 - Docker running with `lets-go` compose stack (`docker compose up -d` from repo root)
 - `bin/` on PATH (handled by `.envrc` / direnv)
-- `@the-robot-lives/styleguide` package available via GitHub Packages (`GITHUB_TOKEN` set)
+- `@noizu/styleguide` package available via Verdaccio (`npm.noizu.com`)
 
 ## Quick Start
 
@@ -277,18 +290,14 @@ Creates `.env`, `backend/.env`, `frontend/.env` with generated secrets, correct 
 
 ### Set Up the Frontend
 
-The frontend is a Next.js 15 app using `@the-robot-lives/styleguide` for components and the design system.
+The frontend is a Next.js 15 app using `@noizu/styleguide` for components and the design system.
 
 1. **Install dependencies:**
    ```bash
    cd app/frontend && npm install
    ```
 
-2. **Configure `.npmrc`** for GitHub Packages (if not already done):
-   ```bash
-   cp .npmrc.template .npmrc
-   # Edit .npmrc to add your GITHUB_TOKEN
-   ```
+2. **Verify `.npmrc`** points to Verdaccio (`npm.noizu.com`) for the `@noizu` scope.
 
 3. **Run dev server:**
    ```bash
@@ -387,5 +396,5 @@ The scaffold is built from `start-app/` at the repo root. Changes to the templat
 
 **Template stack:**
 - **Backend:** Phoenix 1.8, Ecto, Guardian (JWT), Bandit, Postgres 16, Redis 7
-- **Frontend:** Next.js 15, React 19, Tailwind CSS 4, `@the-robot-lives/styleguide`
+- **Frontend:** Next.js 15, React 19, Tailwind CSS 4, `@noizu/styleguide`
 - **Infra:** nginx reverse proxy, Docker Compose on shared `lets-go_default` network
