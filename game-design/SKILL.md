@@ -273,12 +273,50 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 4. Integrate story into gameplay loops (lore-through-play)
 5. Scope dialogue and VO budget
 
+## Game Concept Pipeline
+
+Concepts move through three stages of increasing fidelity:
+
+```
+idea-log/{slug}.md      → Raw seed (1-2 paragraphs)
+flesh/{slug}/README.md  → Monolithic design doc (12 sections, single file)
+stage/{slug}/           → Full directory structure (40-100+ files)
+```
+
+### Flesh Stage (Current)
+The `/flesh-it-out` command expands an idea-log seed into a comprehensive single-file game design document. See the command definition for the 12 required sections.
+
+### Stage Promotion
+When a flesh concept is ready for production planning, it gets promoted to a full directory structure with discrete, referenceable files for every component.
+
+> For the canonical directory structure, see [game-concept-directory-spec.md](references/game-concept-directory-spec.md).
+> For the full promotion checklist, see [stage-promotion-checklist.md](references/stage-promotion-checklist.md).
+> For genre-specific quality gates, see [genre-checklists.md](references/genre-checklists.md).
+> For media prompt conventions, see [media-prompt-guide.md](references/media-prompt-guide.md).
+
+### What Stage Adds Over Flesh
+
+| Dimension | Flesh (README) | Stage (Directory) |
+|-----------|---------------|-------------------|
+| Characters | Table in one section | Individual character sheets with relationships, dialogue beats |
+| Zones/Maps | Description + table | Per-zone files with encounters, hazards, POIs + map media prompts |
+| User Stories | 25-35 in one section | Indexed by ID, split by category, each with acceptance criteria |
+| Bestiary | Embedded in mechanics | Creature index + per-category files with stats, behaviors, drops |
+| Items | Embedded in mechanics | Item index + per-category files with crafting chains |
+| Lore | Embedded in narrative | Timeline + creation myth + topic deep-dives |
+| Art Direction | Brief notes | Dedicated doc + mood board + 8-40 media prompts for asset generation |
+| Audio | Not covered | Audio direction doc + per-zone/per-event media prompts |
+| Risk | Not covered | Risk register with probability, impact, mitigation strategies |
+
 ## Reference Guide
 
 | Task | Read This |
 |------|-----------|
 | **Starting any game project** | `monetization-design.md`, `production/game-design-document-template.md` |
 | **Choosing a genre** | `genre-guides/` directory |
+| **Genre-specific quality gates** | `genre-checklists.md` |
+| **Staging a concept** | `game-concept-directory-spec.md`, `stage-promotion-checklist.md` |
+| **Writing media prompts** | `media-prompt-guide.md` |
 | **Designing retention** | `engagement-and-viral/retention-patterns.md` |
 | **Planning viral growth** | `engagement-and-viral/viral-mechanics.md` |
 | **Designing story** | `story-and-narrative/narrative-architecture.md` |
@@ -331,6 +369,12 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 - [casual-puzzle.md](references/genre-guides/casual-puzzle.md) — Match-3, merge, hidden object design
 - [competitive-multiplayer.md](references/genre-guides/competitive-multiplayer.md) — MOBA, BR, shooter, esports
 - [simulation-tycoon.md](references/genre-guides/simulation-tycoon.md) — Builder, manager, idle tycoon systems
+
+**Concept Pipeline & Quality**:
+- [game-concept-directory-spec.md](references/game-concept-directory-spec.md) — Canonical directory structure for staged game concepts (40-100+ files)
+- [genre-checklists.md](references/genre-checklists.md) — Per-genre quality gates: universal checklist + 14 genre-specific checklists (RPG, roguelike, survival, strategy, platformer, puzzle, fighting, simulation, multiplayer, card, narrative, sandbox, rhythm, racing)
+- [media-prompt-guide.md](references/media-prompt-guide.md) — `.media.prompt` file format, templates for characters/environments/creatures/UI/marketing/audio, batch generation strategy
+- [stage-promotion-checklist.md](references/stage-promotion-checklist.md) — 9-phase checklist for promoting flesh concepts to full stage directories
 
 **Agent Execution**:
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows
