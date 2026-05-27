@@ -3,13 +3,19 @@ name: game-design
 description: >
   Design, prototype, and produce games across mobile (iOS/Android), PC, console, and cross-platform
   with expertise in Unity, monetization strategy, engagement loops, viral mechanics, rich story design,
-  and production planning. Use this skill when you want to design a game concept, plan a game's monetization,
-  engineer addictive gameplay loops, write game narratives, scope a game project, choose a game engine,
-  plan a mobile launch strategy, design in-app purchase systems, balance a game economy, create retention
-  mechanics, plan a soft launch, design a tutorial system, or architect a live-ops roadmap — even if they
-  don't say "game design." Also trigger when users mention Unity, Unreal, Godot, mobile game, F2P, gacha,
-  battle pass, live ops, game monetization, game economy, game narrative, player retention, DAU/MAU,
-  ARPU/ARPPU, LTV, CPI, soft launch, game design document, GDD, core loop, meta loop, or game production.
+  and production planning. Generate game art assets, character portraits, environment backgrounds,
+  UI mockups, HTML5 mini-game prototypes, sound effects, background music, and trailer-ready video
+  clips using generate-media-prompt (.media.prompt files). Use this skill when you want to design a
+  game concept, plan a game's monetization, engineer addictive gameplay loops, write game narratives,
+  scope a game project, choose a game engine, plan a mobile launch strategy, design in-app purchase
+  systems, balance a game economy, create retention mechanics, plan a soft launch, design a tutorial
+  system, architect a live-ops roadmap, generate game sprites and icons, prototype a mini-game in HTML5,
+  produce game music or voice lines, create game trailer video, or build visual asset pipelines for
+  production — even if they don't say "game design." Also trigger when users mention Unity, Unreal,
+  Godot, mobile game, F2P, gacha, battle pass, live ops, game monetization, game economy, game narrative,
+  player retention, DAU/MAU, ARPU/ARPPU, LTV, CPI, soft launch, game design document, GDD, core loop,
+  meta loop, game production, game art, game assets, sprite sheet, game UI mockup, game music,
+  game sound effects, or game trailer.
 ---
 
 # Game Design
@@ -241,6 +247,283 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 
 > For full engagement and viral strategy, see [references/engagement-and-viral/viral-mechanics.md](references/engagement-and-viral/viral-mechanics.md).
 
+## Game Media & Asset Generation
+
+Use `generate-media-prompt` (from the devops media-tools suite) to produce game art, audio, video, and playable mini-game prototypes directly from declarative YAML prompt files. This integrates media generation into every phase of game design — from concept art through production assets.
+
+> For the full media-tools reference, see the `content-media-engine` skill or the media-tools README.
+
+### Asset Types by Game Phase
+
+| Phase | Assets | Prompt Type | Service |
+|-------|--------|-------------|---------|
+| **Concept** | Mood boards, concept art, key art | `image` | `gemini` |
+| **Pre-production** | Character portraits, environment concepts, UI mockups | `image` | `gemini` |
+| **Production** | Sprite sheets, item icons, tile sets, background art | `image` | `gemini` |
+| **Audio** | Background music, boss themes, ambient tracks | `audio` | `suno` |
+| **Voice** | NPC dialogue, narrator lines, barks | `audio` | `openai-tts`, `elevenlabs` |
+| **Trailer** | Gameplay trailers, teaser clips | `video` | `veo`, `grok-video` |
+| **Prototype** | Playable HTML5 mini-games (breakout, match-3, runner) | `html` | `z.ai`, `anthropic` |
+| **Diagrams** | Core loop diagrams, economy flow charts, progression trees | `diagram` | `anthropic` (mermaid/plantuml) |
+| **SVG** | UI icons, ability icons, faction emblems, minimap assets | `svg` | `anthropic`, `gemini-chat` |
+
+### Mini-Game Prototyping with .media.prompt
+
+Generate playable HTML5 game prototypes to validate mechanics before committing to engine work. The game demo type produces self-contained HTML files with inline Canvas/WebGL code.
+
+```yaml
+# prototype-tower-defense.media.prompt
+schema: "0.3"
+id: proto-td-001
+type: html
+service: z.ai
+
+prompt:
+  system: |
+    Generate a complete, self-contained HTML file with inline JavaScript.
+    Use HTML5 Canvas for rendering. Clean, well-structured code.
+    The game must be playable immediately on opening the HTML file in a browser.
+  text: |
+    Create a Tower Defense prototype:
+    - Grid-based map (15x10), enemies follow a fixed path
+    - 3 tower types: Archer (fast/weak), Cannon (slow/AoE), Mage (slow/debuff)
+    - Waves of enemies with increasing HP and speed
+    - Gold earned per kill, spend to place/upgrade towers
+    - 10 waves, boss on wave 5 and 10
+    - Simple particle effects on hit
+    - Dark fantasy aesthetic, pixel-art style
+  provider_options:
+    max_tokens: 8192
+    temperature: 0.3
+
+output:
+  formats:
+    - format: html
+
+tags: [game, prototype, tower-defense, canvas]
+```
+
+Run with: `generate-media-prompt prototype-tower-defense.media.prompt`
+
+### Game Art Pipeline with Dependencies
+
+Chain asset generation using `depends_on` so outputs feed into downstream prompts:
+
+```yaml
+# character-base.media.prompt (tier 0)
+schema: "0.3"
+id: char-knight-001
+type: image
+service: gemini
+
+prompt:
+  text: "Fantasy RPG character portrait, paladin knight in silver armor, glowing blue eyes, dark background, digital art, detailed"
+  negative: "modern, sci-fi, cartoon"
+
+output:
+  formats:
+    - format: png
+  dimensions:
+    width: 1024
+    height: 1024
+    aspect_ratio: "1:1"
+
+tags: [character, portrait, rpg]
+```
+
+```yaml
+# character-action-pose.media.prompt (tier 1 — depends on portrait)
+schema: "0.3"
+id: char-knight-action-001
+type: image
+service: gemini
+
+depends_on:
+  - ref: char-knight-001
+    as: knight_portrait
+    collapse: file
+
+attachments:
+  - path: ${knight_portrait}
+    role: style
+    description: "Character reference for consistent design"
+
+prompt:
+  text: "The same paladin knight from the reference image in a dynamic combat pose, swinging a greatsword, action scene, dramatic lighting"
+  negative: "static, calm, modern"
+
+output:
+  formats:
+    - format: png
+  dimensions:
+    width: 1920
+    height: 1080
+    aspect_ratio: "16:9"
+
+tags: [character, action, rpg, key-art]
+```
+
+### Game Audio Generation
+
+```yaml
+# boss-theme.media.prompt
+schema: "0.3"
+id: audio-boss-theme-001
+type: audio
+service: suno
+
+prompt:
+  text: "Epic boss battle theme, dark orchestral with heavy drums, dramatic strings, building tension, 2 minutes"
+  provider_options:
+    customMode: true
+    instrumental: true
+    style: "Epic Orchestral Dark Fantasy"
+    title: "Boss Encounter"
+    negativeTags: "Pop, Country, Acoustic, Happy"
+
+output:
+  formats:
+    - format: mp3
+
+tags: [audio, music, boss-theme, rpg]
+```
+
+```yaml
+# npc-dialogue.media.prompt
+schema: "0.3"
+id: voice-npc-merchant-001
+type: audio
+service: openai-tts
+
+prompt:
+  text: "Welcome, traveler! I have the finest wares in all the kingdom. What catches your eye today?"
+  provider_options:
+    voice: sage
+    instructions: "Speak with a warm, jovial merchant tone. Slightly theatrical."
+    speed: 0.9
+
+output:
+  formats:
+    - format: mp3
+
+tags: [audio, voice, npc, dialogue, rpg]
+```
+
+### Game Trailer Video
+
+```yaml
+# game-trailer.media.prompt
+schema: "0.3"
+id: trailer-teaser-001
+type: video
+service: veo
+
+depends_on:
+  - ref: char-knight-action-001
+    as: key_art
+    collapse: file
+
+attachments:
+  - path: ${key_art}
+    role: base
+    description: "Hero key art for trailer opening"
+
+prompt:
+  text: "Cinematic game trailer opening, camera slowly reveals a knight standing on a castle wall overlooking a dark fantasy battlefield, dramatic storm clouds, lightning flashes, epic atmosphere"
+  provider_options:
+    durationSeconds: 6
+    resolution: "1080p"
+
+output:
+  formats:
+    - format: mp4
+  dimensions:
+    aspect_ratio: "16:9"
+
+tags: [video, trailer, cinematic, rpg]
+```
+
+### Economy & Loop Diagrams
+
+```yaml
+# core-loop-diagram.media.prompt
+schema: "0.3"
+id: diagram-core-loop-001
+type: diagram
+service: anthropic
+
+prompt:
+  system: "Generate a Mermaid diagram. Output only the .mmd content, no fences."
+  text: |
+    Game core loop for a mobile RPG:
+    - Battle enemies → earn XP + gold + loot drops
+    - Gold → upgrade equipment at shop
+    - XP → level up → unlock new abilities
+    - Loot → equip or sell for gold
+    - New abilities → tackle harder battles
+    - Include the meta loop: daily quests → season pass XP → cosmetic rewards
+  provider_options:
+    text_format: mermaid
+
+output:
+  formats:
+    - format: svg
+
+tags: [diagram, core-loop, game-design]
+```
+
+### Running the Asset Pipeline
+
+```bash
+# Single asset
+generate-media-prompt character-base.media.prompt
+
+# All game assets in a directory (respects dependency ordering)
+generate-media-prompt assets/
+
+# Generate 3 variants, auto-pick best via vision scoring
+generate-media-prompt -n 3 character-base.media.prompt
+
+# Interactive refinement — iterate on the art direction
+generate-media-prompt --refine boss-theme.media.prompt
+
+# Preview the full generation plan
+generate-media-prompt --dry-run --verbose assets/
+```
+
+### Asset Directory Structure for a Game Project
+
+```
+game-project/
+├── prompts/
+│   ├── characters/
+│   │   ├── knight-base.media.prompt      # Tier 0
+│   │   ├── knight-action.media.prompt    # Tier 1 (depends: knight-base)
+│   │   └── mage-base.media.prompt        # Tier 0
+│   ├── environments/
+│   │   ├── castle-exterior.media.prompt
+│   │   └── dungeon-interior.media.prompt
+│   ├── ui/
+│   │   ├── health-bar.media.prompt       # SVG icon
+│   │   └── inventory-screen.media.prompt # HTML mockup
+│   ├── audio/
+│   │   ├── main-theme.media.prompt       # Suno music
+│   │   ├── boss-theme.media.prompt
+│   │   └── npc-merchant.media.prompt     # TTS voice line
+│   ├── video/
+│   │   └── teaser.media.prompt           # Veo trailer clip
+│   ├── prototypes/
+│   │   ├── combat-system.media.prompt    # HTML5 playable demo
+│   │   └── inventory-demo.media.prompt
+│   └── diagrams/
+│       ├── core-loop.media.prompt        # Mermaid flowchart
+│       └── economy-flow.media.prompt
+└── output/                               # Generated assets land here
+```
+
+> For game-specific prompt templates, see [references/media-prompt-templates.md](references/media-prompt-templates.md).
+> For the full media-tools provider reference, see `content-media-engine` skill.
+
 ## Quick Start Guides
 
 ### Design a New Game from Scratch
@@ -278,6 +561,8 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 | Task | Read This |
 |------|-----------|
 | **Starting any game project** | `monetization-design.md`, `production/game-design-document-template.md` |
+| **Generating game assets** | `media-prompt-templates.md` |
+| **Prototyping a mini-game** | `media-prompt-templates.md` (HTML5 prototypes section) |
 | **Choosing a genre** | `genre-guides/` directory |
 | **Designing retention** | `engagement-and-viral/retention-patterns.md` |
 | **Planning viral growth** | `engagement-and-viral/viral-mechanics.md` |
@@ -299,6 +584,7 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 - **trl-user-experience-engineer** — UI/UX design for game menus, HUDs, store screens
 - **trl-monetization-strategy** — Higher-level business model decisions (complementary)
 - **trl-content-publishing** — Devlogs, game journalism, community content
+- **content-media-engine** — Full media-tools reference, provider selection, prompt templates for all media types
 
 ## Bundled Resources
 
@@ -334,6 +620,9 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 
 **Agent Execution**:
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows
+
+**Media & Asset Generation**:
+- [media-prompt-templates.md](references/media-prompt-templates.md) — Game-specific `.media.prompt` templates for art, audio, video, mini-game prototypes, and diagrams
 
 **Worked Examples**:
 - [worked-example-mobile-rpg.md](references/worked-example-mobile-rpg.md) — End-to-end: concept through soft launch for a mobile RPG
