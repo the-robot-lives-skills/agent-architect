@@ -14,6 +14,7 @@ A practical reference for diagnosing and fixing slow queries in PostgreSQL. Writ
 6. [Statistics and the Planner](#6-statistics-and-the-planner)
 7. [Locking and Concurrency](#7-locking-and-concurrency)
 8. [Common Tuning Scenarios](#8-common-tuning-scenarios)
+9. [Materialized Views](#9-materialized-views)
 
 ---
 
@@ -1386,6 +1387,165 @@ WHERE o.created_at > '2024-01-01';
    -- backends are doing their own writes -- shared_buffers is too small
    -- or checkpoint frequency is too low.
    ```
+
+---
+
+## 9. Materialized Views
+
+### When to Materialize
+
+Materialized views pre-compute and store query results. Use them when:
+
+- A complex aggregation or JOIN is queried frequently but the underlying data changes slowly
+- Dashboard queries that scan millions of rows but only need hourly/daily granularity
+- Denormalized "read models" for reporting that would otherwise require expensive multi-table JOINs
+- Cross-database or cross-schema aggregations where the source data is too slow to query live
+
+Do NOT use materialized views when:
+- The underlying data changes frequently and staleness is unacceptable (use TimescaleDB continuous aggregates instead)
+- The view is small enough that the base query is already fast (<100ms)
+- You need real-time data (materialized views are stale by definition until refreshed)
+
+### Creating and Refreshing
+
+```sql
+-- Create with initial data:
+CREATE MATERIALIZED VIEW mv_monthly_revenue AS
+SELECT
+  DATE_TRUNC('month', created_at) AS month,
+  region,
+  SUM(total) AS revenue,
+  COUNT(*) AS order_count,
+  AVG(total) AS avg_order_value
+FROM orders
+GROUP BY DATE_TRUNC('month', created_at), region
+WITH DATA;
+
+-- Create empty (populate later):
+CREATE MATERIALIZED VIEW mv_monthly_revenue AS
+SELECT ... WITH NO DATA;
+
+-- Full refresh (replaces all data, blocks concurrent reads):
+REFRESH MATERIALIZED VIEW mv_monthly_revenue;
+
+-- Concurrent refresh (requires a UNIQUE index, does not block reads):
+CREATE UNIQUE INDEX ON mv_monthly_revenue (month, region);
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_revenue;
+```
+
+### How `CONCURRENTLY` Works Internally
+
+A non-concurrent refresh:
+1. Acquires `AccessExclusiveLock` on the materialized view (blocks ALL queries)
+2. Truncates the view's storage
+3. Runs the view query and inserts all results
+4. Releases the lock
+
+A concurrent refresh:
+1. Acquires `ExclusiveLock` (blocks other refreshes and DDL, but NOT reads)
+2. Runs the view query into a temporary staging area
+3. Computes a diff between old and new data using the UNIQUE index
+4. Applies INSERT/DELETE for changed rows
+5. Releases the lock
+
+**The diff step is expensive.** For a materialized view with 10M rows where 1% changed, `CONCURRENTLY` reads all 10M rows twice (old + new) to find the 100K differences. On views where most data changes each refresh, `CONCURRENTLY` is slower than a full refresh.
+
+**Rule of thumb:** Use `CONCURRENTLY` when <20% of rows change per refresh. Above that, a full refresh during a maintenance window may be faster.
+
+### Indexing Materialized Views
+
+Materialized views support all PostgreSQL index types. Index them like any table:
+
+```sql
+-- B-tree for point lookups and range queries:
+CREATE INDEX ON mv_monthly_revenue (region, month DESC);
+
+-- The UNIQUE index required for CONCURRENTLY also serves as a query index:
+CREATE UNIQUE INDEX ON mv_monthly_revenue (month, region);
+
+-- GIN for JSONB or full-text search on materialized data:
+CREATE INDEX ON mv_search_results USING gin (search_vector);
+```
+
+**Indexes are maintained during refresh.** A full refresh drops and rebuilds all indexes (expensive). A concurrent refresh updates indexes incrementally (cheaper per-change but more total work if many rows change).
+
+### Refresh Strategies
+
+| Strategy | Implementation | Best For |
+|----------|---------------|----------|
+| **Scheduled cron** | `pg_cron`: `SELECT cron.schedule('0 * * * *', 'REFRESH MATERIALIZED VIEW CONCURRENTLY mv_hourly')` | Regular intervals, predictable staleness |
+| **Application-triggered** | Call `REFRESH` after batch operations complete | Event-driven updates, minimal staleness |
+| **Lazy refresh** | Check `pg_stat_user_tables.n_tup_ins` on source tables; refresh only when threshold exceeded | Reduce unnecessary refreshes on slowly-changing data |
+| **Staggered** | Refresh different MVs at different offsets to avoid I/O spikes | Multiple materialized views on the same database |
+
+```sql
+-- Using pg_cron (requires extension):
+CREATE EXTENSION pg_cron;
+
+-- Refresh hourly:
+SELECT cron.schedule('refresh_mv_revenue', '5 * * * *',
+  'REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_revenue');
+
+-- Check when last refresh happened:
+SELECT schemaname, matviewname, ispopulated
+FROM pg_matviews
+WHERE matviewname = 'mv_monthly_revenue';
+
+-- There is no built-in "last refreshed" timestamp. Track it yourself:
+CREATE TABLE mv_refresh_log (
+  view_name TEXT PRIMARY KEY,
+  last_refreshed TIMESTAMPTZ
+);
+
+-- After refresh:
+INSERT INTO mv_refresh_log VALUES ('mv_monthly_revenue', NOW())
+ON CONFLICT (view_name) DO UPDATE SET last_refreshed = NOW();
+```
+
+### Materialized View Anti-Patterns
+
+| Anti-Pattern | Problem | Fix |
+|-------------|---------|-----|
+| Refreshing every minute | Full refresh on large views causes I/O spikes and lock contention | Refresh at the minimum frequency your staleness tolerance allows; use `CONCURRENTLY` |
+| No UNIQUE index + `CONCURRENTLY` | Refresh fails with error | Add a unique index on the view's natural key |
+| Materialized view on a view on a view | Each layer adds planning overhead; inner views can't be optimized through | Flatten into a single query |
+| Using MV as a cache for hot OLTP queries | MV is stale by definition; OLTP queries need fresh data | Use proper caching (Redis, application cache) or indexed queries |
+| Forgetting to refresh after migrations | Schema changes to source tables don't propagate to MVs | Add refresh to migration scripts; monitor `ispopulated` column |
+| `SELECT *` in MV definition | Future column additions to source tables don't propagate; MV becomes stale in structure | Explicitly name all columns in the MV query |
+
+### Materialized Views vs Other Caching Strategies
+
+| Strategy | Freshness | Query Flexibility | Maintenance |
+|----------|-----------|-------------------|-------------|
+| **Materialized view** | Stale until refresh | Full SQL (indexes, JOINs, aggregations on the MV) | `REFRESH` + index maintenance |
+| **UNLOGGED table + INSERT** | Custom (application controls) | Full SQL | Application manages lifecycle |
+| **Redis/Memcached** | TTL-based | Key-value only | Application manages serialization |
+| **Application-level cache** | TTL or event-based | Language-native objects | Invalidation logic in app code |
+| **TimescaleDB CAgg** | Near-real-time (incremental + live merge) | Full SQL on aggregated time-series | Automatic background refresh |
+
+### Monitoring Materialized Views
+
+```sql
+-- Size of materialized views:
+SELECT
+  schemaname, matviewname,
+  pg_size_pretty(pg_total_relation_size(schemaname || '.' || matviewname)) AS total_size,
+  ispopulated
+FROM pg_matviews
+WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
+ORDER BY pg_total_relation_size(schemaname || '.' || matviewname) DESC;
+
+-- Check if refresh is currently running (look for REFRESH in active queries):
+SELECT pid, query, state, now() - query_start AS duration
+FROM pg_stat_activity
+WHERE query ILIKE '%refresh materialized%'
+  AND state != 'idle';
+
+-- Dead tuples on MV (indicates concurrent refresh is working — old rows being replaced):
+SELECT relname, n_live_tup, n_dead_tup, last_vacuum, last_autovacuum
+FROM pg_stat_user_tables
+WHERE relname LIKE 'mv_%';
+```
 
 ---
 

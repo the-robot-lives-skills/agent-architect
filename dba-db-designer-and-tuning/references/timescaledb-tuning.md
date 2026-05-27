@@ -344,7 +344,310 @@ GROUP BY bucket, device_id;
 
 ---
 
-## 5. Index Strategy for Hypertables
+## 5. Advanced Continuous Aggregates and Materialization Internals
+
+### Invalidation Tracking Internals
+
+TimescaleDB tracks which time ranges in a continuous aggregate are stale using an **invalidation log**. Every DML operation (INSERT, UPDATE, DELETE) on the raw hypertable writes an entry to `_timescaledb_catalog.continuous_aggs_hypertable_invalidation_log`, recording the time range of the affected rows. During CAgg refresh, the scheduler consults this log plus the **invalidation threshold** stored in `_timescaledb_catalog.continuous_aggs_invalidation_threshold` to determine which buckets need re-aggregation.
+
+```sql
+-- Check the current invalidation threshold for a CAgg:
+SELECT h.table_name AS hypertable,
+       it.watermark
+FROM _timescaledb_catalog.continuous_aggs_invalidation_threshold it
+JOIN _timescaledb_catalog.hypertable h ON h.id = it.hypertable_id;
+
+-- Monitor pending invalidations (entries not yet processed by refresh):
+SELECT hypertable_id,
+       lowest_modified_value,
+       greatest_modified_value
+FROM _timescaledb_catalog.continuous_aggs_hypertable_invalidation_log
+ORDER BY lowest_modified_value DESC
+LIMIT 20;
+-- A large backlog here means refreshes aren't keeping up with writes.
+```
+
+**The invalidation hysteresis:** Refreshing the same time window twice does NOT re-aggregate data that hasn't changed. On the first refresh, TimescaleDB processes invalidation entries and moves them from the hypertable invalidation log to a per-CAgg materialization invalidation log (`_timescaledb_catalog.continuous_aggs_materialization_invalidation_log`). A second refresh of the same window finds no new invalidation entries and skips the work. This means over-scheduling refreshes is cheap — you pay only for the metadata check, not the aggregation.
+
+**How DML creates invalidation entries:**
+
+| Operation | Invalidation Behavior |
+|-----------|----------------------|
+| `INSERT` | Adds an entry for the time range of the inserted row(s) |
+| `UPDATE` (time column unchanged) | Adds an entry for the time range of the affected row(s) |
+| `UPDATE` (time column changed) | Adds entries for BOTH the old and new time ranges |
+| `DELETE` | Adds an entry for the time range of the deleted row(s) |
+| `COPY` | Same as batched INSERT — one invalidation entry spanning the min/max time of the batch |
+| `DROP CHUNKS` | Invalidates the entire time range of the dropped chunk |
+
+**Forced refresh after manual chunk manipulation:**
+
+When you manually decompress, recompress, or move chunks, the invalidation log may not reflect the changes. Use the experimental force refresh to re-aggregate regardless of invalidation state:
+
+```sql
+-- Force refresh a specific window (useful after manual chunk surgery):
+CALL refresh_continuous_aggregate('metrics_hourly',
+  '2024-01-01'::timestamptz,
+  '2024-01-08'::timestamptz
+);
+-- Note: the standard CALL syntax always refreshes the specified window.
+-- The "force" behavior is implicit when you specify an explicit window —
+-- it re-aggregates all buckets in the range, not just invalidated ones.
+
+-- To refresh ONLY invalidated ranges (what the policy does):
+-- Simply let the policy run. Manual CALL with explicit bounds always
+-- re-aggregates the full window.
+```
+
+### Compressing Continuous Aggregates
+
+CAggs are hypertables under the hood — they have chunks, indexes, and full hypertable capabilities. **You can and should compress them.**
+
+```sql
+-- Enable compression on a CAgg:
+ALTER MATERIALIZED VIEW metrics_hourly SET (
+  timescaledb.compress,
+  timescaledb.compress_segmentby = 'device_id',   -- Typically your GROUP BY dimension
+  timescaledb.compress_orderby = 'bucket DESC'     -- The time bucket column
+);
+
+-- Add a compression policy:
+SELECT add_compression_policy('metrics_hourly', compress_after => INTERVAL '30 days');
+```
+
+**segmentby/orderby for CAggs:**
+
+| CAgg GROUP BY clause | Recommended segmentby | Recommended orderby | Rationale |
+|---------------------|----------------------|--------------------:|-----------|
+| `bucket, device_id` | `device_id` | `bucket DESC` | Query pattern filters by device, scans time ranges |
+| `bucket, region, metric_name` | `region, metric_name` | `bucket DESC` | Multiple GROUP BY dimensions → all go in segmentby |
+| `bucket` only (global aggregation) | *(omit segmentby)* | `bucket DESC` | No dimension to segment on; one segment per chunk |
+
+**Compression ratio on pre-aggregated data:** Since CAgg rows are already aggregated (fewer rows, more uniform structure), compression ratios on CAggs are typically **5-15x** on top of the already-reduced data. Combined with the aggregation reduction, the total storage savings from raw data to compressed CAgg can be 100-1000x.
+
+**Real-time mode + compressed CAgg chunks:**
+
+When real-time mode is enabled and a query hits a time range that spans both compressed and uncompressed CAgg chunks, TimescaleDB transparently decompresses the compressed CAgg chunks on the fly. This is significantly cheaper than decompressing raw data because the CAgg has far fewer rows. In practice, the overhead is negligible for typical dashboard queries.
+
+**Retention policies on CAggs:**
+
+CAggs are hypertables, so you can add independent retention policies:
+
+```sql
+-- Keep raw data for 90 days, hourly CAgg for 1 year, daily CAgg for 5 years:
+SELECT add_retention_policy('metrics', drop_after => INTERVAL '90 days');
+SELECT add_retention_policy('metrics_hourly', drop_after => INTERVAL '1 year');
+SELECT add_retention_policy('metrics_daily', drop_after => INTERVAL '5 years');
+
+-- The CAgg retention policy drops CAgg chunks, NOT raw data.
+-- Raw data retention is controlled by the policy on the raw hypertable.
+```
+
+**Worked example: multi-tier aggregation with compression and retention:**
+
+```sql
+-- === Tier 1: Raw data (90 days, compressed after 7 days) ===
+ALTER TABLE metrics SET (
+  timescaledb.compress,
+  timescaledb.compress_segmentby = 'device_id',
+  timescaledb.compress_orderby = 'time DESC'
+);
+SELECT add_compression_policy('metrics', compress_after => INTERVAL '7 days');
+SELECT add_retention_policy('metrics', drop_after => INTERVAL '90 days');
+
+-- === Tier 2: Hourly CAgg (1 year, compressed after 30 days) ===
+CREATE MATERIALIZED VIEW metrics_hourly
+WITH (timescaledb.continuous) AS
+SELECT time_bucket('1 hour', time) AS bucket, device_id,
+       avg(value) AS avg_val, min(value) AS min_val, max(value) AS max_val,
+       count(*) AS sample_count, sum(value) AS sum_val
+FROM metrics
+GROUP BY bucket, device_id;
+
+SELECT add_continuous_aggregate_policy('metrics_hourly',
+  start_offset => INTERVAL '3 days',
+  end_offset   => INTERVAL '1 hour',
+  schedule_interval => INTERVAL '1 hour'
+);
+
+ALTER MATERIALIZED VIEW metrics_hourly SET (
+  timescaledb.compress,
+  timescaledb.compress_segmentby = 'device_id',
+  timescaledb.compress_orderby = 'bucket DESC'
+);
+SELECT add_compression_policy('metrics_hourly', compress_after => INTERVAL '30 days');
+SELECT add_retention_policy('metrics_hourly', drop_after => INTERVAL '1 year');
+
+-- === Tier 3: Daily CAgg (5 years, compressed after 90 days) ===
+-- Built from hourly CAgg, NOT raw data (hierarchical CAgg, 2.9+)
+CREATE MATERIALIZED VIEW metrics_daily
+WITH (timescaledb.continuous) AS
+SELECT time_bucket('1 day', bucket) AS bucket, device_id,
+       sum(sum_val) / sum(sample_count) AS avg_val,  -- Weighted average, mathematically correct
+       min(min_val) AS min_val, max(max_val) AS max_val,
+       sum(sample_count) AS sample_count
+FROM metrics_hourly
+GROUP BY 1, device_id;
+
+SELECT add_continuous_aggregate_policy('metrics_daily',
+  start_offset => INTERVAL '7 days',
+  end_offset   => INTERVAL '1 day',
+  schedule_interval => INTERVAL '1 day'
+);
+
+ALTER MATERIALIZED VIEW metrics_daily SET (
+  timescaledb.compress,
+  timescaledb.compress_segmentby = 'device_id',
+  timescaledb.compress_orderby = 'bucket DESC'
+);
+SELECT add_compression_policy('metrics_daily', compress_after => INTERVAL '90 days');
+SELECT add_retention_policy('metrics_daily', drop_after => INTERVAL '5 years');
+
+-- Storage footprint (example: 100 devices, 1 row/sec/device):
+-- Raw:     ~864M rows/day → 90 days uncompressed ~= 200 GB, compressed ~= 15 GB
+-- Hourly:  ~2,400 rows/day → 1 year ~= 50 MB compressed
+-- Daily:   ~100 rows/day  → 5 years ~= 1 MB compressed
+```
+
+### CAgg on Compressed Source Hypertables
+
+When a continuous aggregate refresh needs to re-aggregate data from a time range whose chunks are already compressed, TimescaleDB must **decompress → aggregate → store result**. This is the decompress-aggregate cycle, and it has real I/O cost.
+
+```sql
+-- What happens during refresh when source chunks are compressed:
+-- 1. TimescaleDB identifies which source chunks overlap the refresh window
+-- 2. For compressed chunks: reads compressed data, decompresses in memory
+-- 3. Runs the aggregation query on the decompressed data
+-- 4. Writes results to the CAgg's materialization hypertable
+-- Note: the source chunks are NOT recompressed — they were read, not modified
+```
+
+**The I/O cost scales with refresh window size:**
+
+| Refresh window | Source data state | I/O Cost | Duration (100 devices, 1 row/sec/device) |
+|---------------|-------------------|----------|------------------------------------------|
+| 1 hour | Uncompressed (recent) | Low | <1 second |
+| 1 day | Mostly uncompressed | Low-Medium | 1-5 seconds |
+| 7 days | Mix of compressed + uncompressed | Medium | 10-30 seconds |
+| 30 days | Mostly compressed | High | 1-5 minutes |
+| 90 days | All compressed | Very High | 5-20 minutes |
+
+**Best practice:** Keep the refresh `start_offset` small enough that most of the refreshed data resides in **uncompressed recent chunks**. A good heuristic:
+
+```
+start_offset ≈ 2× the compression policy interval
+```
+
+For example, if you compress after 7 days, set `start_offset` to 14 days at most. This means the refresh window overlaps at most ~7 days of compressed data and ~7 days of uncompressed data.
+
+```sql
+-- GOOD: refresh window mostly hits uncompressed data
+SELECT add_continuous_aggregate_policy('metrics_hourly',
+  start_offset => INTERVAL '3 days',   -- compression_after = 7 days → all uncompressed
+  end_offset   => INTERVAL '1 hour',
+  schedule_interval => INTERVAL '1 hour'
+);
+
+-- BAD: refresh window hits mostly compressed data
+SELECT add_continuous_aggregate_policy('metrics_hourly',
+  start_offset => INTERVAL '90 days',  -- 83 of those days are compressed
+  end_offset   => INTERVAL '1 hour',
+  schedule_interval => INTERVAL '1 day'
+);
+-- This decompresses 83 days of data on every refresh — even if only 1 day changed.
+-- Use manual CALL refresh_continuous_aggregate() for historical backfills instead.
+```
+
+### Indexing Continuous Aggregates
+
+CAggs are hypertables, so they have per-chunk indexes — the same rules from the index strategy section apply.
+
+**Default indexes created by TimescaleDB on CAggs:**
+
+TimescaleDB automatically creates a composite index on the GROUP BY columns of the CAgg. For `GROUP BY bucket, device_id`, you get an index on `(device_id, bucket DESC)` per chunk (the exact index depends on the TimescaleDB version, but it's always based on the GROUP BY dimensions).
+
+**When to add custom indexes on CAggs:**
+
+```sql
+-- If your CAgg queries filter by a dimension NOT in the default index:
+-- e.g., you added 'region' to the CAgg but the default index is (device_id, bucket)
+CREATE INDEX ON metrics_hourly (region, bucket DESC);
+
+-- For queries that look up a specific device across a wide time range:
+CREATE INDEX ON metrics_hourly (device_id, bucket DESC);
+-- This may already exist as the default. Check with:
+SELECT indexname, indexdef
+FROM pg_indexes
+WHERE tablename = 'metrics_hourly';
+
+-- For queries that aggregate across all devices in a time range:
+-- No additional index needed — chunk exclusion handles the time dimension.
+
+-- Same composite index rules as raw hypertables:
+-- Entity/dimension columns FIRST, time bucket column LAST.
+CREATE INDEX ON metrics_hourly (device_id, bucket DESC);  -- GOOD
+CREATE INDEX ON metrics_hourly (bucket DESC, device_id);  -- BAD (low selectivity on bucket within chunk)
+```
+
+### PG Native Materialized Views vs TimescaleDB CAggs — Decision Guide
+
+| Factor | PG Materialized View | TimescaleDB CAgg |
+|--------|---------------------|-----------------|
+| Refresh | Full recomputation (`REFRESH MATERIALIZED VIEW`) | Incremental (only changed time ranges) |
+| Concurrency during refresh | `CONCURRENTLY` requires a unique index; blocks briefly | Non-blocking (separate materialization hypertable) |
+| Real-time mode | No — stale until refreshed | Yes — combines materialized + live data |
+| Compression | No | Yes (CAgg is a hypertable) |
+| Hierarchical | No (can't build MV on MV efficiently) | Yes (CAgg on CAgg, 2.9+) |
+| Retention | Manual (`DROP` + recreate, or delete rows) | `add_retention_policy()` — automatic chunk drops |
+| Indexing | Standard PG indexes on the whole view | Per-chunk indexes (smaller, faster to build/vacuum) |
+| Storage scaling | Single table — VACUUM pain at scale | Chunked — VACUUM per chunk, DROP CHUNKS for instant cleanup |
+| Use case | Small, infrequently-changing aggregations; non-time-series | Time-series aggregations at any scale |
+| When PG MV is better | Non-time-series data; complex JOINs that CAggs don't support; PG without TimescaleDB installed | — |
+
+### `REFRESH MATERIALIZED VIEW CONCURRENTLY` — The PG Native Option
+
+PostgreSQL's `REFRESH MATERIALIZED VIEW CONCURRENTLY` provides non-blocking refresh for native materialized views, but it comes with significant caveats:
+
+```sql
+-- Requires a UNIQUE index on the materialized view:
+CREATE UNIQUE INDEX ON my_summary (id);
+
+-- Then you can refresh without blocking readers:
+REFRESH MATERIALIZED VIEW CONCURRENTLY my_summary;
+```
+
+**How it works internally:**
+
+1. Executes the view's query into a temporary result set
+2. Computes a **full diff** between the existing materialized data and the new result set (using the unique index)
+3. Applies INSERTs, UPDATEs, and DELETEs to reconcile the difference
+4. Briefly locks the view during the final swap (readers are blocked for milliseconds)
+
+**Cost implications:**
+
+| View size | `REFRESH` (non-concurrent) | `REFRESH CONCURRENTLY` |
+|-----------|---------------------------|----------------------|
+| 100K rows | Fast (full replace) | Moderate (diff is cheap) |
+| 1M rows | Moderate | Slow (diff requires full scan + index lookup per row) |
+| 10M rows | Slow but predictable | Very slow (the diff itself can take minutes) |
+| 100M rows | Minutes | Prohibitive — use TimescaleDB CAggs instead |
+
+**When `REFRESH CONCURRENTLY` is good enough:**
+- Views under ~10M rows that change slowly (daily refresh)
+- Non-time-series aggregations (e.g., user stats, product summaries)
+- When you need complex JOINs that CAggs don't support
+- Environments without TimescaleDB installed
+
+**When to switch to TimescaleDB CAggs:**
+- Time-series data at any meaningful scale (>1M rows in the source table)
+- You need near-real-time freshness (real-time mode)
+- You need compression on the aggregated data
+- You need hierarchical aggregation (daily from hourly from raw)
+- The CONCURRENTLY diff becomes the bottleneck (usually >10M rows)
+
+---
+
+## 6. Index Strategy for Hypertables
 
 ### Per-Chunk Indexes
 
@@ -407,7 +710,7 @@ CREATE INDEX ON metrics (time DESC, device_id);
 
 ---
 
-## 6. PostgreSQL Tuning Overrides for Time-Series
+## 7. PostgreSQL Tuning Overrides for Time-Series
 
 TimescaleDB workloads are different from generic OLTP. These PostgreSQL settings need adjustment:
 
@@ -478,7 +781,7 @@ max_parallel_workers = 8
 
 ---
 
-## 7. Chunk Exclusion — How Queries Skip Chunks
+## 8. Chunk Exclusion — How Queries Skip Chunks
 
 ### How It Works
 
@@ -517,7 +820,7 @@ WHERE time > now() - INTERVAL '1 hour' AND device_id = 'sensor-42';
 
 ---
 
-## 8. Data Lifecycle: Retention, Tiering, and Drop Policies
+## 9. Data Lifecycle: Retention, Tiering, and Drop Policies
 
 ### Retention Policies
 
@@ -561,7 +864,7 @@ SELECT add_tiering_policy('metrics', move_after => INTERVAL '30 days');
 
 ---
 
-## 9. Background Workers and Job Scheduling
+## 10. Background Workers and Job Scheduling
 
 TimescaleDB runs background workers for:
 - Compression policies
@@ -618,7 +921,7 @@ SELECT alter_job(
 
 ---
 
-## 10. Multi-Node (Distributed Hypertables) — When NOT to Use
+## 11. Multi-Node (Distributed Hypertables) — When NOT to Use
 
 ### The State of Multi-Node
 
@@ -643,7 +946,7 @@ Most teams that think they need multi-node actually need:
 
 ---
 
-## 11. Monitoring TimescaleDB
+## 12. Monitoring TimescaleDB
 
 ### Essential Views
 
@@ -704,7 +1007,7 @@ ORDER BY js.last_run_started_at DESC;
 
 ---
 
-## 12. Configuration Template
+## 13. Configuration Template
 
 For a **32 GB RAM, NVMe SSD, IoT metrics workload** (100k rows/sec, 50 devices):
 
