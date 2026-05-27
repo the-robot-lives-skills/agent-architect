@@ -2,29 +2,37 @@
 name: trl-dba-db-designer-and-tuning
 description: >
   Design database schemas, optimize queries, plan migrations, and tune
-  PostgreSQL performance for production workloads. Use this skill when the
-  user wants to design a new database schema, normalize or denormalize tables,
-  choose index strategies, analyze slow queries with EXPLAIN, plan a database
-  migration across ORMs, or tune PostgreSQL configuration for their workload
-  — even if they don't say "DBA" or "database design." Also trigger when users
-  mention schema review, query performance, N+1 queries, missing indexes,
-  migration rollback strategy, connection pooling, vacuum tuning, partitioning,
-  JSONB schema design, or ORM query optimization.
+  PostgreSQL, MySQL/MariaDB, and TimescaleDB performance for production
+  workloads. Use this skill when the user wants to design a new database
+  schema, normalize or denormalize tables, choose index strategies, analyze
+  slow queries with EXPLAIN, plan a database migration across ORMs, tune
+  database configuration for their workload, compare database engines, or
+  optimize time-series data storage — even if they don't say "DBA" or
+  "database design." Also trigger when users mention schema review, query
+  performance, N+1 queries, missing indexes, migration rollback strategy,
+  connection pooling, vacuum tuning, partitioning, JSONB schema design, ORM
+  query optimization, InnoDB buffer pool, innodb_flush_log_at_trx_commit,
+  gap locks, MySQL replication, binary log format, TimescaleDB chunks,
+  hypertables, continuous aggregates, compression, time-series database
+  tuning, chunk sizing, or database engine comparison.
 ---
 
 # DBA — Database Designer and Tuning
 
-Database design, schema architecture, query optimization, index strategy, migration planning, and PostgreSQL performance tuning for developers who wear the DBA hat.
+Database design, schema architecture, query optimization, index strategy, migration planning, and multi-engine performance tuning (PostgreSQL, MySQL/MariaDB, TimescaleDB) for developers who wear the DBA hat.
 
 ## Overview
 
-This skill covers the full lifecycle of database work that falls on application developers — from initial schema design through production query tuning. It provides:
+This skill covers the full lifecycle of database work that falls on application developers — from initial schema design through production query tuning across PostgreSQL, MySQL/MariaDB, and TimescaleDB. It provides:
 
 - **Schema design methodology** — Phased process from requirements gathering through physical schema with validation gates at each stage
 - **Indexing decision framework** — Query-pattern-driven index selection with cost/benefit analysis and maintenance impact
 - **Query optimization workflow** — Systematic EXPLAIN analysis, anti-pattern detection, and rewrite strategies
 - **ORM and migration guide** — Polyglot coverage of 15+ ORM/migration frameworks with real gotchas per framework
 - **PostgreSQL tuning reference** — Production-tested configuration parameters, vacuum strategy, statistics tuning, and connection pooling
+- **MySQL/MariaDB tuning reference** — InnoDB internals, buffer pool architecture, gap locks, flush strategies, online DDL, Performance Schema, replication
+- **TimescaleDB tuning reference** — Chunk sizing, compression strategies, continuous aggregates, data lifecycle, time-series-specific PostgreSQL tuning
+- **Cross-engine internals** — MVCC implementation differences, write amplification, replication models, when to use which engine
 - **Worked examples** — Complete design walkthroughs demonstrating principles in realistic scenarios
 
 ## Core Philosophy
@@ -356,10 +364,19 @@ FROM pg_statio_user_tables;
 |------|-----------|
 | **Starting a new schema** | `schema-design-patterns.md`, `worked-example-ecommerce-schema.md` |
 | **Choosing indexes** | `indexing-strategy.md` |
-| **Fixing slow queries** | `query-optimization.md`, `postgresql-tuning.md` |
-| **Planning a migration** | `migration-planning.md`, `orm-framework-guide.md` |
-| **Choosing/configuring an ORM** | `orm-framework-guide.md` |
+| **Fixing slow queries (PostgreSQL)** | `query-optimization.md`, `postgresql-tuning.md` |
+| **Fixing slow queries (MySQL)** | `mysql-query-optimization.md`, `mysql-tuning.md` |
+| **Choosing indexes (MySQL)** | `mysql-indexing-strategy.md` |
 | **Tuning PostgreSQL** | `postgresql-tuning.md`, `tools-and-utilities.md` |
+| **Tuning MySQL / MariaDB** | `mysql-tuning.md` |
+| **Tuning TimescaleDB** | `timescaledb-tuning.md`, `postgresql-tuning.md` (base PG settings) |
+| **Choosing between engines** | `engine-internals-compared.md` |
+| **Understanding MVCC / write amplification** | `engine-internals-compared.md` |
+| **Planning a migration** | `migration-planning.md`, `orm-framework-guide.md` |
+| **Migrating to TimescaleDB** | `worked-example-timescale-migration.md`, `timescaledb-tuning.md` |
+| **Choosing/configuring an ORM** | `orm-framework-guide.md` |
+| **Connection pooling** | `connection-pooling.md` |
+| **MySQL tools and diagnostics** | `mysql-tools-and-utilities.md` |
 | **Running a schema audit** | `schema-design-patterns.md` + `assets/schema-review-checklist.md` |
 | **Full design walkthrough** | `worked-example-ecommerce-schema.md` |
 | **Agent integration** | `agent-playbook.claude-code.md` |
@@ -385,17 +402,27 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 **Optimization** (read for performance work):
 - [query-optimization.md](references/query-optimization.md) — EXPLAIN analysis methodology, anti-pattern catalog with rewrites, join strategies, subquery optimization, CTE vs subquery decisions
 - [postgresql-tuning.md](references/postgresql-tuning.md) — Memory, vacuum, statistics, planner, WAL, connection pooling configuration with workload-specific recommendations
+- [mysql-tuning.md](references/mysql-tuning.md) — InnoDB architecture (clustered index, buffer pool, adaptive hash index), transaction isolation and gap locks, flush strategies, I/O tuning, online DDL truth table, optimizer secrets (invisible indexes, histograms, optimizer trace), replication internals (binlog format, GTIDs, semi-sync), Performance Schema and sys schema, MariaDB divergences
+- [mysql-indexing-strategy.md](references/mysql-indexing-strategy.md) — Clustered index implications on secondary indexes, PK choice impact, index type comparison (B+tree, FULLTEXT, SPATIAL), composite index design with key_len analysis, missing features and workarounds (no partial indexes, no INCLUDE, no GIN/GiST/BRIN), invisible indexes for safe auditing, prefix indexes, multi-valued indexes for JSON arrays, optimizer hints for index selection, index maintenance and fragmentation, design patterns (soft delete, job queue, multi-tenant, covering index)
+- [mysql-query-optimization.md](references/mysql-query-optimization.md) — EXPLAIN three formats (tabular, TREE, ANALYZE), access type hierarchy, Extra column decoded, MySQL-specific anti-patterns (implicit type conversion, subquery materialization vs merging, GROUP BY implicit sorting removal in 8.0), join optimization (hash join 8.0.18+, no merge join), optimizer trace deep debugging, Performance Schema diagnostic queries, common tuning scenarios, MySQL vs PostgreSQL capability comparison
+- [timescaledb-tuning.md](references/timescaledb-tuning.md) — Chunk sizing internals, INSERT routing path, compression (segmentby/orderby decisions, ratio expectations), continuous aggregates (real-time mode, hierarchical CAggs, refresh/retention interaction), per-chunk index strategy, PostgreSQL tuning overrides for time-series, chunk exclusion mechanics, data lifecycle policies, background worker tuning
+- [engine-internals-compared.md](references/engine-internals-compared.md) — MVCC implementation differences (PG heap+vacuum vs InnoDB undo logs), write amplification analysis, connection architecture (process vs thread), checkpoint mechanics, replication models, engine selection decision matrix
 
 **Migration & ORM**:
 - [migration-planning.md](references/migration-planning.md) — Zero-downtime migration strategies, large table alterations, data backfill patterns, rollback planning, environment coordination
 - [orm-framework-guide.md](references/orm-framework-guide.md) — Deep dive into 15+ ORM/migration frameworks: Ecto, SQLAlchemy, Django, Hibernate, Eloquent, Prisma, Drizzle, Sequelize, TypeORM, Knex, Diesel, SQLx, GORM, sqlc, ent, Liquibase
 
+**Connection Pooling** (cross-engine):
+- [connection-pooling.md](references/connection-pooling.md) — PgBouncer deep dive (transaction/session/statement modes, pool sizing formula, auth, monitoring), ProxySQL deep dive (multiplexing, read/write split, query caching/firewall, health checks), application-level pooling (HikariCP, SQLAlchemy, Ecto, Prisma), pool sizing with Little's Law, decision matrix for 14 common scenarios
+
 **Tools & Examples**:
 - [tools-and-utilities.md](references/tools-and-utilities.md) — pgcli, pg_stat_statements, pgBadger, pg_repack, pgbench, and other essential PostgreSQL tools
+- [mysql-tools-and-utilities.md](references/mysql-tools-and-utilities.md) — pt-query-digest, mysqltuner, sys schema views, Performance Schema, gh-ost, pt-online-schema-change, pt-archiver, orchestrator, ProxySQL, MySQL Shell, mysqlbinlog, PMM, innotop, pt-stalk, pt-kill, sysbench, mysqlslap — 18 tools with PG equivalent comparisons
 - [worked-example-ecommerce-schema.md](references/worked-example-ecommerce-schema.md) — End-to-end schema design walkthrough: requirements through physical model for an e-commerce domain
+- [worked-example-timescale-migration.md](references/worked-example-timescale-migration.md) — End-to-end 500M-row PostgreSQL to TimescaleDB migration: assessment, side-by-side migration (avoiding the exclusive lock trap), compression setup, continuous aggregates, retention policies, rollback at every stage, 6 war stories
 
 **Agent Integration**:
-- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition, execution workflows, decision trees for schema review, query optimization, and migration planning
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition, execution workflows and decision trees for PostgreSQL schema review/query optimization/migration planning, MySQL slow query diagnosis, TimescaleDB performance diagnosis, and database engine selection
 
 ### Assets
 
