@@ -75,16 +75,38 @@ Sites are stored under `.npl/sites/{domain}/`:
 │   │   ├── purchase-item.md      # Generated walkthrough script
 │   │   └── find-support.md
 │   ├── issues.yaml           # Issue tracker across all goals
-│   ├── journals/
-│   │   ├── purchase-item--maria-low-vision.md    # Journey log per persona × goal
-│   │   ├── purchase-item--dave-senior.md
-│   │   ├── find-support--alex-screen-reader.md
-│   │   └── archive/          # Timestamped snapshots for retest diffs
-│   │       └── 2026-05-28/
-│   │           └── ...
+│   └── journeys/
+│       ├── _cross-persona/
+│       │   └── {run-id}/           # Fingerprinted run
+│       │       ├── summary.md      # Cross-persona matrix + heatmap
+│       │       ├── manifest.yaml   # Run metadata
+│       │       └── assets/         # Screenshots, captured HTML
+│       ├── maria-low-vision/
+│       │   └── {run-id}/
+│       │       ├── user-journey.md # Media-rich step-by-step
+│       │       ├── manifest.yaml
+│       │       └── assets/         # Screenshots, diagrams
+│       └── dave-senior/
+│           └── {run-id}/
+│               ├── user-journey.md
+│               ├── manifest.yaml
+│               └── assets/
 └── another-site.org/
     └── ...
 ```
+
+### Run Fingerprinting
+
+Every journey run gets a unique fingerprint: `{YYYYMMDD}-{HHmmss}-{4-char-hash}`
+
+The hash is the first 4 characters of a SHA-256 of `goal + persona + timestamp`, ensuring uniqueness even for same-day re-runs.
+
+Example: `20260528-143022-a7b3`
+
+This enables:
+- **Before/after comparison** — diff two run folders by ID
+- **Trend analysis** — list runs chronologically per persona
+- **Regression detection** — compare manifest severity_counts across runs
 
 ### site.yaml
 
@@ -443,74 +465,173 @@ personas:
 
 ### Journey Log Format
 
-Each journal entry walks through a goal step-by-step **from the persona's perspective**, recording observations, pain points, and severity at every step.
+Each journey run produces a **fingerprinted report folder** with media-rich content. Reports are visual documents — not just text checklists. Every report MUST include embedded mermaid diagrams for flow visualization, heatmaps, severity charts, and comparative diagrams.
 
-#### journals/{goal}--{persona-id}.md
+#### Report folder: `journeys/{persona-id}/{run-id}/`
+
+Each run folder contains:
+
+| File | Purpose |
+|------|---------|
+| `user-journey.md` | Media-rich step-by-step observations with embedded mermaid diagrams and screenshots |
+| `manifest.yaml` | Machine-readable run metadata for programmatic diffing |
+| `assets/` | Screenshots, captured HTML snippets, annotated images, exported diagrams |
+
+#### manifest.yaml
+
+```yaml
+run_id: "20260528-143022-a7b3"
+date: 2026-05-28
+goal: purchase-plant
+site: greenthumb.shop
+persona:
+  id: maria-low-vision
+  name: Maria
+  label: Low Vision User
+  lens: visual-accessibility
+verdict: completable-with-difficulty
+severity_counts:
+  critical: 1
+  high: 1
+  medium: 2
+  low: 0
+issues_found:
+  - ISS-001
+  - ISS-002
+files:
+  - user-journey.md
+  - manifest.yaml
+  - assets/step1-home-loaded.png
+  - assets/step2-search-results.png
+  - assets/step3-sale-badge.png
+  - assets/step4-stock-status.png
+  - assets/step5-cart-added.png
+  - assets/step6-checkout-form.png
+```
+
+#### user-journey.md — Media-Rich Format
+
+Journey logs MUST be **media-rich visual reports**, not plain text checklists. Every log must include:
+
+1. **Metadata table** at the top (Run ID, date, goal, persona, verdict)
+2. **Flow visualization** — mermaid graph showing step outcomes color-coded by severity
+3. **Per-step diagrams** — mermaid showing what the persona sees/experiences at key steps
+4. **Issue tables** per step (not just bullet points)
+5. **Severity pie chart** — mermaid pie showing issue distribution
+6. **Screenshots on EVERY page change or major event** (see screenshot rules below)
+7. **Timestamps on every step** — wall-clock time when each step was observed
 
 ```markdown
-# Journey Log: Purchase Plant
-## Persona: Maria (Low Vision — Deuteranopia)
-**Date:** 2026-05-28
-**Goal:** purchase-plant
-**Site:** greenthumb.shop
-**Overall verdict:** ⚠️ Completable with difficulty
+# User Journey: Purchase Plant
+
+| Field | Value |
+|-------|-------|
+| **Run ID** | `20260528-143022-a7b3` |
+| **Date** | 2026-05-28 |
+| **Goal** | `purchase-plant` |
+| **Persona** | Maria — Low Vision (Deuteranopia) |
+| **Overall Verdict** | :warning: Completable with difficulty |
 
 ---
 
-### Step 1: Navigate to Home → ✅ OK
-**What I see:** Large hero image, prominent search bar.
-**Observation:** Good contrast on the search bar placeholder text.
-**Issues:** None
+## Flow Visualization
 
-### Step 2: Search for "Monstera" → ✅ OK
-**What I see:** Search results appear quickly.
-**Observation:** Product cards have text names, not just images. Helpful.
-**Issues:** None
+​```mermaid
+graph TD
+    S1["Step 1: Navigate<br/>✅ OK"] --> S2["Step 2: Search<br/>✅ OK"]
+    S2 --> S3["Step 3: Select<br/>⚠️ Friction"]
+    S3 --> S4["Step 4: Stock<br/>🔴 Blocked"]
+    S4 --> S5["Step 5: Add to Cart<br/>✅ OK"]
+    S5 --> S6["Step 6: Checkout<br/>⚠️ Friction"]
 
-### Step 3: Select plant → ⚠️ Friction
-**What I see:** Product cards in a grid.
-**Observation:** The "Sale" badge is red on green — I literally cannot see it.
+    style S3 fill:#fff3bf,stroke:#f59f00
+    style S4 fill:#ffe3e3,stroke:#c92a2a
+    style S6 fill:#fff3bf,stroke:#f59f00
+​```
+
+## Step 3: Select plant :arrow_right: ⚠️ Friction
+**`[14:32:18 UTC]`**
+
+**What Maria sees:**
+
+​```mermaid
+graph LR
+    subgraph "Product Cards — Color Problem"
+        CARD1["Product A<br/>🟢 green badge"]
+        CARD2["Product B<br/>🔴 red SALE badge"]
+        PROBLEM["Maria cannot<br/>distinguish these"]
+    end
+    CARD1 -.->|"same to Maria"| PROBLEM
+    CARD2 -.->|"same to Maria"| PROBLEM
+​```
+
+![Step 3 — Sale badge on product cards](assets/step3-sale-badge.png)
+<!-- If screenshot not captured: [Screenshot pending — assets/step3-sale-badge.png] -->
+
 **Issues:**
-- 🔴 **Severity: High** — Sale indicator uses red/green color only, invisible to deuteranopia users
-- **Recommendation:** Add a text label ("SALE") or icon alongside the color badge
 
-### Step 4: Check stock → 🔴 Blocked
-**What I see:** Stock status area
-**Observation:** "In Stock" is shown as a green dot with no text label.
-         "Out of Stock" is a red dot. I cannot distinguish these.
-**Issues:**
-- 🔴 **Severity: Critical** — Stock status is color-only (green dot / red dot), 
-  completely inaccessible to color blind users
-- **Recommendation:** Add text labels: "In Stock ●" / "Out of Stock ●"
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| ISS-002 | :red_circle: High | Sale badge red-on-green, invisible to deuteranopia | Add text "SALE" alongside color |
 
-### Step 5: Add to cart → ✅ OK
-**What I see:** Large "Add to Cart" button with text.
-**Observation:** Button has good contrast and clear text. No issues.
-**Issues:** None
+## Severity Summary
 
-### Step 6: Checkout form → ⚠️ Friction  
-**What I see:** Multi-field form
-**Observation:** Error states on form fields use red borders only.
-         At my 150% zoom, the form extends beyond viewport width.
-**Issues:**
-- 🟡 **Severity: Medium** — Form validation errors are red-border-only
-- 🟡 **Severity: Medium** — Form doesn't reflow properly at 150% zoom
-- **Recommendation:** Add error icons + text messages, test responsive layout at 150%+
-
----
-
-## Summary
-
-| Severity | Count | Steps Affected |
-|----------|-------|---------------|
-| 🔴 Critical | 1 | Step 4 (stock status) |
-| 🔴 High | 1 | Step 3 (sale badge) |
-| 🟡 Medium | 2 | Step 6 (form errors, zoom) |
-| 🟢 Low | 0 | — |
-
-**Completion:** Task CAN be completed but user may make wrong stock decision.
-**Top fix:** Add text labels to all color-coded status indicators.
+​```mermaid
+pie title Issue Severity — Maria
+    "Critical" : 1
+    "High" : 1
+    "Medium" : 2
+​```
 ```
+
+#### Screenshot Rules — MANDATORY
+
+A screenshot **MUST** be captured and saved to `assets/` for every:
+
+- **Page navigation** — landing on a new page (home, search results, profile, checkout, etc.)
+- **Modal or popup** — any overlay, dialog, dropdown, or toast that appears
+- **Form submission** — before and after submitting a form
+- **State change** — adding to cart, completing a step, error appearing
+- **Error state** — any validation error, payment failure, or broken layout
+- **Issue evidence** — every issue flagged (ISS-NNN) must have a corresponding screenshot
+
+Screenshots are saved as: `assets/step{N}-{description}.png`
+
+In the `user-journey.md`, every screenshot MUST be referenced in one of two ways:
+
+- **Inline (full display):** `![Step 3 — Sale badge](assets/step3-sale-badge.png)` — use for primary evidence
+- **Link (click to view):** `[Step 3 screenshot → assets/step3-sale-badge.png](assets/step3-sale-badge.png)` — use when inline would bloat the report
+
+If a screenshot cannot be captured (e.g., simulating without browser access), leave a placeholder:
+`<!-- Screenshot pending — assets/step{N}-{description}.png -->`
+
+#### Timestamp Rules — MANDATORY
+
+Every step in the `user-journey.md` MUST include a wall-clock timestamp showing when that step was observed:
+
+- Format: **`[HH:MM:SS UTC]`** immediately after the step heading
+- Captured at the moment the step is executed/observed during the walkthrough
+- Enables timing analysis (which steps are slow, where users get stuck)
+
+Example:
+```markdown
+### Step 5: Add to Cart :arrow_right: ✅ OK
+**`[14:35:42 UTC]`**
+```
+
+#### assets/ Subfolder
+
+The `assets/` folder in each run stores:
+
+| Asset Type | Naming Convention | Purpose |
+|------------|-------------------|---------|
+| Screenshots | `step{N}-{description}.png` | Visual evidence — **required** for every page change and major event |
+| HTML snippets | `step{N}-{element}.html` | Captured DOM for reference |
+| Annotated images | `step{N}-{description}-annotated.png` | Screenshots with callouts/arrows highlighting issues |
+| Exported diagrams | `{diagram-name}.svg` | Standalone diagram exports |
+| Accessibility audits | `axe-report.json` | Automated a11y scan results |
+
+Screenshots MUST be captured via the **verify** skill (browser automation) or manually. Reports without screenshots for page transitions are considered **incomplete**.
 
 ### Severity Scale
 
@@ -528,52 +649,46 @@ Each journal entry walks through a goal step-by-step **from the persona's perspe
 /site-walkthrough journey greenthumb.shop purchase-plant
 ```
 
-Generates journal entries for **all personas** defined in `personas.yaml`, producing one file per persona × goal in `journals/`. Each persona walks through every step of the goal flow and records what they'd experience through their specific lens.
+Generates a **fingerprinted run** for each persona defined in `personas.yaml`. Each run creates a versioned report folder:
+
+```
+journeys/
+├── maria-low-vision/20260528-143022-a7b3/
+│   ├── user-journey.md      # Media-rich observations
+│   ├── manifest.yaml       # Machine-readable metadata
+│   └── assets/             # Screenshots, HTML captures
+├── dave-senior/20260528-143022-a7b3/
+│   └── ...
+└── _cross-persona/20260528-143022-a7b3/
+    ├── summary.md           # Cross-persona matrix + heatmaps
+    ├── manifest.yaml
+    └── assets/
+```
 
 To run for a specific persona only:
 ```
 /site-walkthrough journey greenthumb.shop purchase-plant --persona maria-low-vision
 ```
 
+All runs share the same fingerprint when triggered together. The cross-persona summary is auto-generated in `_cross-persona/`.
+
 ### Journey Summary Report
 
-After running all personas through a goal, generate a cross-persona summary:
+The cross-persona summary at `_cross-persona/{run-id}/summary.md` is a **media-rich visual report** containing:
 
+1. **Verdict dashboard** — mermaid graph showing all persona outcomes at a glance
+2. **Cross-persona issue matrix** — table of steps × personas with severity icons
+3. **Heatmap** — mermaid graph overlaying issue counts on the task-flow
+4. **Severity pie chart** — total issues across all personas
+5. **Issue ownership diagram** — which personas found what
+6. **Top 5 fixes** — each with a mermaid flowchart showing impact + effort
+7. **WCAG compliance summary** — if accessibility personas were included
+8. **Deferred fixes table** — medium-priority items for backlog
+9. **Run metadata** — links to each persona's individual report
+
+To regenerate from existing persona reports:
 ```
 /site-walkthrough journey-report greenthumb.shop purchase-plant
-```
-
-Produces:
-
-```markdown
-# Journey Report: Purchase Plant — greenthumb.shop
-
-## Cross-Persona Issue Matrix
-
-| Step | Maria (Low Vision) | Dave (Senior) | Alex (Screen Reader) | Priya (Slow) | Kai (Power) |
-|------|-------------------|---------------|---------------------|--------------|-------------|
-| 1. Navigate | ✅ | ✅ | ⚠️ no skip-nav | ⚠️ hero img 2MB | ✅ |
-| 2. Search | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 3. Select | 🔴 color badge | ⚠️ too many options | 🔴 cards not labeled | ⚠️ lazy load | ✅ |
-| 4. Stock | 🔴 color-only | ✅ | 🔴 no aria-label | ✅ | ✅ |
-| 5. Add to cart | ✅ | ⚠️ jargon "cart" | ✅ | ⚠️ JS round trip | ✅ |
-| 6. Checkout | ⚠️ zoom + errors | 🔴 too many fields | ⚠️ focus order | 🔴 form heavy | ⚠️ no kbd shortcuts |
-
-## Issues by Severity (All Personas)
-
-| Severity | Count | Unique Issues |
-|----------|-------|--------------|
-| 🔴 Critical | 4 | Stock color-only, card labels, form weight, form fields |
-| 🟡 Medium | 6 | ... |
-| 🟢 Low | 2 | ... |
-
-## Top 5 Fixes (Impact × Breadth)
-
-1. **Add text labels to color indicators** — fixes 2 critical issues, affects 2 personas
-2. **Add ARIA labels to product cards** — fixes 1 critical, affects 1 persona + SEO benefit
-3. **Reduce checkout form payload** — fixes 1 critical for slow connections
-4. **Add heading structure for screen readers** — fixes navigation for assistive tech
-5. **Simplify checkout language** — reduces cognitive load for non-technical users
 ```
 
 ## Issue Tracker
@@ -611,21 +726,23 @@ issues:
 
 ### Retest & Diff
 
-After fixing issues, re-run journeys and compare:
+After fixing issues, re-run journeys. The versioned fingerprint system means old runs are preserved — no archiving needed.
 
 ```
 /site-walkthrough retest greenthumb.shop purchase-plant
 ```
 
 This:
-1. Archives current journals to `journals/archive/{date}/`
+1. Creates a **new fingerprinted run** (e.g., `20260605-091500-c4d2`) alongside the original
 2. Re-runs all personas through the goal
-3. Compares new journals against archived ones
+3. Compares new `manifest.yaml` severity_counts against the previous run
 4. Updates `issues.yaml`: marks verified fixes, flags regressions
-5. Produces a diff report:
+5. Produces a diff report in the new run's `_cross-persona/{new-run-id}/`:
 
 ```markdown
-# Retest Report: Purchase Plant — 2026-06-05
+# Retest Report: Purchase Plant
+**Previous run:** `20260528-143022-a7b3`
+**Current run:** `20260605-091500-c4d2`
 
 ## Resolved
 - ✅ ISS-002: Sale badge now has text label (Maria: Step 3 ⚠️→✅)
@@ -641,6 +758,11 @@ This:
 - Before: 4 critical, 6 medium, 2 low
 - After:  3 critical (+1 new), 5 medium, 2 low
 - Net: -1 critical (1 fixed, 1 new regression)
+```
+
+To compare specific runs:
+```
+/site-walkthrough diff greenthumb.shop purchase-plant 20260528-143022-a7b3 20260605-091500-c4d2
 ```
 
 ## Heatmap Annotation
@@ -698,9 +820,9 @@ graph LR
 | 3. Personas | Define persona lenses | Audience knowledge | `personas.yaml` |
 | 4. Define Goals | Write goal flows | User stories / requirements | `goals/*.yaml` |
 | 5. Generate | Produce graphs + scripts | Goal YAMLs + page YAMLs | Mermaid diagrams + walkthrough `.md` |
-| 6. Journey | Run persona walkthroughs | Walkthroughs + personas | `journals/{goal}--{persona}.md` |
-| 7. Report | Cross-persona summary | All journals for a goal | Issue matrix + prioritized fixes |
-| 8. Iterate | Fix issues, retest | Journey report | Updated site → re-run journeys |
+| 6. Journey | Run persona walkthroughs | Walkthroughs + personas | `journeys/{persona}/{run-id}/` |
+| 7. Report | Cross-persona summary | All persona reports for a run | `journeys/_cross-persona/{run-id}/` |
+| 8. Iterate | Fix issues, retest | Journey report | New fingerprinted run → compare with previous |
 
 ## Commands
 
@@ -738,7 +860,7 @@ Reports which pages are reachable, which have no goals touching them, and which 
 ```
 /site-walkthrough journey example.com purchase-item
 ```
-Walks all personas through the goal, generating observation journals in `journals/`.
+Creates a fingerprinted run under `journeys/{persona}/{run-id}/` for each persona, plus a cross-persona summary. Reports are **media-rich** with mermaid diagrams, heatmaps, severity charts, and an `assets/` folder for screenshots.
 
 ```
 /site-walkthrough journey example.com purchase-item --persona maria-low-vision
@@ -749,25 +871,31 @@ Single-persona run.
 ```
 /site-walkthrough journey-report example.com purchase-item
 ```
-Cross-persona issue matrix with prioritized fix recommendations.
+Cross-persona issue matrix with prioritized fix recommendations. Output: `journeys/_cross-persona/{run-id}/summary.md`.
 
 ### Retest After Fixes
 ```
 /site-walkthrough retest example.com purchase-item
 ```
-Archives old journals, re-runs all personas, diffs results, updates `issues.yaml`.
+Creates a new fingerprinted run, diffs against the most recent previous run, updates `issues.yaml`.
+
+### Diff Runs
+```
+/site-walkthrough diff example.com purchase-item {run-id-1} {run-id-2}
+```
+Compare two specific fingerprinted runs by their manifest severity_counts and issue lists.
 
 ### Heatmap
 ```
 /site-walkthrough heatmap example.com purchase-item
 ```
-Annotates the task-flow Mermaid graph with per-step persona failure counts.
+Annotates the task-flow Mermaid graph with per-step persona failure counts from the latest run.
 
 ### Issue Trend
 ```
 /site-walkthrough trend example.com purchase-item
 ```
-Shows issue count over time from archived journal snapshots — are things getting better?
+Shows issue count over time by reading `manifest.yaml` files across all fingerprinted runs — charts improvement or regression.
 
 ## Quick Start Guides
 
@@ -787,11 +915,11 @@ Shows issue count over time from archived journal snapshots — are things getti
 
 ### Run Journey Logs for a Site
 1. Define personas in `.npl/sites/mysite.com/personas.yaml` (or use the template)
-2. `/site-walkthrough journey mysite.com sign-up-flow` — runs all personas through the goal
-3. Review journals in `journals/` — each persona's step-by-step observations
-4. `/site-walkthrough journey-report mysite.com sign-up-flow` — cross-persona issue matrix
+2. `/site-walkthrough journey mysite.com sign-up-flow` — creates fingerprinted run for all personas
+3. Review media-rich reports in `journeys/{persona}/{run-id}/user-journey.md`
+4. Review cross-persona summary in `journeys/_cross-persona/{run-id}/summary.md`
 5. Fix the top-priority issues
-6. `/site-walkthrough retest mysite.com sign-up-flow` — re-run and diff against previous
+6. `/site-walkthrough retest mysite.com sign-up-flow` — new fingerprinted run, auto-diff against previous
 
 ### Audit an Existing Site Registry
 1. `/site-walkthrough audit mysite.com`
@@ -839,5 +967,6 @@ All reference paths are relative to `references/`.
 - [page-yaml-template.yaml](assets/page-yaml-template.yaml) — Starter template for page inventories
 - [goal-yaml-template.yaml](assets/goal-yaml-template.yaml) — Starter template for goal flows
 - [personas-yaml-template.yaml](assets/personas-yaml-template.yaml) — Starter template for persona lenses
-- [journal-template.md](assets/journal-template.md) — Template for journey log entries
+- [user-journey-template.md](assets/user-journey-template.md) — Template for media-rich user journey reports (versioned format with screenshots and timestamps)
+- [manifest-template.yaml](assets/manifest-template.yaml) — Template for run manifest metadata
 - [issues-yaml-template.yaml](assets/issues-yaml-template.yaml) — Starter template for issue tracker

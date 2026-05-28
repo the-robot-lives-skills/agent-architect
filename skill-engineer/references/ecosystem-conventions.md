@@ -8,6 +8,7 @@ Every skill follows an identical internal layout (from `docs/arch/skill-system.m
 
 ```
 skills/{skill-name}/
+├── INTRODUCTION.md   # Consumer contract: inputs, outputs, conventions (read first)
 ├── SKILL.md          # Entry point: purpose, workflow, outputs, cross-refs
 ├── references/       # Deep-dive playbooks, guides, frameworks
 ├── assets/           # Fillable templates, trackers, worksheets
@@ -15,6 +16,19 @@ skills/{skill-name}/
 ```
 
 This consistency allows agents to navigate any skill predictably.
+
+### INTRODUCTION.md
+
+The consumer-facing contract file. An invoking agent reads this **before** SKILL.md to understand what the skill accepts, produces, and expects. It declares:
+
+- **Input contract** — arguments, file conventions, context expectations
+- **Output contract** — artifacts produced, side effects, downstream handoffs
+- **Conventions** — naming rules, structural rules, anti-patterns, prerequisites
+- **Reading order** — what to read next and when
+
+INTRODUCTION.md must be under 150 lines, YAML-structured, and non-duplicating (points to SKILL.md rather than restating it). Treat it like a public API — breaking changes require version bumps.
+
+> For the full INTRODUCTION.md specification and template, see [introduction-specification.md](introduction-specification.md).
 
 ## SKILL.md Specification
 
@@ -127,8 +141,9 @@ Each `skills/{name}/SKILL.md` is automatically invocable as `/{name}` in Claude 
 
 | File | Present In | Purpose |
 |------|-----------|---------|
-| `agent-playbook.claude-code.md` | All skills | Agent role definition + execution workflows in YAML |
-| At least one `worked-example-*.md` | All skills | End-to-end demonstration |
+| `INTRODUCTION.md` | All skills (root) | Consumer contract: I/O declarations, conventions, reading order |
+| `agent-playbook.claude-code.md` | All skills (references/) | Agent role definition + execution workflows in YAML |
+| At least one `worked-example-*.md` | All skills (references/) | End-to-end demonstration |
 
 ### Common Optional Files
 
