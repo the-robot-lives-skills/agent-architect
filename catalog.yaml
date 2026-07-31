@@ -270,6 +270,13 @@ skills:
     providers: [claude, codex, grok]
     category: infrastructure
 
+  app-hydrator:
+    tags: [elixir, phoenix, nextjs, hologram, scaffolding, oidc, sso, authentik, helm, secrets]
+    work_types: [infra, feature-dev, deploy]
+    providers: [claude, codex, grok]
+    notes: "Hydrate/standardize/update portfolio apps from components/ starter scaffolds; wire Authentik OIDC SSO end-to-end."
+    category: infrastructure
+
   # ── API & delivery (category: infrastructure) ────────────────────────────
   trl-api-designer:
     tags: [api, rest, graphql, openapi, contracts, versioning]
