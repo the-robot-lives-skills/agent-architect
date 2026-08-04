@@ -93,6 +93,8 @@ The Print on Demand (POD) skill generates passive income by designing merchandis
 | Startups | Failure quotes, hustle culture (authentic) | Shared experience |
 | Niche professions | Data scientists, DevOps, UX, PMs | Specific pain points |
 
+> Full taxonomy (10 primary categories, sub-niches, product map, launch grid): `references/category-taxonomy.md`. Platform strategy: `references/platform-research.md`.
+
 ### Winning Design Formulas
 
 | Formula | Example | Why It Works |
@@ -277,13 +279,32 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 | **trl-content-publishing** | When your newsletter audience can drive merch sales | `SKILL.md` |
 | **trl-user-experience-engineer** | When building a branded store or optimizing product pages | `references/outputs/landing-pages.md` |
 
+## Live catalog (product)
+
+Canonical merch catalog, art, listings, and tracker:
+
+**`Portfolio/Apps/Creative/PrintOnDemand/`** — see that folder’s `README.md`.
+
+| Concern | Path |
+|---------|------|
+| Designs | `…/PrintOnDemand/designs/` |
+| Listings | `…/PrintOnDemand/listings/` |
+| Tracker | `…/PrintOnDemand/tracker/project-tracker.md` |
+| Strategy docs | `…/PrintOnDemand/docs/` |
+
+Skill `assets/` holds templates only; do not grow a second catalog there (`assets/CATALOG.md`).
+
 ## Bundled Resources
 
 | File | Type | When to Read |
 |------|------|-------------|
+| `references/category-taxonomy.md` | Reference | Primary categories, sub-niches, product map, launch grid |
+| `references/values.md` | Reference | Neurospicy, AI rights, LGBTQ+, socialism (mirrors product docs) |
+| `references/platform-research.md` | Reference | Marketplace vs fulfillment strategy, platform matrix |
 | `references/agent-playbook.md` | Reference | Niche discovery, product ideation, listing optimization, batch workflows |
 | `references/prompt-library.md` | Reference | AI image generation: style templates, negative prompts, technical specs |
-| `assets/project-tracker.md` | Template | Tracking designs, niches, sales, A/B tests, weekly/monthly reviews |
+| `assets/CATALOG.md` | Pointer | Where the live PrintOnDemand project lives |
+| `assets/project-tracker.md` | Template (deprecated) | Prefer `PrintOnDemand/tracker/project-tracker.md` |
 
 ---
 

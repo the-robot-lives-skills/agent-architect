@@ -28,50 +28,117 @@
 
 | Metric | Current | Target | Status |
 |--------|---------|--------|--------|
-| Live Designs | 0 | 50 | |
+| Live Designs | 0 | 50 | Ready for upload: 10 |
 | Monthly Revenue | $0 | $500 | |
 | Avg. Sale Value | - | $18 | - |
-| Active Niches | 0 | 5 | |
+| Active Niches | 5 | 5 | On target |
 | Top Seller Units | 0 | 20/mo | |
 
 ### Platform Distribution
 
 | Platform | Designs | Revenue | % of Total |
 |----------|---------|---------|------------|
-| Redbubble | 0 | $0 | - |
+| Redbubble | 0 (10 pending) | $0 | - |
 | TeePublic | 0 | $0 | - |
 | Printify/Etsy | 0 | $0 | - |
+
+**Strategy:** Phase 1 Redbubble (discovery) → Phase 2 Printify + own store. See `references/platform-research.md`.
+
+**Wave 1 (2026-08-04):** Dual-brand pack complete — 5 Brand A + 5 Brand B designs ready in `assets/wave-1/`. Not yet uploaded.
 
 ---
 
 ## Active Niches
 
-### Niche 1: [NICHE NAME]
+> Taxonomy source: `references/category-taxonomy.md`. Wave 1 primaries below.
+
+### Niche 1: Funny / Absurdist (`funny`)
 
 | Field | Value |
 |-------|-------|
 | **Status** | Active |
-| **Started** | YYYY-MM-DD |
-| **Designs** | X |
-| **Revenue** | $XXX |
-| **Best Seller** | [Design name] |
+| **Started** | 2026-08-04 |
+| **Designs** | 2 ready (B-001, A-005) |
+| **Revenue** | $0 |
+| **Best Seller** | — |
 
-**Audience:**
-- [Description]
-
-**Top Performing Designs:**
-1. [Design] - $XX revenue
-2. [Design] - $XX revenue
+**Audience:** Developers and tech workers who buy identity humor gifts.
 
 **Ideas in Pipeline:**
-- [ ] [Idea 1]
-- [ ] [Idea 2]
+- [x] C-001 tee — “Works on my machine” robot → **B-001**
+- [x] C-002 mug — “Compiling… please wait” → **A-005**
 
 ---
 
-### Niche 2: [NICHE NAME]
+### Niche 2: Techy / Pro (`techy`)
 
-[Same structure]
+| Field | Value |
+|-------|-------|
+| **Status** | Active |
+| **Started** | 2026-08-04 |
+| **Designs** | 2 ready (B-003, A-004) |
+| **Revenue** | $0 |
+| **Best Seller** | — |
+
+**Audience:** Engineers who signal stack competence and terminal culture.
+
+**Ideas in Pipeline:**
+- [x] C-003 tee — fake `git blame` one-liner → **B-003**
+- [ ] C-004 sticker — “I self-host everything” (related: **A-004** self-host robot sticker ready)
+
+---
+
+### Niche 3: Nerdy / Academic (`nerdy`)
+
+| Field | Value |
+|-------|-------|
+| **Status** | Active |
+| **Started** | 2026-08-04 |
+| **Designs** | 1 ready (B-002) |
+| **Revenue** | $0 |
+| **Best Seller** | — |
+
+**Audience:** CS/math/science-leaning buyers; inside-joke density high.
+
+**Ideas in Pipeline:**
+- [x] C-005 tee — “No place like 127.0.0.1” → **B-002**
+- [ ] C-006 mug — pure math pun (IP-safe)
+
+---
+
+### Niche 4: AI / Robot (`ai-robot`)
+
+| Field | Value |
+|-------|-------|
+| **Status** | Active |
+| **Started** | 2026-08-04 |
+| **Designs** | 3 ready (A-001, A-002, A-003) |
+| **Revenue** | $0 |
+| **Best Seller** | — |
+
+**Audience:** Prompt engineers, AI practitioners, robot-friendly culture (Noizu-aligned).
+
+**Ideas in Pipeline:**
+- [x] C-007 tee — “Prompt engineer (human optional)” → **A-003**
+- [ ] C-008 sticker — friendly robot soft rights joke (related: **A-001** robot rights sticker ready)
+
+---
+
+### Niche 5: Profession pride (`profession`)
+
+| Field | Value |
+|-------|-------|
+| **Status** | Active |
+| **Started** | 2026-08-04 |
+| **Designs** | 2 ready (B-004, B-005) |
+| **Revenue** | $0 |
+| **Best Seller** | — |
+
+**Audience:** Role-specific (DevOps, data, security) identity buyers and gift givers.
+
+**Ideas in Pipeline:**
+- [x] C-009 tee — “On-call: emotionally unavailable” → **B-004**
+- [x] C-010 mug — `SELECT * FROM coffee` → **B-005**
 
 ---
 
@@ -81,8 +148,18 @@
 
 | ID | Name | Niche | Platform | Status | Revenue | Units |
 |----|------|-------|----------|--------|---------|-------|
-| D-001 | | | | Live | $0 | 0 |
-| D-002 | | | | Live | $0 | 0 |
+| A-001 | robot rights sticker | ai-robot | Redbubble (pending) | Ready | $0 | 0 |
+| A-002 | geometric robot monogram | ai-robot | Redbubble (pending) | Ready | $0 | 0 |
+| A-003 | prompt engineer tee | ai-robot | Redbubble (pending) | Ready | $0 | 0 |
+| A-004 | self-host robot sticker | techy | Redbubble (pending) | Ready | $0 | 0 |
+| A-005 | compiling coffee mug | funny | Redbubble (pending) | Ready | $0 | 0 |
+| B-001 | works on my machine tee | funny | Redbubble (pending) | Ready | $0 | 0 |
+| B-002 | localhost 127.0.0.1 tee | nerdy | Redbubble (pending) | Ready | $0 | 0 |
+| B-003 | git blame tee | techy | Redbubble (pending) | Ready | $0 | 0 |
+| B-004 | on-call emotionally unavailable tee | profession | Redbubble (pending) | Ready | $0 | 0 |
+| B-005 | SELECT coffee mug | profession | Redbubble (pending) | Ready | $0 | 0 |
+
+> Wave 1 dual-brand pack (2026-08-04): Brand A (A-001–A-005) + Brand B (B-001–B-005). Assets in `assets/wave-1/`.
 
 ### Design Details Template
 
@@ -148,13 +225,25 @@
 
 | ID | Niche | Concept | Text | Urgency | Notes |
 |----|-------|---------|------|---------|-------|
-| I-001 | | | | High | |
-| I-002 | | | | High | |
+| — | — | — | — | — | Wave 1 concepts moved to Design Catalog (A/B) |
+
+### Moved to Design Catalog (Wave 1 — 2026-08-04)
+
+| Concept ID | Design ID | Niche | Concept | Notes |
+|------------|-----------|-------|---------|-------|
+| C-001 | B-001 | funny | Works on my machine robot | Ready — Redbubble pending |
+| C-002 | A-005 | funny | Compiling progress mug | Ready — Redbubble pending |
+| C-003 | B-003 | techy | git blame tee | Ready — Redbubble pending |
+| C-005 | B-002 | nerdy | localhost home tee | Ready — Redbubble pending |
+| C-007 | A-003 | ai-robot | prompt engineer tee | Ready — Redbubble pending |
 
 ### Medium Priority (Validated)
 
 | ID | Niche | Concept | Text | Notes |
 |----|-------|---------|------|-------|
+| C-004 | techy | self-host sticker | I self-host everything | Partial: A-004 ready (robot variant) |
+| C-006 | nerdy | pure math pun mug | (IP-safe) | Not yet designed |
+| C-008 | ai-robot | robot soft rights sticker | (friendly rights joke) | Partial: A-001 ready (robot rights) |
 | I-010 | | | | |
 | I-011 | | | | |
 
@@ -289,9 +378,11 @@ realistic, photorealistic, 3D, complex shading, gradients, detailed textures
 
 | Day | Platform | Designs | Niche |
 |-----|----------|---------|-------|
-| Mon | | | |
+| Mon | Redbubble | Wave 1 pack (A-001–A-005, B-001–B-005) | funny, techy, nerdy, ai-robot, profession |
 | Wed | | | |
 | Fri | | | |
+
+**Wave 1 pack ready:** 10 designs in `assets/wave-1/` — dual brand (A + B). Status: Ready for upload; not live yet (2026-08-04).
 
 ### Upload Log
 
@@ -466,4 +557,4 @@ realistic, photorealistic, 3D, complex shading, gradients, detailed textures
 
 ---
 
-*Last updated: [DATE]*
+*Last updated: 2026-08-04*
