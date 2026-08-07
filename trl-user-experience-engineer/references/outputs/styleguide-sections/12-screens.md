@@ -67,7 +67,7 @@ For every placeholder image in a screen, provide a **search-ready description** 
 
 #### Asset Prompt Payload
 
-In addition to the `data-image-brief` attribute, each image placeholder should have a companion **asset prompt payload** block in a `<!-- asset-payload -->` HTML comment or in a separate YAML section at the end of the screen specification. This payload enables automated generation and evaluation of images. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../../shared/asset-prompt-payload-schema.md) for the full schema.
+In addition to the `data-image-brief` attribute, each image placeholder should have a companion **asset prompt payload** block in a `<!-- asset-payload -->` HTML comment or in a separate YAML section at the end of the screen specification. This payload enables automated generation and evaluation of images. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../shared/asset-prompt-payload-schema.md) for the full schema.
 
 **Example — screen image with eval payload:**
 
@@ -151,7 +151,7 @@ In addition to the `data-image-brief` attribute, each image placeholder should h
 
 ### Multi-Type Asset Briefs (v0.2)
 
-Beyond images, screens can include briefs for components, video, and audio assets. Each type has its own `data-*-brief` attribute and a companion `.prompt` file with a type-specific YAML payload. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../../shared/asset-prompt-payload-schema.md) for all four type schemas.
+Beyond images, screens can include briefs for components, video, and audio assets. Each type has its own `data-*-brief` attribute and a companion `.media.prompt` file with a type-specific YAML payload. See [`skills/shared/asset-prompt-payload-schema.md`](../../../../shared/asset-prompt-payload-schema.md) for all four type schemas.
 
 **Component briefs** — for interactive elements that should be generated as Lit web component stubs:
 
@@ -183,16 +183,18 @@ Beyond images, screens can include briefs for components, video, and audio asset
 
 #### Cascading Asset Generation
 
-Assets can depend on each other via `depends_on` in their `.prompt` files. This enables cascading generation — generate a landing page screenshot, then use it as context for modal overlays, animated versions, or component stubs.
+> Canonical `.media.prompt` schema: [asset-prompt-payload-schema](../../../../shared/asset-prompt-payload-schema.md). Authoring + runtime: the **media-generator** skill ([SKILL.md](../../../../media-generator/SKILL.md)).
+
+Assets can depend on each other via `depends_on` in their `.media.prompt` files. This enables cascading generation — generate a landing page screenshot, then use it as context for modal overlays, animated versions, or component stubs.
 
 **Example cascade for a static site demo:**
 
 ```
 assets/
-├── landing-hero.png.prompt           # Tier 0: standalone screenshot
-├── signup-modal.png.prompt           # Tier 1: hero + modal overlay (depends on hero)
-├── hero-animation.mp4.prompt         # Tier 1: animated hero (depends on hero)
-└── signup-modal.ts.prompt            # Tier 2: Lit component (depends on modal screenshot)
+├── landing-hero.png.media.prompt     # Tier 0: standalone screenshot
+├── signup-modal.png.media.prompt     # Tier 1: hero + modal overlay (depends on hero)
+├── hero-animation.mp4.media.prompt   # Tier 1: animated hero (depends on hero)
+└── signup-modal.ts.media.prompt      # Tier 2: Lit component (depends on modal screenshot)
 ```
 
 The `generate-media-prompt` tool resolves these dependencies and processes them in topological order. See the asset-prompt-payload schema for the full `depends_on` specification and collapse modes (`file`, `inline`, `context`).

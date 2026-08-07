@@ -266,6 +266,7 @@ Format-specific implementations:
 | CLI/terminal tool | Textual TUI | `outputs/textual-tui.md` |
 | External handoff | Figma Spec | `outputs/figma-spec.md` |
 | Static/simple site | HTML/CSS | `outputs/html-css.md` |
+| Brand/OG/hero/screen image generation | .media.prompt | `outputs/media-prompts.md` |
 
 > For wireframe format details (ASCII, PlantUML Salt, Wireweave DSL, Mermaid), see [references/wireframes.md](references/wireframes.md).
 > For implementation guides, see [references/outputs/](references/outputs/).
@@ -458,6 +459,7 @@ Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 | **Engine setup (end-to-end)** | `outputs/styleguide-setup-guide.md` |
 | **Package imports & component API** | `outputs/engine-styleguide.md` §10 |
 | **Feedback iteration** | `process/iteration.md` |
+| **Generating brand/OG/hero/screen art** | `outputs/media-prompts.md` |
 
 All reference paths are relative to `references/`.
 
@@ -469,6 +471,7 @@ All reference paths are relative to `references/`.
 - **trl-ai-templates** — Build AI-powered digital products with UX-optimized landing pages
 - **trl-content-publishing** — Build authority through content with consistent visual identity
 - **trl-print-on-demand** — Design merchandise with brand-consistent visual systems
+- **media-generator** — Author .media.prompt files and run generate-media-prompt for brand/OG/hero art
 
 ## Bundled Resources
 
@@ -528,6 +531,7 @@ All reference paths are relative to `references/`.
 - [svg-mockups.md](references/outputs/svg-mockups.md) — SVG mockup templates, annotation system, grayscale-to-hi-fi workflow
 - [svg-logos.md](references/outputs/svg-logos.md) — SVG logo creation: logomarks, logotypes, combo marks, monograms, emblems, construction geometry, required variants, style integration
 - [figma-spec.md](references/outputs/figma-spec.md) — Design handoff specifications, component docs, export strategy
+- [media-prompts.md](references/outputs/media-prompts.md) — .media.prompt file convention for brand/OG/hero/screen asset generation
 
 ### Assets
 - [design-brief-worksheet.md](assets/design-brief-worksheet.md) — Fillable worksheet for capturing design requirements, constraints, and success criteria

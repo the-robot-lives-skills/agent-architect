@@ -1,5 +1,7 @@
 # Media Prompt Guide for Game Assets
 
+> **Canonical convention:** This guide covers a Markdown-body authoring variant. The canonical YAML v0.4 `.media.prompt` schema lives at [`asset-prompt-payload-schema`](../../shared/asset-prompt-payload-schema.md); the **media-generator** skill ([`SKILL.md`](../../media-generator/SKILL.md)) is its authoring + runtime home.
+
 How to write `.media.prompt` files that produce consistent, usable game art assets, audio direction, and marketing materials. These files are structured generation requests — not raw prompts — designed to be processed by AI image, audio, and video generation tools.
 
 > **Schema v0.4:** Lead with `quality:` (low/medium/high) and an `eval:` block. The tool selects the best available provider automatically and retries with fallback providers until output passes your criteria. Pinning a specific `service:` is available for advanced cases but is no longer the default authoring pattern.
