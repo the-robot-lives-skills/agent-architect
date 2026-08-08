@@ -97,9 +97,12 @@ missing from tls gets the controller's default cert → Cloudflare 526.
 
 - Schema via **Liquibase** (`liquibase-shell`); the chart's migrate hook is a
   no-op.
-- Frontend rebuild if `NEXT_PUBLIC_API_URL` changed (baked at build time).
-- `deploy-service --tag v1.0.X` may push then abort demanding `.edge` —
-  recover with `--skip-build`, don't rebuild.
+- Frontend rebuild if `NEXT_PUBLIC_API_URL` changed (baked at build time) —
+  happens automatically on CI image rebuild.
+- **Deploy = merge/push the product remote’s Argo `targetRevision` branch**
+  (usually `main`; check `argocd/apps/<app>.yaml`). GHA builds `sha-*` images,
+  bumps helm values; ArgoCD syncs. Do **not** run `deploy-service` /
+  `helm-upgrade` for routine rolls on auto-synced apps.
 
 ## Step 6 — Verification & Triage (never skip)
 
