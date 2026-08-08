@@ -99,10 +99,9 @@ missing from tls gets the controller's default cert → Cloudflare 526.
   no-op.
 - Frontend rebuild if `NEXT_PUBLIC_API_URL` changed (baked at build time) —
   happens automatically on CI image rebuild.
-- **Deploy = merge/push the product remote’s Argo `targetRevision` branch**
-  (usually `main`; check `argocd/apps/<app>.yaml`). GHA builds `sha-*` images,
-  bumps helm values; ArgoCD syncs. Do **not** run `deploy-service` /
-  `helm-upgrade` for routine rolls on auto-synced apps.
+- **Deploy = `git push origin main` on the product remote.** GHA builds `sha-*`
+  images and commits helm tag bumps; ArgoCD (`targetRevision: main`) syncs.
+  Do **not** hand-edit helm tags or run `deploy-service` / `helm-upgrade`.
 
 ## Step 6 — Verification & Triage (never skip)
 
