@@ -14,6 +14,8 @@ skills/
 │   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
 │   └── layout/skill-packages.md
 ├── app-hydrator/               # SKILL.md + assets/ + references/
+├── cloudflare*/ wrangler/ …    # Unprefixed Cloudflare platform packs
+├── web-perf/                   # Unprefixed Core Web Vitals skill
 ├── trl-*/                      # Canonical skill packages
 │   ├── SKILL.md
 │   ├── INTRODUCTION.md         # optional

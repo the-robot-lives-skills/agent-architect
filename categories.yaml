@@ -81,6 +81,26 @@ categories:
       - trl-hologram-engineer
       - trl-theme-designer
       - trl-ui-test-engineer
+      - web-perf
+
+  cloudflare:
+    title: Cloudflare Platform
+    description: Workers, Wrangler, Durable Objects, Agents SDK, Zero Trust, email, Turnstile
+    flow:
+      - cloudflare
+      - wrangler
+      - workers-best-practices
+    skills:
+      - cloudflare
+      - wrangler
+      - workers-best-practices
+      - durable-objects
+      - agents-sdk
+      - sandbox-sdk
+      - cloudflare-email-service
+      - cloudflare-one
+      - cloudflare-one-migrations
+      - turnstile-spin
 
   infrastructure:
     title: Backend & Infrastructure

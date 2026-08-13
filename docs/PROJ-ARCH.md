@@ -51,7 +51,7 @@ flowchart LR
 
 | Component | Path | Role |
 |-----------|------|------|
-| Skill packages | `trl-*/`, `app-hydrator/` | Invocable units; `name` in frontmatter should match dir |
+| Skill packages | `trl-*/`, `app-hydrator/`, Cloudflare packs, `web-perf/` | Invocable units; `name` in frontmatter should match dir |
 | Entry contract | `SKILL.md` | Trigger `description`, overview, workflows, resource index |
 | Optional intro | `INTRODUCTION.md` | Consumer I/O contract (skill-engineer canonical; partial adoption) |
 | Playbooks | `references/` | Domain depth; load by task, not wholesale |

@@ -277,6 +277,84 @@ skills:
     notes: "Hydrate/standardize/update portfolio apps from components/ starter scaffolds; wire Authentik OIDC SSO end-to-end."
     category: infrastructure
 
+  # ── Cloudflare platform (unprefixed; names match upstream skill packs) ───
+  cloudflare:
+    tags: [cloudflare, workers, infra, cloud]
+    work_types: [infra, feature-dev, deploy]
+    providers: [claude, codex, grok]
+    notes: "Umbrella Cloudflare platform skill — retrieve from current docs"
+    category: cloudflare
+
+  wrangler:
+    tags: [cloudflare, workers, wrangler, cli, infra]
+    work_types: [infra, deploy, cli]
+    providers: [claude, codex, grok]
+    notes: "Load before wrangler CLI commands"
+    category: cloudflare
+
+  workers-best-practices:
+    tags: [cloudflare, workers, review, production]
+    work_types: [feature-dev, audit, infra]
+    providers: [claude, codex, grok]
+    notes: "Review/author Workers against production anti-patterns"
+    category: cloudflare
+
+  durable-objects:
+    tags: [cloudflare, workers, durable-objects, state]
+    work_types: [feature-dev, infra]
+    providers: [claude, codex, grok]
+    notes: "Stateful coordination, RPC, SQLite, alarms, WebSockets"
+    category: cloudflare
+
+  agents-sdk:
+    tags: [cloudflare, workers, agents, mcp]
+    work_types: [agents, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Cloudflare Agents SDK — stateful agents, workflows, WebSockets, MCP"
+    category: cloudflare
+
+  sandbox-sdk:
+    tags: [cloudflare, sandbox, security]
+    work_types: [agents, security, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Isolated code execution for untrusted / interpreter workloads"
+    category: cloudflare
+
+  cloudflare-email-service:
+    tags: [cloudflare, email, deliverability]
+    work_types: [feature-dev, infra]
+    providers: [claude, codex, grok]
+    notes: "Transactional send/receive, routing, SPF/DKIM/DMARC"
+    category: cloudflare
+
+  cloudflare-one:
+    tags: [cloudflare, zero-trust, sase, security]
+    work_types: [security, infra, planning]
+    providers: [claude, codex, grok]
+    notes: "Access, Gateway, WARP, Tunnel, DLP, CASB, posture"
+    category: cloudflare
+
+  cloudflare-one-migrations:
+    tags: [cloudflare, zero-trust, sase, migration]
+    work_types: [migration, security, planning]
+    providers: [claude, codex, grok]
+    notes: "Zscaler / Palo Alto / VPN / SWG → Cloudflare One"
+    category: cloudflare
+
+  turnstile-spin:
+    tags: [cloudflare, turnstile, security, captcha]
+    work_types: [security, feature-dev, frontend]
+    providers: [claude, codex, grok]
+    notes: "End-to-end Turnstile widget + siteverify"
+    category: cloudflare
+
+  web-perf:
+    tags: [frontend, performance, accessibility, vitals]
+    work_types: [frontend, audit, observability]
+    providers: [claude, codex, grok]
+    notes: "Chrome DevTools Core Web Vitals + a11y gaps"
+    category: design-frontend
+
   # ── API & delivery (category: infrastructure) ────────────────────────────
   trl-api-designer:
     tags: [api, rest, graphql, openapi, contracts, versioning]
@@ -586,6 +664,7 @@ work_types:
       - trl-seo-guru
       - trl-theme-designer
       - trl-ui-test-engineer
+      - web-perf
     agents: [npl-fim]
     commands: [extract-screens]
     editor_profiles: [vscode-web]
@@ -618,6 +697,10 @@ work_types:
       - trl-dba-db-designer-and-tuning
       - trl-signoz-terraform-provider
       - trl-media-solution-architect
+      - cloudflare
+      - wrangler
+      - workers-best-practices
+      - durable-objects
     agents: [npl-sql-architect]
     commands: [migrate-k8-config, update-schema-doc]
     editor_profiles: [vscode-infra]
@@ -627,6 +710,7 @@ work_types:
     skills:
       - trl-kubernetes-engineer
       - trl-terraform-engineer
+      - wrangler
     agents: [npl-project-coordinator]
     commands: [listen-task-queue, npl-update-changelog-docs]
     editor_profiles: [vscode-infra]
@@ -637,6 +721,9 @@ work_types:
       - trl-threat-modeler
       - trl-agentic-harness-engineer
       - trl-kubernetes-engineer
+      - cloudflare-one
+      - turnstile-spin
+      - sandbox-sdk
     agents: [npl-threat-modeler]
     commands: [reflect]
     editor_profiles: [vscode-infra]
@@ -650,6 +737,8 @@ work_types:
       - trl-mcp-architect
       - trl-mcp-forge
       - trl-persona-session
+      - agents-sdk
+      - sandbox-sdk
     agents:
       - npl-author
       - npl-grader
@@ -856,6 +945,7 @@ work_types:
     skills:
       - trl-signoz-terraform-provider
       - trl-kubernetes-engineer
+      - web-perf
     agents: [npl-perf-profiler]
     commands: []
     editor_profiles: [vscode-infra]
@@ -868,6 +958,8 @@ work_types:
       - trl-skill-evaluator
       - trl-seo-guru
       - trl-ui-test-engineer
+      - web-perf
+      - workers-best-practices
     agents:
       - npl-gopher-scout
       - npl-grader
@@ -904,6 +996,7 @@ work_types:
       - trl-react-engineer
       - trl-terraform-engineer
       - trl-technical-writer
+      - cloudflare-one-migrations
     agents: [npl-build-master, npl-cpp-modernizer]
     commands: [migrate-k8-config, reflect]
     editor_profiles: [vscode-web]
@@ -940,6 +1033,7 @@ work_types:
     skills:
       - trl-tui-engineer
       - trl-plugin-architect
+      - wrangler
     agents: [npl-tasker]
     commands: [task-wizard]
     editor_profiles: [vscode-desktop]

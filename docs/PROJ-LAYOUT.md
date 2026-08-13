@@ -33,6 +33,8 @@ skills/   (Portfolio/skills)
 │
 ├── trl-*/                        # Canonical skill packages (majority)
 ├── app-hydrator/                 # Unprefixed but catalogued skill
+├── cloudflare*/ wrangler/ …      # Unprefixed Cloudflare platform packs
+├── web-perf/                     # Unprefixed Core Web Vitals skill
 │
 ├── <unprefixed-empty>/           # Legacy empty dirs (rename leftovers; no SKILL.md)
 └── trl-skill-engineer copy/      # Accidental duplicate of trl-skill-engineer
@@ -92,7 +94,7 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
 
 ## Notes / caveats
 
-- **README “49 skills”** is slightly stale — tree has more `trl-*` packages (see inventory).
+- **README skill count** is no longer a hard number — tree has `trl-*` plus unprefixed packs (see inventory).
 - **`trl-prompt-optimizer/`** exists on disk with `SKILL.md` but is **not** in `catalog.yaml`.
 - **Empty unprefixed dirs** (e.g. `react-engineer/`, `agent-architect/`) mirror evals
   slugs / pre-`trl-` names; they hold no content — prefer the `trl-*` packages.

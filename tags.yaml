@@ -79,6 +79,21 @@ tags:
   - id: seo
   - id: geo
   - id: aeo
+  - id: cloudflare
+  - id: workers
+  - id: wrangler
+  - id: durable-objects
+  - id: sandbox
+  - id: email
+  - id: deliverability
+  - id: zero-trust
+  - id: sase
+  - id: turnstile
+  - id: captcha
+  - id: vitals
+  - id: review
+  - id: state
+  - id: migration
 
   # Activities
   - id: architecture

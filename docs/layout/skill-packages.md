@@ -70,6 +70,22 @@ slug (drop leading `trl-`).
 | `trl-hologram-engineer` | Hologram (Elixir UI) |
 | `trl-theme-designer` | Styleguide-engine themes |
 | `trl-ui-test-engineer` | Cypress / data-cy tests |
+| `web-perf` | Core Web Vitals / DevTools audits (unprefixed) |
+
+## Cloudflare platform
+
+| Package | Notes |
+|---------|--------|
+| `cloudflare` | Umbrella platform pack (large `references/`) |
+| `wrangler` | Workers CLI |
+| `workers-best-practices` | Production Workers review |
+| `durable-objects` | Stateful DOs |
+| `agents-sdk` | Cloudflare Agents SDK |
+| `sandbox-sdk` | Isolated code execution |
+| `cloudflare-email-service` | Transactional email |
+| `cloudflare-one` | Zero Trust / SASE |
+| `cloudflare-one-migrations` | Zscaler / PAN / VPN → One |
+| `turnstile-spin` | Turnstile widget + siteverify |
 
 ## Backend & infrastructure
 

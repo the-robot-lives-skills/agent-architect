@@ -1,6 +1,6 @@
 # Skills
 
-A collection of 49 trl- (the-robot-lives) prefixed skills for Claude Code, Codex, and Grok — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.
+A collection of trl- (the-robot-lives) skills plus a few unprefixed platform packs for Claude Code, Codex, and Grok — executable knowledge modules for monetization, engineering, design, security, knowledge management, Cloudflare, and AI agent development.
 
 Skills are **self-contained**: each can be invoked independently via `/skill-name` in Claude Code. They reference each other but don't require each other.
 
@@ -78,6 +78,24 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [trl-zellij-engineer](trl-zellij-engineer/) | Extend Zellij itself — WASM plugins, KDL layouts and keybinds, core Rust internals, and fork rebases |
 | [trl-theme-designer](trl-theme-designer/) | Fine-tune styleguide-engine theme YAML from UX treatise documents — seed extraction, facet overrides, variants, contrast verification |
 | [trl-ui-test-engineer](trl-ui-test-engineer/) | Non-fragile UI test architecture — data-cy selector schema, fluent Cypress commands, step libraries, fixture seams, jump-to-SUT sessions, agentic test exploration |
+| [web-perf](web-perf/) | Chrome DevTools Core Web Vitals audits — LCP/INP/CLS, render-blocking, layout shift, caching, accessibility gaps |
+
+### Cloudflare Platform
+
+| Skill | Description |
+|-------|-------------|
+| [cloudflare](cloudflare/) | Umbrella platform skill — Workers, Pages, KV/D1/R2, Workers AI, Vectorize, Tunnel, WAF, Terraform/Pulumi |
+| [wrangler](wrangler/) | Wrangler CLI for deploy/dev, bindings, secrets, queues, workflows, D1/R2/KV |
+| [workers-best-practices](workers-best-practices/) | Review and author Workers against production anti-patterns |
+| [durable-objects](durable-objects/) | Stateful Durable Objects — RPC, SQLite, alarms, WebSockets, Vitest |
+| [agents-sdk](agents-sdk/) | Cloudflare Agents SDK — stateful agents, workflows, WebSockets, MCP, voice |
+| [sandbox-sdk](sandbox-sdk/) | Isolated code execution for interpreters, CI, and untrusted workloads |
+| [cloudflare-email-service](cloudflare-email-service/) | Transactional send/receive, routing, SPF/DKIM/DMARC |
+| [cloudflare-one](cloudflare-one/) | Zero Trust / SASE — Access, Gateway, WARP, Tunnel, DLP, CASB, posture |
+| [cloudflare-one-migrations](cloudflare-one-migrations/) | Migrate from Zscaler, Palo Alto, VPN, or SWG onto Cloudflare One |
+| [turnstile-spin](turnstile-spin/) | End-to-end Turnstile — widget, embed, server siteverify |
+
+**Flow:** `cloudflare` (platform map) → `wrangler` (CLI) → `workers-best-practices` (review) → specialist packs (`durable-objects`, `agents-sdk`, `sandbox-sdk`, email, One, Turnstile)
 
 ### Backend & Infrastructure
 
@@ -129,7 +147,7 @@ llm-toolkit skill enable-set --work-type agents --provider claude
 llm-toolkit skill profiles -i
 ```
 
-Keys in `catalog.yaml` match **directory names** (`trl-*`).
+Keys in `catalog.yaml` match **directory names** (`trl-*`, plus unprefixed packs such as `app-hydrator`, `cloudflare`, `web-perf`).
 
 ## Skill Structure
 
