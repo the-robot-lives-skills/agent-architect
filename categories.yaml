@@ -54,9 +54,12 @@ categories:
     skills:
       - trl-agent-architect
       - trl-agentic-harness-engineer
+      - trl-agentic-project-manager
       - trl-rapid-prototype
       - trl-research-and-development
       - trl-persona-session
+      - trl-prompt-optimizer
+      - prompt-optimizer
 
   mobile-desktop:
     title: Mobile & Desktop Engineering
@@ -82,6 +85,8 @@ categories:
       - trl-theme-designer
       - trl-ui-test-engineer
       - web-perf
+      - media-generator
+      - web-accessibility
 
   cloudflare:
     title: Cloudflare Platform
