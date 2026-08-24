@@ -252,6 +252,7 @@ The optional `service` field selects which generation API to use. When `service`
 | Service | Models | Notes |
 |---------|--------|-------|
 | `gemini` | `imagen-4.0-generate-001`, `imagen-4.0-ultra-generate-001`, `imagen-4.0-fast-generate-001` | Google AI Studio. Default for images. |
+| `qwen-image` | `qwen-image-3.0`, `qwen-image-3.0-pro` | Alibaba DashScope Qwen Image (T2I/I2I). `DASHSCOPE_API_KEY` / `QWEN_API_KEY` / `QWEN_TOKEN_KEY`. |
 | `openai` | `dall-e-3`, `dall-e-2`, `gpt-image-1` | OpenAI. Supports quality, size, style params. |
 | `stability` | `stable-diffusion-3.5-large`, `sdxl-turbo`, `stable-image-core` | Stability AI. Supports steps, cfg_scale, sampler. |
 | `replicate` | Any model ID (e.g., `black-forest-labs/flux-1.1-pro`) | Replicate. Generic runner for open models. |
@@ -286,6 +287,7 @@ The optional `service` field selects which generation API to use. When `service`
 |---------|--------|-------|
 | `veo` | `veo-3.0-generate-001`, `veo-3.0-fast-generate-001` | Google Veo via Gemini API. 4-8s, up to 4K. |
 | `grok-video` | `grok-imagine-video` | xAI Grok Imagine video. 1-15s, up to 720p. |
+| `wan-video` | `wan2.7-t2v`, `wan2.7-i2v`, `happyhorse-1.1-t2v` | Alibaba Wan 2.7 async text/image-to-video via DashScope. |
 | `runway` | `gen-3-alpha`, `gen-3-alpha-turbo` | Image-to-video, text-to-video. |
 | `pika` | `pika-2.0` | Video generation. |
 | `kling` | `kling-v1`, `kling-v1-pro` | Video generation. |
