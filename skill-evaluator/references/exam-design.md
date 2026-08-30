@@ -33,18 +33,18 @@ Multiple-choice questions are efficient for broad coverage. Each question has:
   question: "A user asks 'Help me optimize my landing page conversion rate.' Which skill fires?"
   options:
     - id: a
-      text: "trl-skill-engineer"
+      text: "skill-engineer"
       correct: false
       distractor_type: wrong_domain
     - id: b
-      text: "trl-user-experience-engineer"
+      text: "user-experience-engineer"
       correct: true
     - id: c
-      text: "trl-seo-guru"
+      text: "seo-guru"
       correct: false
       distractor_type: close_confusion
     - id: d
-      text: "trl-conversion-engineer"
+      text: "conversion-engineer"
       correct: false
       distractor_type: close_confusion
   probes: [trigger_discrimination]

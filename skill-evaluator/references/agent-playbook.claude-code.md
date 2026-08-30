@@ -41,7 +41,7 @@ outputs:
 
 ## Workflow 1: Prepare Eval Suite
 
-**Trigger:** User requests eval preparation for a skill, or `eval-prepare --skill <name>`
+**Trigger:** User requests eval preparation for a skill
 
 **Steps:**
 
@@ -107,7 +107,7 @@ outputs:
 
 ## Workflow 2: Run Scenarios
 
-**Trigger:** User requests eval run, or `eval-run --skill <name>`
+**Trigger:** User requests eval run
 
 **Steps:**
 
@@ -178,7 +178,7 @@ outputs:
 
 ## Workflow 3: Interactive Dialogue Evaluation
 
-**Trigger:** User requests interactive eval, or `eval-dialogue --skill <name> --scenario <id>`
+**Trigger:** User requests interactive eval
 
 **Steps:**
 
@@ -231,7 +231,7 @@ outputs:
 
 ## Workflow 4: Run Exam Battery
 
-**Trigger:** User requests exam, or `eval-exam --skill <name>`
+**Trigger:** User requests exam
 
 **Steps:**
 
@@ -289,7 +289,7 @@ outputs:
 
 ## Workflow 5: Model Comparison
 
-**Trigger:** User requests model comparison, or `eval-compare --skill <name> --models`
+**Trigger:** User requests model comparison
 
 **Steps:**
 
@@ -340,7 +340,7 @@ outputs:
 
 ## Workflow 6: Regression Detection
 
-**Trigger:** After eval run, or `eval-compare --skill <name> --baseline <id>`
+**Trigger:** After eval run
 
 **Steps:**
 
@@ -365,7 +365,7 @@ outputs:
 
 ## Integration Points
 
-- **trl-skill-engineer** — Consumes eval issues and patches to improve skills
-- **trl-site-walkthrough** — Provides directed graph patterns, persona evaluation, and issue lifecycle
-- **trl-agentic-harness-engineer** — Provides scoring functions, CI integration patterns
+- **skill-engineer** — Consumes eval issues and patches to improve skills
+- **site-walkthrough** — Provides directed graph patterns, persona evaluation, and issue lifecycle
+- **agentic-harness-engineer** — Provides scoring functions, CI integration patterns
 - **Claude Teams** — Evaluator can spawn teammate agents to run skills under test

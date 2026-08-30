@@ -15,7 +15,7 @@ issues: []
   #   actual: "What actually happened"
   #   recovery_attempted: false
   #   recovery_outcome: ""
-  #   model: claude-opus-4-7
+  #   model: claude-opus-5
   #   recommendation: "Suggested fix"
   #   suggested_patch:
   #     file: "path/to/file"

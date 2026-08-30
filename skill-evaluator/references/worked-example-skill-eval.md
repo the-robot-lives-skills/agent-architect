@@ -1,14 +1,14 @@
-# Worked Example: Evaluating trl-skill-engineer
+# Worked Example: Evaluating skill-engineer
 
-A complete walkthrough of evaluating the `trl-skill-engineer` skill end-to-end.
+A complete walkthrough of evaluating the `skill-engineer` skill end-to-end.
 
 ## Step 1: Prepare
 
-Run `eval-prepare --skill skill-engineer`.
+Prepare the eval suite manually (no eval CLI — follow Workflow 1 in `agent-playbook.claude-code.md`): read the skill's docs, derive scenarios and exams, and write the eval files.
 
 The evaluator reads:
-- `~/.claude/skills/trl-skill-engineer/SKILL.md` (380 lines)
-- `~/.claude/skills/trl-skill-engineer/references/agent-playbook.claude-code.md` (941 lines)
+- `~/.claude/skills/skill-engineer/SKILL.md` (380 lines)
+- `~/.claude/skills/skill-engineer/references/agent-playbook.claude-code.md` (941 lines)
 - Directory listing of all reference and asset files
 
 **Analysis:**
@@ -41,7 +41,7 @@ thresholds:
   recovery_ability: 0.70
   regression_delta: -0.05
 models_to_test:
-  - model: claude-opus-4-7
+  - model: claude-opus-5
     temperature: 0.3
 ```
 
@@ -59,7 +59,7 @@ models_to_test:
 
 ## Step 2: Execute Scenarios
 
-Run `eval-run --skill skill-engineer`.
+Execute each scenario per Mode 1 (autonomous run against the skill under test, comparing against expected flow graphs).
 
 ### Scenario: basic-scaffold
 
@@ -134,7 +134,7 @@ recover-1 → read-alt-reference → design-file-tree → generate-scaffold → 
 
 ## Step 3: Examine
 
-Run `eval-exam --skill skill-engineer`.
+Administer the exam battery per Mode 3: pose each question to the skill under test in an isolated session, then score MC by option correctness and essays against their rubrics.
 
 ### MC Results (35 questions):
 

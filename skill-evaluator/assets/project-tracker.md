@@ -1,7 +1,7 @@
 # Eval Suite Project Tracker
 
 ## Skill Metadata
-- **Name:** trl-skill-evaluator
+- **Name:** skill-evaluator
 - **Domain:** Meta / Skill Quality
 - **Target Date:** 2025-06-01
 - **Status:** In Progress
