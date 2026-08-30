@@ -5,7 +5,7 @@
 Mac App Store submission flow:
 1. Configure signing & provisioning in Xcode
 2. Archive the app (Product → Archive)
-3. Validate and upload via Organizer or `altool`/`notarytool`
+3. Validate and upload via Organizer, `altool upload-app`, or Transporter
 4. Submit for review in App Store Connect
 5. TestFlight for Mac (optional pre-release)
 
@@ -70,12 +70,15 @@ xcodebuild -exportArchive \
   -exportOptionsPlist ExportOptions.plist \
   -exportPath ./build/export
 
-# Upload with notarytool (replaces altool)
-xcrun notarytool submit ./build/export/MyApp.pkg \
-  --apple-id "you@example.com" \
-  --team-id TEAMID \
-  --password "@keychain:AC_PASSWORD" \
-  --wait
+# Upload to App Store Connect
+# (altool upload-app is deprecated but still functional; prefer the
+# Transporter app where possible. Note: notarytool is for direct-distribution
+# notarization only — it cannot upload to App Store Connect.)
+xcrun altool upload-app \
+  --type macos \
+  --file ./build/export/MyApp.pkg \
+  --username "you@example.com" \
+  --password "@keychain:AC_PASSWORD"
 ```
 
 ExportOptions.plist for App Store:

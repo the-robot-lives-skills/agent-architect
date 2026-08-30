@@ -25,6 +25,14 @@ ch-description: >-
 
 Design and ship production-ready macOS desktop applications — from concept to distribution — with SwiftUI-first architecture and full platform integration.
 
+## Version Currency (macOS 26 / Xcode 26 / Swift 6)
+
+This skill's core content centers on macOS 13/14 foundations; they remain accurate for current app architecture. Current-generation deltas to keep in mind:
+
+- **Swift 6 strict concurrency** is opt-in per target (Swift 6 language mode). Existing `@MainActor`/actor patterns in this skill apply unchanged; new targets can adopt strict checking incrementally.
+- **Liquid Glass** is the current HIG design language (introduced with iOS/macOS 26). Treat it as the visual polish layer over the window/sidebar/toolbar patterns taught here — verify exact APIs against current Apple docs.
+- macOS 26's version-26 numbering (aligned release across Apple OSes) supersedes the macOS 14/15 references in places; verify specifics where version-sensitive.
+
 ## Overview
 
 This skill covers the complete macOS app lifecycle. macOS SwiftUI shares foundations with iOS but has critical platform-specific patterns: multi-window management, menu bars, keyboard-driven interaction, document-based architectures, and dual distribution paths (Mac App Store + notarized direct). The skill teaches these patterns while mapping familiar concepts from web and iOS development.
@@ -62,10 +70,10 @@ This skill covers the complete macOS app lifecycle. macOS SwiftUI shares foundat
 - **Distributing outside the App Store** — Notarization, Sparkle auto-updates, DMG/pkg creation
 - **Migrating AppKit to SwiftUI** — Incremental adoption in existing Cocoa apps
 
-> For iOS-specific development, see **trl-ios-mobile-engineer** — shares SwiftUI foundations but diverges on navigation, lifecycle, and distribution.
-> For GPU-accelerated graphics on macOS, see **trl-metal-graphics-dev** — covers Metal shaders, compute pipelines, and CAMetalLayer.
-> For web UI design principles that inform desktop layout, see **trl-user-experience-engineer** (`references/core-philosophy.md`).
-> For validating your app idea before building, see **trl-market-intelligence** (`references/niche-discovery.md`).
+> For iOS-specific development, see **ios-mobile-engineer** — shares SwiftUI foundations but diverges on navigation, lifecycle, and distribution.
+> For GPU-accelerated graphics on macOS, see **metal-graphics-dev** — covers Metal shaders, compute pipelines, and CAMetalLayer.
+> For web UI design principles that inform desktop layout, see the **user-experience-engineer** skill (`user-experience-engineer/references/core-philosophy.md`).
+> For validating your app idea before building, see the **market-intelligence** skill (`market-intelligence/references/niche-discovery.md`).
 
 ## Web/iOS-to-macOS Concept Map
 
@@ -281,7 +289,7 @@ struct MyItem: Transferable {
 | Step | Tool/Action | Notes |
 |------|------------|-------|
 | Archive | Xcode > Product > Archive | Release build with signing |
-| Upload | Xcode Organizer or `xcrun altool` | Uploads to App Store Connect |
+| Upload | Xcode Organizer, `xcrun altool upload-app` (deprecated; use Transporter where possible), or the Transporter app | Uploads to App Store Connect. Note: `notarytool` is for direct-distribution notarization only — never for App Store uploads |
 | TestFlight | App Store Connect | Beta testing (up to 10,000 testers) |
 | Review | Apple Review | 1-3 day review cycle |
 | Release | App Store Connect | Manual or auto-release after approval |
@@ -362,13 +370,13 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-ios-mobile-engineer** — Shared SwiftUI foundations; use for iOS-specific patterns (push notifications, App Clips, HealthKit)
-- **trl-metal-graphics-dev** — GPU-accelerated rendering on macOS; use when your Mac app needs custom graphics pipelines
-- **trl-user-experience-engineer** — Desktop UI design principles, wireframing, accessibility audits
-- **trl-plugin-architect** — If your Mac app needs an extension/plugin system
-- **trl-tui-engineer** — If building a CLI companion alongside the Mac app
-- **trl-market-intelligence** — Validate your Mac app idea and identify the target audience
-- **trl-seo-guru** — Optimize Mac App Store listing (ASO)
+- **ios-mobile-engineer** — Shared SwiftUI foundations; use for iOS-specific patterns (push notifications, App Clips, HealthKit)
+- **metal-graphics-dev** — GPU-accelerated rendering on macOS; use when your Mac app needs custom graphics pipelines
+- **user-experience-engineer** — Desktop UI design principles, wireframing, accessibility audits
+- **plugin-architect** — If your Mac app needs an extension/plugin system
+- **tui-engineer** — If building a CLI companion alongside the Mac app
+- **market-intelligence** — Validate your Mac app idea and identify the target audience
+- **seo-guru** — Optimize Mac App Store listing (ASO)
 
 ## Bundled Resources
 
@@ -408,6 +416,9 @@ All reference paths are relative to `references/`.
 **Worked Examples:**
 - [worked-example-notes-app.md](references/worked-example-notes-app.md) — Full walkthrough: document-based notes app with sidebar, markdown preview, iCloud sync
 - [worked-example-menubar-utility.md](references/worked-example-menubar-utility.md) — Menu bar clipboard manager with global hotkey and popover UI
+
+**Agent Playbook:**
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent-executable workflow layer: scaffold, desktop UI, multi-window, sandboxing, distribution via Claude Code
 
 ### Assets
 
