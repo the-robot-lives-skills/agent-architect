@@ -2,7 +2,7 @@
 
 Complete, runnable Python MCP server with FastMCP v3.2.4, tests, Docker, CI/CD, rate limiting, and structured logging.
 
-> For spec design before scaffolding, see **trl-mcp-architect** (`references/specification-checklist.md`).
+> For spec design before scaffolding, see **mcp-architect** (`references/specification-checklist.md`).
 
 ## Project Structure
 

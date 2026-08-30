@@ -2,7 +2,7 @@
 
 Complete, runnable TypeScript MCP server with tests, Docker, CI/CD, rate limiting, and structured logging. Uses `@modelcontextprotocol/sdk` v1.29.0.
 
-> For spec design before scaffolding, see **trl-mcp-architect** (`references/specification-checklist.md`).
+> For spec design before scaffolding, see **mcp-architect** (`references/specification-checklist.md`).
 
 ## Project Structure
 

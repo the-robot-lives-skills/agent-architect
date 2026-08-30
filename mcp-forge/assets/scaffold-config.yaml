@@ -63,6 +63,12 @@ tools: []
 #   "api-key" -- API key in header or env var
 #   "oauth2"  -- OAuth2 flow (requires additional config)
 #   "jwt"     -- JWT bearer token validation
+#
+# Auth implementation note: generated scaffolds implement "none" only.
+# "api-key" is a small header-check middleware stub you add (see SKILL.md
+# "Auth implementation note"). "oauth2" is design-only in this skill --
+# follow mcp-architect/references/auth-patterns.md for the OAuth 2.1 /
+# MCP authorization-spec flow.
 auth:
   type: none
   # For api-key:

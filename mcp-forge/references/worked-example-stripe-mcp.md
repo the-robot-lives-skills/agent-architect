@@ -2,9 +2,9 @@
 
 End-to-end scaffold generation for a Stripe payments MCP server, from spec to production.
 
-> This example assumes a spec from **trl-mcp-architect** (`references/specification-checklist.md`) has been completed.
+> This example assumes a spec from **mcp-architect** (`references/specification-checklist.md`) has been completed.
 
-## Starting Spec (from trl-mcp-architect)
+## Starting Spec (from mcp-architect)
 
 ```yaml
 server:

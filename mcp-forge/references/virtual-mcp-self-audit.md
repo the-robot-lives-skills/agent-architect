@@ -144,7 +144,7 @@ routines:
 ### Manual Triggers
 
 ```
-/trl-mcp-forge self-audit-run --contract version-contract-v1.md
+/mcp-forge self-audit-run --contract version-contract-v1.md
 ```
 
 Or invoke the agent-playbook workflow:

@@ -2,7 +2,7 @@
 
 Complete, runnable TypeScript MCP server using `@modelcontextprotocol/sdk` v1.29.0 with stdio transport. Copy these files, run `npm install && npm run build && npm start`.
 
-> For spec design before scaffolding, see **trl-mcp-architect** (`references/specification-checklist.md`).
+> For spec design before scaffolding, see **mcp-architect** (`references/specification-checklist.md`).
 
 ## Files
 

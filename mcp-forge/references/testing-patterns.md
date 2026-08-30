@@ -299,7 +299,7 @@ async def test_server_starts():
 
 ## 4. Contract Tests
 
-Validate that tool schemas match a specification document. Useful when the spec is defined in trl-mcp-architect and the implementation must conform.
+Validate that tool schemas match a specification document. Useful when the spec is defined in mcp-architect and the implementation must conform.
 
 ### TypeScript
 
@@ -529,7 +529,9 @@ it("responds to MCP initialize over HTTP", async () => {
       id: 1,
       method: "initialize",
       params: {
-        protocolVersion: "2025-03-26",
+        // Request a supported version; the server negotiates down to the
+        // latest version it supports, so never pin an exact response value.
+        protocolVersion: "2025-06-18",
         capabilities: {},
         clientInfo: { name: "test", version: "1.0.0" },
       },
@@ -538,7 +540,7 @@ it("responds to MCP initialize over HTTP", async () => {
 
   expect(response.status).toBe(200);
   const data = await response.json();
-  expect(data.result.protocolVersion).toBe("2025-03-26");
+  expect(data.result.protocolVersion).toMatch(/^2025-\d{2}-\d{2}$/);
 });
 ```
 

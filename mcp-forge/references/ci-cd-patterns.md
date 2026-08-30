@@ -322,7 +322,7 @@ Add a dedicated job that validates the server speaks valid MCP protocol:
           sleep 2
 
           # Send initialize request via stdio
-          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci-test","version":"1.0.0"}}}' | timeout 5 node dist/server.js | head -1 > response.json
+          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci-test","version":"1.0.0"}}}' | timeout 5 node dist/server.js | head -1 > response.json
 
           # Validate response has required fields
           node -e "
