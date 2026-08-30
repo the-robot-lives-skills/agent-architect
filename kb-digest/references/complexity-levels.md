@@ -2,6 +2,8 @@
 
 Seven calibrated levels for knowledge digests, from ELI5 through open inquiry. Each level defines vocabulary constraints, structural patterns, citation density, length targets, and a worked example explaining "neural networks."
 
+Length targets are defaults: when the user specifies a length, the user's target wins; the level's other constraints otherwise apply.
+
 ---
 
 ## Level 1: ELI5
@@ -15,9 +17,11 @@ Seven calibrated levels for knowledge digests, from ELI5 through open inquiry. E
 | **Vocabulary** | Everyday words only. No jargon, no acronyms, no technical terms — even "common" ones like "data" or "algorithm" are replaced with plain equivalents. |
 | **Abstraction** | Concrete only. Every idea must be grounded in a physical analogy or sensory experience. |
 | **Structure** | Analogy-first. Open with a familiar scenario, map the concept onto it, then restate the takeaway. |
-| **Citations** | None. The reader trusts the explainer implicitly. |
+| **Citations** | No inline citations (see reconcile note below). The reader trusts the explainer implicitly. |
 | **Length** | 200-500 words. Brevity is a hard constraint — if it takes more words, the analogy is wrong. |
 | **Tone** | Warm, conversational, no condescension. Speak *with* a curious child, not *down to* one. |
+
+> **Reconcile note (cite-or-caveat):** "No inline citations" is a formatting constraint, not a verification exemption. Every factual claim must still be verified against the available sources before it is stated. Any inference, extrapolation, or unsourced claim must be marked in reader-appropriate language — hedged phrasing ("scientists are still figuring this out...") or a brief aside — even at low complexity levels, so the reader always knows what is evidence and what is interpretation.
 
 ### Structural Pattern
 

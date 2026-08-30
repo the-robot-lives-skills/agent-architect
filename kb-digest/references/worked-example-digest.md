@@ -1,6 +1,6 @@
 # Worked Example: "Explain Quantum Computing" at Three Levels
 
-An end-to-end walkthrough of the trl-kb-digest synthesis pipeline, producing the same topic at Level 1 (ELI5), Level 3 (Intermediate), and Level 5 (Expert). Demonstrates source inventory, theme extraction, multi-level rendering, and gap analysis.
+An end-to-end walkthrough of the kb-digest synthesis pipeline, producing the same topic at Level 1 (ELI5), Level 3 (Intermediate), and Level 5 (Expert). Demonstrates source inventory, theme extraction, multi-level rendering, and gap analysis.
 
 ---
 

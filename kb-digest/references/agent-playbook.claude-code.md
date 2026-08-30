@@ -22,7 +22,7 @@ flowchart TD
 
     G --> H[Inventory Sources]
     H --> I{Sources Sufficient?}
-    I -->|No| J[Dispatch to trl-kb-research]
+    I -->|No| J[Dispatch to kb-research]
     J --> H
     I -->|Yes| K[Extract Themes + Claims]
     K --> L[Map Consensus / Contested / Gaps]
@@ -51,8 +51,8 @@ flowchart TD
 
 2. **Inventory available sources**
    - Check if the user provided sources directly
-   - Check if trl-kb-research output is available from a prior step
-   - If neither, assess whether general training knowledge is sufficient or whether trl-kb-research should be dispatched
+   - Check if kb-research output is available from a prior step
+   - If neither, assess whether general training knowledge is sufficient or whether kb-research should be dispatched
    - Build a source inventory table:
 
    ```markdown
@@ -280,9 +280,9 @@ flowchart LR
 - **Uncertain sources**: Mark with `[unverified]` or `[from training data — verify independently]`
 - **Synthesized claims** (not from any single source): Mark as `[synthesis]` or `[inference]`
 
-### When Sources Are From trl-kb-research
+### When Sources Are From kb-research
 
-If the digest is built from trl-kb-research output, preserve the source metadata:
+If the digest is built from kb-research output, preserve the source metadata:
 - ISBN, DOI, or URL from the research phase
 - Access notes (open-access, paywalled, library-available)
 - Quality assessment from the research evaluation
@@ -291,7 +291,7 @@ If the digest is built from trl-kb-research output, preserve the source metadata
 
 ## Decision Points
 
-### When to dispatch to trl-kb-research
+### When to dispatch to kb-research
 
 Dispatch when:
 - User asks about a topic and provides no sources
