@@ -13,6 +13,8 @@ base image  →  OS/toolchain apt  →  dependency manifests (mix.exs mix.lock /
 
 Any line that copies a frequently-changing file above expensive work breaks everything below it. The classic crime: `COPY . .` before `mix deps.get`.
 
+**Stack-agnostic layering rule.** Whatever the stack, the order is the same: copy the **dependency manifest(s)** (lockfiles) first and run the dep fetch/compile against them, then compile-time **config**, then **source**, with **build outputs** produced from the last source layer and **runtime-only config** injected last so it never invalidates compilation. The two templates below (Elixir, Next.js) are concrete instances of this rule, not alternatives to it — port the ordering, not the commands.
+
 ## Layering template (Elixir backend)
 
 ```dockerfile

@@ -1,5 +1,7 @@
 ---
 name: devops-engineer
+version: 1.0
+last_updated: 2026-08-31
 description: >-
   Design, audit, and optimize CI/CD pipelines for speed: parallel container
   builds alongside tests, Docker layer caching that survives dependency
@@ -68,7 +70,7 @@ graph TD
     S --> PUSH
     PUSH[push images<br/>sha-tagged → registry] --> BC[bump-chart<br/>CI bot: sed sha tag,<br/>commit [skip ci], push]
     BC --> A[ArgoCD auto-sync]
-    T1[test-backend<br/>smoke tier] -.async nightly.-> N[nightly full regression<br/>cron off :00, own<br/>concurrency group]
+    T1 -.async nightly.-> N[nightly full regression<br/>cron off :00, own<br/>concurrency group]
 ```
 
 Key properties:
@@ -91,7 +93,7 @@ Key properties:
 3. Apply fixes in order: critical-path re-order → cache repair → test tiering → instrumentation
 
 ### Stand up CI for a new product repo
-1. Copy the canonical shape from `references/pipeline-tuning.md` §"Canonical workflow skeleton"
+1. Start from the runnable skeleton `assets/workflow-skeleton.yml` — copy it into `.github/workflows/ci.yml` and validate the shape runs green with its `echo` placeholders before filling in real commands
 2. Match Dockerfile layering per `references/container-cache-strategy.md` §"Layering template"
 3. Wire deploy per `references/deploy-tiering-and-gates.md` §"Git-driven release flow"
 4. Validate against the fleet conventions in `references/fleet-conventions.md`
@@ -143,4 +145,5 @@ Key properties:
 
 ### Assets
 - `assets/pipeline-audit-checklist.md` — scored audit gate for any pipeline this skill touches
+- `assets/workflow-skeleton.yml` — runnable canonical workflow skeleton (copy → validate → fill)
 - `assets/project-tracker.md` — optimization project tracker
