@@ -2,8 +2,8 @@
 
 ## Library Index
 
-**00 — Architecture Overview** → See `kb/00-architecture.md`
-**01–12 — Per-library deep dives** → `kb/01-noizu-labs-core.md` … `kb/12-sendgrid.md`
+**00 — Architecture Overview** → See `kb/00-ecosystem-architecture.md`
+**01–12 — Per-library deep dives** → `kb/01-noizu-labs-core.md` … `kb/12-sendgrid-elixir.md`
 **13 — Integration patterns** → `kb/13-integration-patterns.md`
 
 ---
@@ -49,7 +49,7 @@ Provider-agnostic GenAI thread abstraction. **ThreadProtocol** methods: `with_mo
 ```elixir
 alias GenAI.Thread
 thread = Thread.Standard.new()
-  |> Thread.with_model(%GenAI.Model{provider: GenAI.Provider.Anthropic, model: "claude-opus-4-5"})
+  |> Thread.with_model(%GenAI.Model{provider: GenAI.Provider.Anthropic, model: "claude-opus-5"})
   |> Thread.with_message(:user, "Hello")
 {:ok, completion} = Thread.run(thread, context)
 ```
@@ -65,12 +65,12 @@ config :genai, :openai,    api_key: System.get_env("OPENAI_API_KEY")
 
 ---
 
-## 06 · genai_local
-Local LLM inference bridge between `genai_core` and `ex_llama`. Provider: `GenAI.Provider.LocalLLama`. Manages a supervisor tree for session lifecycles (load → infer → unload). Config: `config :genai, :local_llama, enable: true, otp_app: :my_app`. Threads targeting `:local_llama` are routed through the local inference pipeline without code changes in calling layers. Depends on `ex_llama`.
+## 06 · genai_local + ex_llama `0.2.3`
+**genai_local** — local LLM inference bridge between `genai_core` and `ex_llama`. Provider: `GenAI.Provider.LocalLLama`. Manages a supervisor tree for session lifecycles (load → infer → unload). Config: `config :genai, :local_llama, enable: true, otp_app: :my_app`. Threads targeting `:local_llama` are routed through the local inference pipeline without code changes in calling layers. Depends on `ex_llama`.
 
 ---
 
-## 07 · ex_llama `0.2.3`
+**ex_llama** `0.2.3`
 Rustler NIF wrapping llama.cpp for local GGUF model inference. Key functions: `ExLLama.load_model/1` (path to GGUF), `ExLLama.create_session/2` (model ref + opts), `ExLLama.chat_completion/3` (session, messages, opts), `ExLLama.completion/3` (raw text). **27 chat templates** built in: Llama2, Llama3, Mistral, ChatML, Alpaca, Vicuna, Phi, Gemma, DeepSeek, Qwen, and more. Compiled via `elixir_make`; requires Rust toolchain at build time. Depends on `genai_core` + `elixir_make`.
 ```elixir
 {:ok, model}   = ExLLama.load_model("/models/llama3.gguf")
@@ -80,7 +80,7 @@ Rustler NIF wrapping llama.cpp for local GGUF model inference. Key functions: `E
 
 ---
 
-## 08 · elixir-weaviate
+## 07 · elixir-weaviate
 Weaviate vector DB client with schema DSL. Define a class: `use Noizu.Weaviate.Class` + `weaviate_class("ClassName") do … end`. CRUD: `Noizu.Weaviate.Api.Objects.{create, get, update, delete}`. Vector search via GraphQL DSL: `Noizu.Weaviate.GraphQL.{Get, Where, GroupBy}`. Batch import: `Noizu.Weaviate.Api.Batch`. Config: `config :noizu_weaviate, weaviate_api_key: "...", endpoint: "http://localhost:8080"`. Depends on `finch`, `jason`.
 ```elixir
 use Noizu.Weaviate.Class
@@ -93,7 +93,7 @@ end
 
 ---
 
-## 09 · fragmented_keys `0.1.0`
+## 08 · fragmented_keys `0.1.0`
 Composite cache-key invalidation without scanning. Create a tag: `FragmentedKeys.Tag.Standard.new("Name", "instance")`. Create a keyed entry: `FragmentedKeys.Key.new("KeyName", [tag1, tag2])`. Resolve to string: `FragmentedKeys.Key.get_key_str(key)` → MD5 digest of all tag generations. Invalidate a tag (bumps its generation, busting all dependent keys): `FragmentedKeys.Tag.increment(tag)`. `KeyRing` provides a template factory for namespaced key families. `CacheHandler` protocol has Memory and Redis backends. Redis backend requires optional `redix` dep.
 ```elixir
 tag = FragmentedKeys.Tag.Standard.new("user", user_id)
@@ -104,7 +104,7 @@ FragmentedKeys.Tag.increment(tag)                  # invalidate
 
 ---
 
-## 10 · smart_token `0.1.2`
+## 09 · smart_token `0.1.2`
 Stateful, auditable single-use or time-limited tokens. Build with chainable DSL: `SmartToken.new(settings) |> single_use() |> validity_period(hours: 24) |> ip_whitelist("10.0.0.0/8")`. Dual-token design (token_a + token_b via ShortUUID) prevents timing attacks. Bind dynamic data: `SmartToken.bind!(token, bindings, context)`. Authorize from Plug conn: `SmartToken.authorize!(token_key, conn, context)`. Access audit trail stored per token. Depends on `noizu_labs_core`, `plug`.
 ```elixir
 token = SmartToken.new(%{user: user_id}) |> single_use() |> validity_period(hours: 1)
@@ -115,7 +115,7 @@ key   = SmartToken.persist!(token, context)
 
 ---
 
-## 11 · seed_helper `0.1.1`
+## 10 · seed_helper `0.1.1`
 Incremental, idempotent DB seeding with version tracking. Macros: `seed({"SeedName", "1.0"}) do … end` (runs once per version), `requires_seed({"Dep", "1.0"})` (ordering), `if_env(:test) do … end` (env gate). Handle store for cross-seed references: `set_handle("key", value)`, `handle("key", default)`. Session lifecycle: `SeedHelper.begin_session()` / `SeedHelper.end_session()`. Tracks completed seeds in DB to skip on re-run. Depends on `ecto_sql`.
 ```elixir
 seed({"AdminUser", "1.0"}) do
@@ -126,7 +126,7 @@ end
 
 ---
 
-## 12 · elixir-github `0.1.0`
+## 11 · elixir-github `0.1.0`
 Thin GitHub REST API client. Low-level: `Noizu.Github.api_call(type, url, body, model, options)` where `type` is `:get | :post | :patch | :delete`. Responses deserialized to structs via `from_json/1`. Streaming supported via Finch. Config: `config :noizu_github, api_key: "...", owner: "myorg", repo: "myrepo"`. Depends on `finch`, `jason`.
 ```elixir
 config :noizu_github, api_key: System.get_env("GH_TOKEN"), owner: "myorg", repo: "myrepo"
@@ -135,7 +135,7 @@ config :noizu_github, api_key: System.get_env("GH_TOKEN"), owner: "myorg", repo:
 
 ---
 
-## 13 · sendgrid_elixir `2.0.1`
+## 12 · sendgrid_elixir `2.0.1`
 SendGrid V3 email client. Chainable email builder: `SendGrid.Email.build() |> add_to("a@b.com", "Alice") |> put_from("no-reply@app.com") |> put_subject("Hi") |> put_html("<p>Hello</p>") |> SendGrid.Mail.send()`. Phoenix template support via `put_phoenix_template/3`. Transactional and bulk sending. Config: `config :sendgrid, api_key: System.get_env("SENDGRID_API_KEY")`. Depends on `tesla`, `jason`.
 ```elixir
 SendGrid.Email.build()

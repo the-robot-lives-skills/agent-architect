@@ -12,9 +12,9 @@ Provider implementations for the GenAI unified LLM interface. 9 providers, each 
 
 | Provider | Module | Config Key | Models |
 |----------|--------|-----------|--------|
-| Anthropic | `GenAI.Provider.Anthropic` | `:anthropic` | claude-opus-4-6, claude-sonnet-4-6, claude-3-opus, claude-3-sonnet, claude-3-haiku |
-| OpenAI | `GenAI.Provider.OpenAI` | `:openai` | gpt-4, gpt-4-turbo, gpt-3.5-turbo |
-| Gemini | `GenAI.Provider.Gemini` | `:gemini` | gemini-pro, gemini-ultra |
+| Anthropic | `GenAI.Provider.Anthropic` | `:anthropic` | claude-opus-5, claude-sonnet-5, claude-haiku-4-5 |
+| OpenAI | `GenAI.Provider.OpenAI` | `:openai` | current GPT-5 / GPT-4.1 generation, o-series reasoning models |
+| Gemini | `GenAI.Provider.Gemini` | `:gemini` | current Gemini 2.x generation |
 | Mistral | `GenAI.Provider.Mistral` | `:mistral` | mistral-large, mistral-medium, mistral-small |
 | Groq | `GenAI.Provider.Groq` | `:groq` | mixtral-8x7b, llama2-70b |
 | XAI | `GenAI.Provider.XAI` | `:xai` | grok |
@@ -57,7 +57,7 @@ config :genai, :ollama,
 ### Anthropic (Claude)
 ```elixir
 thread = GenAI.Thread.Standard.new()
-|> GenAI.with_model(:"claude-sonnet-4-20250514")
+|> GenAI.with_model(:"claude-sonnet-5")
 |> GenAI.with_message(:system, "You are a helpful assistant.")
 |> GenAI.with_message(:user, "Explain OTP in Elixir.")
 |> GenAI.with_setting(:max_tokens, 1024)
@@ -68,7 +68,7 @@ thread = GenAI.Thread.Standard.new()
 ### OpenAI (GPT)
 ```elixir
 thread = GenAI.Thread.Standard.new()
-|> GenAI.with_model(:"gpt-4")
+|> GenAI.with_model(:"gpt-5")
 |> GenAI.with_message(:user, "What is a GenServer?")
 
 {:ok, completion} = GenAI.run(thread, context)
@@ -89,7 +89,7 @@ weather_tool = %GenAI.Tool{
 }
 
 thread = GenAI.Thread.Standard.new()
-|> GenAI.with_model(:"claude-sonnet-4-20250514")
+|> GenAI.with_model(:"claude-sonnet-5")
 |> GenAI.with_tool(weather_tool)
 |> GenAI.with_message(:user, "What's the weather in Tokyo?")
 
