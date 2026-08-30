@@ -1,6 +1,6 @@
 # iOS Mobile Engineer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-ios-mobile-engineer workflows. Designed for Claude Code
+> Agent-executable version of ios-mobile-engineer workflows. Designed for Claude Code
 > to scaffold iOS projects, translate web apps to SwiftUI, integrate backends, build
 > UI components, prepare App Store submissions, and audit performance. This does NOT
 > replace the human-facing documentation — it's a parallel execution layer.
@@ -991,10 +991,10 @@ What features do you need?
 
 ## Cross-References
 
-- For web UI design principles that translate to mobile: **trl-user-experience-engineer** (`references/core-philosophy.md`)
-- For validating your app idea before building: **trl-market-intelligence** (`references/niche-discovery.md`)
-- For App Store listing optimization (ASO): **trl-seo-guru** — ASO shares DNA with SEO
-- For packaging app templates as digital products: **trl-ai-templates** (`references/product-types/`)
-- For GPU-intensive iOS apps: **trl-metal-graphics-dev** (SKILL.md, `references/agent-playbook.claude-code.md`)
-- For building APIs that the iOS app consumes: **trl-mcp-builder** or project-specific backend docs
-- For Android companion app: **trl-android-mobile** (SKILL.md)
+- For web UI design principles that translate to mobile: the **user-experience-engineer** skill — its `references/core-philosophy.md` (in that skill's directory, not here)
+- For validating your app idea before building: the **market-intelligence** skill — its `references/niche-discovery.md` (in that skill's directory, not here)
+- For App Store listing optimization (ASO): the **seo-guru** skill — ASO shares DNA with SEO
+- For packaging app templates as digital products: the **ai-templates** skill — its `references/product-types/` directory (in that skill's directory, not here)
+- For GPU-intensive iOS apps: the **metal-graphics-dev** skill (its SKILL.md and `references/agent-playbook.claude-code.md`)
+- For building APIs that the iOS app consumes: the **mcp-builder** skill, or project-specific backend docs
+- For Android companion app: the **android-mobile** skill (its SKILL.md)

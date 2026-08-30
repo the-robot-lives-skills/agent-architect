@@ -130,6 +130,8 @@ func testFetchUser() async throws {
 
 Use `swift-snapshot-testing` (Point-Free) to catch unintended visual regressions.
 
+> Note: for some cases — parameterized input/output checks and issue-based reporting — Swift Testing's first-party parameterized tests (`@Test(arguments:)`) on iOS 18+ cover what you'd otherwise reach for a third-party snapshot library for. Reach for `swift-snapshot-testing` when you specifically need pixel/image regression capture.
+
 ### Setup
 
 Add to `Package.swift` or SPM dependency in Xcode:

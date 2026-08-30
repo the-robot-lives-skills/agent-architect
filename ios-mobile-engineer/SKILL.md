@@ -60,10 +60,10 @@ This skill covers the complete iOS app lifecycle for developers coming from web 
 - **Performance tuning** — Instruments profiling, memory management, launch time optimization
 - **Migrating UIKit to SwiftUI** — Incremental adoption of SwiftUI in an existing UIKit app
 
-> For web UI design principles that translate to mobile, see **trl-user-experience-engineer** (`references/core-philosophy.md`).
-> For validating your app idea before building, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For App Store listing optimization (ASO), see **trl-seo-guru** — ASO shares DNA with SEO.
-> For packaging app templates as digital products, see **trl-ai-templates** (`references/product-types/`).
+> For web UI design principles that translate to mobile, see the **user-experience-engineer** skill — its `references/core-philosophy.md` (in that skill's directory, not here).
+> For validating your app idea before building, see the **market-intelligence** skill — its `references/niche-discovery.md` (in that skill's directory, not here).
+> For App Store listing optimization (ASO), see the **seo-guru** skill — ASO shares DNA with SEO.
+> For packaging app templates as digital products, see the **ai-templates** skill — its `references/product-types/` directory (in that skill's directory, not here).
 
 ## Web-to-iOS Concept Map
 
@@ -280,13 +280,13 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Design principles, wireframes, and style systems that inform mobile UI
-- **trl-market-intelligence** — Validate app ideas and identify underserved App Store niches
-- **trl-seo-guru** — App Store Optimization shares techniques with SEO (keywords, metadata, conversion)
-- **trl-ai-templates** — Package app templates, starter kits, or SwiftUI component libraries for sale
-- **trl-content-publishing** — Write tutorials about iOS development to build authority
-- **trl-metal-graphics-dev** — GPU programming for games or graphics-intensive iOS apps
-- **trl-mcp-builder** — Build MCP servers that iOS apps can communicate with via API
+- **user-experience-engineer** — Design principles, wireframes, and style systems that inform mobile UI
+- **market-intelligence** — Validate app ideas and identify underserved App Store niches
+- **seo-guru** — App Store Optimization shares techniques with SEO (keywords, metadata, conversion)
+- **ai-templates** — Package app templates, starter kits, or SwiftUI component libraries for sale
+- **content-publishing** — Write tutorials about iOS development to build authority
+- **metal-graphics-dev** — GPU programming for games or graphics-intensive iOS apps
+- **mcp-builder** — Build MCP servers that iOS apps can communicate with via API
 
 ## Bundled Resources
 
