@@ -4,13 +4,13 @@ description: >-
   Ship user stories through grooming, persona- and style-aligned implementation, acceptance checks, rollout, and release notes. Use for story readiness, implementation, definition-of-done checks, or shipping; not PRDs or launch marketing.
 extended_description: >
   Take user stories from backlog to shipped release, implemented faithfully to the
-  personas they serve and the project's style guide. Use this skill (/trl-story-to-release)
+  personas they serve and the project's style guide. Use this skill (/story-to-release)
   to implement a user story, ship a story, groom the backlog, verify acceptance criteria,
   audit style guide conformance, implement a feature for a persona, or write release
   notes — even without the words "story to release." Also trigger on: definition of done,
   story readiness, constraint checklist, rollout plan, persona verification. NOT for
   generating personas/stories/screens or authoring style guides
-  (trl-user-experience-engineer), PRD authoring, or launch marketing (trl-marketing).
+  (user-experience-engineer), PRD authoring, or launch marketing (marketing).
 ch-description: >-
   將使用者故事從梳理推進至符合人物角色與風格指南的實作、驗收、上線及發行說明。適用於故事就緒度、實作、完成定義檢查或發布；不適用於 PRD 或上市行銷。
 ---
@@ -48,18 +48,18 @@ This skill is the execution bridge between a project's `project-management/` art
 - **Definition-of-done disputes** — produce the persona × criteria matrix that settles "is it done?"
 - **Shipping** — release notes, changelog, flag/rollout plan, and post-release validation for completed work
 
-> For generating personas, user stories, screens, or style guides, see **trl-user-experience-engineer** (`references/outputs/product-management-artifacts.md` there) — this skill only *consumes* those artifacts.
-> For launch/marketing content around the release, see **trl-marketing** — this skill stops at release notes and rollout.
-> For deep polish of changelogs and user-facing docs, see **trl-technical-writer** (`references/doc-types/`).
+> For generating personas, user stories, screens, or style guides, see **user-experience-engineer** (`references/outputs/product-management-artifacts.md` there) — this skill only *consumes* those artifacts.
+> For launch/marketing content around the release, see **marketing** — this skill stops at release notes and rollout.
+> For deep polish of changelogs and user-facing docs, see **technical-writer** (`references/doc-types/`).
 
 ## The Story Pipeline
 
 ```
 project-management/          THIS SKILL                        downstream
 ┌──────────────┐   ┌────────────────────────────────────┐   ┌────────────┐
-│ personas/    │   │ 1 intake & grooming  ──► readiness │   │ trl-content│
+│ personas/    │   │ 1 intake & grooming  ──► readiness │   │ content-   │
 │ user-stories/│──►│ 2 constraint binding ──► checklist │──►│ -publishing│
-│ screens/     │   │ 3 implementation planning          │   │ trl-tech-  │
+│ screens/     │   │ 3 implementation planning          │   │ tech-      │
 │ style guide  │   │ 4 persona-conscious implementation │   │ writer     │
 └──────────────┘   │ 5 verification ──► conformance rpt │   └────────────┘
                    │ 6 release ──► notes + rollout      │
@@ -79,6 +79,8 @@ A story proceeds only when every row passes (or is explicitly waived with a reas
 | R5 | Unambiguous | No open questions that change the implementation shape | Surface ambiguity log; get answers or park |
 | R6 | Screen mapping | Screens touched exist in `screens/` or are declared net-new | Note gap; net-new screens flagged in plan |
 | R7 | Dependency clear | "Depends on US-XXX" stories are shipped or explicitly out of scope | Re-order backlog or narrow scope |
+
+> Simple CRUD stories: R3 accepts a one-line GWT triple per criterion covering the happy path; edge-case criteria may be noted as deferred to implementation testing.
 
 ### Constraint-Source Precedence (Phase 2)
 
@@ -176,24 +178,24 @@ Build task-by-task. At each acceptance criterion boundary, run the checkpoint:
 | 6.2 | Changelog entry (Keep-a-Changelog style: Added/Changed/Fixed) |
 | 6.3 | Rollout strategy: direct / flagged / percentage / cohort — chosen by the risk table in `release-notes-and-rollout.md` |
 | 6.4 | Post-release validation checklist: smoke path per persona, metrics to watch, rollback trigger |
-| 6.5 | Emit `release-notes.md`; tick story criteria checkboxes; hand off notes to trl-marketing / trl-technical-writer if launch content or doc polish is wanted |
+| 6.5 | Emit `release-notes.md`; tick story criteria checkboxes; hand off notes to marketing / technical-writer if launch content or doc polish is wanted |
 
 ## Quick Start Guides
 
 ### Ship one story end-to-end
-1. `/trl-story-to-release ship US-042`
+1. `/story-to-release ship US-042`
 2. Answer grooming ambiguities when prompted (phase 1)
 3. Confirm the constraint checklist and plan (phases 2–3)
 4. Review the conformance report; approve waivers if any (phase 5)
 5. Receive release notes + rollout plan (phase 6)
 
 ### Groom the backlog before a sprint
-1. `/trl-story-to-release groom US-010 US-011 US-012`
+1. `/story-to-release groom US-010 US-011 US-012`
 2. For each story: readiness verdict, ambiguity log, split proposals
 3. Fix or park failing stories; only READY stories enter the sprint
 
 ### Audit an already-built feature
-1. `/trl-story-to-release verify US-042` (skips phases 3–4)
+1. `/story-to-release verify US-042` (skips phases 3–4)
 2. Constraint binding runs against the story + style guide (phase 2)
 3. Persona × criteria matrix and conformance report produced (phase 5)
 4. Fix list ordered by persona impact
@@ -216,10 +218,10 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — upstream: generates the personas, user stories, screens, and style guides this skill consumes
-- **trl-marketing** — downstream: launch announcements and campaigns built from this skill's release notes
-- **trl-technical-writer** — downstream: polishes changelogs, release notes, and user-facing docs
-- **trl-site-walkthrough** — complementary: persona-driven journey validation of the deployed result
+- **user-experience-engineer** — upstream: generates the personas, user stories, screens, and style guides this skill consumes
+- **marketing** — downstream: launch announcements and campaigns built from this skill's release notes
+- **technical-writer** — downstream: polishes changelogs, release notes, and user-facing docs
+- **site-walkthrough** — complementary: persona-driven journey validation of the deployed result
 - **sdlc-engineer** — umbrella: orchestrates the whole improvement loop this skill's pipeline sits inside (Plan→Release for one story); hands stories here for single-story execution
 
 ## Bundled Resources

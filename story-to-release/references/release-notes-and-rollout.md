@@ -2,7 +2,7 @@
 
 Phase 6: package the verified story for shipping — release notes written per audience, a changelog entry, a rollout/flag strategy chosen by risk, and a post-release validation checklist. Output is `release-notes.md`.
 
-> This phase produces *release communication and rollout mechanics*. For launch/marketing content (announcement posts, campaigns), hand the notes to **trl-marketing**. For deep editorial polish of user-facing docs, see **trl-technical-writer**.
+> This phase produces *release communication and rollout mechanics*. For launch/marketing content (announcement posts, campaigns), hand the notes to **marketing**. For deep editorial polish of user-facing docs, see **technical-writer**.
 
 ## Per-Audience Release Notes
 
@@ -91,6 +91,6 @@ caution) + persona-segment feedback wanted; cohort covers both.
 - [ ] File follow-ups: US-042-f1 keyboard shortcut for card detail (P-007 friction)
 
 ## Handoffs
-- trl-marketing: announcement post from the "For admins" section
-- trl-technical-writer: admin-guide page for the dashboard
+- marketing: announcement post from the "For admins" section
+- technical-writer: admin-guide page for the dashboard
 ```

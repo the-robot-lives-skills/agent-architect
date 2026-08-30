@@ -1,5 +1,5 @@
 ---
-skill: trl-story-to-release
+skill: story-to-release
 version: "1.0"
 compatible_with:
   - claude-code
@@ -30,7 +30,7 @@ inputs:
     - name: scope
       type: choice
       required: false
-      description: "Phase subset: groom | plan | implement | verify | release | full (default full)"
+      description: "Phase subset: groom | plan | implement | verify | release | full (default full; ship is an alias of full)"
       example: "groom"
 
   file_conventions:
@@ -102,10 +102,10 @@ outputs:
     - "May tick acceptance-criteria checkboxes in the source story file after verification"
 
   handoff:
-    - skill: trl-marketing
+    - skill: marketing
       artifact: "Release notes"
       description: "Launch/marketing content for the shipped release"
-    - skill: trl-technical-writer
+    - skill: technical-writer
       artifact: "Release notes + changelog"
       description: "Polish user-facing docs and changelog entries"
 ```
@@ -122,7 +122,7 @@ conventions:
     - "Constraint checklist is written BEFORE implementation and is immutable during it — deviations are logged, not silently absorbed"
     - "Every acceptance criterion is verified once per linked persona, not once overall"
   anti_patterns:
-    - "Do NOT generate personas, user stories, or screens — that is trl-user-experience-engineer / the project's generator commands"
+    - "Do NOT generate personas, user stories, or screens — that is user-experience-engineer / the project's generator commands"
     - "Do NOT author or modify the style guide — it is a read-only constraint source"
     - "Do NOT write PRDs or launch marketing content"
     - "Do not mark a criterion passed because the code compiles — walk the flow as the persona"
@@ -142,7 +142,7 @@ conventions:
 ## Quick Examples
 
 ### Ship one story end-to-end
-`/trl-story-to-release ship US-042` (groom-only: `/trl-story-to-release groom US-017`)
+`/story-to-release ship US-042` (groom-only: `/story-to-release groom US-017`)
 
 ### Handoff from upstream
-After `trl-user-experience-engineer` populates `project-management/`, invoke `/trl-story-to-release ship US-001`.
+After `user-experience-engineer` populates `project-management/`, invoke `/story-to-release ship US-001`.

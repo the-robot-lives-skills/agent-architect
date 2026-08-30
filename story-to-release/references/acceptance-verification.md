@@ -49,7 +49,7 @@ Walk every row of the frozen `constraints.md` against the built surface:
 | 1 | Evaluate each AF/PC/SG row's pass condition literally (grep for hex literals, measure contrast, audit imports, copy review) |
 | 2 | Unmet row → deviation-log entry: what deviated, why, verdict **justified** (with rationale) or **fix-required** |
 | 3 | Fix-required deviations are fixed before ship; justified ones ship with the log visible in `conformance.md` |
-| 4 | Style guide itself proved wrong/gappy → upstream note to the guide owner (trl-user-experience-engineer territory); never edit the guide here |
+| 4 | Style guide itself proved wrong/gappy → upstream note to the guide owner (user-experience-engineer territory); never edit the guide here |
 
 ## Persona-Derived Edge-Case Battery
 

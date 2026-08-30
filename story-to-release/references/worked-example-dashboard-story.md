@@ -1,6 +1,6 @@
 # Worked Example — US-042 Metrics Dashboard, Backlog to Release
 
-One realistic story taken through all six phases. Project: an admin console for a SaaS service, with `project-management/` artifacts generated upstream (trl-user-experience-engineer / `/generate-personas-and-stories` + `/extract-screens`) and a styleguide-engine theme under `design/theme/theme-admin/`.
+One realistic story taken through all six phases. Project: an admin console for a SaaS service, with `project-management/` artifacts generated upstream (user-experience-engineer / `/generate-personas-and-stories` + `/extract-screens`) and a styleguide-engine theme under `design/theme/theme-admin/`.
 
 ---
 
@@ -177,7 +177,7 @@ Style audit: 10/10 constraints met; 0 deviations shipped. Edge battery: axe 0 cr
 - **Developers:** `MetricTile` gains `unit`/`trend` (non-breaking); changelog Added entry (US-042).
 - **Rollout:** cohort — internal admin org 48h (primary persona segment first, new hot endpoint), then default ON.
 - **Post-release:** P-003 smoke path in prod; watch endpoint p95 <300ms + error rate <0.5% for 72h; rollback trigger error rate >1% for 10 min; follow-up filed: US-042-f1 keyboard shortcut for card detail (P-007 friction).
-- **Handoffs:** trl-marketing (announcement), trl-technical-writer (admin-guide page).
+- **Handoffs:** marketing (announcement), technical-writer (admin-guide page).
 
 ---
 

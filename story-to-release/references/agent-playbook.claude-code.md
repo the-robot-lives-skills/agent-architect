@@ -1,6 +1,6 @@
 # Story to Release — Claude Code Agent Playbook
 
-> Agent-executable version of trl-story-to-release workflows. Designed for Claude Code
+> Agent-executable version of story-to-release workflows. Designed for Claude Code
 > to run grooming, constraint binding, implementation, and verify-and-release passes.
 > This does NOT replace the human-facing documentation — it's a parallel execution layer.
 
@@ -37,7 +37,7 @@ operating_principles:
 
 constraints:
   - NEVER generate personas, user stories, screens, or style guides — route to
-    trl-user-experience-engineer or the project's generator commands
+    user-experience-engineer or the project's generator commands
   - NEVER author or edit the style guide; it is a read-only constraint source
   - NEVER write PRDs or launch marketing content
   - Do not commit or push unless the user asks
@@ -406,8 +406,8 @@ steps:
   - id: handoff
     action: report
     description: >
-      Summarize verdicts and artifacts. Suggest trl-marketing for launch
-      content and trl-technical-writer for doc polish (advisory).
+      Summarize verdicts and artifacts. Suggest marketing for launch
+      content and technical-writer for doc polish (advisory).
     output: Final summary to user
 ```
 
@@ -425,5 +425,5 @@ steps:
 - Rollout: {direct|flagged|percentage|cohort} — {rationale}
 - Changelog: {entry}
 - Post-release checks: {list}
-- Handoffs: trl-marketing (launch), trl-technical-writer (docs)
+- Handoffs: marketing (launch), technical-writer (docs)
 ```

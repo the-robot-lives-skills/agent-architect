@@ -2,7 +2,7 @@
 
 Phase 2: turn the project's style guide, design tokens, and the story's linked personas into an explicit, frozen constraint checklist. Implementation (phase 4) ticks it; verification (phase 5) audits it. Deviations are logged, never silently absorbed.
 
-> This skill never *authors* style guides. For creating or evolving one, see **trl-user-experience-engineer** (`process/style-guide-construction.md`, `outputs/engine-styleguide.md` there).
+> This skill never *authors* style guides. For creating or evolving one, see **user-experience-engineer** (`process/style-guide-construction.md`, `outputs/engine-styleguide.md` there).
 
 ## Step 1 — Locate the Style Sources
 
@@ -14,7 +14,7 @@ Search in priority order; record exactly what was found in the checklist header:
 | 2 | `frontend/src/config/` theme YAML / token files | YAML/TS | Project-local engine config |
 | 3 | `docs/style-guide*.md`, `design/**/style-guide*.md` | Markdown | Prose style guide; extract tables and token lists |
 | 4 | CSS custom properties / Tailwind config / design-token JSON | Code | Fallback token source |
-| — | Nothing found | — | Binding is **DEGRADED**: only accessibility floor + persona constraints apply; state this in the header and recommend trl-user-experience-engineer |
+| — | Nothing found | — | Binding is **DEGRADED**: only accessibility floor + persona constraints apply; state this in the header and recommend user-experience-engineer |
 
 ## Step 2 — Scope to the Story's Surface
 
