@@ -6,13 +6,13 @@ description: >
   Hacker News, or changelog marketing; excludes SEO, pricing, and page design.
 extended_description: >
   Product marketing and launch execution: positioning, messaging, go-to-market (GTM)
-  planning, and announcement campaigns. Use this skill (or /trl-marketing) to launch a
+  planning, and announcement campaigns. Use this skill (or /marketing) to launch a
   product, position or message it, plan a Product Hunt or Hacker News launch, write
   announcements or a press release, run a social campaign, promote a release, or write
   landing-page copy — even if they don't say "marketing." Also trigger on: launch, GTM,
-  press kit, publicity, demo script, changelog marketing. NOT for SEO (trl-seo-guru),
-  newsletters (trl-content-publishing), niche validation (trl-market-intelligence),
-  page design (trl-user-experience-engineer), or pricing (trl-monetization-strategy).
+  press kit, publicity, demo script, changelog marketing. NOT for SEO (seo-guru),
+  newsletters (content-publishing), niche validation (market-intelligence),
+  page design (user-experience-engineer), or pricing (monetization-strategy).
 ch-description: >
   規劃產品定位、訊息、上市策略、公告、公關、社群、示範腳本及登陸頁文案。適用於發布、宣傳、媒體包、Product Hunt、Hacker News、更新日誌行銷；不含 SEO、定價、頁面設計。
 ---
@@ -52,11 +52,11 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Landing-page messaging** — Headline/subhead/CTA copy hierarchy (copy only — not page design)
 - **Post-launch analysis** — Activation funnel review, UTM attribution, launch retro
 
-> For search-engine and AI-answer-engine optimization of your launch content, see **trl-seo-guru** (`SKILL.md`).
-> For newsletters, tutorials, and long-term audience building, see **trl-content-publishing** (`SKILL.md`).
-> For validating that a niche or audience exists before you build and launch, see **trl-market-intelligence** (`SKILL.md`).
-> For landing-page visual design, wireframes, and component implementation, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For pricing models and monetization stream selection, see **trl-monetization-strategy** (`SKILL.md`).
+> For search-engine and AI-answer-engine optimization of your launch content, see **seo-guru** (`SKILL.md`).
+> For newsletters, tutorials, and long-term audience building, see **content-publishing** (`SKILL.md`).
+> For validating that a niche or audience exists before you build and launch, see **market-intelligence** (`SKILL.md`).
+> For landing-page visual design, wireframes, and component implementation, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For pricing models and monetization stream selection, see **monetization-strategy** (`SKILL.md`).
 
 ## Launch-Type Selection
 
@@ -131,7 +131,7 @@ Landing copy          UTMs assigned         Dry-run demo        Metrics live
 ### Path 3: "Write my landing-page copy" (~half day)
 1. Complete the positioning sections of `assets/messaging-worksheet.md`
 2. Build the copy hierarchy — headline, subhead, CTA, three benefit blocks, objection row (`references/positioning-and-messaging.md`, "Landing-Page Copy Hierarchy")
-3. Hand copy to **trl-user-experience-engineer** for page design and implementation
+3. Hand copy to **user-experience-engineer** for page design and implementation
 
 ## Reference Guide
 
@@ -152,12 +152,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-seo-guru** — Optimizes launch content and landing pages for search and AI answer engines; hand off announcement URLs post-launch
-- **trl-content-publishing** — Long-term audience building via newsletters and articles; the launch audience becomes its subscriber base
-- **trl-market-intelligence** — Validates the niche and audience *before* you position; feeds the messaging worksheet
-- **trl-user-experience-engineer** — Designs and implements the landing page this skill writes copy for
-- **trl-monetization-strategy** — Chooses pricing and revenue streams; pricing appears in messaging but is decided there
-- **trl-conversion-engineer** — Sequences marketing efforts across multiple products/streams
+- **seo-guru** — Optimizes launch content and landing pages for search and AI answer engines; hand off announcement URLs post-launch
+- **content-publishing** — Long-term audience building via newsletters and articles; the launch audience becomes its subscriber base
+- **market-intelligence** — Validates the niche and audience *before* you position; feeds the messaging worksheet
+- **user-experience-engineer** — Designs and implements the landing page this skill writes copy for
+- **monetization-strategy** — Chooses pricing and revenue streams; pricing appears in messaging but is decided there
+- **conversion-engineer** — Sequences marketing efforts across multiple products/streams
 
 ## Bundled Resources
 

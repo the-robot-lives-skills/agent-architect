@@ -1,5 +1,5 @@
 ---
-skill: trl-marketing
+name: marketing
 version: "1.0"
 compatible_with:
   - claude-code
@@ -14,6 +14,8 @@ last_updated: 2026-07-15
 Product marketing and launch execution for solo developers and small teams shipping portfolio products and tools-as-products. Takes a built (or nearly built) product and produces positioning, messaging, launch plans, announcement sets, social campaigns, press/outreach materials, and launch retros. Its value is turning "it's done, now what?" into a sequenced launch with measurable outcomes. It does not do SEO, audience-building content, market validation, page design, or pricing — see handoffs below.
 
 ## Input Contract
+
+> The `marketing/{product}/` root means an output directory named for the product within the current working repo (operator's choice of location) — not a path in this skills repo.
 
 ```yaml
 inputs:
@@ -80,13 +82,13 @@ outputs:
     - "None — all output is file-based; posting to platforms is done by the operator"
 
   handoff:
-    - skill: trl-seo-guru
+    - skill: seo-guru
       artifact: "Announcement set + landing copy"
       description: "Optimize published launch content for search and AI answer engines"
-    - skill: trl-content-publishing
+    - skill: content-publishing
       artifact: "Launch retro + audience learnings"
       description: "Convert launch attention into newsletter/audience via ongoing content"
-    - skill: trl-user-experience-engineer
+    - skill: user-experience-engineer
       artifact: "Landing-page copy block in positioning.md"
       description: "Design and implement the landing page around the copy"
 ```
@@ -106,7 +108,7 @@ conventions:
     - "Do not reuse identical copy across platforms — each channel gets platform-native content"
     - "Do not plan SEO keywords, newsletter funnels, or pricing here — hand off instead"
   prerequisites:
-    - "Product must be demoable; if the niche is unvalidated, route to trl-market-intelligence first"
+    - "Product must be demoable; if the niche is unvalidated, route to market-intelligence first"
 ```
 
 ## Reading Order
@@ -126,10 +128,10 @@ conventions:
 ## Quick Examples
 
 ### Full launch
-`/trl-marketing plan and prep a Show HN launch for codefre.sh`
+`/marketing plan and prep a Show HN launch for codefre.sh`
 
 ### Single announcement
-`/trl-marketing write the v2.0 release announcement set for derobot.is`
+`/marketing write the v2.0 release announcement set for derobot.is`
 
 ### Handoff downstream
-After announcements ship, invoke `/trl-seo-guru optimize marketing/codefresh/announcements/ for AI answer engines`
+After announcements ship, invoke `/seo-guru optimize marketing/codefresh/announcements/ for AI answer engines`

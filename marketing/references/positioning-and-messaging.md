@@ -70,7 +70,7 @@ Every campaign uses one hierarchy so all copy agrees:
 
 ## Landing-Page Copy Hierarchy
 
-Copy only — hand structure to trl-user-experience-engineer for design.
+Copy only — hand structure to user-experience-engineer for design.
 
 | Slot | Job | Pattern | shipctl Example |
 |------|-----|---------|-----------------|

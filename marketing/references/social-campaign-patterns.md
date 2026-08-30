@@ -2,6 +2,8 @@
 
 Platform-native content patterns and campaign cadence for launch windows. Current as of mid-2026. Rule zero: one message hierarchy, many surface forms — never paste identical copy across platforms.
 
+> Time-anchored: platform algorithm and benchmark claims below reflect mid-2026 — verify against current platform docs before high-stakes use.
+
 ## Campaign Shape
 
 A launch campaign is a 2-week arc around T-0, not a single post:

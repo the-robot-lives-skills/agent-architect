@@ -15,7 +15,7 @@ Copy to `marketing/{product}/launch-checklist.md`. Fill the header, then work th
 
 - [ ] Messaging worksheet complete and signed off (`assets/messaging-worksheet.md`)
 - [ ] `positioning.md` written: statement, POV, message hierarchy, landing copy block
-- [ ] Landing page copy live (design via trl-user-experience-engineer)
+- [ ] Landing page copy live (design via user-experience-engineer)
 - [ ] Launch type selected via decision tree; this checklist pruned to match
 - [ ] Funnel stages + activation event defined; analytics installed and verified firing
 - [ ] Outreach target list built (20-40, qualified) — see `references/press-and-outreach.md`

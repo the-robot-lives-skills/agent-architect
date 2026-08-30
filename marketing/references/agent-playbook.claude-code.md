@@ -1,6 +1,6 @@
 # Marketing — Claude Code Agent Playbook
 
-> Agent-executable version of trl-marketing workflows. Designed for Claude Code
+> Agent-executable version of marketing workflows. Designed for Claude Code
 > to run positioning, launch planning, announcement writing, and social campaign
 > workflows. This does NOT replace the human-facing documentation — it's a
 > parallel execution layer.
@@ -38,9 +38,9 @@ operating_principles:
 
 constraints:
   - Do not post to any platform — produce copy and plans; the operator publishes
-  - Do not do SEO/keyword work (route to trl-seo-guru), newsletter/audience
-    strategy (trl-content-publishing), niche validation (trl-market-intelligence),
-    page design (trl-user-experience-engineer), or pricing (trl-monetization-strategy)
+  - Do not do SEO/keyword work (route to seo-guru), newsletter/audience
+    strategy (content-publishing), niche validation (market-intelligence),
+    page design (user-experience-engineer), or pricing (monetization-strategy)
   - Do not fabricate proof points, user quotes, or metrics — mark gaps as
     "PROOF NEEDED" for the operator to fill
   - Do not advise vote solicitation, engagement pods, or undisclosed sponsorships
@@ -164,7 +164,7 @@ steps:
     description: >
       Confirm positioning.md exists (else run position-product first). Confirm
       the product is demoable; if niche validation is the real question, stop
-      and recommend trl-market-intelligence.
+      and recommend market-intelligence.
     output: Go / prerequisite gap list
 
   - id: select-type
