@@ -727,7 +727,7 @@ export async function runEvals(options: {
     runId: `run_${Date.now()}`,
     timestamp: new Date().toISOString(),
     agentVersion: options.agentVersion ?? "unknown",
-    model: options.model ?? "claude-sonnet-4-5",
+    model: options.model ?? "claude-sonnet-5",
     dimensions: dimensionSummaries,
     overallPassRate,
     totalCostDollars: results.reduce((s, r) => s + r.costDollars, 0),
@@ -837,7 +837,7 @@ async function main() {
     dimension,
     concurrency: 3,
     agentVersion: process.env.AGENT_VERSION ?? "local",
-    model: process.env.EVAL_MODEL ?? "claude-sonnet-4-5",
+    model: process.env.EVAL_MODEL ?? "claude-sonnet-5",
   });
 
   printReport(summary);

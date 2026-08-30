@@ -251,9 +251,9 @@ interface CostRecord {
 
 // Model pricing table (update as pricing changes)
 const MODEL_PRICING: Record<string, { inputPer1k: number; outputPer1k: number }> = {
-  "claude-opus-4": { inputPer1k: 0.015, outputPer1k: 0.075 },
-  "claude-sonnet-4-5": { inputPer1k: 0.003, outputPer1k: 0.015 },
-  "claude-haiku-3-5": { inputPer1k: 0.00025, outputPer1k: 0.00125 },
+  "claude-opus-5": { inputPer1k: 0.015, outputPer1k: 0.075 },
+  "claude-sonnet-5": { inputPer1k: 0.003, outputPer1k: 0.015 },
+  "claude-haiku-4-5": { inputPer1k: 0.00025, outputPer1k: 0.00125 },
 };
 
 function calculateCost(model: string, inputTokens: number, outputTokens: number): CostRecord["inputCostUsd"] {

@@ -623,7 +623,7 @@ interface LLMJudgeConfig {
 }
 
 const defaultJudgeConfig: LLMJudgeConfig = {
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5",
   rubric: `
 Score the following agent response on a scale of 0-3:
 3 = Correct, complete, well-formatted, on-topic

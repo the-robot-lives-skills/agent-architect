@@ -1,5 +1,5 @@
 ---
-skill: trl-agentic-harness-engineer
+skill: agentic-harness-engineer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -95,13 +95,13 @@ outputs:
     - "None — all output is file-based; no git commits, no deploys"
 
   handoff:
-    - skill: trl-mcp-builder
+    - skill: mcp-builder
       artifact: "Agent harness scaffold"
       description: "Extend with MCP server tool definitions"
-    - skill: trl-threat-modeler
+    - skill: threat-modeler
       artifact: "agent-harness/SECURITY.md"
       description: "Deepen threat model with STRIDE/PASTA"
-    - skill: trl-dba-db-designer-and-tuning
+    - skill: dba-db-designer-and-tuning
       artifact: "Agent harness scaffold"
       description: "Design backing database for agent memory"
 ```
@@ -141,10 +141,10 @@ conventions:
 ## Quick Examples
 
 ### New agent from scratch
-`/trl-agentic-harness-engineer build an agent that monitors Slack and files GitHub issues from tagged messages`
+`/agentic-harness-engineer build an agent that monitors Slack and files GitHub issues from tagged messages`
 
 ### Harden an existing agent
-`/trl-agentic-harness-engineer security-hardening` — with existing harness code in `agent-harness/`
+`/agentic-harness-engineer security-hardening` — with existing harness code in `agent-harness/`
 
 ### Eval suite only
-`/trl-agentic-harness-engineer design an eval suite for my ticket-routing agent — accuracy and injection resistance`
+`/agentic-harness-engineer design an eval suite for my ticket-routing agent — accuracy and injection resistance`

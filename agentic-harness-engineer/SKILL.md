@@ -39,11 +39,12 @@ Full-lifecycle skill for building production-grade LLM agentic systems. Covers a
 - **Deploying agents to production** — Scaling, rate limiting, failover, cost control
 - **Building agent UIs** — Chat interfaces, admin dashboards, tool approval workflows
 
-> For MCP server design and implementation, see **trl-mcp-builder** / **trl-mcp-architect** / **trl-mcp-forge**.
+> For MCP server design and implementation, see **mcp-builder** / **mcp-architect** / **mcp-forge**.
 > For Claude API specifics (caching, thinking, batch), see **claude-api**.
-> For threat modeling methodology (STRIDE, PASTA), see **trl-threat-modeler**.
-> For database design backing agent memory, see **trl-dba-db-designer-and-tuning**.
-> For agent UI design and implementation, see **trl-user-experience-engineer**.
+> For threat modeling methodology (STRIDE, PASTA), see **threat-modeler**.
+> For database design backing agent memory, see **dba-db-designer-and-tuning**.
+> For agent UI design and implementation, see **user-experience-engineer**.
+> For agent design and specification (architecture, personas, playbooks) rather than production harness implementation, see **agent-architect**.
 
 ## Agentic Architecture Patterns
 
@@ -310,13 +311,14 @@ All paths relative to `references/`.
 
 ## Related Skills
 
-- **trl-mcp-builder** / **trl-mcp-architect** / **trl-mcp-forge** — For building MCP tool servers that agents consume
+- **agent-architect** — For agent design and specification; this skill covers production harness implementation (guardrails, evals, runtime safety)
+- **mcp-builder** / **mcp-architect** / **mcp-forge** — For building MCP tool servers that agents consume
 - **claude-api** — For Claude-specific API features (caching, thinking, batch, tool use)
-- **trl-threat-modeler** — For formal threat modeling methodology (STRIDE, PASTA, attack trees)
-- **trl-dba-db-designer-and-tuning** — For designing databases backing agent memory and state
-- **trl-user-experience-engineer** — For agent chat UIs, admin dashboards, approval workflows
-- **trl-skill-engineer** — For packaging agent capabilities as reusable skills
-- **trl-seo-guru** — For optimizing agent-generated content for search engines
+- **threat-modeler** — For formal threat modeling methodology (STRIDE, PASTA, attack trees)
+- **dba-db-designer-and-tuning** — For designing databases backing agent memory and state
+- **user-experience-engineer** — For agent chat UIs, admin dashboards, approval workflows
+- **skill-engineer** — For packaging agent capabilities as reusable skills
+- **seo-guru** — For optimizing agent-generated content for search engines
 
 ## Bundled Resources
 

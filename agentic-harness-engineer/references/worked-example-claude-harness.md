@@ -50,7 +50,7 @@ Why not a pipeline?
 
 **Iteration cap:** 10 tool calls maximum before forced summarization. This prevents runaway cost and latency.
 
-**Model selection:** claude-sonnet-4-5 for the main loop (good reasoning, lower cost than Opus). Fall back to haiku for tool-output summarization if context grows large.
+**Model selection:** claude-sonnet-5 for the main loop (good reasoning, lower cost than Opus). Fall back to haiku for tool-output summarization if context grows large.
 
 ---
 
@@ -456,7 +456,7 @@ export async function runResearchAgent(
     iterations++;
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5",
       max_tokens: 4096,
       system: SYSTEM_PROMPT,
       tools: [searchToolDefinition, readerToolDefinition],
@@ -564,7 +564,7 @@ export async function runResearchAgent(
   });
 
   const finalResponse = await client.messages.create({
-    model: "claude-sonnet-4-5",
+    model: "claude-sonnet-5",
     max_tokens: 4096,
     system: SYSTEM_PROMPT,
     messages,
@@ -605,7 +605,7 @@ export async function runResearchAgent(
 // --- Helpers ---
 
 function estimateCost(inputTokens: number, outputTokens: number): number {
-  // claude-sonnet-4-5 pricing (update as pricing changes)
+  // claude-sonnet-5 pricing (update as pricing changes)
   const INPUT_COST_PER_1K = 0.003;
   const OUTPUT_COST_PER_1K = 0.015;
   return (

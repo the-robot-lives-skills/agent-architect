@@ -49,7 +49,7 @@ async function singleTurnToolUse(
   toolHandlers: Record<string, (input: Record<string, unknown>) => Promise<string>>
 ): Promise<string> {
   const response = await client.messages.create({
-    model: "claude-sonnet-4-5",
+    model: "claude-sonnet-5",
     max_tokens: 1024,
     tools,
     messages: [{ role: "user", content: userMessage }],
@@ -69,7 +69,7 @@ async function singleTurnToolUse(
     const toolResult = await handler(toolUseBlock.input as Record<string, unknown>);
 
     const finalResponse = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5",
       max_tokens: 1024,
       tools,
       messages: [
@@ -167,7 +167,7 @@ async function reactLoop(
     iterations++;
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5",
       max_tokens: config.maxTokensPerStep,
       system: config.systemPrompt,
       tools,
@@ -286,7 +286,7 @@ async function generatePlan(
   availableTools: string[]
 ): Promise<Plan> {
   const response = await client.messages.create({
-    model: "claude-opus-4-5",
+    model: "claude-opus-5",
     max_tokens: 2048,
     system: `You are a planning agent. Given a goal and available tools, produce a JSON execution plan.
 Available tools: ${availableTools.join(", ")}
@@ -334,7 +334,7 @@ async function executeStep(
   ];
 
   const response = await client.messages.create({
-    model: "claude-sonnet-4-5",
+    model: "claude-sonnet-5",
     max_tokens: 1024,
     tools,
     messages,
@@ -590,7 +590,7 @@ async function supervisorAgent(
 
   while (delegationCount < maxDelegations) {
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5",
       max_tokens: 2048,
       system: `You are a supervisor agent. Coordinate specialized sub-agents to achieve goals. 
 Always synthesize sub-agent outputs — never pass raw sub-agent output directly to the user.`,
@@ -792,7 +792,7 @@ async function swarm(
     .join("\n\n---\n\n");
 
   const synthesis = await client.messages.create({
-    model: "claude-sonnet-4-5",
+    model: "claude-sonnet-5",
     max_tokens: 2048,
     system: config.synthesisSystemPrompt,
     messages: [
@@ -870,7 +870,7 @@ async function runDebateRound(
       : "No prior arguments.";
 
   const response = await client.messages.create({
-    model: "claude-sonnet-4-5",
+    model: "claude-sonnet-5",
     max_tokens: 1024,
     system: systemPrompt,
     messages: [
@@ -941,7 +941,7 @@ async function debate(
     .join("\n\n---\n\n");
 
   const judgeResponse = await client.messages.create({
-    model: "claude-opus-4-5",
+    model: "claude-opus-5",
     max_tokens: 2048,
     system: config.judgeSystemPrompt,
     messages: [
@@ -1048,7 +1048,7 @@ async function runStateMachine(
     const allowedTools = filterToolsForState(tools, state.allowedTools);
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5",
       max_tokens: 1024,
       system: `Current state: ${state.id} — ${state.description}
 Available tools in this state: ${state.allowedTools.join(", ") || "none"}`,

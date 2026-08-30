@@ -39,7 +39,7 @@ questions:
         correct: false
         distractor_type: close_confusion
       - label: B
-        text: "Design a supervisor agent that routes to worker agents"
+        text: "Design a database schema for my application's tables"
         correct: false
         distractor_type: wrong_domain
       - label: C
@@ -51,8 +51,10 @@ questions:
         correct: false
         distractor_type: over_generalized
     explanation: >
-      Helm charts are kubernetes-engineer territory. agentic-harness-engineer
-      covers LLM agent systems, not Kubernetes infrastructure.
+      Helm charts and database schema design are kubernetes-engineer /
+      dba-db-designer-and-tuning territory. agentic-harness-engineer covers
+      LLM agent systems — including multi-agent supervisor routing — not
+      Kubernetes or database infrastructure.
 
   - id: tp-003
     question: >
