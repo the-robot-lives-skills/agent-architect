@@ -240,12 +240,6 @@ skills:
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-devops-engineer:
-    tags: [infra, cicd, docker, deploy]
-    work_types: [infra, deploy, feature-dev]
-    providers: [claude, codex, grok]
-    category: infrastructure
-
   trl-dba-db-designer-and-tuning:
     tags: [database, postgres, schema, performance]
     work_types: [infra, feature-dev, debugging]
@@ -733,7 +727,6 @@ skills:
     tags: [infra, cicd, docker, deploy]
     work_types: [infra, deploy, feature-dev]
     providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-devops-engineer"
     category: infrastructure
 
   dba-db-designer-and-tuning:

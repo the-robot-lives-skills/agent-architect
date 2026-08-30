@@ -1,6 +1,7 @@
 ---
 name: turnstile-spin
-description: Set up Cloudflare Turnstile end-to-end in a project. Scan the codebase, create the widget via the Cloudflare API, embed it where user requests need bot verification (form submissions, SPA actions, API endpoints, download links, comment or vote submissions, etc.), wire canonical server-side siteverify in the customer's existing backend, validate, and persist the skill. Load this when a user asks to add Turnstile, set up CAPTCHA, protect a form or endpoint from bots, or fix a Turnstile integration. Mirrors developers.cloudflare.com/turnstile/spin.
+description: Set up Cloudflare Turnstile end-to-end: widget, embed, and server-side siteverify. Use for CAPTCHA, bot protection on forms/APIs/downloads, or fixing a Turnstile integration.
+extended_description: Scan the codebase, create the widget via the Cloudflare API, embed it on form submissions, SPA actions, API endpoints, download links, or comment/vote surfaces, wire canonical server-side siteverify in the existing backend, validate, and persist the skill. Mirrors developers.cloudflare.com/turnstile/spin.
 references:
   - vanilla-html
   - nextjs-app

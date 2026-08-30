@@ -1,6 +1,7 @@
 ---
 name: web-perf
-description: Analyzes web performance using Chrome DevTools MCP. Measures Core Web Vitals (LCP, INP, CLS) and supplementary metrics (FCP, TBT, Speed Index), identifies render-blocking resources, network dependency chains, layout shifts, caching issues, and accessibility gaps. Use when asked to audit, profile, debug, or optimize page load performance, Lighthouse scores, or site speed. Biases towards retrieval from current documentation over pre-trained knowledge.
+description: Audit web performance with Chrome DevTools MCP: Core Web Vitals (LCP, INP, CLS), render-blocking, layout shift, and caching. Use for Lighthouse, page-load, or site-speed work.
+extended_description: Also covers FCP, TBT, Speed Index, network dependency chains, and accessibility gaps. Prefer current docs over pre-trained knowledge.
 ---
 
 # Web Performance Audit

@@ -1,6 +1,10 @@
 ---
 name: media-generator
 description: >
+  Author .media.prompt files and run generate-media-prompt for images, music,
+  voice, video, and code assets. Use for brand/OG/hero art, cascading
+  generation, eval criteria, or --refine.
+extended_description: >
   Author .media.prompt files and run the generate-media-prompt CLI to generate
   images, music, voice, video, and code assets. Use this skill when the user
   wants to create or edit a .media.prompt file, generate brand art, OG images,

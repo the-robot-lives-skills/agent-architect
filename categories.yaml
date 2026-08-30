@@ -60,6 +60,7 @@ categories:
       - trl-persona-session
       - trl-prompt-optimizer
       - prompt-optimizer
+      - npl-prompt-author
 
   mobile-desktop:
     title: Mobile & Desktop Engineering

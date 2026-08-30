@@ -1,6 +1,7 @@
 ---
 name: wrangler
-description: Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. Load before running wrangler commands to ensure correct syntax and best practices. Biases towards retrieval from Cloudflare docs over pre-trained knowledge.
+description: Cloudflare Workers CLI for deploy/dev of Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. Load before running wrangler commands.
+extended_description: Prefer current Cloudflare docs over pre-trained knowledge for wrangler syntax, bindings, and best practices.
 ---
 
 # Wrangler CLI

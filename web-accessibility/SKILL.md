@@ -1,6 +1,10 @@
 ---
 name: web-accessibility
 description: >
+  Audit, fix, and build accessible web UIs for WCAG 2.2, WAI-ARIA, keyboard,
+  screen readers, and forms. Use for a11y, ADA/508, contrast, focus management,
+  or accessible components.
+extended_description: >
   Web accessibility (a11y) audit, fix, and build guidance for WCAG 2.2, WAI-ARIA,
   keyboard navigation, screen reader compatibility, and accessible forms. Use this
   skill when the user wants to make a site or component accessible, audit for WCAG
