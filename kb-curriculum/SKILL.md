@@ -20,7 +20,7 @@ Design structured learning paths with prerequisite mapping, difficulty calibrati
 
 ## Overview
 
-KB Curriculum takes a set of topics and resources (often from trl-kb-research) and transforms them into a coherent, sequenced learning path. It applies pedagogical frameworks to determine what to learn first, how to assess progress, and how to calibrate difficulty to the learner. It provides:
+KB Curriculum takes a set of topics and resources (often from kb-research) and transforms them into a coherent, sequenced learning path. It applies pedagogical frameworks to determine what to learn first, how to assess progress, and how to calibrate difficulty to the learner. It provides:
 
 - **Prerequisite mapping** — Builds dependency graphs between topics (learn X before Y)
 - **Difficulty calibration** — Rates each resource and topic on a consistent scale, calibrated to the learner
@@ -47,9 +47,9 @@ KB Curriculum takes a set of topics and resources (often from trl-kb-research) a
 - **Sequencing resources** — Given a bibliography, determine the optimal reading order
 - **Calibrating difficulty** — Rate resources and topics relative to a specific learner
 
-> For finding the resources to sequence, see **trl-kb-research**.
-> For synthesizing curriculum content into digestible explanations, see **trl-kb-digest**.
-> For the full orchestrated workflow, see **trl-kb**.
+> For finding the resources to sequence, see **kb-research**.
+> For synthesizing curriculum content into digestible explanations, see **kb-digest**.
+> For the full orchestrated workflow, see **kb**.
 
 ## Pedagogical Frameworks
 
@@ -63,6 +63,8 @@ KB Curriculum takes a set of topics and resources (often from trl-kb-research) a
 | Professional certification (AWS, CPA) | **ADDIE** + **Backward Design** | Start from exam objectives, design backward to prerequisites |
 | Language learning | **Spaced Repetition** + **Gardner's MI** | Retention is critical; multiple modalities (listening, reading, speaking) |
 | Creative fields (writing, design) | **Gardner's MI** + **Project-Based** | Multiple intelligence types engaged; learn by making |
+
+> Note: Gardner's Multiple Intelligences is pedagogically contested (weak empirical support for distinct learnable "styles"). For language and creative domains, task-based and immersion approaches are generally better-supported alternatives — treat MI here as a lens for varying activity types, not as a selection requirement.
 
 ### Bloom's Taxonomy Applied to Sequencing
 
@@ -144,18 +146,18 @@ graph LR
 
 ### Design a Learning Path
 1. Provide the subject area, target outcome, and learner context
-2. trl-kb-curriculum selects frameworks and maps prerequisites
-3. Returns phased plan with milestones, time estimates, and resource sequencing
+2. Select frameworks and map prerequisites
+3. Return a phased plan with milestones, time estimates, and resource sequencing
 
 ### Sequence a Bibliography
-1. Provide a list of resources (or let trl-kb-research find them first)
-2. trl-kb-curriculum analyzes prerequisites and difficulty levels
-3. Returns optimal reading order with rationale
+1. Provide a list of resources (or let kb-research find them first)
+2. Analyze prerequisites and difficulty levels
+3. Return an optimal reading order with rationale
 
 ### Estimate Study Time
 1. Provide subject, target depth, and available hours/week
-2. trl-kb-curriculum projects timeline with phase breakdown
-3. Returns calendar-mapped plan with buffer built in
+2. Project the timeline with a phase breakdown
+3. Return a calendar-mapped plan with buffer built in
 
 ## Reference Guide
 
@@ -168,9 +170,9 @@ graph LR
 
 ## Related Skills
 
-- **trl-kb** — Orchestrator that dispatches trl-kb-curriculum alongside trl-kb-research and trl-kb-digest
-- **trl-kb-research** — Provides the resources that trl-kb-curriculum sequences
-- **trl-kb-digest** — Synthesizes curriculum content into explanations at target complexity
+- **kb** — Orchestrator that dispatches kb-curriculum alongside kb-research and kb-digest
+- **kb-research** — Provides the resources that kb-curriculum sequences
+- **kb-digest** — Synthesizes curriculum content into explanations at target complexity
 
 ## Bundled Resources
 
