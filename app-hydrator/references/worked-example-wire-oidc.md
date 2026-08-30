@@ -82,10 +82,11 @@ backend); host present in both `rules` and `tls.hosts` with `noizu-com-tls`
 
 ## 6. Deploy + verify
 
-```bash
-helm-upgrade --include exampleapp
-kubectl -n apps rollout restart deploy/exampleapp-backend  # secret pickup
-```
+Deploy = git, per the release policy (authentik-oidc-playbook Step 5): the
+values/secrets config changes were merged to the app repo's `main` and
+pushed; GitHub Actions built/pushed the `sha-*` image, CI committed the helm
+tag bump, and ArgoCD auto-synced the chart. No manual `helm-upgrade` /
+`deploy-service` — watched the Actions run instead.
 
 Verification gate (all five, delegated to a tasker, statuses only):
 
@@ -100,11 +101,12 @@ Verification gate (all five, delegated to a tasker, statuses only):
 ## What went wrong on the first pass (deliberately kept)
 
 First verification: check 2 returned a 302 **without** `state=` — the pod was
-running an image from before the app's last merge. `kubectl describe` showed
-the deployed tag was three versions old: the earlier `deploy-service --tag`
-run had pushed the image then aborted before the values bump (known
-half-run). Recovered with `deploy-service exampleapp --skip-build`, re-ran
-the gate, all green.
+running an image from before the app's last merge. The deployed tag was three
+versions old: the config push had landed but the Actions run had failed at
+the image-build step, so the CI helm-tag bump never happened and Argo kept
+serving the old chart (known half-run shape: repo says new, cluster says
+old). Recovered by re-running the failed workflow — tag bump committed,
+ArgoCD synced — then re-ran the gate, all green.
 
 Lesson: the gate caught in one probe what "pod is green" would have hidden
 for days.

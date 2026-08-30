@@ -13,7 +13,7 @@ Next.js) or `components/hologram-start-app` (Elixir/Phoenix + Hologram).
 Everything else under `components/` (styleguide, static-site, uuid-micro,
 dropbox-mcp) is not an app scaffold.
 
-## Tooling (`utilities/start-app-scaffold/`)
+## Tooling (`Portfolio/Utilities/source/start-app-scaffold/`)
 
 - `start-app-scaffold` — preferred. Extracts tarball, substitutes tokens,
   writes provenance, generates `.start-app-provision/` (helm-values,
@@ -23,8 +23,9 @@ dropbox-mcp) is not an app scaffold.
 - `build-start-app-tarball` — rebuild `start-app.tar.gz` after scaffold edits.
   **Run this after any change to `components/start-app/`** or new hydrations
   silently miss the change.
-- Docs: `utilities/start-app-scaffold/docs/PROJ-HOWTO.md`, `PROJ-FAQ.md`,
-  `howto/fix-linux-sed-hydration.md`.
+- Docs:
+  `Portfolio/Utilities/source/start-app-scaffold/docs/PROJ-HOWTO.md`,
+  `PROJ-FAQ.md`, `howto/fix-linux-sed-hydration.md` (same docs dir).
 
 ## Invocation
 

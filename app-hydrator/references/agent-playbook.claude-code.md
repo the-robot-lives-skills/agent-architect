@@ -24,7 +24,7 @@ steps:
       theme, scaffold choice (start-app | hologram-start-app) via
       assets/hydration-intake-worksheet.md
   - preflight: confirm target dir does not exist; confirm tarball is current
-      (rebuild-start-app-tarball if components/start-app changed recently)
+      (build-start-app-tarball if components/start-app changed recently)
   - hydrate: run start-app-scaffold with the intake params
       (hologram: manual copy + token substitution — see hydration-playbook)
   - verify_tokens: delegate a grep for '__[A-Z_]+__' and '\bStarter' in the
@@ -79,8 +79,11 @@ steps:
   - ingress: carve-outs above /auth Prefix; every host in rules AND
       tls.hosts
   - db: liquibase-shell if changelogs pending
-  - deploy: helm-upgrade --include <release>; rollout restart if only
-      secrets changed
+  - deploy: merge config changes to the product repo's `main` and push;
+      GitHub Actions builds/pushes `sha-*` images, CI commits the helm tag
+      bump, ArgoCD auto-syncs. Git-driven CI/CD only — do NOT run
+      `deploy-service` / `helm-upgrade` as a release path (repo policy,
+      see authentik-oidc-playbook Step 5)
   - verify: run all 5 gate checks from the playbook (providers endpoint,
       302 with state+nonce, client_id hash-compare, token-endpoint probe,
       browser round-trip); report each explicitly

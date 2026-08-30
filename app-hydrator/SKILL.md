@@ -84,7 +84,8 @@ starter scaffolds — with first-class support for wiring Authentik OIDC SSO.
 
 > Canonical operational runbook: `docs/authentik-oidc-setup.md` (repo root).
 > Security remediation record: `docs/oidc-remediation-2026-07-27.md`.
-> Scaffold tooling docs: `utilities/start-app-scaffold/docs/PROJ-HOWTO.md`.
+> Scaffold tooling docs:
+> `Portfolio/Utilities/source/start-app-scaffold/docs/PROJ-HOWTO.md`.
 
 ## The Three Lanes
 
