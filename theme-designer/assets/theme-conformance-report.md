@@ -14,7 +14,7 @@ tuning session and after every drift audit (`references/verification-and-drift.m
 **{CONFORMANT | DRIFTED → remediated | DRIFTED (remediation pending) | CONTRACT STALE}**
 
 {One-paragraph rationale. CONTRACT STALE = the YAML is right and the treatise is wrong;
-tuning is blocked pending revision by trl-user-experience-engineer.}
+tuning is blocked pending revision by user-experience-engineer.}
 
 ## 1. Value Trace (YAML → treatise)
 
@@ -68,7 +68,7 @@ Re-check these after ANY seed or color-mode change.
 |---------|--------------------|
 | | |
 
-## 7. Escalations to trl-user-experience-engineer
+## 7. Escalations to user-experience-engineer
 
 | # | Issue (treatise defect / revision proposal) | § | Status |
 |---|---------------------------------------------|---|--------|

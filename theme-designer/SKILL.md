@@ -7,12 +7,12 @@ description: >-
 extended_description: >
   Fine-tune styleguide-engine themes: turn a theme treatise into tuned theme YAML — seed
   extraction into vars.yaml, delta-only facet overrides, base-theme inheritance, dark mode
-  variants, WCAG contrast tuning. Use this skill (/trl-theme-designer) to realize a treatise
+  variants, WCAG contrast tuning. Use this skill (/theme-designer) to realize a treatise
   as a theme, fine-tune theme YAML or design-token seeds, add a dark mode variant, fix
   contrast, or audit theme drift. Also trigger on: theme-{slug}, base-theme, vars.yaml,
   css-snippets, color-modes, npx @noizu/styleguide serve, treatise conformance. NOT for
-  authoring treatises/brand identity/style guides from scratch (trl-user-experience-engineer),
-  app frontend implementation (trl-react-engineer), or engine internals development.
+  authoring treatises/brand identity/style guides from scratch (user-experience-engineer),
+  app frontend implementation (react-engineer), or engine internals development.
 ch-description: >-
   依據論述微調 styleguide-engine 主題 YAML：擷取 vars、建立繼承／差異 facet 與深色模式，並修正
   WCAG 對比或漂移。適用於主題 YAML、設計權杖種子、theme-{slug}、vars.yaml、color-modes 或論述符合性。
@@ -25,7 +25,7 @@ Realize and refine styleguide-engine themes from a design treatise — seeds fir
 ## Overview
 
 The styleguide-engine renders interactive design systems from YAML theme directories. A
-**theme treatise** (authored by trl-user-experience-engineer) captures the design theory;
+**theme treatise** (authored by user-experience-engineer) captures the design theory;
 this skill translates it into engine YAML and keeps the two in agreement. It provides:
 
 - **Treatise intake** — parse the canonical 10 sections into actionable YAML deltas
@@ -52,9 +52,9 @@ this skill translates it into engine YAML and keeps the two in agreement. It pro
 - **Contrast tuning** — WCAG failures or "muted text is unreadable" reports
 - **Drift audit** — the treatise changed, or the YAML grew ad-hoc edits; reconcile them
 
-> For authoring the treatise, brand identity, style systems, personas, or markdown style guides, see **trl-user-experience-engineer** (`references/outputs/engine-styleguide.md`, `references/outputs/styleguide-setup-guide.md`).
+> For authoring the treatise, brand identity, style systems, personas, or markdown style guides, see the **user-experience-engineer** skill — its `references/outputs/engine-styleguide.md` and `references/outputs/styleguide-setup-guide.md` own the engine output docs.
 
-> For consuming the tuned theme in a product frontend (Next.js integration, `npm run regen`, `/styleguide` route), see **trl-react-engineer** — this skill stops at the theme directory and conformance notes.
+> For consuming the tuned theme in a product frontend (Next.js integration, `npm run regen`, `/styleguide` route), see **react-engineer** — this skill stops at the theme directory and conformance notes.
 
 ## The Pipeline
 
@@ -124,10 +124,11 @@ Run after every tuning round (`npx @noizu/styleguide serve <theme-parent-dir>`):
 | Serve output: no `✗`, no unexplained `⚠` | required | required | — |
 
 Procedure, contrast math, and the drift audit: `references/verification-and-drift.md`.
+Check individual pairs without leaving the terminal: `node scripts/check-contrast.mjs "#000" "#fff" --all` (WCAG luminance/contrast math, `--all` adds AA/AAA verdicts).
 
 ## Visual Direction Mockups
 
-Before committing to a visual style for a new theme (or when the treatise lacks visual anchors), run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+Before committing to a visual style for a new theme (or when the treatise lacks visual anchors), run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`) — it owns provider selection and tool detection for generation: plan 3–5 style directions → prepare `.media.prompt` prompts → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction.
 
 - **Mockup artifacts:** theme style boards (palette + type + mood scenes)
 - **Gate trigger:** new theme, or treatise lacks visual anchors
@@ -164,7 +165,7 @@ Before committing to a visual style for a new theme (or when the treatise lacks 
 | **Parse a treatise into deltas** | `treatise-intake.md` |
 | **Extract/adjust seeds, understand the cascade** | `seed-extraction.md` |
 | **Decide override vs inherit for any facet** | `facet-tuning-guide.md` |
-| **Pick/adjust hues, temperature, contrast ratios** | `color-theory-for-tuning.md` |
+| **Pick/adjust hues, temperature, contrast ratios** | `color-theory-for-tuning.md` + `scripts/check-contrast.mjs` |
 | **Type scale, weights, line rhythm as vars** | `typography-and-rhythm-for-tuning.md` |
 | **Serve loop, mode matrix, drift audit** | `verification-and-drift.md` |
 | **See the whole pipeline end-to-end** | `worked-example-ember-theme.md` |
@@ -175,9 +176,9 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — upstream: authors treatises, style guides, brand identity, and owns the engine output docs; hand back when drift needs a treatise change
-- **trl-react-engineer** — downstream: integrates the tuned theme into project frontends (Workflow C hosting, `npm run regen`)
-- **trl-story-to-release** — audits shipped features for style-guide conformance; consumes the same theme this skill tunes
+- **user-experience-engineer** — upstream: authors treatises, style guides, brand identity, and owns the engine output docs; hand back when drift needs a treatise change
+- **react-engineer** — downstream: integrates the tuned theme into project frontends (Workflow C hosting, `npm run regen`)
+- **story-to-release** — audits shipped features for style-guide conformance; consumes the same theme this skill tunes
 - **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups
 
 ## Bundled Resources

@@ -56,7 +56,7 @@ exactly), **delegated** (leave to the cascade — record as a non-action), **ver
 |--------------|----------|--------------------------|
 | | ☐ | |
 
-## F. Undecidable Claims → Questions for trl-user-experience-engineer
+## F. Undecidable Claims → Questions for user-experience-engineer
 
 | § | Bare/ambiguous claim | Question |
 |---|----------------------|----------|

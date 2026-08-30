@@ -6,7 +6,7 @@
 
 ## 1. What a Treatise Is
 
-A theme treatise is the design-theory treatment authored by trl-user-experience-engineer
+A theme treatise is the design-theory treatment authored by user-experience-engineer
 (format spec: that skill's `references/outputs/theme-treatise.md`). It lives at:
 
 ```
@@ -32,7 +32,7 @@ renumbered, merged, or omitted. You navigate by number:
 | 10 | Facet Mapping Appendix | advisory table: §1-§9 decisions → engine facets + seed hints |
 
 If a document is missing sections, has bare adjectives everywhere, or renumbers —
-**stop and hand back to trl-user-experience-engineer**. Do not repair a treatise
+**stop and hand back to user-experience-engineer**. Do not repair a treatise
 yourself; you may only flag what makes it unexecutable.
 
 ## 2. The Intake Procedure
@@ -62,7 +62,7 @@ For each pinned claim, decide the cheapest encoding level (see `seed-extraction.
 1. **Seed** — expressible as one of the ~12 vars.yaml seeds → always prefer
 2. **Facet override** — the cascade derives the wrong thing for this design → override the facet
 3. **Snippet** — behavior/state CSS the facets don't model (motion, hover mechanics) → `css-snippets` (accumulates)
-4. **Out of scope** — app implementation detail → note for trl-react-engineer handoff
+4. **Out of scope** — app implementation detail → note for react-engineer handoff
 
 ### Step 3 — Record deltas on the worksheet
 

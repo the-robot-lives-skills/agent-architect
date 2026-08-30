@@ -8,7 +8,7 @@
 
 ```
 projects/forge.dev/design/theme/
-  treatise-ember.md          ← authored by trl-user-experience-engineer (10 sections)
+  treatise-ember.md          ← authored by user-experience-engineer (10 sections)
   (theme-ember/ does not exist yet)
 ```
 
@@ -241,9 +241,9 @@ tone elevation, one header gradient · §7 timing vars + pulse + reduced-motion 
 - ember-light accent #c85a20 on paper: 4.6:1 (near the line)
 - text-muted dark #96897c: 4.6:1 (near the line)
 
-## Escalations to trl-user-experience-engineer
+## Escalations to user-experience-engineer
 - none this round
 ```
 
-Handoff: theme directory + conformance note to trl-react-engineer for project-local
+Handoff: theme directory + conformance note to react-engineer for project-local
 hosting (`src/config/theme-ember/`, `npm run regen`).

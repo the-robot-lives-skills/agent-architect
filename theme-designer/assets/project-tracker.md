@@ -19,7 +19,7 @@
 | Facet overrides (per file plan) | ☐ Not Started | — | |
 | Mode-verification matrix (full) | ☐ Not Started | — | |
 | Conformance note written | ☐ Not Started | — | |
-| Handoff (trl-react-engineer / project) | ☐ Not Started | — | |
+| Handoff (react-engineer / project) | ☐ Not Started | — | |
 
 ## File Plan Tracker
 
@@ -54,7 +54,7 @@ Each file must trace to a treatise clause — record it.
 |------|----------|----------------|-------------|---------------------|
 | — | — | — | — | — |
 
-## Open Questions / Escalations to trl-user-experience-engineer
+## Open Questions / Escalations to user-experience-engineer
 
 | # | Question / defect | Treatise § | Raised | Resolved |
 |---|-------------------|-----------|--------|----------|

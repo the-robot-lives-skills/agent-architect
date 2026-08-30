@@ -18,7 +18,7 @@ its cached viewer (`~/.cache/styleguide-viewer/`), generates per-theme CSS, star
 Next.js on `http://localhost:3000`. **Never copy or symlink themes into
 `styleguide-engine/app/src/config/`** — hosting is always launcher-managed
 (alternatives: `./serve-project.sh {domain}` with a cloned engine; `npm run regen` +
-`npm run dev` for project-local hosting — trl-react-engineer territory).
+`npm run dev` for project-local hosting — react-engineer territory).
 
 Requirements: Node 18+, `.npmrc` resolving the `@noizu` scope to `npm.noizu.com`.
 
@@ -78,7 +78,7 @@ since the last conformance note, and before any variant work.
 1. **Inventory the YAML.** List every file in `theme-{slug}/` and every non-inherited value (facet keys, seeds, snippets, scoped-vars).
 2. **Trace each value to a treatise clause.** Three outcomes per value:
    - **Conformant** — traces to a §1-§9 claim (cite the section)
-   - **Orphan** — no treatise basis. Either revert it, or (if it's actually right) hand the decision back to trl-user-experience-engineer for treatise inclusion
+   - **Orphan** — no treatise basis. Either revert it, or (if it's actually right) hand the decision back to user-experience-engineer for treatise inclusion
    - **Violation** — contradicts a claim. Fix the YAML, unless the value exists because the claim proved wrong in practice — then escalate the claim
 3. **Sweep the treatise for unrealized claims.** Walk §1-§9; every pinned claim must be encoded or consciously waived. §8's "left at base" list counts: styling a component the treatise reserved is drift too.
 4. **Re-run the mode matrix** (§2 above) — §9 commitments are claims like any other.
@@ -117,4 +117,4 @@ question.
 - [ ] §9 near-the-line pairs re-measured and recorded
 - [ ] Every value added this session traces to a treatise clause
 - [ ] Conformance note updated (values changed, ratios, waivers, escalations)
-- [ ] Escalations actually sent back to trl-user-experience-engineer, not just noted
+- [ ] Escalations actually sent back to user-experience-engineer, not just noted

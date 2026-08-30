@@ -1,5 +1,5 @@
 ---
-skill: trl-theme-designer
+skill: theme-designer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -12,7 +12,7 @@ last_updated: 2026-07-15
 # Theme Designer — Introduction
 
 Fine-tune styleguide-engine themes from a design-theory **theme treatise** into production
-YAML. This skill consumes a treatise (authored upstream by trl-user-experience-engineer),
+YAML. This skill consumes a treatise (authored upstream by user-experience-engineer),
 extracts the ~12 seed values that drive the engine's 4-pass cascade (300+ CSS custom
 properties), overrides only the facet files that deviate from the base theme, verifies
 light/dark/high-contrast modes against the treatise's accessibility commitments, and
@@ -97,10 +97,10 @@ outputs:
     - "The launcher copies theme-style-guide into the config dir on first run (expected, keep it)"
 
   handoff:
-    - skill: trl-react-engineer
+    - skill: react-engineer
       artifact: "Tuned theme directory"
       description: "Project frontend integration (Workflow C: src/config/theme-{slug}/, npm run regen)"
-    - skill: trl-user-experience-engineer
+    - skill: user-experience-engineer
       artifact: "Conformance notes"
       description: "When drift requires a treatise revision rather than a YAML change"
 ```
@@ -120,7 +120,7 @@ conventions:
   anti_patterns:
     - "Never copy or symlink themes into styleguide-engine/app/src/config/ — launchers manage hosting"
     - "Never hand-author theme-style-guide (the base) — it's provided by the launcher/package"
-    - "Do not author a treatise or invent brand identity — hand off to trl-user-experience-engineer"
+    - "Do not author a treatise or invent brand identity — hand off to user-experience-engineer"
     - "Do not edit engine internals or app frontend code"
   prerequisites:
     - "A treatise exists (or the user accepts working from an existing theme + verbal direction)"
@@ -141,7 +141,7 @@ conventions:
 ## Quick Examples
 
 ### New theme from treatise
-`/trl-theme-designer realize projects/gotta.cc/design/theme/treatise-ember.md`
+`/theme-designer realize projects/gotta.cc/design/theme/treatise-ember.md`
 
 ### Handoff from upstream
-After trl-user-experience-engineer writes `treatise-ember.md`, invoke `/trl-theme-designer` to build `theme-ember/`.
+After user-experience-engineer writes `treatise-ember.md`, invoke `/theme-designer` to build `theme-ember/`.
