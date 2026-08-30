@@ -2,6 +2,12 @@
 
 End-to-end setup skill for Cloudflare Turnstile. Loads when an agent is asked to add Turnstile, set up CAPTCHA, or protect a form from bots.
 
+> **Vendored copy provenance.** This directory is a vendored mirror of the
+> `spin` skill in [github.com/cloudflare/skills](https://github.com/cloudflare/skills)
+> (hosted prompt: [spin/prompt.md](https://developers.cloudflare.com/turnstile/spin/prompt.md)).
+> The upstream commit SHA at time of mirroring was not recorded; last synced
+> 2026-08-31. This copy is maintained locally and may diverge from upstream.
+
 `SKILL.md` is the canonical machine-readable behavior. The hosted prompt at [`developers.cloudflare.com/turnstile/spin/prompt.md`](https://developers.cloudflare.com/turnstile/spin/prompt.md) packages the same behavior for agents that do not have this bundle installed. Product requirements come from the [Turnstile documentation](https://developers.cloudflare.com/turnstile/).
 
 ## Layout
@@ -12,6 +18,7 @@ End-to-end setup skill for Cloudflare Turnstile. Loads when an agent is asked to
 | `scripts/auth-probe.sh`           | Probes the customer's Cloudflare API token for Turnstile scope         |
 | `scripts/widget-create.sh`        | Creates the Turnstile widget via the Cloudflare API                    |
 | `scripts/validate.sh`             | Dummy-siteverify + hostname check at the end of the wizard             |
+| `scripts/widget-secret-store.sh`  | Guarded existing-widget secret retrieval + Workers secret write (extracted from SKILL.md Step 7) |
 | `scripts/persist-skill.sh`        | Installs the canonical skill bundle into the user's repo               |
 | `references/vanilla-html.md`      | Code snippet for static / vanilla HTML projects                        |
 | `references/nextjs-app.md`        | Code snippet for Next.js App Router projects                           |
@@ -38,7 +45,7 @@ mkdir -p .claude/skills/turnstile-spin && \
   -o .claude/skills/turnstile-spin/SKILL.md
 ```
 
-The single-file install does not include `scripts/` or `references/`; the hosted prompt fetches those on demand with `fetch_spin_script`. `scripts/persist-skill.sh` requires the cloned bundle above and cannot be used from a single-file install. For other agents, see the table in [`SKILL.md`](./SKILL.md#step-11--persist-the-skill).
+The single-file install does not include `scripts/` or `references/`; the hosted prompt fetches those on demand with `fetch_spin_script`. `scripts/persist-skill.sh` requires the cloned bundle above and cannot be used from a single-file install. For other agents, see Step 11 ("Persist skill") of [`SKILL.md`](./SKILL.md).
 
 ## Keep the hosted prompt in sync
 
