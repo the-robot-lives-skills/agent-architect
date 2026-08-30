@@ -838,4 +838,4 @@ ASCII enables including entire wireframe sets in LLM context without consuming e
 ---
 
 *Version: 0.1.0-adapted*
-*Adapted from: skills/trl-user-experience-engineer/WIREFRAMES.md*
+*Adapted from: skills/user-experience-engineer/WIREFRAMES.md*

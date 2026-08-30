@@ -15,15 +15,15 @@ The **theme treatise** closes that gap. It is the authoritative design-theory do
 | Role | Owns | Skill |
 |------|------|-------|
 | UX Engineer | Design theory, treatise authoring | this skill |
-| Theme Designer | Fine-tuning treatises into engine YAML facets | trl-theme-designer |
+| Theme Designer | Fine-tuning treatises into engine YAML facets | theme-designer |
 
-> For fine-tuning a treatise into engine YAML, see **trl-theme-designer** — it consumes this document format.
+> For fine-tuning a treatise into engine YAML, see **theme-designer** — it consumes this document format.
 
 **Rules:**
 
 - **One treatise per theme.** A variant theme that inherits a base (`base-theme: "theme-style-guide"` or a project base) still gets its own treatise — scoped to its deltas, with an explicit statement of what it inherits unchanged.
 - **The treatise precedes YAML.** Write (or update) the treatise first; extract YAML second. When theme YAML and treatise disagree, the treatise is the intent of record and one of them is a bug.
-- **The section contract is canonical.** The 10 numbered sections below are shared verbatim with trl-theme-designer. Do not rename, renumber, merge, or omit sections — a fine-tuner navigates by number.
+- **The section contract is canonical.** The 10 numbered sections below are shared verbatim with theme-designer. Do not rename, renumber, merge, or omit sections — a fine-tuner navigates by number.
 
 ---
 
@@ -360,7 +360,7 @@ Theme: `theme-ember/` · Base: `theme-style-guide` · Status: ready for fine-tun
 
 ## 7. Quality Checklist
 
-Before handing a treatise to trl-theme-designer:
+Before handing a treatise to theme-designer:
 
 - [ ] File is at `projects/{domain}/design/theme/treatise-{slug}.md`, slug matches the (existing or planned) `theme-{slug}/` directory
 - [ ] All 10 sections present, numbered, in canonical order
@@ -383,4 +383,4 @@ Before handing a treatise to trl-theme-designer:
 - [../process/style-guide-construction.md](../process/style-guide-construction.md) — the construction process a treatise documents the results of
 - [../../assets/theme-treatise-template.md](../../assets/theme-treatise-template.md) — fillable skeleton
 
-> For fine-tuning a treatise into engine YAML, see **trl-theme-designer** — it consumes this document format.
+> For fine-tuning a treatise into engine YAML, see **theme-designer** — it consumes this document format.

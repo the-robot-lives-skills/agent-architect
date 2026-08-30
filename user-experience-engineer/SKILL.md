@@ -108,7 +108,7 @@ The styleguide-engine is the **primary rendering target** for all style guides. 
       → complete themed style guide (interactive HTML with live component previews)
 ```
 
-**What an agent writes** — 3 YAML files, ~30 lines total:
+**What an agent writes** — 4 YAML files, ~30 lines total:
 
 | File | Contents | Required? |
 |------|----------|-----------|
@@ -119,43 +119,17 @@ The styleguide-engine is the **primary rendering target** for all style guides. 
 
 **What the engine derives** — everything else: full gray ramp, spacing scale, font size scale, component tokens, dark mode, responsive breakpoints, scoped CSS for 22 component types.
 
+> `assets/theme-template/` ships the required 4 plus extended facet variants (`color-palette`, `css-snippets`, `page-layouts`, `semantic-classes`, `shell-layouts`, `spacing`, `typography`) — copy only what you need; the rest inherit from the base theme.
+
 > For the complete YAML schema, section-to-file mapping, and worked examples, see [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md).
 > For end-to-end setup (two workflows, checklist, pitfalls), see [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md).
-> For fine-tuning treatises into engine theme YAML, see **trl-theme-designer**.
+> For fine-tuning treatises into engine theme YAML, see **theme-designer**.
 
 ### Package: `@noizu/styleguide`
 
-Published to Verdaccio (`npm.noizu.com`). Provides React components, CSS generation, and the interactive viewer.
+Published to Verdaccio (`npm.noizu.com`). Provides React components, CSS generation, and the interactive viewer, exposed via grouped subpath imports (`./primitives`, `./showcases`, `./layout`, `./providers`, `./viewers`, `./demos`, `./sections`, `./css-gen`, `./types`) for tree-shaking. Backward-compatible catch-alls (`./components`, `./viewer`) still work but pull in everything — prefer the grouped imports.
 
-**Grouped subpath imports** — import only what you need for tree-shaking:
-
-```tsx
-import { StyleGuideBtn, StyleGuideCard } from "@noizu/styleguide/primitives";
-import { ButtonShowcase, ColorPalette } from "@noizu/styleguide/showcases";
-import { LayoutBar, ThemeAwareSections } from "@noizu/styleguide/layout";
-import { ThemeConfigProvider, useThemeConfig } from "@noizu/styleguide/providers";
-import { CssViewer, YamlConfigViewer } from "@noizu/styleguide/viewers";
-import { CheckboxRadioDemo, ToastsDemo } from "@noizu/styleguide/demos";
-import { sectionRegistry } from "@noizu/styleguide/sections";
-import { generateCSS, loadConfig } from "@noizu/styleguide/css-gen";
-import type { StyleGuideConfig } from "@noizu/styleguide/types";
-```
-
-| Subpath | Contents | Count |
-|---------|----------|-------|
-| `./primitives` | `StyleGuide*` design-system building blocks (Btn, Card, InputField, ColorSwatch, ...) | 27 |
-| `./showcases` | `*Showcase` components + previews + semantic selectors | 24 |
-| `./layout` | Page chrome, section orchestration, layout references, theme infrastructure | 17 |
-| `./providers` | ThemeConfigProvider, SemanticSelectionProvider + hooks | 4 |
-| `./viewers` | CssViewer, YamlConfigViewer, OverrideManager | 3 |
-| `./demos` | Interactive form field demos | 8 |
-| `./sections` | sectionRegistry + SectionProps type | 2 |
-| `./css-gen` | CSS generation pipeline (generateCSS, loadConfig, resolveDefaults, ...) | 13 |
-| `./types` | TypeScript type definitions | * |
-
-Backward-compatible catch-alls (`./components`, `./viewer`) still work but pull in everything — prefer the grouped imports.
-
-> For the full component reference with every export listed, see [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) §10.
+> For the full component reference — every subpath, export, and type listed — see [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) §10.
 
 ### CLI: `styleguide-serve` (preferred way to render a style guide)
 
@@ -239,7 +213,7 @@ Format-specific implementations:
   ├── Next.js/React (interactive web)
   ├── HTML/CSS (static/simple)
   ├── Engine style guide (interactive, multi-theme via styleguide-engine)
-  ├── Theme treatise (design-theory doc consumed by trl-theme-designer)
+  ├── Theme treatise (design-theory doc consumed by theme-designer)
   ├── Landing page (conversion-focused)
   ├── p5.js (interactive prototype)
   ├── Textual TUI (terminal app)
@@ -414,7 +388,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 3. Follow [process/style-guide-construction.md](references/process/style-guide-construction.md)
 4. Reference [styles/examples/](references/styles/examples/) for worked examples
 5. Validate against [eval/rubrics.md](references/eval/rubrics.md)
-6. Convert to engine YAML via [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 3-4 YAML files needed — engine derives the rest)
+6. Convert to engine YAML via [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 4 YAML files needed — engine derives the rest)
 7. Set up the engine: [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
 8. Preview: `npx @noizu/styleguide serve ./design/theme/` or `./serve-project.sh {project-name}`
 
@@ -475,12 +449,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-conversion-engineer** — Coordinate multi-stream income portfolio using UX deliverables
-- **trl-market-intelligence** — Identify and validate niches before designing
-- **trl-monetization-strategy** — Choose income stream before building
-- **trl-ai-templates** — Build AI-powered digital products with UX-optimized landing pages
-- **trl-content-publishing** — Build authority through content with consistent visual identity
-- **trl-print-on-demand** — Design merchandise with brand-consistent visual systems
+- **conversion-engineer** — Coordinate multi-stream income portfolio using UX deliverables
+- **market-intelligence** — Identify and validate niches before designing
+- **monetization-strategy** — Choose income stream before building
+- **ai-templates** — Build AI-powered digital products with UX-optimized landing pages
+- **content-publishing** — Build authority through content with consistent visual identity
+- **print-on-demand** — Design merchandise with brand-consistent visual systems
 - **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups and brand/OG/hero art
 
 ## Bundled Resources
@@ -534,7 +508,7 @@ All reference paths are relative to `references/`.
 - [html-css.md](references/outputs/html-css.md) — Vanilla HTML/CSS, design tokens, utility classes, responsive patterns
 - [engine-styleguide.md](references/outputs/engine-styleguide.md) — Styleguide engine integration: YAML extraction from markdown, theme templates, symlink convention, dev server
 - [styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) — End-to-end setup: two workflows (engine viewer vs project-local), codefre.sh reference implementation, setup checklist, common pitfalls
-- [theme-treatise.md](references/outputs/theme-treatise.md) — Theme treatise specification: design-theory document per theme (10-section contract), worked example, quality checklist; consumed by trl-theme-designer for YAML fine-tuning
+- [theme-treatise.md](references/outputs/theme-treatise.md) — Theme treatise specification: design-theory document per theme (10-section contract), worked example, quality checklist; consumed by theme-designer for YAML fine-tuning
 - [landing-pages.md](references/outputs/landing-pages.md) — Conversion-focused templates, A/B testing, analytics integration
 - [p5js.md](references/outputs/p5js.md) — Interactive prototyping, animations, gesture handling
 - [textual-tui.md](references/outputs/textual-tui.md) — Python TUI components, forms, themes, terminal patterns

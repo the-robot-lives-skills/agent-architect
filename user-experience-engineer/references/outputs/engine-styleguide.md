@@ -42,7 +42,7 @@ A pre-built starter is available as a skill asset. Extract it into the target pr
 ```bash
 # From the repo root:
 mkdir -p projects/{name}/web
-tar xzf skills/trl-user-experience-engineer/assets/styleguide-starter.tar.gz \
+tar xzf skills/user-experience-engineer/assets/styleguide-starter.tar.gz \
   -C projects/{name}/web
 
 cd projects/{name}/web

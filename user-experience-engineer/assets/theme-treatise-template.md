@@ -98,4 +98,4 @@ Theme: `theme-{slug}/` · Base: {base theme, e.g. theme-style-guide, or "none"} 
 | §8 | `style-guide.css-snippets.yaml` + `style-guide.semantic-classes.yaml` | {per-component overrides} |
 | §9 | verification pass, all facets | {contrast pairs to recheck} |
 
-> For fine-tuning a treatise into engine YAML, see **trl-theme-designer** — it consumes this document format.
+> For fine-tuning a treatise into engine YAML, see **theme-designer** — it consumes this document format.

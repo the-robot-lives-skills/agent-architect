@@ -786,4 +786,4 @@ If a portfolio project targets non-Latin audiences, revisit all typography decis
 ---
 
 *Version: 0.1.0*
-*Part of: skills/trl-user-experience-engineer*
+*Part of: skills/user-experience-engineer*

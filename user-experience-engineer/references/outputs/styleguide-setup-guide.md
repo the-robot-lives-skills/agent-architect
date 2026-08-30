@@ -184,7 +184,7 @@ mkdir -p projects/{domain}/design/theme/theme-{slug}
 **Step 2: Copy the theme template**
 
 ```bash
-cp skills/trl-user-experience-engineer/assets/theme-template/* \
+cp skills/user-experience-engineer/assets/theme-template/* \
    projects/{domain}/design/theme/theme-{slug}/
 ```
 
@@ -241,7 +241,7 @@ projects/{domain}/
 **Option A: From starter tarball**
 
 ```bash
-tar xzf skills/trl-user-experience-engineer/assets/styleguide-starter.tar.gz \
+tar xzf skills/user-experience-engineer/assets/styleguide-starter.tar.gz \
   -C projects/{domain}/web
 cd projects/{domain}/web
 npm install

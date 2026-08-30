@@ -965,4 +965,4 @@ This agent produces the following artifacts:
 ---
 
 *Version: 0.1.0-adapted*
-*Adapted from: skills/trl-user-experience-engineer/MARKETING.md*
+*Adapted from: skills/user-experience-engineer/MARKETING.md*
