@@ -167,7 +167,7 @@ best [category] [year]
 
 ## Seasonal Calendar
 
-> **Moved to trl-content-publishing.** The seasonal calendar is about *when to publish*, not *when to research*. See [content-publishing/references/content-calendar.md](../../content-publishing/references/content-calendar.md) section "Seasonal Content Calendar" for the full calendar including event-reactive content guidance.
+> **Moved to content-publishing.** The seasonal calendar is about *when to publish*, not *when to research*. See [content-publishing/references/content-calendar.md](../../content-publishing/references/content-calendar.md) section "Seasonal Content Calendar" for the full calendar including event-reactive content guidance.
 
 ---
 
@@ -192,4 +192,4 @@ Before committing to a keyword:
 
 ---
 
-*Adapted from trl-market-intelligence keyword research framework*
+*Adapted from market-intelligence keyword research framework*

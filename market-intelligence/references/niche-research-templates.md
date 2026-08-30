@@ -277,4 +277,4 @@
 
 ---
 
-*Adapted from trl-market-intelligence niche research framework*
+*Adapted from market-intelligence niche research framework*

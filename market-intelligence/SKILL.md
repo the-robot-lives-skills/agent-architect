@@ -85,7 +85,7 @@ A niche should have:
 - [ ] Your advantage: You understand this space or can learn quickly
 - [ ] Accessibility: You can reach this audience
 
-**Pass if:** Audience too small, no proof of willingness to pay, or no competitive advantage.
+**Fail if:** Audience too small, no proof of willingness to pay, or no competitive advantage.
 
 ### Phase 3: Deep Dive Research
 
@@ -213,12 +213,14 @@ For your chosen niche, develop a complete profile covering:
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **trl-monetization-strategy** | Before researching niches -- choose your income stream first | `references/assessment.md` |
-| **trl-conversion-engineer** | After validation -- execute on your validated niche across streams | `references/portfolio-strategy.md` |
-| **trl-ai-templates** | After scoring 7.0+ -- build digital products in your validated niche | `SKILL.md` |
-| **trl-content-publishing** | After scoring 7.0+ -- build authority through writing in your niche | `SKILL.md` |
-| **trl-print-on-demand** | After scoring 7.0+ -- design niche merchandise | `SKILL.md` |
-| **trl-user-experience-engineer** | When building landing pages or product pages for your validated audience | `references/outputs/landing-pages.md` |
+| **monetization-strategy** | Before researching niches -- choose your income stream first | `references/assessment.md` |
+| **conversion-engineer** | After validation -- execute on your validated niche across streams | `references/portfolio-strategy.md` |
+| **ai-templates** | After scoring 7.0+ -- build digital products in your validated niche | `SKILL.md` |
+| **content-publishing** | After scoring 7.0+ -- build authority through writing in your niche | `SKILL.md` |
+| **print-on-demand** | After scoring 7.0+ -- design niche merchandise | `SKILL.md` |
+| **user-experience-engineer** | When building landing pages or product pages for your validated audience | `references/outputs/landing-pages.md` |
+
+*Key File paths live inside the listed skill's directory, not this one.*
 
 ## Bundled Resources
 
@@ -228,7 +230,7 @@ Read these as needed during the research process:
 - [niche-discovery.md](references/niche-discovery.md) — Structured prompt with 5 discovery frameworks for generating 10-20 niche ideas
 - [niche-research-templates.md](references/niche-research-templates.md) — Deep research templates: audience profiling, competitive landscape, demand validation, purchase intent, scoring rubric with detailed guidelines, pre-researched niches
 - [keyword-research.md](references/keyword-research.md) — Search-based market validation: seed expansion, intent classification, difficulty assessment, content gap analysis, platform-specific research techniques
-- [monetization-assessment.md](references/monetization-assessment.md) — **Redirect** → now lives at `monetization-strategy/references/assessment.md`. Run before niche research to choose your income stream.
+- **Monetization assessment** — owned by the [monetization-strategy](../monetization-strategy/SKILL.md) skill (`monetization-strategy/references/assessment.md`). Run before niche research to choose your income stream.
 
 ### Assets
 Use these as output templates:
