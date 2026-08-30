@@ -1,7 +1,7 @@
 # Technical Writer — Project Tracker
 
 ## Skill Metadata
-- **Name**: trl-technical-writer
+- **Name**: technical-writer
 - **Domain**: Technical documentation authoring and editing
 - **Target Date**: 2026-05-12
 - **Status**: Scaffold

@@ -1,6 +1,6 @@
 # Technical Writer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-technical-writer workflows. Designed for Claude Code to author, proof-edit, and review documentation with structured quality gates.
+> Agent-executable version of technical-writer workflows. Designed for Claude Code to author, proof-edit, and review documentation with structured quality gates.
 
 ---
 
@@ -175,12 +175,15 @@ steps:
   - id: pass-accuracy
     action: verify
     description: >
-      Accuracy pass: Verify every technical claim. Run code examples
-      if possible. Check CLI flags against --help. Verify file paths
-      exist. Check URLs. This is the most critical pass.
+      Accuracy pass: Verify every technical claim. Check CLI flags
+      against --help. Verify file paths exist. Check URLs. This is the
+      most critical pass. Additionally, execute every code example
+      against the actual codebase — do not settle for read-verify
+      against source. Record pass/fail per example in the accuracy
+      table below and fix or annotate every failure.
     tools: [Bash, Read]
     focus: Technical correctness, working examples
-    output: Accuracy fixes + verification notes
+    output: Accuracy fixes + verification notes + code-example pass/fail table
 
   - id: pass-clarity
     action: edit
@@ -229,6 +232,11 @@ steps:
 |------|---------|--------|
 | Structural | {what changed} | {why it matters} |
 | Accuracy | {what changed} | {what was wrong} |
+
+### Code Example Verification
+| Example | Executed | Result |
+|---------|----------|--------|
+| {example 1} | yes/no | pass/fail + fix applied |
 | Clarity | {what changed} | {what improved} |
 | Consistency | {what changed} | {what was inconsistent} |
 | Mechanics | {what changed} | {count of fixes} |

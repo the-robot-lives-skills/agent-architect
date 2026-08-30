@@ -8,6 +8,8 @@ Information architecture answers: "Where does the reader look for X?" If they ca
 
 ## Documentation Hierarchy
 
+> The linked filenames in the trees below (authentication.md, docs/getting-started.md, etc.) are illustrative template examples — they show a naming convention, not real resources in this skill.
+
 ### For a Single-Product Project
 
 ```

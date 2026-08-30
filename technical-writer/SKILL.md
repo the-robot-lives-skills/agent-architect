@@ -57,9 +57,9 @@ This skill transforms documentation needs into clear, correct, audience-calibrat
 - **Restructuring docs** — Reorganize disorganized documentation into a coherent information architecture
 - **Release notes and changelogs** — Draft user-facing release communications from git history or specs
 
-> For landing pages and marketing copy, see **trl-content-publishing** — this skill covers *technical* documentation, not promotional content.
-> For SEO optimization of published docs, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
-> For designing doc site UI/UX, see **trl-user-experience-engineer** (`references/outputs/html-css.md`).
+> For landing pages and marketing copy, see **content-publishing** — this skill covers *technical* documentation, not promotional content.
+> For SEO optimization of published docs, see **seo-guru** (`seo-guru/kb/01-ai-seo-complete-guide.md`).
+> For designing doc site UI/UX, see **user-experience-engineer** (`user-experience-engineer/references/outputs/html-css.md`).
 
 ## Document Types
 
@@ -229,10 +229,10 @@ Reusable structures for common documentation needs:
 
 ## Related Skills
 
-- **trl-content-publishing** — Monetize technical writing through newsletters, articles, and courses
-- **trl-seo-guru** — Optimize published documentation for search engine and AI answer engine visibility
-- **trl-user-experience-engineer** — Design doc site layouts, navigation, and visual presentation
-- **trl-skill-engineer** — Apply documentation patterns when writing SKILL.md files and agent playbooks
+- **content-publishing** — Monetize technical writing through newsletters, articles, and courses
+- **seo-guru** — Optimize published documentation for search engine and AI answer engine visibility
+- **user-experience-engineer** — Design doc site layouts, navigation, and visual presentation
+- **skill-engineer** — Apply documentation patterns when writing SKILL.md files and agent playbooks
 
 ## Bundled Resources
 
