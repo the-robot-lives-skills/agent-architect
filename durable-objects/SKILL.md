@@ -1,7 +1,6 @@
 ---
 name: durable-objects
-description: Create and review Cloudflare Durable Objects. Use for stateful coordination, RPC, SQLite storage, alarms, WebSockets, wrangler config, or Vitest tests.
-extended_description: Use for chat rooms, multiplayer games, booking systems, and reviewing DO code. Prefer current Cloudflare docs over pre-trained knowledge.
+description: Create and review Cloudflare Durable Objects. Use for stateful coordination, RPC, SQLite storage, alarms, WebSockets, wrangler config, or Vitest tests. Prefer current Cloudflare docs over pre-trained knowledge.
 ---
 
 # Durable Objects

@@ -259,6 +259,9 @@ await this.ctx.storage.deleteAlarm();
 
 ```typescript
 async fetch(request: Request): Promise<Response> {
+  // Auth/validate BEFORE acceptWebSocket: once accepted, the client is
+  // connected; rejecting is cheap before the 101, costly after.
+  if (!isAuthorized(request)) return new Response("Unauthorized", { status: 401 });
   const pair = new WebSocketPair();
   this.ctx.acceptWebSocket(pair[1]);
   return new Response(null, { status: 101, webSocket: pair[0] });
@@ -274,8 +277,18 @@ async webSocketClose(ws: WebSocket, code: number, reason: string) {
   // Cleanup
 }
 
+// REQUIRED for hibernation: unhandled errors in webSocketMessage/close
+// otherwise surface as opaque 1016 close codes on the client.
+async webSocketError(ws: WebSocket, error: unknown) {
+  console.error("WebSocket error:", error);
+}
+
 // Broadcast
 getWebSockets().forEach(ws => ws.send(JSON.stringify(payload)));
+
+// Tagged sockets: group/filter without scanning all sockets
+this.ctx.acceptWebSocket(pair[1], ["room:42"]);       // tag at accept time
+this.ctx.getWebSockets("room:42").forEach(ws => ...);  // lookup by tag
 ```
 
 ## Error Handling

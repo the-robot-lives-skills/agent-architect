@@ -341,6 +341,16 @@ wrangler deploy
 # Tail logs
 wrangler tail
 
-# List DOs
-wrangler d1 execute DB --command "SELECT * FROM _cf_DO"
+# List DOs (no wrangler command; REST API or dashboard)
+# 1. List namespaces
+curl "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/durable_objects/namespaces" \
+  -H "Authorization: Bearer $CF_API_TOKEN"
+# 2. List instances in a namespace (namespace id from step 1)
+curl "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/workers/durable_objects/namespaces/<namespace_id>/objects" \
+  -H "Authorization: Bearer $CF_API_TOKEN"
+# The dashboard (Workers & Pages -> your Worker -> Settings -> Durable Object
+# Bindings) also shows namespaces; instance IDs are hash-like, not enumerable
+# from wrangler. Paginate the objects endpoint with its cursor param for large
+# namespaces. Note: an instance only appears once it exists (first request or
+# first write creates it).
 ```

@@ -7,7 +7,7 @@ Use `@cloudflare/vitest-pool-workers` to test DOs inside the Workers runtime.
 ### Install Dependencies
 
 ```bash
-npm i -D vitest@~3.2.0 @cloudflare/vitest-pool-workers
+npm i -D vitest @cloudflare/vitest-pool-workers
 ```
 
 ### vitest.config.ts
@@ -19,7 +19,7 @@ export default defineWorkersConfig({
   test: {
     poolOptions: {
       workers: {
-        wrangler: { configPath: "./wrangler.toml" },
+        wrangler: { configPath: "./wrangler.jsonc" },
       },
     },
   },
