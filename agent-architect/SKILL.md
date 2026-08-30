@@ -1,6 +1,6 @@
 ---
 name: agent-architect
-description: "Design, build, and validate reliable AI agents using research-backed architecture, context, tools, memory, guardrails, and evals. Use for subagents, multi-agent systems, playbooks, personas, or autonomous-agent design."
+description: "Design, build, and validate reliable AI agents using research-backed architecture, context, tools, memory, guardrails, and evals. Use for subagents, multi-agent systems, playbooks, personas, or autonomous-agent design. Covers agent design and specification only — for production harness implementation, see agentic-harness-engineer."
 extended_description: "Design, build, and validate AI agents with research-backed patterns. Use this skill when creating Claude Code subagents, multi-agent systems, agent playbooks, persona definitions, or any autonomous AI agent — covers architecture selection, prompt/context engineering, tool design, memory systems, guardrails, NPL integration, and quality evaluation."
 ch-description: "以研究驗證的架構、情境、工具、記憶、防護與評測，設計、建置並驗證可靠的 AI 代理。適用於子代理、多代理系統、代理手冊、角色設定或自主代理設計。"
 ---
@@ -38,9 +38,9 @@ Build powerful, reliable AI agents using 2025-2026 research-backed patterns, bat
 - **Integrating NPL into an agent** — Intuition pumps, psychodynamic state, runtime flags
 - **Evaluating agent quality** — Scoring rubric, checklist, scenario testing
 
-> For building MCP servers that agents consume, see **trl-mcp-architect** or **trl-mcp-forge**.
-> For Kubernetes-specific agent patterns, see **trl-kubernetes-engineer**.
-> For packaging agents as sellable products, see **trl-ai-templates**.
+> For building MCP servers that agents consume, see **mcp-architect** or **mcp-forge**.
+> For Kubernetes-specific agent patterns, see **kubernetes-engineer**.
+> For packaging agents as sellable products, see **ai-templates**.
 
 ## The Complexity Ladder
 
@@ -260,12 +260,12 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 ## Related Skills
 
-- **trl-skill-engineer** — Meta-skill for building any skill (not just agents)
-- **trl-mcp-architect** — Design MCP servers that agents consume
-- **trl-mcp-forge** — Build and deploy MCP servers
-- **trl-kubernetes-engineer** — K8s-specific agent patterns
-- **trl-threat-modeler** — Security analysis for agent systems
-- **trl-ai-templates** — Package agents as products
+- **skill-engineer** — Meta-skill for building any skill (not just agents)
+- **mcp-architect** — Design MCP servers that agents consume
+- **mcp-forge** — Build and deploy MCP servers
+- **kubernetes-engineer** — K8s-specific agent patterns
+- **threat-modeler** — Security analysis for agent systems
+- **ai-templates** — Package agents as products
 
 ## Bundled Resources
 

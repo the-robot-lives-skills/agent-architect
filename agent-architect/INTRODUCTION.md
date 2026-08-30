@@ -1,5 +1,5 @@
 ---
-skill: trl-agent-architect
+skill: agent-architect
 version: "1.0"
 compatible_with:
   - claude-code
@@ -152,10 +152,10 @@ conventions:
 ## Quick Examples
 
 ### Design a new subagent
-`/trl-agent-architect build a subagent that watches for failed GitHub Actions runs and posts a Slack summary`
+`/agent-architect build a subagent that watches for failed GitHub Actions runs and posts a Slack summary`
 
 ### Evaluate an existing agent
-`/trl-agent-architect` with `.claude/agents/deploy-monitor.md` already in the project — the skill will run Workflow 2 (evaluate) automatically
+`/agent-architect` with `.claude/agents/deploy-monitor.md` already in the project — the skill will run Workflow 2 (evaluate) automatically
 
 ### Multi-agent system
-`/trl-agent-architect design a multi-agent pipeline: one agent that fetches PR diffs, one that reviews them, one that posts comments`
+`/agent-architect design a multi-agent pipeline: one agent that fetches PR diffs, one that reviews them, one that posts comments`

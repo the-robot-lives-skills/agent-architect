@@ -6,8 +6,8 @@ Failure modes, guardrail architecture, evaluation benchmarks, and the agent cont
 
 ## The Threat Landscape (2025-2026)
 
-- **88% of organizations** deploying AI agents reported at least one security incident in 2025
-- **40% of multi-agent pilots** fail within six months of production deployment
+- Industry surveys in 2025 suggested a **large majority of organizations** deploying AI agents reported at least one security incident
+- **Many multi-agent pilots** reportedly fail within months of production deployment
 - **Memory-related failures** were the most frequently reported reliability issue category
 - **Indirect prompt injection** through retrieved content is the dominant attack vector
 

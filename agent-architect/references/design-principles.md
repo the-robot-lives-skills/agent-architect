@@ -105,8 +105,7 @@ For agents with large tool catalogs (50+), don't load all schemas into context. 
 
 ## Principle 4: Guardrails Are Architectural, Not Afterthoughts
 
-> "88% of organizations deploying AI agents reported at least one security incident in 2025."
-> — Industry survey, 2025
+> Industry surveys in 2025 suggested a large majority of organizations deploying AI agents reported at least one security incident.
 
 > "Indirect instruction injection through retrieved content is now the dominant attack vector for agentic systems."
 > — OWASP LLM Top 10, 2025-2026
