@@ -127,7 +127,7 @@ For an existing interim corpus that predates this convention — such as this re
 
 ## Media-tool integration appendix (implementation path)
 
-File mode is deliberately shaped so the media tool (`utilities/agent/media-tool/`, Rust CLI `generate-media-prompt`) can treat a prompt as just another asset type and generate/refresh variants. Output-type registration in that tool is **not declarative** — it is Rust — so adding `type: prompt` is a small, localized code change (all paths under `utilities/agent/media-tool/src/`):
+File mode is deliberately shaped so the media tool (`media-generator` skill; sources at `Portfolio/Utilities/source/media-tool/`, Rust CLI `generate-media-prompt`) can treat a prompt as just another asset type and generate/refresh variants. Output-type registration in that tool is **not declarative** — it is Rust — so adding `type: prompt` is a small, localized code change (all paths under `Portfolio/Utilities/source/media-tool/src/`):
 
 1. **`enum AssetType`** (`src/schema.rs`) — add a `Prompt` variant.
 2. **`from_type_str`** (`src/schema.rs`) — add an arm mapping `"prompt"` → `AssetType::Prompt`.

@@ -8,9 +8,9 @@ extended_description: >-
   this skill to compress a prompt, shrink a CLAUDE.md or system prompt, hit a token budget, create
   prompt variants, set up prompt eval corpora or .prompt spec files, pick a best version by eval score,
   or serve versioned prompts over MCP. Also triggers on LLMLingua, compactness, best-version symlink,
-  meta-prompt, lossless-by-reference, prompt eval. NOT for building skills (trl-skill-engineer), designing
-  agents (trl-agent-architect), media assets (content-media-engine), scoring finished skills
-  (trl-skill-evaluator), or designing/building MCP servers (trl-mcp-architect / trl-mcp-builder) — specs only a prompt-store record.
+  meta-prompt, lossless-by-reference, prompt eval. NOT for building skills (skill-engineer), designing
+  agents (agent-architect), media assets (media-generator), scoring finished skills
+  (skill-evaluator), or designing/building MCP servers (mcp-architect / mcp-builder) — specs only a prompt-store record.
 ch-description: >-
   壓縮或改寫提示詞，同時保留必要行為；記錄損失並以評測比較版本。適用於詞元預算、提示詞變體、緊湊格式或版本化提示詞儲存規格。
 ---
@@ -25,7 +25,7 @@ Prompt Optimizer takes an existing prompt — a CLAUDE.md, a system prompt, a sl
 
 - **Loss-accounted compression** — LLMLingua-family pruning applied in-LLM (budget controller, coarse-to-fine, iterative token pruning, question-aware retention) with a written loss ledger, so nothing disappears silently.
 - **Style transforms** — restyle a prompt into an equivalent-behavior methodology (pure NPL, YAML meta-prompt, mermaid-as-instruction, checklist-imperative, pointer-index, telegraphic-symbolic) when the format itself is the compression axis.
-- **NPL-powered compression** — emit prompts that fetch NPL element definitions on demand via `NPLLoad` at the necessary complexity tier instead of inlining them (lossless-by-reference), when NPL is available.
+- **NPL-powered compression** — emit prompts that fetch NPL element definitions on demand via `NPLLoad` at the necessary complexity tier instead of inlining them (lossless-by-reference), when NPL is available. NPL-detection rules (how to tell NPL is actually installed, never inferred from `$NPL_PROJECT`/`$NPL_ORG`) live in `references/npl-compression-integration.md`.
 - **A prompt lifecycle** — a file-mode convention (`{name}.md.prompt` spec + `.{name}.md/` variants dir + best-eval symlink) and an MCP-served store spec (versioned records, `Prompt.Get`, bandit selection) that keep source → variants → evals → best-version selection in one place.
 
 ## Core Philosophy
@@ -47,10 +47,10 @@ Prompt Optimizer takes an existing prompt — a CLAUDE.md, a system prompt, a sl
 - **Stand up prompt evals** — author `.prompt` spec files with `key_requirements`, an eval rubric, and a dataset so future variants can be scored and pinned.
 - **Serve versioned prompts** — design an MCP prompt store where `Prompt.Get` returns the right version for a caller/intent/budget, with active-eval bandit selection.
 
-> For building the skill or command a prompt lives inside, see **trl-skill-engineer** (`references/agent-playbook.claude-code.md`).
-> For authoring the agent whose system prompt you are compressing, see **trl-agent-architect**.
-> For prose clarity and readability of the source text (not its size), see **trl-technical-writer**.
-> For generating the media asset a `.prompt` file might describe, see **content-media-engine** (`utilities/agent/media-tool/skill/content-media-engine/SKILL.md`).
+> For building the skill or command a prompt lives inside, see **skill-engineer** (`references/agent-playbook.claude-code.md`).
+> For authoring the agent whose system prompt you are compressing, see **agent-architect**.
+> For prose clarity and readability of the source text (not its size), see **technical-writer**.
+> For generating the media asset a `.prompt` file might describe, see **media-generator** (`Portfolio/Utilities/source/media-tool/skill/content-media-engine/SKILL.md`).
 
 ## The Compactness Scale
 
@@ -66,6 +66,8 @@ Prompt Optimizer takes an existing prompt — a CLAUDE.md, a system prompt, a sl
 | **5** | Telegraphic-lossy | Only what the declared intent needs | Named facts dropped (ledgered), not recoverable in-prompt | `ultra-terse-lossy` (3.9KB) |
 
 Insight from the corpus: dropping to level 5 (3.9KB) landed slightly larger than level 4 (3.8KB) while dropping ~4.2KB of facts — because most of the savings between level 2 and level 4 was **style** (~3.5KB), and the reference material (~4.2KB) was better *moved* than *deleted*. Reach for level 4 before level 5.
+
+> **Measurement note:** KB/byte counts here are a proxy for token cost, not a token measurement. Byte deltas rank variants consistently, but for an eval-critical promotion, run the compressed artifact through a real tokenizer (an API count-tokens call or a local tokenizer) before pinning — see the measurement note in `references/compression-methods.md`.
 
 > Full scale semantics, per-level sacrifice statements, and the loss-accounting discipline live in `references/compression-methods.md` and `assets/compactness-scale.md`.
 
@@ -150,11 +152,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-skill-engineer** — builds the skill/command a prompt lives inside; this skill optimizes the prompt text within it.
-- **trl-agent-architect** — authors agent/persona definitions; hand a bloated agent system prompt here to compress it.
-- **trl-technical-writer** — improves prose clarity and correctness; complementary but orthogonal to size.
-- **content-media-engine** — the media tool that reads `.prompt` files; file mode is designed so this tool can generate/refresh prompt variants like any other asset.
-- **trl-skill-evaluator** — scores finished *skills*; this skill scores *prompts*. Different unit of evaluation.
+- **skill-engineer** — builds the skill/command a prompt lives inside; this skill optimizes the prompt text within it.
+- **agent-architect** — authors agent/persona definitions; hand a bloated agent system prompt here to compress it.
+- **technical-writer** — improves prose clarity and correctness; complementary but orthogonal to size.
+- **media-generator** — the media tool that reads `.prompt` files; file mode is designed so this tool can generate/refresh prompt variants like any other asset.
+- **skill-evaluator** — scores finished *skills*; this skill scores *prompts*. Different unit of evaluation.
 
 ## Bundled Resources
 

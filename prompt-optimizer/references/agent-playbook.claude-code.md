@@ -1,6 +1,6 @@
 # Prompt Optimizer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-prompt-optimizer workflows. Designed for Claude Code to run the prompt lifecycle: compress a file, build a scored variant corpus, restyle to another methodology, author an MCP prompt-store record, and eval-score-and-pin. This complements the human-facing SKILL.md — it's a parallel execution layer. It does NOT replace the reference docs; each workflow points at the reference that carries the domain detail.
+> Agent-executable version of prompt-optimizer workflows. Designed for Claude Code to run the prompt lifecycle: compress a file, build a scored variant corpus, restyle to another methodology, author an MCP prompt-store record, and eval-score-and-pin. This complements the human-facing SKILL.md — it's a parallel execution layer. It does NOT replace the reference docs; each workflow points at the reference that carries the domain detail.
 
 ---
 

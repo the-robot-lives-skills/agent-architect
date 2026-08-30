@@ -155,3 +155,7 @@ Discipline rules:
 - **Coreference and omission risks get flagged**, not just counted — note any pronoun chains resolved and any fact that was borderline.
 
 The ledger is written into each variant's `{slug}.meta.md` (see [../assets/variant-meta-template.md](../assets/variant-meta-template.md)) and feeds the eval step: a variant whose ledger shows a dropped fact that an eval case needs will fail that case, which is exactly the signal we want.
+
+### Sizing caveat: bytes are a proxy, not a measurement
+
+Sizes and deltas in this skill (KB figures, the compactness-scale corpus) are **byte counts, not token counts** — a cheap, consistent ranking proxy, not ground truth. Tokenizers differ per model, and notation-dense transforms (shorthand, symbolic) shift the byte-to-token ratio. When promoting an eval-critical optimization, measure the compressed artifact with a real tokenizer first — an API count-tokens call or a local tokenizer run — and record the token figure in the variant's meta file alongside the byte size.

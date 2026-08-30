@@ -1,5 +1,5 @@
 ---
-skill: trl-prompt-optimizer
+name: prompt-optimizer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -98,10 +98,10 @@ outputs:
     - "No external calls unless NPL reference-mode is used (NPLLoad MCP) or an eval model is invoked."
 
   handoff:
-    - skill: content-media-engine
+    - skill: media-generator
       artifact: "Prompt spec"
       description: "Media tool reads a type: prompt .prompt to generate/refresh variants (see file-mode-convention.md appendix)."
-    - skill: trl-skill-engineer
+    - skill: skill-engineer
       artifact: "Optimized prompt variant"
       description: "A compressed SKILL.md/command body dropped back into its skill."
 ```
@@ -141,10 +141,10 @@ conventions:
 ## Quick Examples
 
 ### Compress to a budget
-`/trl-prompt-optimizer compress CLAUDE.md to 1200 tokens, protect all secret commands`
+`/prompt-optimizer compress CLAUDE.md to 1200 tokens, protect all secret commands`
 
 ### Build a scored variant corpus
-Place `CLAUDE.md.prompt` (from `assets/prompt-spec-template.md.prompt`), then `/trl-prompt-optimizer build variants`
+Place `CLAUDE.md.prompt` (from `assets/prompt-spec-template.md.prompt`), then `/prompt-optimizer build variants`
 
 ### Restyle
-`/trl-prompt-optimizer restyle .claude/commands/deploy.md as a mermaid graph`
+`/prompt-optimizer restyle .claude/commands/deploy.md as a mermaid graph`
