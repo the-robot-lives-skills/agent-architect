@@ -54,10 +54,10 @@ Plugin systems are how software survives contact with users who need it to do th
 - **Reviewing an existing plugin architecture** — Audit for security, DX, and evolution risks
 - **Designing host-guest protocols** — API contracts, capability negotiation, versioning strategies
 
-> For securing plugin boundaries against adversarial extensions, see **trl-threat-modeler** (`SKILL.md`).
-> For designing the plugin management UI, see **trl-user-experience-engineer** (`SKILL.md`).
-> For building an MCP server that exposes plugin capabilities, see **trl-mcp-architect** (`SKILL.md`).
-> For CLI-based plugin management interfaces, see **trl-tui-engineer** (`SKILL.md`).
+> For securing plugin boundaries against adversarial extensions, see **threat-modeler** (`SKILL.md`).
+> For designing the plugin management UI, see **user-experience-engineer** (`SKILL.md`).
+> For building an MCP server that exposes plugin capabilities, see **mcp-architect** (`SKILL.md`).
+> For CLI-based plugin management interfaces, see **tui-engineer** (`SKILL.md`).
 
 ## Plugin Architecture Patterns
 
@@ -97,6 +97,8 @@ Is the extension modifying code or configuration before execution?
 Most real systems combine 2-3 patterns. The host application typically uses Hook/Filter for its core pipeline, Event Bus for cross-cutting concerns, and Slot/Mount Point or Service Provider for major extension surfaces.
 
 ## Design Process
+
+For quick scoping, phases 1-2 can be compressed to a single ~15-minute pass with the rubric applied at the end.
 
 ### Phase 1: Extension Point Discovery
 
@@ -219,6 +221,8 @@ Choose based on trust level: internal plugins → same process; marketplace plug
 | **Rust** | `dylib` or WASM | `libloading` or `wasmtime` | Trait objects | Trait-based + `inventory` crate |
 | **Java/Kotlin** | `ServiceLoader`, classpath scan | `ClassLoader` | Interface/abstract class | SPI + annotation processing |
 
+Note: Go's `plugin` package only works on Linux and macOS and requires exact Go-version/ABI matching between host and plugin — prefer RPC (gRPC/hashicorp-go-plugin) or WASM-based isolation for cross-platform hosts.
+
 ## Quick Start Guides
 
 ### Design Extension Points for an Existing App
@@ -264,18 +268,19 @@ Choose based on trust level: internal plugins → same process; marketplace plug
 | **Securing plugins** | `security-model.md` |
 | **Full design walkthrough** | `worked-example-vscode-style.md` |
 | **Quick audit** | `worked-example-audit.md` |
+| **Executing as a Claude Code agent** | `agent-playbook.claude-code.md` |
 
 All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-threat-modeler** — Deep security analysis of plugin trust boundaries, capability models, and adversarial extension scenarios
-- **trl-mcp-architect** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
-- **trl-tui-engineer** — CLI-based plugin management interfaces (`plugin install`, `plugin list`, `plugin enable`)
-- **trl-user-experience-engineer** — Plugin marketplace UI, settings panels, extension management screens
-- **trl-agentic-harness-engineer** — Agent tool systems are plugin architectures; shared patterns for registration, sandboxing, and lifecycle
-- **trl-skill-engineer** — Skills are a form of plugin for AI agents; meta-level pattern sharing
-- **trl-dba-db-designer-and-tuning** — Schema design for plugin metadata storage, registry tables, and state persistence
+- **threat-modeler** — Deep security analysis of plugin trust boundaries, capability models, and adversarial extension scenarios
+- **mcp-architect** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
+- **tui-engineer** — CLI-based plugin management interfaces (`plugin install`, `plugin list`, `plugin enable`)
+- **user-experience-engineer** — Plugin marketplace UI, settings panels, extension management screens
+- **agentic-harness-engineer** — Agent tool systems are plugin architectures; shared patterns for registration, sandboxing, and lifecycle
+- **skill-engineer** — Skills are a form of plugin for AI agents; meta-level pattern sharing
+- **dba-db-designer-and-tuning** — Schema design for plugin metadata storage, registry tables, and state persistence
 
 ## Bundled Resources
 
@@ -295,6 +300,7 @@ All reference paths are relative to `references/`.
 - [lifecycle-state-machine.md](references/lifecycle-state-machine.md) — Complete state machine specification with transition guards, error recovery, and dependency ordering
 - [sdk-scaffold-guide.md](references/sdk-scaffold-guide.md) — Building plugin SDKs: project templates, type exports, test harnesses, dev servers, documentation generation
 - [security-model.md](references/security-model.md) — Plugin security architecture: sandboxing strategies, capability permissions, trust levels, audit logging
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent-executable playbook for Claude Code: step-by-step command sequence for designing or auditing a plugin system
 
 **Worked Examples:**
 - [worked-example-vscode-style.md](references/worked-example-vscode-style.md) — Full walkthrough: designing a VS Code-style extension system from scratch (manifest, activation events, contribution points)
