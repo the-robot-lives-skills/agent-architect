@@ -64,8 +64,10 @@ export { Sandbox } from '@cloudflare/sandbox';  // Required export
 | Write file | `await sandbox.writeFile('/workspace/app.py', content)` |
 | Read file | `await sandbox.readFile('/workspace/app.py')` |
 | Create directory | `await sandbox.mkdir('/workspace/src', { recursive: true })` |
-| List files | `await sandbox.listFiles('/workspace')` |
-| Expose port | `await sandbox.exposePort(8080)` |
+| List files | `await sandbox.exec('ls -la /workspace')` (no SDK list method) |
+| Expose port | `await sandbox.exposePort(8080, { hostname: 'your-worker.example.com' })` |
+| Public URL (tunnel) | `await sandbox.tunnels.get(8080)` — recommended for most public URLs |
+| List exposed ports | `await sandbox.getExposedPorts()` |
 | Destroy | `await sandbox.destroy()` |
 
 ## Core Patterns
@@ -76,6 +78,11 @@ export { Sandbox } from '@cloudflare/sandbox';  // Required export
 const sandbox = getSandbox(env.Sandbox, 'user-123');
 const result = await sandbox.exec('python --version');
 // result: { stdout, stderr, exitCode, success }
+
+// Streaming: real-time output via callbacks or an event stream
+await sandbox.exec('npm install', { stream: true, onOutput: (stream, data) => console.log(`[${stream}] ${data}`) });
+const stream = await sandbox.execStream('npm run build');
+for await (const ev of parseSSEStream(stream)) { /* start | stdout | stderr | complete | error */ }
 ```
 
 ### Code Interpreter (Recommended for AI)
@@ -94,13 +101,23 @@ const result = await sandbox.runCode('sum(data)', { context: ctx });
 
 State persists within context. Create explicit contexts for production.
 
+### Sessions (Isolated Shell Contexts)
+
+Sessions give independent cwd/env within one sandbox. A default session exists unless you pass `enableDefaultSession: false` to `getSandbox()` (recommended for isolation). Methods on the returned session object run in that session:
+
+```typescript
+const session = await sandbox.createSession({ id: 'build', cwd: '/workspace' });
+await session.exec('npm test');  // session exposes sandbox methods, bound to it
+```
+
 ### File Operations
 
 ```typescript
 await sandbox.mkdir('/workspace/project', { recursive: true });
 await sandbox.writeFile('/workspace/project/main.py', code);
 const file = await sandbox.readFile('/workspace/project/main.py');
-const files = await sandbox.listFiles('/workspace/project');
+// No SDK list method — list directories via exec:
+const files = await sandbox.exec('ls -la /workspace/project');
 ```
 
 ## When to Use What
@@ -114,12 +131,12 @@ const files = await sandbox.listFiles('/workspace/project');
 
 ## Extending the Dockerfile
 
-Base image (`docker.io/cloudflare/sandbox:0.7.0`) includes Python 3.11, Node.js 20, and common tools.
+**Pin the image tag to your `@cloudflare/sandbox` npm version** — the SDK checks version compatibility on startup and mismatched versions break. Current stable line: 0.12.x (npm/Docker Hub `0.12.9` as of 2026-08; docs examples may still show `0.7.0`). The image ships Python, Node.js, and common tools (verify per tag).
 
 Add dependencies by extending the Dockerfile:
 
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9  # match your installed @cloudflare/sandbox version
 
 # Python packages
 RUN pip install requests beautifulsoup4
@@ -135,18 +152,34 @@ EXPOSE 8080  # Required for local dev port exposure
 
 Keep images lean - affects cold start time.
 
-## Preview URLs (Port Exposure)
+## Public URLs (Tunnels + Port Exposure)
 
-Expose HTTP services running in sandboxes:
+**Tunnels are the docs-recommended path for most public-URL use cases** (named tunnels for production traffic, webhooks, OAuth callbacks; quick tunnels for dev/demos):
 
 ```typescript
-const { url } = await sandbox.exposePort(8080);
-// Returns preview URL for the service
+const tunnel = await sandbox.tunnels.get(8080);                    // quick: random *.trycloudflare.com URL
+const stable = await sandbox.tunnels.get(8080, { name: 'app' });   // named: https://app.your-zone.com (needs CLOUDFLARE_API_TOKEN)
 ```
 
-**Production requirement**: Preview URLs need a custom domain with wildcard DNS (`*.yourdomain.com`). The `.workers.dev` domain does not support preview URL subdomains.
+**exposePort** fronts the URL with your Worker instead of Cloudflare's edge — requires a `hostname` option (your Worker's domain):
+
+```typescript
+const { port, url, name } = await sandbox.exposePort(8080, { hostname: 'your-worker.example.com' });
+```
+
+**Production requirement (exposePort)**: needs a custom domain with wildcard DNS (`*.yourdomain.com`). The `.workers.dev` domain does not support preview URL subdomains.
+
+**1.0 preview**: `@cloudflare/sandbox@next` + image line `cloudflare/sandbox:next` exists — do not mix preview package with stable image tags.
 
 See: https://developers.cloudflare.com/sandbox/guides/expose-services/
+
+## Untrusted-Code Security Notes
+
+- **Never bake secrets into the image or sandbox env** — pass per-process env (`startProcess(cmd, { env: { API_KEY: env.API_KEY } })`) or use outbound handlers so the sandbox never sees the real credential.
+- **Don't interpolate user input into shell commands** — write input to a file via the file API, or allowlist-sanitize (command injection).
+- **Isolation**: each sandbox is its own VM with CPU/memory/disk quotas; per-user isolation comes from separate sandbox IDs, not processes within one sandbox.
+- **You own app-level auth**: authentication, rate limiting, input validation are your responsibility (see https://developers.cloudflare.com/sandbox/concepts/security/).
+- Exposed URLs are public until unexposed; a container restart rotates the hostname.
 
 ## OpenAI Agents SDK Integration
 
