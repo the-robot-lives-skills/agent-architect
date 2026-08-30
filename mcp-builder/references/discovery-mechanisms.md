@@ -208,7 +208,7 @@ A proposed standard manifest might look like:
 
 ```json
 {
-  "mcpVersion": "2025-03-26",
+  "mcpVersion": "2025-06-18",
   "name": "github-status",
   "version": "1.0.0",
   "description": "GitHub Status API integration",
@@ -291,7 +291,7 @@ Once a client connects to a server (via any discovery method), the server advert
   "id": 1,
   "method": "initialize",
   "params": {
-    "protocolVersion": "2025-03-26",
+    "protocolVersion": "2025-06-18",
     "capabilities": {
       "roots": { "listChanged": true }
     },
@@ -307,7 +307,7 @@ Once a client connects to a server (via any discovery method), the server advert
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
-    "protocolVersion": "2025-03-26",
+    "protocolVersion": "2025-06-18",
     "capabilities": {
       "tools": { "listChanged": true },
       "resources": { "subscribe": true, "listChanged": true },

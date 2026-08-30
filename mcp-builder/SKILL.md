@@ -25,12 +25,12 @@ Coordinator for three-phase MCP server development: prototype, production, and v
 
 This skill orchestrates the full lifecycle of MCP server creation. It routes to two sub-skills for execution and maintains the ecosystem reference material that both depend on.
 
-- **trl-mcp-architect** -- specification design, interface contracts, threat modeling, checklist-driven review
-- **trl-mcp-forge** -- scaffolding, implementation, testing, packaging, deployment
+- **mcp-architect** -- specification design, interface contracts, threat modeling, checklist-driven review
+- **mcp-forge** -- scaffolding, implementation, testing, packaging, deployment
 
 This coordinator handles **phase routing, ecosystem orientation, SDK selection, and cross-cutting concerns** (security, transport, discovery). The sub-skills handle the actual design and build work.
 
-> For monetizing MCP servers as digital products, see **trl-ai-templates** (`references/templates-reference.md`).
+> For monetizing MCP servers as digital products, see **ai-templates** (`references/templates-reference.md`).
 
 ## Core Philosophy
 
@@ -45,8 +45,8 @@ This coordinator handles **phase routing, ecosystem orientation, SDK selection, 
 | User Intent | Route To | Key Reference |
 |---|---|---|
 | "I want to build an MCP server" | Phase routing (below) | This file |
-| "Design the interface for my MCP server" | **trl-mcp-architect** | `mcp-architect/references/specification-checklist.md` |
-| "Scaffold / implement my MCP server" | **trl-mcp-forge** | `mcp-forge/references/scaffold-guide.md` |
+| "Design the interface for my MCP server" | **mcp-architect** | `mcp-architect/references/specification-checklist.md` |
+| "Scaffold / implement my MCP server" | **mcp-forge** | `mcp-forge/references/scaffold-nodejs-production.md` |
 | "What SDK should I use?" | SDK comparison | `references/sdk-reference-nodejs.md`, `references/sdk-reference-python.md` |
 | "How do MCP transports work?" | Transport guide | `references/transport-guide.md` |
 | "How do clients discover MCP servers?" | Discovery guide | `references/discovery-mechanisms.md` |
@@ -60,19 +60,19 @@ This coordinator handles **phase routing, ecosystem orientation, SDK selection, 
 | Aspect | Options | Recommendation |
 |---|---|---|
 | **Transport** | stdio, Streamable HTTP, SSE (deprecated) | stdio for local/dev; Streamable HTTP for production remote |
-| **TypeScript SDK** | `@modelcontextprotocol/sdk` v1.29.0 | Official. Use `McpServer` high-level API |
-| **Python SDK** | `fastmcp` v3.2.4 (wraps `modelcontextprotocol` v1.26.0) | FastMCP for most projects; raw SDK for edge cases |
+| **TypeScript SDK** | `@modelcontextprotocol/sdk` v1.30.0 | Official. Use `McpServer` high-level API |
+| **Python SDK** | `fastmcp` v3.4.7 (builds on the official `mcp` Python SDK, now v2.x) | FastMCP for most projects; raw SDK for edge cases |
 | **Discovery** | Manual config, registries (Smithery, mcp.run), DNS-SD (draft) | Manual config today; registries for distribution |
-| **Protocol version** | 2025-03-26 | Current stable spec |
+| **Protocol version** | 2025-06-18 | Pinned as of 2026-08-31; latest published spec is 2026-07-28 — check modelcontextprotocol.io before relying on newer features |
 | **Clients** | Claude Desktop, VS Code (Copilot), Cursor, Continue, Cline, Windsurf | Claude Desktop for testing; target multiple for distribution |
 
 ## Three-Phase Workflow
 
 | Phase | Goal | Time | Output | Skill |
 |---|---|---|---|---|
-| **1. Prototype** | Validate tool interface with a real client | 1-2 hours | Working stdio server, 2-5 tools, manual testing | trl-mcp-architect (light) + trl-mcp-forge |
-| **2. Production** | Hardened, deployable, documented server | 1-2 days | Streamable HTTP transport, Docker image, tests, CI/CD | trl-mcp-architect (full) + trl-mcp-forge |
-| **3. Virtual MCP** | Agent-composed tool facade over existing servers | Variable | Published tool catalog, version contracts, self-audit | trl-mcp-architect + this skill |
+| **1. Prototype** | Validate tool interface with a real client | 1-2 hours | Working stdio server, 2-5 tools, manual testing | mcp-architect (light) + mcp-forge |
+| **2. Production** | Hardened, deployable, documented server | 1-2 days | Streamable HTTP transport, Docker image, tests, CI/CD | mcp-architect (full) + mcp-forge |
+| **3. Virtual MCP** | Agent-composed tool facade over existing servers | Variable | Published tool catalog, version contracts, self-audit | mcp-architect + this skill |
 
 ## Phase Routing Logic
 
@@ -82,7 +82,7 @@ This coordinator handles **phase routing, ecosystem orientation, SDK selection, 
 2. Do they have a working prototype? If no --> Phase 1.
 3. Is the prototype validated and the interface stable? If yes --> Phase 2 (production hardening).
 4. Are they composing multiple existing MCP servers into a unified interface? --> Phase 3 (Virtual MCP).
-5. Are they re-entering after finding gaps in production? --> Back to trl-mcp-architect for spec revision, then trl-mcp-forge.
+5. Are they re-entering after finding gaps in production? --> Back to mcp-architect for spec revision, then mcp-forge.
 
 > For the full decision tree with edge cases, see [references/phase-routing-logic.md](references/phase-routing-logic.md).
 
@@ -91,18 +91,18 @@ This coordinator handles **phase routing, ecosystem orientation, SDK selection, 
 ### Path A: Idea to Full Workflow
 
 1. Fill out the [MCP Server Brief Worksheet](assets/mcp-server-brief-worksheet.md)
-2. Run Phase 1 prototype via **trl-mcp-forge** (stdio, minimal tools)
+2. Run Phase 1 prototype via **mcp-forge** (stdio, minimal tools)
 3. Test with Claude Desktop or your target client
-4. If interface works --> run **trl-mcp-architect** full specification checklist
-5. Run Phase 2 production build via **trl-mcp-forge**
+4. If interface works --> run **mcp-architect** full specification checklist
+5. Run Phase 2 production build via **mcp-forge**
 6. Deploy and distribute
 
 ### Path B: Specification to Forge
 
 You already have a spec or know exactly what tools you want.
 
-1. Run **trl-mcp-architect** specification checklist to formalize the interface
-2. Run **trl-mcp-forge** scaffold generation
+1. Run **mcp-architect** specification checklist to formalize the interface
+2. Run **mcp-forge** scaffold generation
 3. Implement tool handlers
 4. Test, package, deploy
 
@@ -120,42 +120,42 @@ You want to learn before building.
 
 | Task | File | Skill |
 |---|---|---|
-| Coordinate phases, route intent | `mcp-builder/SKILL.md` | trl-mcp-builder |
-| Agent workflows for coordinator | `mcp-builder/references/agent-playbook.claude-code.md` | trl-mcp-builder |
-| Phase routing decision tree | `mcp-builder/references/phase-routing-logic.md` | trl-mcp-builder |
-| MCP ecosystem overview | `mcp-builder/references/mcp-ecosystem-overview.md` | trl-mcp-builder |
-| TypeScript SDK reference | `mcp-builder/references/sdk-reference-nodejs.md` | trl-mcp-builder |
-| Python SDK reference | `mcp-builder/references/sdk-reference-python.md` | trl-mcp-builder |
-| Transport comparison | `mcp-builder/references/transport-guide.md` | trl-mcp-builder |
-| Security checklist | `mcp-builder/references/security-checklist.md` | trl-mcp-builder |
-| Discovery mechanisms | `mcp-builder/references/discovery-mechanisms.md` | trl-mcp-builder |
-| Virtual MCP architecture | `mcp-builder/references/virtual-mcp-architecture.md` | trl-mcp-builder |
-| GitHub Status worked example | `mcp-builder/references/worked-example-github-status.md` | trl-mcp-builder |
-| Virtual MCP worked example | `mcp-builder/references/worked-example-virtual-mcp.md` | trl-mcp-builder |
-| Specification design checklist | `mcp-architect/references/specification-checklist.md` | trl-mcp-architect |
-| Threat model template | `mcp-architect/assets/threat-model-template.md` | trl-mcp-architect |
-| Scaffold generation | `mcp-forge/references/scaffold-guide.md` | trl-mcp-forge |
-| Testing patterns | `mcp-forge/references/testing-patterns.md` | trl-mcp-forge |
-| Deployment guide | `mcp-forge/references/deployment-guide.md` | trl-mcp-forge |
+| Coordinate phases, route intent | `mcp-builder/SKILL.md` | mcp-builder |
+| Agent workflows for coordinator | `mcp-builder/references/agent-playbook.claude-code.md` | mcp-builder |
+| Phase routing decision tree | `mcp-builder/references/phase-routing-logic.md` | mcp-builder |
+| MCP ecosystem overview | `mcp-builder/references/mcp-ecosystem-overview.md` | mcp-builder |
+| TypeScript SDK reference | `mcp-builder/references/sdk-reference-nodejs.md` | mcp-builder |
+| Python SDK reference | `mcp-builder/references/sdk-reference-python.md` | mcp-builder |
+| Transport comparison | `mcp-builder/references/transport-guide.md` | mcp-builder |
+| Security checklist | `mcp-builder/references/security-checklist.md` | mcp-builder |
+| Discovery mechanisms | `mcp-builder/references/discovery-mechanisms.md` | mcp-builder |
+| Virtual MCP architecture | `mcp-builder/references/virtual-mcp-architecture.md` | mcp-builder |
+| GitHub Status worked example | `mcp-builder/references/worked-example-github-status.md` | mcp-builder |
+| Virtual MCP worked example | `mcp-builder/references/worked-example-virtual-mcp.md` | mcp-builder |
+| Specification design checklist | `mcp-architect/references/specification-checklist.md` | mcp-architect |
+| Threat model template | `mcp-architect/assets/security-threat-model-worksheet.md` | mcp-architect |
+| Scaffold generation | `mcp-forge/references/scaffold-nodejs-production.md` | mcp-forge |
+| Testing patterns | `mcp-forge/references/testing-patterns.md` | mcp-forge |
+| Deployment guide | `mcp-forge/references/docker-patterns.md` | mcp-forge |
 
 ## Related Skills
 
 | Skill | When to Invoke | Key File |
 |---|---|---|
-| **trl-ai-templates** | When packaging an MCP server as a sellable digital product | `references/templates-reference.md` |
-| **trl-user-experience-engineer** | When designing a landing page or docs site for an MCP server | `references/outputs/landing-pages.md` |
-| **trl-seo-guru** | When optimizing an MCP server listing for discovery in registries | `SKILL.md` |
-| **trl-skill-engineer** | When building a Claude Code skill that wraps or invokes MCP tools | `references/mcp-tool-catalog.md` |
+| **ai-templates** | When packaging an MCP server as a sellable digital product | `references/templates-reference.md` |
+| **user-experience-engineer** | When designing a landing page or docs site for an MCP server | `references/outputs/landing-pages.md` |
+| **seo-guru** | When optimizing an MCP server listing for discovery in registries | `SKILL.md` |
+| **skill-engineer** | When building a Claude Code skill that wraps or invokes MCP tools | `references/mcp-catalog/` |
 
 ## Bundled Resources
 
 ### References
 
-- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) -- Agent role definition and coordinator workflows for Claude Code. Read when operating as the trl-mcp-builder agent.
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) -- Agent role definition and coordinator workflows for Claude Code. Read when operating as the mcp-builder agent.
 - [phase-routing-logic.md](references/phase-routing-logic.md) -- Detailed decision tree for routing users to the correct phase and sub-skill. Read when triaging a new MCP server request.
 - [mcp-ecosystem-overview.md](references/mcp-ecosystem-overview.md) -- Comprehensive MCP protocol, SDK, client, and registry reference. Read when answering "what is MCP" or comparing implementation options.
-- [sdk-reference-nodejs.md](references/sdk-reference-nodejs.md) -- Version-pinned TypeScript SDK reference with code examples. Read when building with `@modelcontextprotocol/sdk` v1.29.0.
-- [sdk-reference-python.md](references/sdk-reference-python.md) -- Version-pinned Python/FastMCP SDK reference with code examples. Read when building with `fastmcp` v3.2.4.
+- [sdk-reference-nodejs.md](references/sdk-reference-nodejs.md) -- Version-pinned TypeScript SDK reference with code examples. Read when building with `@modelcontextprotocol/sdk` v1.30.0.
+- [sdk-reference-python.md](references/sdk-reference-python.md) -- Version-pinned Python/FastMCP SDK reference with code examples. Read when building with `fastmcp` v3.4.7.
 - [transport-guide.md](references/transport-guide.md) -- Transport protocol comparison (stdio, Streamable HTTP, SSE). Read when choosing or configuring a transport.
 - [security-checklist.md](references/security-checklist.md) -- MCP-specific security checklist covering input validation, secrets, auth, rate limiting, and common vulnerabilities. Read during Phase 2 hardening.
 - [discovery-mechanisms.md](references/discovery-mechanisms.md) -- How MCP clients discover and connect to servers. Read when planning distribution or multi-server orchestration.

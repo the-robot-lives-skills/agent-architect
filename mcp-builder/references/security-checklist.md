@@ -2,7 +2,7 @@
 
 Security controls for MCP server development, organized by phase. Every item should be explicitly addressed (passed, deferred with rationale, or marked not-applicable).
 
-> For threat model templates, see **trl-mcp-architect** (`assets/threat-model-template.md`). For transport-specific security details, see [transport-guide.md](transport-guide.md).
+> For threat model templates, see **mcp-architect** (`assets/security-threat-model-worksheet.md`). For transport-specific security details, see [transport-guide.md](transport-guide.md).
 
 ---
 
@@ -95,6 +95,22 @@ Security controls for MCP server development, organized by phase. Every item sho
 - [ ] Token validation checks expiry, issuer, and audience claims
 - [ ] Failed auth returns 401 (not 403) to avoid leaking endpoint existence
 - [ ] Auth credentials are transmitted only over TLS
+
+### 3.1.1 MCP Authorization Spec (2025-06-18) — Remote HTTP Servers
+
+Remote (HTTP-transport) MCP servers that use auth SHOULD conform to the MCP
+authorization spec (rev 2025-06-18+), which goes beyond generic OAuth 2.0:
+
+- [ ] OAuth 2.1 baseline: PKCE for all clients, HTTPS-only endpoints, `Authorization: Bearer` header on every request (never in query strings)
+- [ ] Protected Resource Metadata (RFC 9728): publish `/.well-known/oauth-protected-resource` with an `authorization_servers` field pointing clients at the AS
+- [ ] Authorization Server Metadata (RFC 8414): clients discover AS endpoints via `/.well-known/oauth-authorization-server` (never hardcoded)
+- [ ] Dynamic Client Registration (RFC 7591): AS supports DCR, or an alternative way to obtain client IDs is documented
+- [ ] 401 challenge discovery: `401 Unauthorized` responses carry a `WWW-Authenticate` header pointing at the resource-metadata URL
+- [ ] Token audience binding (RFC 8707): clients send the `resource` parameter; tokens not issued for this server are rejected (no token passthrough to downstream APIs)
+
+Design implication: a spec-conformant remote server acts as an OAuth 2.1
+*resource server* delegating issuance to an AS — it does not run its own
+token endpoint. See https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.
 
 ### 3.2 Authorization
 
@@ -264,7 +280,7 @@ Security controls for MCP server development, organized by phase. Every item sho
 
 For a structured threat modeling exercise during Phase 2, use the threat model template.
 
-> See **trl-mcp-architect** (`assets/threat-model-template.md`) for the full template.
+> See **mcp-architect** (`assets/security-threat-model-worksheet.md`) for the full template.
 
 Key sections of a threat model:
 1. **Assets:** What are we protecting? (API keys, user data, server resources)

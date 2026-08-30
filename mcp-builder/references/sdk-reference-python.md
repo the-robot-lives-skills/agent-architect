@@ -1,6 +1,6 @@
 # Python SDK Reference
 
-Version-pinned reference for FastMCP v3.2.4 (wrapping `modelcontextprotocol` v1.26.0).
+Version-pinned reference for FastMCP v3.4.7 (Python; builds on the official `mcp` SDK, now v2.x). Pinned as of 2026-08-31 — re-check PyPI at implementation time.
 
 > For TypeScript, see [sdk-reference-nodejs.md](sdk-reference-nodejs.md). For transport selection guidance, see [transport-guide.md](transport-guide.md).
 
@@ -21,7 +21,7 @@ uv add fastmcp
 pip install "fastmcp[uvicorn]"  # For HTTP transport
 ```
 
-FastMCP v3.2.4 includes the official `modelcontextprotocol` SDK v1.26.0 as a dependency.
+FastMCP builds on the official `mcp` Python SDK (v2.1.1 as of 2026-08); FastMCP 3.x packaged its core separately (fastmcp-slim), so verify the dependency chain at implementation time.
 
 ### Raw Official SDK (Advanced)
 
@@ -41,7 +41,7 @@ Use the raw SDK only when you need maximum control over the protocol layer. Fast
 | Tool registration | `@mcp.tool()` decorator | `setRequestHandler` with schema dicts |
 | Type validation | Automatic from type hints + Pydantic | Manual JSON Schema |
 | Tool versioning | `@mcp.tool(version="1.0")` | Not built-in |
-| Auth | `MultiAuth` built-in | Manual middleware |
+| Auth | Built-in auth providers/middleware | Manual middleware |
 | Context injection | `ctx: Context` parameter | Manual from request |
 | Lifespan | `@mcp.lifespan` decorator | Manual setup/teardown |
 
@@ -362,9 +362,9 @@ mcp.run(transport="sse", host="0.0.0.0", port=3000)
 
 ---
 
-## MultiAuth Patterns
+## Auth Patterns
 
-FastMCP v3.x includes built-in authentication support:
+FastMCP v3.x includes built-in authentication support (auth middleware / providers — exact class names vary by FastMCP version, so check your installed docs):
 
 ```python
 from fastmcp import FastMCP
@@ -618,9 +618,9 @@ CMD ["python", "server.py"]
 **requirements.txt:**
 
 ```
-fastmcp==3.2.4
+fastmcp==3.4.7
 httpx>=0.27.0
 uvicorn>=0.34.0
 ```
 
-> For specification design before building, see **trl-mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **trl-mcp-forge** (`references/scaffold-guide.md`).
+> For specification design before building, see **mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **mcp-forge** (`references/scaffold-python-production.md`).

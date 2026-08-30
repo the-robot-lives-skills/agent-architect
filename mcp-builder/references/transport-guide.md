@@ -13,8 +13,8 @@ MCP separates the application protocol (JSON-RPC 2.0) from the transport layer. 
 | Transport | Status | Direction | Session Model |
 |---|---|---|---|
 | **stdio** | Stable | Bidirectional (stdin/stdout) | 1:1 (one client per process) |
-| **Streamable HTTP** | Stable (2025-03-26 spec) | HTTP POST + optional SSE | N:1 (multiple clients per server, session-based) |
-| **SSE** | **Deprecated** (mid-2026) | HTTP GET (SSE) + HTTP POST | N:1 |
+| **Streamable HTTP** | Stable (introduced 2025-03-26; auth framework added 2025-06-18) | HTTP POST + optional SSE | N:1 (multiple clients per server, session-based) |
+| **SSE** | **Deprecated** | HTTP GET (SSE) + HTTP POST | N:1 |
 
 ---
 
@@ -175,7 +175,7 @@ Client                              Server (/mcp)
 ### Security Profile
 
 - **Attack surface:** Network-exposed. Requires authentication, rate limiting, input validation.
-- **Auth:** Use Bearer tokens, API keys, or mTLS. FastMCP provides MultiAuth; TypeScript SDK requires manual middleware.
+- **Auth:** For remote servers, follow the MCP authorization spec (2025-06-18): OAuth 2.1 baseline with the server acting as an OAuth resource server (see [MCP Authorization Spec](#mcp-authorization-spec-2025-06-18) below). Static API keys or mTLS are acceptable only for internal/trusted-client deployments.
 - **Secrets:** Never expose in URL or query params. Use headers or POST body.
 - **CORS:** Required if any browser-based client will connect.
 - **TLS:** Mandatory for production. Never run MCP over plain HTTP on a network.
@@ -184,13 +184,29 @@ Client                              Server (/mcp)
 
 > For the full security checklist, see [security-checklist.md](security-checklist.md).
 
+### MCP Authorization Spec (2025-06-18)
+
+Remote (HTTP-transport) MCP servers that use auth SHOULD conform to the MCP
+authorization spec (rev 2025-06-18+), which goes beyond generic OAuth 2.0:
+
+- **OAuth 2.1 baseline** — auth servers MUST implement OAuth 2.1 (draft) security: PKCE for all clients, HTTPS-only endpoints, `Authorization: Bearer` header on every request (never in query strings).
+- **Protected Resource Metadata (RFC 9728)** — MCP servers MUST publish `/.well-known/oauth-protected-resource` with an `authorization_servers` field pointing clients at their AS.
+- **Authorization Server Metadata (RFC 8414)** — clients MUST discover AS endpoints via `/.well-known/oauth-authorization-server` rather than hardcoding them.
+- **Dynamic Client Registration (RFC 7591)** — ASs SHOULD support DCR so clients self-register; non-DCR ASs must provide an alternative way to obtain client IDs.
+- **401 challenge discovery** — on `401 Unauthorized`, servers MUST return a `WWW-Authenticate` header pointing at the resource-metadata URL; clients MUST parse it to bootstrap discovery.
+- **Token audience binding (RFC 8707)** — clients MUST send the `resource` parameter; servers MUST reject tokens not issued for them (no token passthrough to downstream APIs).
+
+Design implication: a spec-conformant remote server acts as an OAuth 2.1
+*resource server* delegating issuance to an AS — it does not run its own
+token endpoint. See https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.
+
 ---
 
 ## SSE (Deprecated)
 
 ### Migration Deadline
 
-SSE transport is deprecated as of the 2025-03-26 specification. Clients are expected to drop SSE support by mid-2026. **Do not build new servers with SSE transport.**
+SSE transport was deprecated as of the 2025-03-26 specification. Clients have been dropping SSE support; **do not build new servers with SSE transport.**
 
 ### How It Differed
 
@@ -235,7 +251,7 @@ This two-channel design created complexity around:
 | Prototype / POC | stdio | Fastest to build, no infra needed |
 | Embedded in web app | Streamable HTTP | Browser clients need HTTP |
 | IoT / edge device | stdio (if local) or Streamable HTTP (if remote) | Depends on network topology |
-| Existing SSE server | Migrate to Streamable HTTP | SSE deprecated mid-2026 |
+| Existing SSE server | Migrate to Streamable HTTP | SSE deprecated; clients dropping support |
 
 ---
 

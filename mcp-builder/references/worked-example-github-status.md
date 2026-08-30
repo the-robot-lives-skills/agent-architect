@@ -29,7 +29,7 @@ Using `assets/mcp-server-brief-worksheet.md`:
 | Decision | Choice | Rationale |
 |---|---|---|
 | Language | TypeScript | Larger MCP ecosystem, more examples to reference |
-| SDK | `@modelcontextprotocol/sdk` v1.29.0 | Official, well-tested |
+| SDK | `@modelcontextprotocol/sdk` v1.30.0 | Official, well-tested |
 | Transport | stdio | Phase 1 prototype, testing with Claude Desktop |
 
 ### Step 3: Scaffold the Prototype
@@ -147,7 +147,7 @@ Restart Claude Desktop. Test each tool:
 
 ### Step 1: Apply the Architect Checklist
 
-> See **trl-mcp-architect** (`references/specification-checklist.md`) for the full checklist.
+> See **mcp-architect** (`references/specification-checklist.md`) for the full checklist.
 
 Key specification decisions:
 

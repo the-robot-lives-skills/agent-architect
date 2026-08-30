@@ -396,4 +396,4 @@ published_tools:
 
 4. **The cost model matters.** Each `create_incident` call costs LLM tokens for reasoning plus API latency. At 3 calls per week, this is negligible. At 30 calls per day, consider promoting to a real MCP server.
 
-5. **Promotion path is clear.** If `create_incident` becomes high-volume, extract its definition as the specification for a real MCP server and use **trl-mcp-forge** to build it. The Virtual MCP then routes to the real server as a Backing tool.
+5. **Promotion path is clear.** If `create_incident` becomes high-volume, extract its definition as the specification for a real MCP server and use **mcp-forge** to build it. The Virtual MCP then routes to the real server as a Backing tool.

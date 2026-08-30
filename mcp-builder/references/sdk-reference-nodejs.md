@@ -1,6 +1,6 @@
 # TypeScript SDK Reference
 
-Version-pinned reference for `@modelcontextprotocol/sdk` v1.29.0.
+Version-pinned reference for `@modelcontextprotocol/sdk` v1.30.0.
 
 > For Python/FastMCP, see [sdk-reference-python.md](sdk-reference-python.md). For transport selection guidance, see [transport-guide.md](transport-guide.md).
 
@@ -674,7 +674,7 @@ main().catch((error) => {
     "test": "vitest"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "express": "^4.21.0",
     "zod": "^3.23.0"
   },
@@ -688,4 +688,4 @@ main().catch((error) => {
 }
 ```
 
-> For specification design before building, see **trl-mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **trl-mcp-forge** (`references/scaffold-guide.md`).
+> For specification design before building, see **mcp-architect** (`references/specification-checklist.md`). For scaffold generation and deployment, see **mcp-forge** (`references/scaffold-nodejs-production.md`).

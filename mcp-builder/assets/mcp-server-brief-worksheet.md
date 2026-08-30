@@ -147,8 +147,8 @@ _How will clients authenticate with this server?_
 
 _Preferred implementation language and SDK:_
 
-- [ ] TypeScript (`@modelcontextprotocol/sdk` v1.29.0)
-- [ ] Python (`fastmcp` v3.2.4)
+- [ ] TypeScript (`@modelcontextprotocol/sdk` v1.30.0)
+- [ ] Python (`fastmcp` v3.4.7)
 - [ ] Other: _______________
 
 **Rationale (if any):**
@@ -195,5 +195,5 @@ After completing this worksheet:
 
 1. Review with the phase routing logic (`mcp-builder/references/phase-routing-logic.md`)
 2. If starting from scratch, begin with Phase 1 (prototype)
-3. If you have a clear spec, run it through **trl-mcp-architect** first
+3. If you have a clear spec, run it through **mcp-architect** first
 4. Add this project to the project tracker (`mcp-builder/assets/project-tracker.md`)

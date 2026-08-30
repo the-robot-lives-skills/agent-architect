@@ -16,7 +16,7 @@ The Model Context Protocol (MCP) is an open standard for connecting AI models to
 - **Servers** expose **tools**, **resources**, and **prompt templates** to clients
 - Communication uses **JSON-RPC 2.0** over a transport layer (stdio or HTTP)
 
-The protocol is maintained by Anthropic and the open-source community. The current stable specification version is **2025-03-26**.
+The protocol is maintained by Anthropic and the open-source community. The specification version referenced throughout this skill is **2025-06-18**, pinned as of 2026-08-31 (a newer spec, 2026-07-28, has since been published — check modelcontextprotocol.io for the latest).
 
 ### Protocol Primitives
 
@@ -79,7 +79,7 @@ On connection, client and server exchange capabilities:
     "resources": { "subscribe": true, "listChanged": true },
     "prompts": { "listChanged": true }
   },
-  "protocolVersion": "2025-03-26",
+  "protocolVersion": "2025-06-18",
   "serverInfo": {
     "name": "my-server",
     "version": "1.0.0"
@@ -143,14 +143,14 @@ Tool calls can also return `isError: true` in the result to indicate application
 
 | SDK | Language | Package | Version | Maintainer |
 |---|---|---|---|---|
-| TypeScript SDK | TypeScript/JavaScript | `@modelcontextprotocol/sdk` | v1.29.0 | Anthropic |
-| Python SDK | Python | `modelcontextprotocol` | v1.26.0 | Anthropic |
+| TypeScript SDK | TypeScript/JavaScript | `@modelcontextprotocol/sdk` | v1.30.0 | Anthropic |
+| Python SDK | Python | `mcp` | v2.1.1 | Anthropic |
 
 ### High-Level Wrappers
 
 | SDK | Language | Package | Version | Maintainer | Key Feature |
 |---|---|---|---|---|---|
-| FastMCP | Python | `fastmcp` | v3.2.4 | Prefect/PrefectHQ | Decorator-based API, tool versioning, MultiAuth, Prefab UI |
+| FastMCP | Python | `fastmcp` | v3.4.7 | Prefect/PrefectHQ | Decorator-based API, tool versioning, auth middleware, Prefab UI |
 
 ### Community SDKs
 
@@ -170,7 +170,7 @@ Tool calls can also return `isError: true` in the result to indicate application
 | **Ecosystem size** | Largest (most examples, servers) | Growing rapidly | Moderate |
 | **API ergonomics** | Good (McpServer class) | Excellent (decorators) | Lower-level |
 | **Tool versioning** | Manual | Built-in `@tool(version="1.0")` | Manual |
-| **Auth** | Manual middleware | Built-in MultiAuth | Manual |
+| **Auth** | Manual middleware | Built-in auth providers/middleware | Manual |
 | **Type safety** | Zod schemas | Python type hints + Pydantic | Pydantic |
 | **Deployment** | Node.js runtime | Python runtime | Python runtime |
 | **Best for** | Production servers, npm distribution | Rapid development, Python shops | Maximum control |
@@ -185,7 +185,7 @@ Tool calls can also return `isError: true` in the result to indicate application
 |---|---|---|---|
 | **stdio** | Bidirectional (stdin/stdout) | Local tools, IDE extensions | Stable, recommended for local |
 | **Streamable HTTP** | HTTP POST + optional SSE | Remote services, multi-client | Stable, recommended for remote |
-| **SSE** | HTTP GET (SSE) + HTTP POST | Remote services | **Deprecated mid-2026**, migrate to Streamable HTTP |
+| **SSE** | HTTP GET (SSE) + HTTP POST | Remote services | **Deprecated** — clients dropping support; migrate to Streamable HTTP |
 
 ### stdio
 
@@ -319,10 +319,12 @@ As of May 2026, no universal registry standard exists. Each registry uses its ow
 | Nov 2024 | Initial public release | Core protocol: tools, resources, prompts over stdio |
 | Dec 2024 | SSE transport added | Remote server support via Server-Sent Events |
 | Mar 2025 | 2025-03-26 spec | Streamable HTTP transport, SSE deprecation notice, improved capability negotiation |
+| Jun 2025 | 2025-06-18 spec | MCP authorization framework (OAuth 2.1, protected-resource metadata, DCR, WWW-Authenticate challenge) |
 | Mid 2025 | SDK maturation | TypeScript SDK reaches v1.x stability, FastMCP v3.x |
 | Late 2025 | Client proliferation | VS Code, Cursor, Continue, Windsurf add MCP support |
 | Early 2026 | Ecosystem consolidation | Registry efforts, community SDK maturation |
 | Mid 2026 | SSE deprecation effective | Clients dropping SSE support, Streamable HTTP standard |
+| Jul 2026 | 2026-07-28 spec | Latest published spec version (optional extensions: Tasks, MCP Apps) |
 
 ### Anticipated Developments
 
