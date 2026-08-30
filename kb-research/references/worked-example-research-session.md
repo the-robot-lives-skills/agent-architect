@@ -1,6 +1,6 @@
 # KB Research — Worked Example: Machine Learning Fundamentals
 
-> End-to-end walkthrough of a research session demonstrating the full trl-kb-research workflow: topic parsing, query generation, parallel dispatch, result collection, deduplication, quality evaluation, and final annotated bibliography.
+> End-to-end walkthrough of a research session demonstrating the full kb-research workflow: topic parsing, query generation, parallel dispatch, result collection, deduplication, quality evaluation, and final annotated bibliography.
 
 ---
 

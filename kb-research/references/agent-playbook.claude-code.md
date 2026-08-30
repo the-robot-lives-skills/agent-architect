@@ -1,6 +1,6 @@
 # KB Research — Claude Code Agent Playbook
 
-> Agent-executable version of trl-kb-research operational workflows. Designed for Claude Code to run parallel resource discovery, quality evaluation, and bibliography assembly. This does NOT replace the human-facing reference files — it is a parallel execution layer.
+> Agent-executable version of kb-research operational workflows. Designed for Claude Code to run parallel resource discovery, quality evaluation, and bibliography assembly. This does NOT replace the human-facing reference files — it is a parallel execution layer.
 
 ---
 
