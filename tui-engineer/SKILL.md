@@ -54,8 +54,8 @@ This skill bridges terminal UI design thinking with multi-language implementatio
 - **Debugging rendering issues** — Unicode alignment, color fallback, resize handling, SSH compatibility
 - **Setting up build tooling** — CI/CD for TUI projects, cross-compilation, release packaging
 
-> For web-based UIs and design systems, see **trl-user-experience-engineer**.
-> For MCP server scaffolding that might need a TUI admin panel, see **trl-mcp-builder**.
+> For web-based UIs and design systems, see **user-experience-engineer**.
+> For MCP server scaffolding that might need a TUI admin panel, see **mcp-builder**.
 > For CLI argument parsing (not TUI), prefer the framework's native CLI library (clap, cobra, commander).
 
 ## Supported Stacks
@@ -68,6 +68,8 @@ This skill bridges terminal UI design thinking with multi-language implementatio
 | **TypeScript** | Ink (React for CLI) | blessed-contrib | npm / pnpm | [frameworks/ts-ink.md](references/frameworks/ts-ink.md) |
 | **Java** | Lanterna | JLine 3 | Maven / Gradle | [frameworks/java-lanterna.md](references/frameworks/java-lanterna.md) |
 | **Shell** | gum + ANSI | dialog / whiptail | Makefile / script | [frameworks/shell-gum.md](references/frameworks/shell-gum.md) |
+
+> Version pins in the framework references are illustrative as of Aug 2026 — check the latest releases (crates.io / npm / Maven Central / GitHub) before scaffolding.
 
 ### Framework Selection Guide
 
@@ -142,7 +144,7 @@ Each framework reference includes its idiomatic build setup. Cross-cutting conce
 | Concern | Approach |
 |---------|----------|
 | **Cross-compilation** | Rust: `cross`; Go: `GOOS/GOARCH`; C: toolchain files; Java: JRE bundling (jlink) |
-| **Release packaging** | Rust: `cargo-dist`; Go: `goreleaser`; npm: `pkg`; Java: `jpackage`; Shell: `brew tap` |
+| **Release packaging** | Rust: `cargo-dist`; Go: `goreleaser`; npm: bundle with your bundler's node target (e.g. esbuild) or a native-packaging tool; Java: `jpackage`; Shell: `brew tap` |
 | **CI/CD** | GitHub Actions with matrix builds per OS; headless terminal testing |
 | **Static linking** | Rust: `musl` target; Go: `CGO_ENABLED=0`; C: `-static` |
 | **Version management** | Semantic versioning; embed via build-time injection |
@@ -163,23 +165,13 @@ Each framework reference includes its idiomatic build setup. Cross-cutting conce
 
 > For testing strategies per framework, see [references/patterns/testing-strategies.md](references/patterns/testing-strategies.md).
 
-## Visual Direction Mockups (Optional)
+## Visual Direction (Optional)
 
-Advisory tier — run this when the user asks for visual direction or when
-starting the public-facing surfaces around a TUI (docs, site, branding);
-never block core TUI work on it. Before committing to a visual style for
-those surfaces, run the shared mockup-direction workflow
-(`../shared/mockup-direction-workflow.md`): plan 3–5 style directions →
-prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image`
-preferred) → **hard gate: user approves plan + prompts** → generate →
-agent critique + user feedback loop → proceed only with the user-selected
-direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp
-media tool when live, inline SVG/HTML fallback with disclosed downgrade.
-
-This skill's mockups: surrounding-surface boards — the TUI itself stays text.
-Gate trigger: docs/site/branding around the TUI (optional).
-Lock-in: the chosen board becomes the doc/site style notes.
-Bypass: only on explicit "skip mockups" — note it in the project tracker.
+Advisory tier — never block core TUI work on it. Mockup/visual-direction
+generation for surfaces around a TUI (docs, site, branding) is owned by the
+shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`);
+provider selection and the user-approval gate live there. The TUI itself
+ships as text — this skill contributes no mockup tooling of its own.
 
 ## Quick Start Guides
 
@@ -193,7 +185,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 
 ### Build a TUI in [Framework]
 1. Read the framework-specific reference in `references/frameworks/`
-2. Scaffold the project using the provided template
+2. Structure your scaffold per that reference (assets are planning worksheets/checklists, not code templates)
 3. Implement layout → widgets → interaction → styling (in that order)
 4. Add Tier 1 color fallback
 5. Test at 80×24 minimum terminal size
@@ -231,10 +223,10 @@ All paths relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Web UI design, landing pages, brand identity; complementary to TUI for non-terminal interfaces
-- **trl-skill-engineer** — Meta-skill for designing and validating new skills; used to build this skill
-- **trl-mcp-builder** — MCP server scaffolding; TUI can serve as admin/debug interface for MCP servers
-- **trl-content-publishing** — Write tutorials about TUI development for audience building
+- **user-experience-engineer** — Web UI design, landing pages, brand identity; complementary to TUI for non-terminal interfaces
+- **skill-engineer** — Meta-skill for designing and validating new skills; used to build this skill
+- **mcp-builder** — MCP server scaffolding; TUI can serve as admin/debug interface for MCP servers
+- **content-publishing** — Write tutorials about TUI development for audience building
 - **media-generator** — `.media.prompt` authoring and generation for the surrounding-surface style boards
 
 ## Bundled Resources
