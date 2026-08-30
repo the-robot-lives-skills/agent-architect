@@ -854,7 +854,7 @@ done
          "type": "object",
          "required": ["repository", "tag"],
          "properties": {
-           "tag": {"type": "string", "pattern": "^v[0-9]+"}
+           "tag": {"type": "string", "pattern": "^v?\\d+\\.\\d+\\.\\d+$"}
          }
        }
      },

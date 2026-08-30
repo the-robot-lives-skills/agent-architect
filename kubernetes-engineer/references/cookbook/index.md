@@ -51,10 +51,10 @@ Each recipe is self-contained: background, working YAML, step-by-step commands, 
 
 ## Related Assets
 
-- `assets/cluster-audit-worksheet.md` — Fillable checklist for cluster health reviews
-- `assets/helm-chart-checklist.md` — Pre-publish quality gate for Helm charts
-- `references/patterns/` — Architectural patterns (sidecar, init containers, etc.)
-- `references/autoscaling/` — HPA, VPA, KEDA recipes
+- `../../assets/cluster-audit-worksheet.md` — Fillable checklist for cluster health reviews
+- `../../assets/helm-chart-checklist.md` — Pre-publish quality gate for Helm charts
+- `../storage-patterns.md` — Storage architecture patterns (StatefulSets, CSI, access modes)
+- `../autoscaling/` — HPA, VPA, KEDA recipes
 
 ---
 

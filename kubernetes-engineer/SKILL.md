@@ -52,9 +52,9 @@ This skill provides:
 - **Optimizing costs** — Right-sizing workloads, spot instances, resource quotas, idle resource detection
 - **Publishing Helm charts** — OCI registry publishing, chart testing CI, helm-docs generation, semantic versioning
 
-> For Terraform-based infrastructure provisioning (VPCs, node groups, cloud resources), see **trl-terraform-engineer**.
-> For threat modeling and security architecture review, see **trl-threat-modeler**.
-> For database schema design and query tuning (PostgreSQL), see **trl-dba-db-designer-and-tuning**.
+> For Terraform-based infrastructure provisioning (VPCs, node groups, cloud resources), see **terraform-engineer**.
+> For threat modeling and security architecture review, see **threat-modeler**.
+> For database schema design and query tuning (PostgreSQL), see **dba-db-designer-and-tuning**.
 
 ## Helm Chart Architecture
 
@@ -82,12 +82,14 @@ Always include `values.schema.json` to enforce types and required fields at inst
       "required": ["repository", "tag"],
       "properties": {
         "repository": { "type": "string" },
-        "tag": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$" }
+        "tag": { "type": "string", "pattern": "^v?\\d+\\.\\d+\\.\\d+$" }
       }
     }
   }
 }
 ```
+
+> Note: the tag pattern above accepts both `v`-prefixed (`v1.2.3`) and bare semver (`1.2.3`) — many registries and images publish non-`v` tags, so don't assume the prefix.
 
 ### Template Best Practices
 
@@ -383,10 +385,10 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-terraform-engineer** — Infrastructure provisioning (VPCs, node groups, cloud resources) that feeds into K8s cluster setup
-- **trl-threat-modeler** — Security architecture review and threat modeling for K8s deployments
-- **trl-dba-db-designer-and-tuning** — Database workloads running on K8s (PostgreSQL StatefulSets, connection pooling)
-- **trl-skill-engineer** — Meta-skill for designing and building new skills
+- **terraform-engineer** — Infrastructure provisioning (VPCs, node groups, cloud resources) that feeds into K8s cluster setup
+- **threat-modeler** — Security architecture review and threat modeling for K8s deployments
+- **dba-db-designer-and-tuning** — Database workloads running on K8s (PostgreSQL StatefulSets, connection pooling)
+- **skill-engineer** — Meta-skill for designing and building new skills
 
 ## Bundled Resources
 

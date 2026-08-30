@@ -167,9 +167,9 @@ spec:
 - Single resource handles routing concerns that logically belong to different teams (infra vs app)
 - No built-in multi-tenancy model
 
-### Gateway API (Future Standard)
+### Gateway API (Current Standard)
 
-Gateway API is the successor to Ingress. It is role-oriented, expressive, and extensible. It separates concerns into distinct resources:
+Gateway API is the successor to Ingress and is GA — the current standard for ingress traffic management. It is role-oriented, expressive, and extensible. It separates concerns into distinct resources:
 
 | Resource | Owner | Role |
 |----------|-------|------|
@@ -303,7 +303,7 @@ spec:
           port: 5432
 ```
 
-### Why Gateway API Is the Future
+### Why Gateway API Is the Standard
 
 - **Portable**: Routes are controller-agnostic — the same YAML works with Envoy Gateway, Cilium, NGINX Gateway Fabric
 - **Role-separated**: Infra teams own `Gateway`, app teams own `Route` — no annotation wars, no cross-team coupling
