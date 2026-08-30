@@ -68,6 +68,8 @@ tags:
   - id: cloud
   - id: postgres
   - id: gitops
+  - id: docker
+  - id: cicd
   - id: signoz
   - id: elixir
   - id: noizu

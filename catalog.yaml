@@ -240,6 +240,12 @@ skills:
     providers: [claude, codex, grok]
     category: infrastructure
 
+  trl-devops-engineer:
+    tags: [infra, cicd, docker, deploy]
+    work_types: [infra, deploy, feature-dev]
+    providers: [claude, codex, grok]
+    category: infrastructure
+
   trl-dba-db-designer-and-tuning:
     tags: [database, postgres, schema, performance]
     work_types: [infra, feature-dev, debugging]
@@ -435,6 +441,13 @@ skills:
     work_types: [agents, meta, content]
     providers: [claude, codex, grok]
     notes: "Unprefixed counterpart of trl-prompt-optimizer"
+    category: agents
+
+  npl-prompt-author:
+    tags: [npl, prompts, prompt-engineering, llm, syntax]
+    work_types: [prompt-dev, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Author NPL-syntax prompts; fetch minimal syntax preambles via NPLLoad/NPLSpec"
     category: agents
 
   media-generator:
@@ -714,6 +727,13 @@ skills:
     work_types: [infra, deploy]
     providers: [claude, codex, grok]
     notes: "Unprefixed counterpart of trl-terraform-engineer"
+    category: infrastructure
+
+  devops-engineer:
+    tags: [infra, cicd, docker, deploy]
+    work_types: [infra, deploy, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Unprefixed counterpart of trl-devops-engineer"
     category: infrastructure
 
   dba-db-designer-and-tuning:
