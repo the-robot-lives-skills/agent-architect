@@ -61,7 +61,7 @@ Create the directory structure and starter site.yaml for a new domain.
 ### Trigger
 
 ```
-"/trl-site-walkthrough register [DOMAIN]"
+"/site-walkthrough register [DOMAIN]"
 or: "set up site walkthrough for [DOMAIN]"
 or: "add [DOMAIN] to site registry"
 ```
@@ -102,7 +102,7 @@ steps:
     action: output
     description: >
       Show the user what was created and suggest next steps:
-      "Site registered. Next: inventory pages with /trl-site-walkthrough inventory {domain} /"
+      "Site registered. Next: inventory pages with /site-walkthrough inventory {domain} /"
     output: confirmation message
 ```
 
@@ -115,7 +115,7 @@ Analyze a page and generate a structured page YAML.
 ### Trigger
 
 ```
-"/trl-site-walkthrough inventory [DOMAIN] [PATH]"
+"/site-walkthrough inventory [DOMAIN] [PATH]"
 or: "inventory the [PAGE] page on [DOMAIN]"
 or: "add [PATH] to [DOMAIN] site map"
 ```
@@ -187,7 +187,7 @@ Interactively build a goal flow from a user story or goal description.
 ### Trigger
 
 ```
-"/trl-site-walkthrough goal [DOMAIN] [GOAL_DESCRIPTION]"
+"/site-walkthrough goal [DOMAIN] [GOAL_DESCRIPTION]"
 or: "define a walkthrough for [GOAL] on [DOMAIN]"
 or: "model the [TASK] user journey on [DOMAIN]"
 ```
@@ -263,7 +263,7 @@ Produce Mermaid graphs and walkthrough checklists from all goal YAMLs.
 ### Trigger
 
 ```
-"/trl-site-walkthrough generate [DOMAIN]"
+"/site-walkthrough generate [DOMAIN]"
 or: "generate walkthroughs for [DOMAIN]"
 or: "produce task flow scripts for [DOMAIN]"
 ```
@@ -338,7 +338,7 @@ Check completeness of site inventory and goal coverage.
 ### Trigger
 
 ```
-"/trl-site-walkthrough audit [DOMAIN]"
+"/site-walkthrough audit [DOMAIN]"
 or: "check walkthrough coverage for [DOMAIN]"
 or: "what's missing in the [DOMAIN] site model?"
 ```
@@ -394,9 +394,9 @@ steps:
       Include actionable next steps for each gap.
       
       ALSO check journey coverage:
-      4. Which goals have been journeyed (have files in journals/)
+      4. Which goals have been journeyed (have run folders under journeys/)
       5. Which personas have NOT been run for each goal
-      6. How old the latest journal run is (flag if > 30 days stale)
+      6. How old the latest run is (compare run-id timestamps; flag if > 30 days stale)
       7. Issue tracker health: open issues without activity
     output: audit report (Markdown)
 ```
@@ -410,7 +410,7 @@ Walk persona lenses through a goal flow, generating observation journals.
 ### Trigger
 
 ```
-"/trl-site-walkthrough journey [DOMAIN] [GOAL] [--persona PERSONA_ID]"
+"/site-walkthrough journey [DOMAIN] [GOAL] [--persona PERSONA_ID]"
 or: "run journey log for [GOAL] on [DOMAIN]"
 or: "how would a [PERSONA_DESCRIPTION] experience [GOAL] on [DOMAIN]?"
 ```
@@ -467,16 +467,18 @@ steps:
   - id: write-journals
     action: write
     description: >
-      For each persona, write journals/{goal}--{persona-id}.md using
-      the journal template format. Include:
-      - Header with persona info, date, goal, verdict
-      - Per-step observations with severity icons
-      - Summary table of issues by severity
-      - Completion assessment and top fix recommendation
-      
-      Write each journal INDIVIDUALLY (interstitial output) — don't
+      Assign one run ID ({YYYYMMDD}-{HHmmss}-{4-char-hash}) shared by all
+      personas in this run. For each persona, create
+      journeys/{persona-id}/{run-id}/ containing user-journey.md (media-rich:
+      metadata table, mermaid flow visualization, timestamps per step, issue
+      tables, severity chart, screenshots when a browser automation tool is
+      available — otherwise note screenshots omitted) and manifest.yaml
+      (run metadata + severity_counts). Use the user-journey and manifest
+      templates.
+
+      Write each persona's folder INDIVIDUALLY (interstitial output) — don't
       batch all personas into one write operation.
-    output: .npl/sites/{domain}/journals/*.md
+    output: .npl/sites/{domain}/journeys/{persona}/{run-id}/
 
   - id: summary
     action: output
@@ -504,8 +506,9 @@ Agent({
   150% browser zoom. Read .npl/sites/{domain}/personas.yaml for your full
   constraint set. Walk through the goal flow in goals/{goal}.yaml step by
   step, consulting pages/*.yaml for element details. At each step, write
-  what YOU perceive through your specific limitations. Write your journal
-  to journals/{goal}--maria-low-vision.md using the template format."
+  what YOU perceive through your specific limitations. Write your report
+  to journeys/maria-low-vision/{run-id}/user-journey.md (plus manifest.yaml)
+  using the template format."
 })
 ```
 
@@ -518,7 +521,7 @@ Generate cross-persona issue matrix and prioritized fix list.
 ### Trigger
 
 ```
-"/trl-site-walkthrough journey-report [DOMAIN] [GOAL]"
+"/site-walkthrough journey-report [DOMAIN] [GOAL]"
 or: "summarize journey findings for [GOAL] on [DOMAIN]"
 or: "what are the top issues across personas for [GOAL]?"
 ```
@@ -533,10 +536,11 @@ steps:
   - id: load-journals
     action: read
     description: >
-      Read all journals/{goal}--*.md files for the specified goal.
-      Parse each journal's per-step observations and summary tables.
-      If no journals exist, suggest running journey first.
-    output: parsed journal data
+      Read all journeys/{persona}/{run-id}/ folders for the specified goal —
+      each persona's user-journey.md and manifest.yaml. Parse per-step
+      observations and severity_counts. If no run folders exist, suggest
+      running journey first.
+    output: parsed journey run data
 
   - id: build-matrix
     action: analyze
@@ -600,7 +604,7 @@ Re-run journeys after fixes, compare against archived results, track issue resol
 ### Trigger
 
 ```
-"/trl-site-walkthrough retest [DOMAIN] [GOAL]"
+"/site-walkthrough retest [DOMAIN] [GOAL]"
 or: "retest [GOAL] on [DOMAIN] after fixes"
 or: "did the fixes work for [GOAL] on [DOMAIN]?"
 ```
@@ -609,23 +613,24 @@ or: "did the fixes work for [GOAL] on [DOMAIN]?"
 
 ```yaml
 workflow: retest
-duration: ~8 minutes (archive + journey + diff)
+duration: ~8 minutes (journey + diff)
 
 steps:
-  - id: archive
+  - id: locate-previous-run
     action: filesystem
     description: >
-      Create journals/archive/{today's date}/ directory.
-      Move all current journals/{goal}--*.md to the archive.
-      This preserves the before-state for comparison.
-    output: archived journals
+      Identify the most recent run folder per persona under
+      journeys/{persona}/ for the goal (highest run-id timestamp).
+      The fingerprinted folder layout preserves it — no archiving needed.
+    output: previous run IDs
 
   - id: run-journeys
     action: delegate
     description: >
       Execute Workflow 6 (Run Journey Logs) for the specified goal.
-      This generates fresh journals for all personas.
-    output: new journal files
+      This creates a NEW fingerprinted run alongside the previous one
+      for all personas.
+    output: new run folders
 
   - id: load-issues
     action: read
@@ -637,13 +642,15 @@ steps:
   - id: diff-journals
     action: compare
     description: >
-      For each persona, compare the new journal against the archived one:
-      1. For each step, extract severity (🔴/🟡/🟢/✅)
+      For each persona, compare the new run's user-journey.md against the
+      previous run's:
+      1. For each step, extract severity (🔴/🟠/🟡/🟢/✅)
       2. Compare old severity vs new severity
       3. Categorize changes:
          - Improved: severity went down (🔴→✅, 🟡→✅, etc.)
          - Regressed: severity went up (✅→🔴, ✅→🟡, etc.)
          - Unchanged: same severity
+      Also diff manifest.yaml severity_counts between runs.
     output: per-persona diff
 
   - id: update-issues
@@ -677,7 +684,7 @@ Annotate the task-flow graph with persona failure data.
 ### Trigger
 
 ```
-"/trl-site-walkthrough heatmap [DOMAIN] [GOAL]"
+"/site-walkthrough heatmap [DOMAIN] [GOAL]"
 or: "show me the problem areas for [GOAL] on [DOMAIN]"
 or: "which steps are the worst for [GOAL]?"
 ```
@@ -692,8 +699,8 @@ steps:
   - id: load-data
     action: read
     description: >
-      Read the goal YAML and all journal files for this goal.
-      For each step, count:
+      Read the goal YAML and the latest run folders under journeys/{persona}/
+      for this goal. For each step, count:
       - Number of personas with critical issues
       - Number with high issues
       - Number with medium issues

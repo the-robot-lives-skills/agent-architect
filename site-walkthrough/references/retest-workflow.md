@@ -19,22 +19,23 @@ stateDiagram-v2
 
 ## Retest Process
 
-### 1. Archive Current State
+### 1. Preserve the Previous Run
 
-Before re-running, the previous journals are archived:
+Before re-running, locate the most recent run folder for the goal — the versioned fingerprint system preserves it automatically; no archiving step is needed:
 
 ```
-journals/
-├── archive/
-│   └── 2026-05-28/
-│       ├── purchase-plant--maria-low-vision.md
-│       ├── purchase-plant--dave-senior.md
-│       └── ...
-├── purchase-plant--maria-low-vision.md   ← will be overwritten
-└── ...
+journeys/
+├── maria-low-vision/
+│   ├── 20260528-143022-a7b3/   ← previous run (kept)
+│   └── 20260605-091500-c4d2/   ← new run from the retest
+├── dave-senior/
+│   ├── 20260528-143022-a7b3/
+│   └── 20260605-091500-c4d2/
+└── _cross-persona/
+    └── ...
 ```
 
-Archives are timestamped by the date of the ORIGINAL run, not the retest date. This preserves the full history.
+Each retest creates a **new fingerprinted run** alongside the old one. Diffing reads both runs' `manifest.yaml` files.
 
 ### 2. Re-Run Journeys
 
@@ -63,7 +64,8 @@ New issues found that don't match any existing `issues.yaml` entry are flagged a
 # Retest Report: {goal} — {date}
 
 ## Summary
-- **Previous run:** {archive_date}
+- **Previous run:** {previous-run-id}
+- **Current run:** {current-run-id}
 - **Issues tracked:** {N}
 - **Resolved this cycle:** {N}
 - **New regressions:** {N}
@@ -93,20 +95,20 @@ New issues found that don't match any existing `issues.yaml` entry are flagged a
 
 ## Tracking Over Time
 
-For long-running projects, the archive accumulates historical snapshots:
+The fingerprinted run folders accumulate historical snapshots per persona:
 
 ```
-journals/archive/
-├── 2026-05-28/    ← initial assessment
-├── 2026-06-05/    ← after first fix batch
-├── 2026-06-15/    ← after second fix batch
-└── 2026-07-01/    ← quarterly recheck
+journeys/maria-low-vision/
+├── 20260528-143022-a7b3/    ← initial assessment
+├── 20260605-091500-c4d2/    ← after first fix batch
+├── 20260615-104500-e8f1/    ← after second fix batch
+└── 20260701-130000-b2a9/    ← quarterly recheck
 ```
 
 This enables trend analysis:
 
 ```
-/trl-site-walkthrough trend greenthumb.shop purchase-plant
+/site-walkthrough trend greenthumb.shop purchase-plant
 ```
 
 ```markdown
@@ -123,7 +125,7 @@ This enables trend analysis:
 ## Best Practices
 
 1. **Retest after every deploy** — issues can reappear after unrelated changes
-2. **Don't delete archives** — historical data enables trend tracking
+2. **Don't delete old run folders** — historical data enables trend tracking
 3. **Separate fix batches** — test one batch of fixes at a time so you know what worked
 4. **Mark wontfix explicitly** — a known-ignored issue is better than a forgotten one
 5. **Review regressions immediately** — a regression means something broke that was working

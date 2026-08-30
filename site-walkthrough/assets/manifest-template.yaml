@@ -15,7 +15,7 @@ severity_counts:
   low: 0
 issues_found: []
 files:
-  - journey-log.md
+  - user-journey.md
   - manifest.yaml
   # Add asset files as they are captured:
   # - assets/step3-sale-badge.png

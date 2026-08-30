@@ -248,6 +248,6 @@ The goal YAML just chains these together — the generator handles the Mermaid a
 |-------------|---------|-----|
 | **Happy-path only** | No failure edges | Add `on_failure` to every decision |
 | **Missing terminal** | Flow has dead ends | Every path must reach `result: success` or `result: failure` |
-| **Phantom elements** | References elements not in page YAML | Run `/trl-site-walkthrough audit` to find broken refs |
+| **Phantom elements** | References elements not in page YAML | Run `/site-walkthrough audit` to find broken refs |
 | **Infinite loops** | Self-edges without `max_iterations` | Always set `max_iterations` + `on_max` |
 | **Vague actions** | "Do the thing" | Use specific action types: click, type, navigate, observe |

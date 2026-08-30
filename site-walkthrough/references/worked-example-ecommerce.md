@@ -13,7 +13,7 @@ End-to-end walkthrough of registering a fictional ecommerce site, inventorying p
 ## Step 1: Register the Site
 
 ```
-/trl-site-walkthrough register greenthumb.shop
+/site-walkthrough register greenthumb.shop
 ```
 
 Creates:
@@ -429,7 +429,7 @@ variables:
 ## Step 4: Generate Walkthroughs
 
 ```
-/trl-site-walkthrough generate greenthumb.shop
+/site-walkthrough generate greenthumb.shop
 ```
 
 ### Generated: Purchase Plant Graph
@@ -482,7 +482,7 @@ graph TD
 ## Step 5: Audit Coverage
 
 ```
-/trl-site-walkthrough audit greenthumb.shop
+/site-walkthrough audit greenthumb.shop
 ```
 
 ### Audit Report
@@ -584,125 +584,257 @@ personas:
 ## Step 7: Run Journey Logs
 
 ```
-/trl-site-walkthrough journey greenthumb.shop purchase-plant
+/site-walkthrough journey greenthumb.shop purchase-plant
 ```
 
-### journals/purchase-plant--maria-low-vision.md
+All personas run together and share one fingerprinted run ID: `20260528-143022-a7b3` (`{YYYYMMDD}-{HHmmss}-{4-char-hash}`). Each run creates a versioned report folder:
 
-```markdown
-# Journey Log: Purchase Plant
-## Persona: Maria (Low Vision — Deuteranopia)
-**Date:** 2026-05-28
-**Goal:** purchase-plant
-**Site:** greenthumb.shop
-**Overall verdict:** ⚠️ Completable with difficulty
+```
+.npl/sites/greenthumb.shop/journeys/
+├── maria-low-vision/
+│   └── 20260528-143022-a7b3/
+│       ├── user-journey.md      # Media-rich observations
+│       ├── manifest.yaml        # Machine-readable run metadata
+│       └── assets/              # Screenshots, HTML captures
+├── dave-senior/
+│   └── 20260528-143022-a7b3/
+│       ├── user-journey.md
+│       ├── manifest.yaml
+│       └── assets/
+├── priya-slow/
+│   └── 20260528-143022-a7b3/
+│       ├── user-journey.md
+│       ├── manifest.yaml
+│       └── assets/
+└── _cross-persona/
+    └── 20260528-143022-a7b3/
+        ├── summary.md           # Cross-persona matrix + heatmap
+        ├── manifest.yaml
+        └── assets/
+```
+
+> **Note on screenshots:** This example was produced without a browser
+> automation tool, so screenshot entries appear as placeholders and each report
+> notes that screenshots were omitted. Findings are grounded in textual
+> evidence instead. With a browser tool available, every page change and major
+> event requires a captured screenshot under `assets/`.
+
+### journeys/maria-low-vision/20260528-143022-a7b3/manifest.yaml
+
+```yaml
+run_id: "20260528-143022-a7b3"
+date: 2026-05-28
+goal: purchase-plant
+site: greenthumb.shop
+persona:
+  id: maria-low-vision
+  name: Maria
+  label: Low Vision — Deuteranopia
+  lens: visual-accessibility
+verdict: completable-with-difficulty
+severity_counts:
+  critical: 1
+  high: 1
+  medium: 2
+  low: 0
+issues_found:
+  - ISS-001
+  - ISS-002
+files:
+  - user-journey.md
+  - manifest.yaml
+  # Screenshots pending (no browser automation tool available):
+  # - assets/step1-home-loaded.png
+  # - assets/step3-sale-badge.png
+  # - assets/step4-stock-status.png
+  # - assets/step6-checkout-form.png
+```
+
+### journeys/maria-low-vision/20260528-143022-a7b3/user-journey.md
+
+````markdown
+# User Journey: Purchase Plant
+
+| Field | Value |
+|-------|-------|
+| **Run ID** | `20260528-143022-a7b3` |
+| **Date** | 2026-05-28 |
+| **Goal** | `purchase-plant` |
+| **Site** | greenthumb.shop |
+| **Persona** | Maria — Low Vision (Deuteranopia) |
+| **Screenshots** | :x: Omitted — no browser automation tool available; textual evidence only |
+| **Overall Verdict** | :warning: Completable with difficulty |
 
 ---
 
-### Step 1: Navigate to Home → ✅ OK
+## Flow Visualization
+
+​```mermaid
+graph TD
+    S1["Step 1: Navigate<br/>✅ OK"] --> S2["Step 2: Search<br/>✅ OK"]
+    S2 --> S3["Step 3: Select<br/>⚠️ Friction"]
+    S3 --> S4["Step 4: Stock<br/>🔴 Blocked"]
+    S4 --> S5["Step 5: Add to Cart<br/>✅ OK"]
+    S5 --> S6["Step 6: Checkout<br/>⚠️ Friction"]
+
+    style S3 fill:#fff3bf,stroke:#f59f00
+    style S4 fill:#ffe3e3,stroke:#c92a2a
+    style S6 fill:#fff3bf,stroke:#f59f00
+​```
+
+## Step 1: Navigate to Home :arrow_right: ✅ OK
+**`[14:30:05 UTC]`**
+
 **What I see:** Large hero image, prominent search bar with good contrast.
 **Observation:** Placeholder text "Search plants..." is readable. Good.
+
+<!-- Screenshot pending — assets/step1-home-loaded.png -->
+
 **Issues:** None
 
-### Step 2: Search for "Monstera" → ✅ OK
+## Step 2: Search for "Monstera" :arrow_right: ✅ OK
+**`[14:30:41 UTC]`**
+
 **What I see:** Results load, product cards show plant names in text.
 **Observation:** Not relying on images alone. Helpful for me.
 **Issues:** None
 
-### Step 3: Select plant → ⚠️ Friction
-**What I see:** Grid of product cards.
-**Observation:** Some cards have a small colored badge — I think it means "sale" but the red-on-green is invisible to me.
-**Issues:**
-- 🔴 **Severity: High** — Sale badge uses red/green color only
-- **Recommendation:** Add "SALE" text label or a distinct icon
+## Step 3: Select plant :arrow_right: ⚠️ Friction
+**`[14:31:12 UTC]`**
 
-### Step 4: Check stock → 🔴 Blocked
+**What I see:**
+
+​```mermaid
+graph LR
+    subgraph "Product Cards — Color Problem"
+        CARD1["Product A<br/>🟢 green badge"]
+        CARD2["Product B<br/>🔴 red SALE badge"]
+        PROBLEM["Maria cannot<br/>distinguish these"]
+    end
+    CARD1 -.->|"same to Maria"| PROBLEM
+    CARD2 -.->|"same to Maria"| PROBLEM
+​```
+
+<!-- Screenshot pending — assets/step3-sale-badge.png -->
+
+**Issues:**
+
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| ISS-002 | :orange_circle: High | Sale badge red-on-green, invisible to deuteranopia | Add "SALE" text label or a distinct icon |
+
+## Step 4: Check stock :arrow_right: 🔴 Blocked
+**`[14:31:48 UTC]`**
+
 **What I see:** A colored dot next to price. No text.
 **Observation:** I literally cannot distinguish "In Stock" (green) from "Out of Stock" (red).
-**Issues:**
-- 🔴 **Severity: Critical** — Stock indicator is color-only dots
-- **Recommendation:** Add text: "In Stock ●" / "Out of Stock ●"
 
-### Step 5: Add to cart → ✅ OK
+<!-- Screenshot pending — assets/step4-stock-status.png -->
+
+**Issues:**
+
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| ISS-001 | :red_circle: Critical | Stock indicator is color-only dots | Add text: "In Stock ●" / "Out of Stock ●" |
+
+## Step 5: Add to cart :arrow_right: ✅ OK
+**`[14:32:20 UTC]`**
+
 **What I see:** Large button with "Add to Cart" text. Good size, good contrast.
 **Issues:** None
 
-### Step 6: Checkout → ⚠️ Friction
+## Step 6: Checkout :arrow_right: ⚠️ Friction
+**`[14:33:02 UTC]`**
+
 **What I see:** Multi-field form, some fields have red borders (errors?).
 **Observation:** At 150% zoom the form extends past my screen width. Error indicators are color-only.
+
+<!-- Screenshot pending — assets/step6-checkout-form.png -->
+
 **Issues:**
-- 🟡 **Severity: Medium** — Validation errors shown as red borders only
-- 🟡 **Severity: Medium** — Form layout breaks at 150% zoom
-- **Recommendation:** Add inline error text + icons; test responsive at 150%
 
----
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| — | :yellow_circle: Medium | Validation errors shown as red borders only | Add inline error text + icons |
+| — | :yellow_circle: Medium | Form layout breaks at 150% zoom | Test responsive at 150% zoom |
 
-## Summary
+## Severity Summary
 
-| Severity | Count | Steps Affected |
-|----------|-------|---------------|
-| 🔴 Critical | 1 | Step 4 |
-| 🔴 High | 1 | Step 3 |
-| 🟡 Medium | 2 | Step 6 |
+​```mermaid
+pie title Issue Severity — Maria
+    "Critical" : 1
+    "High" : 1
+    "Medium" : 2
+​```
 
 **Completion:** CAN complete but may choose wrong item (can't see stock status).
 **Top fix:** Add text labels to all color-coded indicators.
-```
+````
 
-### journals/purchase-plant--dave-senior.md
+### journeys/dave-senior/20260528-143022-a7b3/user-journey.md (excerpt)
 
-```markdown
-# Journey Log: Purchase Plant
-## Persona: Dave (Non-Technical Senior)
-**Date:** 2026-05-28
-**Goal:** purchase-plant
-**Site:** greenthumb.shop
-**Overall verdict:** ⚠️ Completable with difficulty
+````markdown
+# User Journey: Purchase Plant
+
+| Field | Value |
+|-------|-------|
+| **Run ID** | `20260528-143022-a7b3` |
+| **Date** | 2026-05-28 |
+| **Goal** | `purchase-plant` |
+| **Site** | greenthumb.shop |
+| **Persona** | Dave — Non-Technical Senior |
+| **Screenshots** | :x: Omitted — no browser automation tool available; textual evidence only |
+| **Overall Verdict** | :warning: Completable with difficulty |
 
 ---
 
-### Step 1: Navigate to Home → ✅ OK
-**What I see:** Pretty pictures of plants. A search box. Some category tiles.
-**Observation:** Clear enough. The search box is prominent.
-**Issues:** None
+## Step 3: Select plant :arrow_right: ⚠️ Friction
+**`[14:31:20 UTC]`**
 
-### Step 2: Search for "Monstera" → ✅ OK
-**What I see:** Results appear. I can see plant names and prices.
-**Observation:** Straightforward.
-**Issues:** None
-
-### Step 3: Select plant → ⚠️ Friction
 **What I see:** Many, many cards. Filters on the left. Numbers and symbols.
 **Observation:** I'm overwhelmed. There are 40+ plants visible. The filter panel has dropdowns I don't understand ("Sunlight: Full Sun / Partial Shade / Full Shade" — what does my kitchen window count as?).
-**Issues:**
-- 🟡 **Severity: Medium** — Too many options without guidance
-- **Recommendation:** Add a "Help me choose" wizard or beginner's guide link
 
-### Step 4: Check stock → ✅ OK
+**Issues:**
+
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| — | :yellow_circle: Medium | Too many options without guidance | Add a "Help me choose" wizard or beginner's guide link |
+
+## Step 4: Check stock :arrow_right: ✅ OK
+**`[14:31:55 UTC]`**
+
 **What I see:** "In Stock" text with a green dot.
 **Observation:** The text is small but readable. Green dot is redundant for me since the text is there.
 **Issues:** None — text labels are present (note: differs from Maria's experience!)
 
-### Step 5: Add to cart → ⚠️ Friction
+## Step 5: Add to cart :arrow_right: ⚠️ Friction
+**`[14:32:35 UTC]`**
+
 **What I see:** Button says "Add to Cart."
 **Observation:** I know what a shopping cart is from the grocery store, but "cart" on a website feels unfamiliar. After clicking, a small notification appeared briefly. Did it work? I'm not sure.
-**Issues:**
-- 🟢 **Severity: Low** — "Cart" jargon is mildly confusing
-- 🟡 **Severity: Medium** — Cart confirmation toast disappears too quickly (2s)
-- **Recommendation:** Make toast persistent or add a cart badge counter animation
 
-### Step 6: Checkout → 🔴 Blocked
+**Issues:**
+
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| — | :green_circle: Low | "Cart" jargon is mildly confusing | Use plainer label or add first-run hint |
+| — | :yellow_circle: Medium | Cart confirmation toast disappears too quickly (2s) | Make toast persistent or add a cart badge counter animation |
+
+## Step 6: Checkout :arrow_right: 🔴 Blocked
+**`[14:33:30 UTC]`**
+
 **What I see:** A huge form with many fields. Shipping. Billing. Payment. Terms.
 **Observation:** This is too much. I don't have my credit card nearby. There's no "save and come back later" option. I don't know what "CVV" means. The "Terms and Conditions" checkbox feels threatening.
+
 **Issues:**
-- 🔴 **Severity: Critical** — Form is overwhelming, no save-and-return option
-- 🟡 **Severity: Medium** — "CVV" unexplained
-- 🟢 **Severity: Low** — "Terms and Conditions" feels intimidating
-- **Recommendation:** Break into steps with progress bar; add field tooltips; add guest save
 
----
+| ID | Severity | Issue | Recommendation |
+|----|----------|-------|----------------|
+| ISS-003 | :red_circle: Critical | Form is overwhelming, no save-and-return option | Break into steps with progress bar; add guest save |
+| — | :yellow_circle: Medium | "CVV" unexplained | Add field tooltips |
+| — | :green_circle: Low | "Terms and Conditions" feels intimidating | Softer framing + summary link |
 
-## Summary
+## Severity Summary
 
 | Severity | Count | Steps Affected |
 |----------|-------|---------------|
@@ -712,15 +844,17 @@ personas:
 
 **Completion:** BLOCKED at checkout — too many fields, no save-and-return.
 **Top fix:** Break checkout into guided steps with progress indicator.
-```
+````
 
 ---
 
 ## Step 8: Journey Report
 
 ```
-/trl-site-walkthrough journey-report greenthumb.shop purchase-plant
+/site-walkthrough journey-report greenthumb.shop purchase-plant
 ```
+
+Writes the cross-persona summary to `journeys/_cross-persona/20260528-143022-a7b3/summary.md`:
 
 ### Cross-Persona Issue Matrix
 

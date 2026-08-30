@@ -39,7 +39,7 @@ Combines site inventory management with goal-directed task analysis. It provides
 
 ## Core Philosophy
 
-**Four Principles:**
+**Five Principles:**
 
 1. **Sites are data, not prose** — Capture site structure as machine-readable YAML, not descriptions; this enables graph generation and diffing across versions
 2. **Goals drive graphs** — Every task flow starts from a user goal ("buy a ticket," "find the FAQ"), not from a page inventory; the graph is goal-directed, not sitemap-directed
@@ -58,9 +58,9 @@ Combines site inventory management with goal-directed task analysis. It provides
 - **Running persona-driven journey logs** — Simulate how different users (low-vision, non-technical, slow connection, screen reader, etc.) experience a walkthrough and capture observations
 - **Accessibility & usability auditing** — Surface issues that only appear through specific user lenses
 
-> For automated browser testing implementation, see **verify** skill.
-> For site SEO and discoverability audits, see **trl-seo-guru** skill.
-> For UX design and interface evaluation, see **trl-user-experience-engineer** skill.
+> For screenshot capture, use any available browser automation tool (e.g. a browser-automation MCP); see Screenshot Rules for the fallback when none is available.
+> For site SEO and discoverability audits, see **seo-guru** skill.
+> For UX design and interface evaluation, see **user-experience-engineer** skill.
 
 ## Site Registry Format
 
@@ -525,7 +525,7 @@ Journey logs MUST be **media-rich visual reports**, not plain text checklists. E
 3. **Per-step diagrams** — mermaid showing what the persona sees/experiences at key steps
 4. **Issue tables** per step (not just bullet points)
 5. **Severity pie chart** — mermaid pie showing issue distribution
-6. **Screenshots on EVERY page change or major event** (see screenshot rules below)
+6. **Screenshots on every page change or major event** — WHEN a browser automation tool is available (see screenshot rules below); otherwise note screenshots omitted and rely on textual evidence
 7. **Timestamps on every step** — wall-clock time when each step was observed
 
 ```markdown
@@ -591,9 +591,11 @@ pie title Issue Severity — Maria
 ​```
 ```
 
-#### Screenshot Rules — MANDATORY
+#### Screenshot Rules — Conditional
 
-A screenshot **MUST** be captured and saved to `assets/` for every:
+Screenshots are **mandatory WHEN a browser automation tool is available** (e.g. a browser-automation MCP). When no browser tool is available, the report MUST note that screenshots were omitted and rely on textual evidence (DOM excerpts, inventory descriptions) instead.
+
+When a browser tool IS available, capture and save to `assets/` every:
 
 - **Page navigation** — landing on a new page (home, search results, profile, checkout, etc.)
 - **Modal or popup** — any overlay, dialog, dropdown, or toast that appears
@@ -609,7 +611,7 @@ In the `user-journey.md`, every screenshot MUST be referenced in one of two ways
 - **Inline (full display):** `![Step 3 — Sale badge](assets/step3-sale-badge.png)` — use for primary evidence
 - **Link (click to view):** `[Step 3 screenshot → assets/step3-sale-badge.png](assets/step3-sale-badge.png)` — use when inline would bloat the report
 
-If a screenshot cannot be captured (e.g., simulating without browser access), leave a placeholder:
+If a screenshot cannot be captured (no browser automation tool available, or the step was simulated without browser access), leave a placeholder AND add a note at the top of the report that screenshots were omitted:
 `<!-- Screenshot pending — assets/step{N}-{description}.png -->`
 
 #### Timestamp Rules — MANDATORY
@@ -632,20 +634,20 @@ The `assets/` folder in each run stores:
 
 | Asset Type | Naming Convention | Purpose |
 |------------|-------------------|---------|
-| Screenshots | `step{N}-{description}.png` | Visual evidence — **required** for every page change and major event |
+| Screenshots | `step{N}-{description}.png` | Visual evidence — **required** for every page change and major event WHEN a browser automation tool is available |
 | HTML snippets | `step{N}-{element}.html` | Captured DOM for reference |
 | Annotated images | `step{N}-{description}-annotated.png` | Screenshots with callouts/arrows highlighting issues |
 | Exported diagrams | `{diagram-name}.svg` | Standalone diagram exports |
 | Accessibility audits | `axe-report.json` | Automated a11y scan results |
 
-Screenshots MUST be captured via the **verify** skill (browser automation) or manually. Reports without screenshots for page transitions are considered **incomplete**.
+Screenshots are captured via any available browser automation tool (e.g. a browser-automation MCP). When none is available, the report must state that screenshots were omitted and ground its findings in textual evidence instead.
 
 ### Severity Scale
 
 | Level | Icon | Meaning | Action |
 |-------|------|---------|--------|
 | Critical | 🔴 | Blocks task completion for this persona | Must fix |
-| High | 🔴 | Causes wrong decisions or major confusion | Should fix |
+| High | 🟠 | Causes wrong decisions or major confusion | Should fix |
 | Medium | 🟡 | Causes friction or slows the user down | Plan fix |
 | Low | 🟢 | Minor annoyance, cosmetic | Nice to fix |
 | OK | ✅ | No issues from this persona's lens | — |
@@ -653,7 +655,7 @@ Screenshots MUST be captured via the **verify** skill (browser automation) or ma
 ### Running a Journey
 
 ```
-/trl-site-walkthrough journey greenthumb.shop purchase-plant
+/site-walkthrough journey greenthumb.shop purchase-plant
 ```
 
 Generates a **fingerprinted run** for each persona defined in `personas.yaml`. Each run creates a versioned report folder:
@@ -674,7 +676,7 @@ journeys/
 
 To run for a specific persona only:
 ```
-/trl-site-walkthrough journey greenthumb.shop purchase-plant --persona maria-low-vision
+/site-walkthrough journey greenthumb.shop purchase-plant --persona maria-low-vision
 ```
 
 All runs share the same fingerprint when triggered together. The cross-persona summary is auto-generated in `_cross-persona/`.
@@ -695,7 +697,7 @@ The cross-persona summary at `_cross-persona/{run-id}/summary.md` is a **media-r
 
 To regenerate from existing persona reports:
 ```
-/trl-site-walkthrough journey-report greenthumb.shop purchase-plant
+/site-walkthrough journey-report greenthumb.shop purchase-plant
 ```
 
 ## Issue Tracker
@@ -736,7 +738,7 @@ issues:
 After fixing issues, re-run journeys. The versioned fingerprint system means old runs are preserved — no archiving needed.
 
 ```
-/trl-site-walkthrough retest greenthumb.shop purchase-plant
+/site-walkthrough retest greenthumb.shop purchase-plant
 ```
 
 This:
@@ -769,7 +771,7 @@ This:
 
 To compare specific runs:
 ```
-/trl-site-walkthrough diff greenthumb.shop purchase-plant 20260528-143022-a7b3 20260605-091500-c4d2
+/site-walkthrough diff greenthumb.shop purchase-plant 20260528-143022-a7b3 20260605-091500-c4d2
 ```
 
 ## Heatmap Annotation
@@ -777,7 +779,7 @@ To compare specific runs:
 The generated Mermaid graph can be annotated with journey data to show issue hotspots:
 
 ```
-/trl-site-walkthrough heatmap greenthumb.shop purchase-plant
+/site-walkthrough heatmap greenthumb.shop purchase-plant
 ```
 
 Overlays persona failure counts onto the task-flow graph:
@@ -835,84 +837,84 @@ graph LR
 
 ### Register a Site
 ```
-/trl-site-walkthrough register example.com
+/site-walkthrough register example.com
 ```
 Creates the directory structure and starter `site.yaml`.
 
 ### Inventory a Page
 ```
-/trl-site-walkthrough inventory example.com /shop
+/site-walkthrough inventory example.com /shop
 ```
 Fetches the page (if accessible) and generates a `pages/shop.yaml` with detected elements.
 
 ### Define a Goal
 ```
-/trl-site-walkthrough goal example.com "purchase an item"
+/site-walkthrough goal example.com "purchase an item"
 ```
 Interactive: walks through defining the flow steps, branching, and success criteria.
 
 ### Generate Walkthroughs
 ```
-/trl-site-walkthrough generate example.com
+/site-walkthrough generate example.com
 ```
 Reads all goals, cross-references page inventories, produces Mermaid graphs and walkthrough scripts.
 
 ### Audit Coverage
 ```
-/trl-site-walkthrough audit example.com
+/site-walkthrough audit example.com
 ```
 Reports which pages are reachable, which have no goals touching them, and which goals reference missing elements.
 
 ### Run Journey Logs
 ```
-/trl-site-walkthrough journey example.com purchase-item
+/site-walkthrough journey example.com purchase-item
 ```
 Creates a fingerprinted run under `journeys/{persona}/{run-id}/` for each persona, plus a cross-persona summary. Reports are **media-rich** with mermaid diagrams, heatmaps, severity charts, and an `assets/` folder for screenshots.
 
 ```
-/trl-site-walkthrough journey example.com purchase-item --persona maria-low-vision
+/site-walkthrough journey example.com purchase-item --persona maria-low-vision
 ```
 Single-persona run.
 
 ### Journey Report
 ```
-/trl-site-walkthrough journey-report example.com purchase-item
+/site-walkthrough journey-report example.com purchase-item
 ```
 Cross-persona issue matrix with prioritized fix recommendations. Output: `journeys/_cross-persona/{run-id}/summary.md`.
 
 ### Retest After Fixes
 ```
-/trl-site-walkthrough retest example.com purchase-item
+/site-walkthrough retest example.com purchase-item
 ```
 Creates a new fingerprinted run, diffs against the most recent previous run, updates `issues.yaml`.
 
 ### Diff Runs
 ```
-/trl-site-walkthrough diff example.com purchase-item {run-id-1} {run-id-2}
+/site-walkthrough diff example.com purchase-item {run-id-1} {run-id-2}
 ```
 Compare two specific fingerprinted runs by their manifest severity_counts and issue lists.
 
 ### Heatmap
 ```
-/trl-site-walkthrough heatmap example.com purchase-item
+/site-walkthrough heatmap example.com purchase-item
 ```
 Annotates the task-flow Mermaid graph with per-step persona failure counts from the latest run.
 
 ### Issue Trend
 ```
-/trl-site-walkthrough trend example.com purchase-item
+/site-walkthrough trend example.com purchase-item
 ```
 Shows issue count over time by reading `manifest.yaml` files across all fingerprinted runs — charts improvement or regression.
 
 ## Quick Start Guides
 
 ### New Site from Scratch
-1. `/trl-site-walkthrough register mysite.com` — creates directory structure
+1. `/site-walkthrough register mysite.com` — creates directory structure
 2. Explore the site manually or provide a sitemap
-3. `/trl-site-walkthrough inventory mysite.com /` — inventory the home page
+3. `/site-walkthrough inventory mysite.com /` — inventory the home page
 4. Repeat for key pages
-5. `/trl-site-walkthrough goal mysite.com "sign up for newsletter"` — define first goal
-6. `/trl-site-walkthrough generate mysite.com` — produce graphs and walkthroughs
+5. `/site-walkthrough goal mysite.com "sign up for newsletter"` — define first goal
+6. `/site-walkthrough generate mysite.com` — produce graphs and walkthroughs
 
 ### Import from User Stories
 1. If you have user stories in `project-management/user-stories/`, provide them
@@ -922,14 +924,14 @@ Shows issue count over time by reading `manifest.yaml` files across all fingerpr
 
 ### Run Journey Logs for a Site
 1. Define personas in `.npl/sites/mysite.com/personas.yaml` (or use the template)
-2. `/trl-site-walkthrough journey mysite.com sign-up-flow` — creates fingerprinted run for all personas
+2. `/site-walkthrough journey mysite.com sign-up-flow` — creates fingerprinted run for all personas
 3. Review media-rich reports in `journeys/{persona}/{run-id}/user-journey.md`
 4. Review cross-persona summary in `journeys/_cross-persona/{run-id}/summary.md`
 5. Fix the top-priority issues
-6. `/trl-site-walkthrough retest mysite.com sign-up-flow` — new fingerprinted run, auto-diff against previous
+6. `/site-walkthrough retest mysite.com sign-up-flow` — new fingerprinted run, auto-diff against previous
 
 ### Audit an Existing Site Registry
-1. `/trl-site-walkthrough audit mysite.com`
+1. `/site-walkthrough audit mysite.com`
 2. Review coverage gaps: unreachable pages, goalless pages, broken element references
 3. Update page YAMLs and goal flows
 4. Regenerate
@@ -952,10 +954,9 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **verify** — Execute walkthroughs in a real browser to validate changes work
-- **trl-seo-guru** — Audit site discoverability and search engine optimization
-- **trl-user-experience-engineer** — Design and evaluate user interfaces and interaction patterns
-- **trl-kubernetes-engineer** — Deploy and manage the infrastructure hosting these sites
+- **seo-guru** — Audit site discoverability and search engine optimization
+- **user-experience-engineer** — Design and evaluate user interfaces and interaction patterns
+- **kubernetes-engineer** — Deploy and manage the infrastructure hosting these sites
 
 ## Bundled Resources
 
