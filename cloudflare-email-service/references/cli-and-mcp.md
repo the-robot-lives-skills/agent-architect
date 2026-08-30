@@ -50,53 +50,79 @@ npx wrangler dev
 
 Emails are actually sent — use test addresses you control. Remove `"remote": true` before deploying.
 
-## Cloudflare MCP Server
+## Cloudflare MCP Server (Code Mode)
 
-If you have the [Cloudflare MCP server](https://github.com/cloudflare/mcp) (`https://mcp.cloudflare.com/mcp`) configured, you can manage Email Service through its `search` and `execute` tools.
+If you have the Cloudflare [Code Mode MCP server](https://github.com/cloudflare/mcp) (`https://mcp.cloudflare.com/mcp`) configured, it exposes exactly three tools: `docs` (search Cloudflare developer docs), `search`, and `execute`. Instead of registering every REST endpoint as its own tool, the server keeps the OpenAPI spec server-side and runs JavaScript — you pass code in the `code` parameter, and it executes in an isolated Cloudflare Worker with only the results returned to you. Authentication uses your Cloudflare API token, handled by the server; generated code never touches the token.
 
-Use `search` to find email sending endpoints:
+**Step 1 — `search`**: find email sending endpoints in the spec:
 
 ```javascript
-// search tool — find all email sending API endpoints
-async () => {
-  const results = [];
-  for (const [path, methods] of Object.entries(spec.paths)) {
-    if (path.includes('email/sending')) {
-      for (const [method, op] of Object.entries(methods)) {
-        results.push({ method: method.toUpperCase(), path, summary: op.summary });
+search({
+  code: `async () => {
+    const results = [];
+    for (const [path, methods] of Object.entries(spec.paths)) {
+      if (path.includes('email/sending')) {
+        for (const [method, op] of Object.entries(methods)) {
+          results.push({ method: method.toUpperCase(), path, summary: op.summary });
+        }
       }
     }
-  }
-  return results;
-}
+    return results;
+  }`,
+});
 ```
 
-Then use `execute` to call them — for example, checking sending limits or sending an email:
+**Step 2 — `execute`**: call the endpoint via the `cloudflare.request()` function the server injects. Pass `account_id` explicitly for user tokens (account tokens auto-detect it):
 
 ```javascript
-// execute tool — check sending quota
-async () => {
-  return cloudflare.request({
-    method: "GET",
-    path: `/accounts/${accountId}/email/sending/limits`
-  });
-}
+execute({
+  code: `async () => {
+    const response = await cloudflare.request({
+      method: "POST",
+      path: \`/accounts/\${accountId}/email/sending/send\`,
+      body: {
+        to: "user@example.com",
+        from: { address: "notifications@yourdomain.com", name: "My App" },
+        subject: "Deployment Complete",
+        html: "<h1>Deployed!</h1>",
+        text: "Deployed!"
+      }
+    });
+    return response;
+  }`,
+  account_id: "your-account-id",
+});
+```
 
-// execute tool — send an email
-async () => {
-  return cloudflare.request({
-    method: "POST",
-    path: `/accounts/${accountId}/email/sending/send`,
-    body: {
-      to: "user@example.com",
-      from: { address: "notifications@yourdomain.com", name: "My App" },
-      subject: "Deployment Complete",
-      html: "<h1>Deployed!</h1>",
-      text: "Deployed!"
-    }
-  });
+What `execute` actually performs on your behalf (the underlying HTTP call):
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/email/sending/send" \
+  --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "to": "user@example.com",
+    "from": {"address": "notifications@yourdomain.com", "name": "My App"},
+    "subject": "Deployment Complete",
+    "text": "Deployed!"
+  }'
+```
+
+```json
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": {
+    "delivered": ["user@example.com"],
+    "message_id": "<aB3xK9mP2qR5sT8uV0wX1yZ4cD6fG7hJ9kL0@example.com>",
+    "permanent_bounces": [],
+    "queued": []
+  }
 }
 ```
+
+Tip: appending `?codemode=false` to the server URL switches to traditional MCP — one tool per endpoint (e.g. `post_accounts_email_sending_send`), at the cost of a much larger token footprint.
 
 GraphQL analytics queries also work through `execute` — see [deliverability.md](deliverability.md#graphql-analytics-api) for query examples. Note that email analytics are **zone-level** datasets (`emailSendingAdaptiveGroups`, `emailSendingAdaptive`) queried under `viewer > zones`, and require the **Analytics Read** token permission.
 

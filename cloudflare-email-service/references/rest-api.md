@@ -24,7 +24,7 @@ Authorization: Bearer <API_TOKEN>
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `to` | string or string[] | Yes | Recipient(s), max 50 combined with cc/bcc |
+| `to` | string or string[] | Cond. | Recipient(s) — required unless `cc` or `bcc` present; max 50 combined |
 | `from` | string or `{address, name}` | Yes | Sender — **uses `address` not `email`** for object form |
 | `subject` | string | Yes | Email subject line |
 | `html` | string | No* | HTML body |
@@ -155,6 +155,7 @@ Success:
   "messages": [],
   "result": {
     "delivered": ["recipient@example.com"],
+    "message_id": "<aB3xK9mP2qR5sT8uV0wX1yZ4cD6fG7hJ9kL0@example.com>",
     "permanent_bounces": [],
     "queued": []
   }
@@ -182,3 +183,12 @@ Error (numeric codes, not `E_*` string codes like Workers):
 | 500 | Server error | Yes — exponential backoff |
 
 Only retry on 429 and 500. Validation errors (400) won't succeed on retry.
+
+## Testing Without a Deployed Worker
+
+There is no documented test/sandbox mode — REST sends are real. To smoke-test the API path:
+
+1. Create an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the Email Sending permission and export `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
+2. Onboard the sending domain first — `npx wrangler email sending enable yourdomain.com` — sends from unverified domains are rejected.
+3. `curl` the send endpoint (examples above) to an address you control, and check `result.delivered` / `result.queued` in the response for immediate feedback.
+4. Sends to a [verified destination address](https://developers.cloudflare.com/email-service/platform/limits/) (e.g. your own inbox) don't count against your sending quota — convenient for repeated tests.

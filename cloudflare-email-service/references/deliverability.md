@@ -73,22 +73,7 @@ Log these to build your own delivery rate metrics.
 
 ### Sending Limits
 
-Check your account's daily sending quota:
-
-```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/limits" \
-  --header "Authorization: Bearer <API_TOKEN>"
-```
-
-Returns:
-
-```json
-{
-  "result": {
-    "quota": { "value": 5000, "unit": "day" }
-  }
-}
-```
+There is no documented REST endpoint for querying your quota — the current [Email Sending API spec](https://developers.cloudflare.com/api/resources/email_sending/) covers send, send_raw, suppressions, and subdomains only. Documented limits live on the [limits page](https://developers.cloudflare.com/email-service/platform/limits/): new accounts get a conservative daily quota that scales with sending behavior and deliverability; recipients are capped at 50 per email; message size at 5 MiB (25 MiB to verified destinations). To raise limits, use Cloudflare's limit-increase request form. Sends to verified destination addresses don't count against your quota.
 
 ### Suppression List
 
@@ -97,7 +82,7 @@ Addresses that hard-bounced or received spam complaints are auto-suppressed. You
 **List suppressions (account-wide):**
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression?page=1&per_page=100&order=created_at&direction=desc" \
+curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppressions?per_page=100" \
   --header "Authorization: Bearer <API_TOKEN>"
 ```
 
@@ -105,42 +90,60 @@ Returns:
 
 ```json
 {
-  "page": 1,
-  "per_page": 100,
-  "total": 2,
+  "success": true,
+  "errors": [],
+  "messages": [],
   "result": [
     {
       "id": "396a5436-d4b0-42a6-b3fc-48e8fa522321",
       "email": "bounced@example.com",
       "reason": "hard_bounce",
+      "note": "",
       "created_at": "2026-03-15T10:00:00Z",
-      "expires_at": null
+      "expires_at": null,
+      "read_only": false
     }
-  ]
+  ],
+  "result_info": {
+    "count": 1,
+    "per_page": 100,
+    "next_cursor": null
+  }
 }
 ```
 
-Query params: `page`, `per_page` (max 1000), `order` (`email` | `expires_at` | `created_at`), `direction` (`asc` | `desc`).
+Query params: `cursor` (opaque cursor from `result_info.next_cursor`), `per_page` (1–1000), `email` (exact match), `reason` (`manual` | `complaint` | `hard_bounce` | `soft_bounce` | `policy`), `search` (exact address, or `user@` to match a username across all domains).
 
 **Manually suppress an address:**
 
 ```bash
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression" \
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppressions" \
   --header "Authorization: Bearer <API_TOKEN>" \
   --header "Content-Type: application/json" \
-  --data '{ "email": "user@example.com", "expires_at": "2026-06-01T00:00:00Z" }'
+  --data '{ "email": "user@example.com", "expires_at": "2026-06-01T00:00:00Z", "note": "customer request" }'
 ```
 
-`expires_at` is optional — omit for permanent suppression.
+`expires_at` is optional — omit for permanent suppression. `note` (optional, max 1000 chars) records why the address was suppressed. Returns the created suppression's id:
+
+```json
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": {
+    "id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+  }
+}
+```
 
 **Remove a suppression:**
 
 ```bash
-curl -X DELETE "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppression/{suppression_id}" \
+curl -X DELETE "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/suppressions/{suppression_id}" \
   --header "Authorization: Bearer <API_TOKEN>"
 ```
 
-Zone-level suppressions are also available at `/zones/{zone_id}/email/sending/suppression` with the same interface.
+The current API spec documents suppression management at the **account level** (`/accounts/{account_id}/email/sending/suppressions`, plus `GET .../suppressions/{id}`, `PATCH`, and `POST .../suppressions/bulk` for imports); legacy zone-linked suppression rows are promoted to account level when mutated.
 
 ### GraphQL Analytics API
 
