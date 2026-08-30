@@ -158,7 +158,7 @@ Required: Defensible thesis, evidence, balanced perspective, actionable takeaway
 3. Mine developer communities (HN, Reddit, Twitter, YouTube)
 4. Identify content gaps in existing coverage
 
-> For keyword research methodology (seed expansion, intent classification, difficulty assessment), see **trl-market-intelligence** `references/keyword-research.md`.
+> For keyword research methodology (seed expansion, intent classification, difficulty assessment), see **market-intelligence** `references/keyword-research.md`.
 
 ### Phase 2: Validation & Planning
 1. Score topic demand (search volume, community interest, competition quality)
@@ -449,12 +449,12 @@ Fair use is a defense, not a right. It is evaluated on four factors:
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **trl-market-intelligence** | Before choosing topics -- keyword research and niche validation | `references/keyword-research.md` |
-| **trl-monetization-strategy** | Before choosing Content Publishing as your stream | `references/assessment.md` |
-| **trl-conversion-engineer** | When coordinating content with other streams -- sequencing, cross-promotion | `references/platform-comparison.md` |
-| **trl-ai-templates** | When you have products to promote through your content | `SKILL.md` |
-| **trl-print-on-demand** | When your audience is large enough for branded merch | `SKILL.md` |
-| **trl-user-experience-engineer** | When designing subscriber landing pages or newsletter UX | `references/outputs/landing-pages.md` |
+| **market-intelligence** | Before choosing topics -- keyword research and niche validation | `references/keyword-research.md` |
+| **monetization-strategy** | Before choosing Content Publishing as your stream | `references/assessment.md` |
+| **conversion-engineer** | When coordinating content with other streams -- sequencing, cross-promotion | `references/platform-comparison.md` |
+| **ai-templates** | When you have products to promote through your content | `SKILL.md` |
+| **print-on-demand** | When your audience is large enough for branded merch | `SKILL.md` |
+| **user-experience-engineer** | When designing subscriber landing pages or newsletter UX | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 
@@ -463,6 +463,10 @@ Fair use is a defense, not a right. It is evaluated on four factors:
 | Agent Playbook | `references/agent-playbook.md` | When researching topics, generating ideas, writing abstracts, optimizing for platforms, or promoting articles |
 | Content Calendar | `references/content-calendar.md` | When planning monthly content, designing article series, or building your conversion funnel |
 | Project Tracker | `assets/project-tracker.md` | When tracking article pipeline, performance metrics, subscriber growth, or running weekly/monthly reviews |
+| Monetization Playbook | `references/monetization-playbook.md` | When planning paid-tier launch, setting subscription pricing, or benchmarking revenue and subscriber growth |
+| Writing Craft | `references/writing-craft.md` | When writing or editing an article's prose — hooks, structure, voice, and readability |
+| Claude Code Agent Playbook | `references/agent-playbook.claude-code.md` | When running content research, calendar planning, or subscriber analysis as executable workflows in Claude Code |
+| Worked Example: Article Creation | `references/worked-example-article-creation.md` | When you want an end-to-end demo of producing and publishing one article from idea to post-publish |
 
 ---
 

@@ -297,8 +297,8 @@ Expected Year 1 template revenue from this article: $100-500
 
 ---
 
-*For headline formulas and writing structure, see [writing-craft.md](writing-craft.md). For content calendaring, see [content-calendar.md](content-calendar.md). For SEO keyword research, see trl-market-intelligence [references/keyword-research.md](../../market-intelligence/references/keyword-research.md).*
+*For headline formulas and writing structure, see [writing-craft.md](writing-craft.md). For content calendaring, see [content-calendar.md](content-calendar.md). For SEO keyword research, see market-intelligence [references/keyword-research.md](../../market-intelligence/references/keyword-research.md).*
 
 ---
 
-*Version: 0.1.0*
+*Version: 0.2.0*

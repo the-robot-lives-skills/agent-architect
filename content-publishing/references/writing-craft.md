@@ -1,6 +1,6 @@
 # Writing Craft
 
-> Hooks, structure, voice, editing, and readability. The trl-content-publishing skill plans and tracks content — this file teaches you to write it well.
+> Hooks, structure, voice, editing, and readability. The content-publishing skill plans and tracks content — this file teaches you to write it well.
 
 ---
 
@@ -463,8 +463,8 @@ If those elements tell a coherent story, your article is properly scannable.
 
 ---
 
-*For content planning and calendaring, see [content-calendar.md](content-calendar.md). For topic research and SEO, see trl-market-intelligence `references/keyword-research.md`. For platform-specific publishing, see [agent-playbook.md](agent-playbook.md).*
+*For content planning and calendaring, see [content-calendar.md](content-calendar.md). For topic research and SEO, see market-intelligence `references/keyword-research.md`. For platform-specific publishing, see [agent-playbook.md](agent-playbook.md).*
 
 ---
 
-*Version: 0.1.0*
+*Version: 0.2.0*

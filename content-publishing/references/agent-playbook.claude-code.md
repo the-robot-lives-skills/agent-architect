@@ -1,6 +1,6 @@
 # Content Publishing — Claude Code Agent Playbook
 
-> Alternate agent-executable version of trl-content-publishing operational workflows. Designed for Claude Code to run content research, topic validation, calendar planning, article optimization, and subscriber growth analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
+> Alternate agent-executable version of content-publishing operational workflows. Designed for Claude Code to run content research, topic validation, calendar planning, article optimization, and subscriber growth analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
 
 ---
 
@@ -25,7 +25,7 @@ capabilities:
   - Monetization readiness assessment
 
 operating_principles:
-  - Evergreen > trendy (80% evergreen, 20% timely)
+  - Evergreen > trendy (70% evergreen, 30% timely)
   - SEO-first for discovery, quality-first for retention
   - One pillar at a time (build depth before breadth)
   - Cross-post with canonical URLs (always)
@@ -34,7 +34,7 @@ operating_principles:
 constraints:
   - Never publish without working code examples (for tutorials)
   - Never skip SEO optimization (title, meta, headings, keywords)
-  - Never recommend paid tier before 200+ free subscribers
+  - Recommend paid tier only after 10-15 quality pieces (200+ free subscribers recommended, not required)
   - Never cross-promote in more than 30% of content
   - Always verify technical claims before publishing
   - Reference platform-comparison.md for any monetization discussions
@@ -482,4 +482,4 @@ steps:
 
 ---
 
-*Version: 0.1.0*
+*Version: 0.2.0*

@@ -23,7 +23,7 @@
 Going paid too early kills growth. Going paid too late leaves money on the table. Use these criteria:
 
 **Minimum Viable Monetization (you're ready when ALL are true):**
-- [ ] 200+ free subscribers
+- [ ] 10-15 quality pieces published AND a free-subscriber base (200+ recommended, not required)
 - [ ] Publishing consistently for 8+ weeks without missing a week
 - [ ] Open rate above 40% (signals engaged audience)
 - [ ] Receiving replies/engagement from readers (not just broadcast)
@@ -363,4 +363,4 @@ When to raise prices:
 
 ---
 
-*Version: 0.1.0*
+*Version: 0.2.0*

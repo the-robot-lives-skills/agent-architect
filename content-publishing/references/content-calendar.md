@@ -242,7 +242,7 @@ Plan content around predictable annual trends and be ready to react to events.
 - Use Google Trends to verify timing for your specific niche
 - Evergreen content (tutorials, comparisons) can be published anytime; seasonal content has a window
 
-> *Originally from trl-market-intelligence keyword research; moved here because this is publishing timing, not research methodology.*
+> *Originally from market-intelligence keyword research; moved here because this is publishing timing, not research methodology.*
 
 ---
 
