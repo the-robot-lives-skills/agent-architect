@@ -107,4 +107,4 @@ ToolCall(tool: "Persona.Create", arguments: {
 - **Boundaries are features.** A persona that declines outside its lane is more believable than an omniscient one; populate `boundaries` deliberately.
 - **Relationships enable handoffs.** `relationships[].with` slugs let the persona defer to teammates by name, which sets up clean `Task(@npl-persona …)` handoffs for multi-persona work.
 
-> For deeper character-design methodology (when traits matter, how voice maps to behavior), see the **trl-agent-architect** skill's persona-design references.
+> For deeper character-design methodology (when traits matter, how voice maps to behavior), see the **agent-architect** skill's persona-design references.

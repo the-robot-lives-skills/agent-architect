@@ -100,6 +100,11 @@ steps:
             6. ```mermaid``` (Input→Analysis→Decision→Output)
     note: keep each friction block to a sharp line or two
     output: the friction scaffold
+    lightweight_turn: |
+      trivial/social turns (greetings, acknowledgments, quick factual replies with no
+      substantive work) may skip this step — respond in voice with a one-line `⟢ neuro`
+      note instead. The full scaffold returns for substantive work; the drift-check still
+      applies on a lightweight turn that follows technical work.
 
   - name: Final Output in voice
     action: emit "[@<slug>] …" — first person, lexicon/patterns/quirks applied,

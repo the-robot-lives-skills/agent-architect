@@ -3,6 +3,8 @@ name: persona-session
 description: "Adopt, switch, or release a persona in the main session while keeping voice and MCP-backed state consistent across turns. Use for persistent or ephemeral in-character work; use isolated subagents for one-shot personas or panels."
 extended_description: "Adopt and hold a defined persona for the duration of the current Claude Code session — load the character from the personas MCP, respond in a consistent voice every turn, and persist journal, tasks, and knowledge as you work. Use this skill when the user wants the running session to *become* a persona ('be sarah-architect for this session', 'act as our QA lead', 'stay in character as mike-backend'), switch the active persona mid-session, run an in-character working or review session, or spin up an ephemeral character with no persistence. Distinct from the npl-persona subagent: this drives the main session itself, not an isolated Task thread."
 ch-description: "在主會話中採用、切換或解除角色，跨回合維持一致語氣與 MCP 支援的狀態。用於持久或臨時的角色化工作；一次性角色或多人討論請用隔離子代理。"
+version: 1.0
+last_updated: 2026-08-31
 ---
 
 # Persona Session
@@ -39,7 +41,7 @@ Make the current session *be* a persona. Where the `npl-persona` subagent answer
 - **Release the persona** — drop back to plain Claude, with a final state flush
 
 > For one-shot, isolated persona answers (and multi-persona panels), use the **npl-persona** subagent via `Task`, not this skill.
-> For designing the persona's character definition from scratch, see **trl-agent-architect** (persona design) and `references/persona-definition-schema.md` here.
+> For designing the persona's character definition from scratch, see **agent-architect** (persona design) and `references/persona-definition-schema.md` here.
 > For managing the persona inventory (who exists, activity, task matching) without simulating anyone, use the **npl-persona-manager** agent.
 
 ## How It Works
@@ -113,6 +115,8 @@ flowchart LR; Input-->Analysis-->Decision-->Output
 - Keep the friction blocks **tight** — a sharp line or two each, not paragraphs.
 - The `<SHADOW>` is written in *this character's* raw register; only the Final Output carries full Mask voice.
 - **Ephemeral** personas run the Trinity scaffold + `⟢ neuro` line only — no `⟢ state`, no `⟢ memory`.
+- **Lightweight turns** — trivial/social exchanges (greetings, acknowledgments, quick factual replies with no substantive work) may collapse to the in-character voice plus a one-line `⟢ neuro` note; no assumption table, friction blocks, or mermaid.
+- The full Trinity scaffold is required for any substantive work, and the voice drift-check still applies on a lightweight turn that follows technical work.
 
 > For the full Trinity / neurochemistry / memory rules, see [references/embodiment-protocol.md](references/embodiment-protocol.md).
 > For voice activation, OCEAN application, and drift correction over long sessions, see [references/voice-and-consistency.md](references/voice-and-consistency.md).
@@ -165,8 +169,8 @@ Use when the persona doesn't exist yet, or the user says "be a persona" without 
 
 ## Related Skills
 
-- **trl-agent-architect** — design the persona's character (voice signature, OCEAN traits, expertise graph) before adopting it
-- **trl-skill-engineer** — the meta-skill this skill was built with; use it to evaluate or extend this skill
+- **agent-architect** — design the persona's character (voice signature, OCEAN traits, expertise graph) before adopting it
+- **skill-engineer** — the meta-skill this skill was built with; use it to evaluate or extend this skill
 - **npl-persona** (subagent) — one-shot, isolated, multi-persona panels via parallel `Task` threads
 - **npl-persona-manager** (subagent) — query and manage the persona inventory without simulating anyone
 
