@@ -1,10 +1,10 @@
 # Incident Response Planning
 
-Practical IR planning for engineering teams running web applications on Kubernetes. Based on NIST SP 800-61 Rev. 2 phases, adapted for modern cloud-native environments.
+Practical IR planning for engineering teams running web applications on Kubernetes. Based on NIST SP 800-61 Rev. 2's four-phase lifecycle (Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity), adapted for modern cloud-native environments. Note: NIST SP 800-61 Rev. 3 (published April 2025) supersedes Rev. 2 and restructures its guidance around the six NIST CSF 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover) instead of the four-phase lifecycle — the phase-based structure below is retained as the familiar operational baseline; verify against Rev. 3 for compliance-critical use.
 
 ---
 
-## IR Plan Structure (NIST SP 800-61 Phases)
+## IR Plan Structure (NIST SP 800-61 Rev. 2 Phases)
 
 ### Phase 1: Preparation
 

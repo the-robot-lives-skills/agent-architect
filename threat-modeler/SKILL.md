@@ -56,8 +56,8 @@ This skill transforms system descriptions into structured threat assessments usi
 - **Supply chain security** — Dependency audit strategy, SBOM generation, signing and provenance
 
 > For code-level vulnerability review of pending changes, see the built-in `/security-review` skill.
-> For landing pages or documentation sites for security products, see **trl-user-experience-engineer**.
-> For knowledge base articles about security topics, see **trl-kb** and **trl-kb-digest**.
+> For landing pages or documentation sites for security products, see **user-experience-engineer**.
+> For knowledge base articles about security topics, see **kb** and **kb-digest**.
 
 ## Anti-Scope
 
@@ -306,12 +306,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-skill-engineer** — Meta-skill for building and validating new skills; used to create this one
-- **trl-user-experience-engineer** — Design security dashboards, compliance reporting UIs, or documentation sites
-- **trl-seo-guru** — Optimize security-focused content for discoverability
-- **trl-content-publishing** — Write security advisories, post-mortems, or educational articles
-- **trl-mcp-architect** — Design secure MCP server architectures with auth strategies
-- **trl-kb** — Build structured learning paths for security topics
+- **skill-engineer** — Meta-skill for building and validating new skills; used to create this one
+- **user-experience-engineer** — Design security dashboards, compliance reporting UIs, or documentation sites
+- **seo-guru** — Optimize security-focused content for discoverability
+- **content-publishing** — Write security advisories, post-mortems, or educational articles
+- **mcp-architect** — Design secure MCP server architectures with auth strategies
+- **kb** — Build structured learning paths for security topics
 
 ## Bundled Resources
 
@@ -319,7 +319,7 @@ All reference paths are relative to `references/`.
 
 **Methodology** (core security knowledge):
 - [stride-methodology.md](references/stride-methodology.md) — Deep dive into STRIDE with per-category threat libraries, DFD notation, and attack tree construction
-- [web-application-security.md](references/web-application-security.md) — OWASP Top 10 (2021) analysis guide, API security patterns, auth/authz review checklists
+- [web-application-security.md](references/web-application-security.md) — OWASP Top 10 (2021; 2025 edition noted) analysis guide, API security patterns, auth/authz review checklists
 - [cloud-native-security.md](references/cloud-native-security.md) — Kubernetes hardening (CIS Benchmarks), container security, RBAC patterns, supply chain integrity
 - [compliance-frameworks.md](references/compliance-frameworks.md) — SOC2 Type II, ISO 27001, NIST CSF, GDPR, HIPAA control mappings and gap analysis templates
 - [incident-response-planning.md](references/incident-response-planning.md) — IR playbook structure, escalation matrices, communication templates, tabletop exercise design

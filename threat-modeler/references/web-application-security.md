@@ -6,6 +6,8 @@ Reference document for threat modeling web applications built on modern framewor
 
 ## OWASP Top 10 (2021) Analysis Guide
 
+> The 2021 edition is retained here as the most-familiar baseline; OWASP publishes updated editions (2025 edition available) — verify the current edition before compliance-critical use.
+
 ### A01:2021 -- Broken Access Control
 
 **What it is:** Failures in enforcing policies so that users act only within their intended permissions. This includes privilege escalation, unauthorized data access, and bypassing access controls by modifying URLs, API requests, or internal state.

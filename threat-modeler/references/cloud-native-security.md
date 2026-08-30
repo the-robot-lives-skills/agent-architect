@@ -373,7 +373,7 @@ metadata:
   name: my-app-secrets
   namespace: my-namespace
 spec:
-  hostAPI: https://infisical.noizu.com/api
+  hostAPI: https://<your-infisical-host>/api  # e.g. https://infisical.noizu.com/api (fleet-specific example)
   resyncInterval: 60  # seconds
   authentication:
     universalAuth:
@@ -501,10 +501,10 @@ spec:
 
 ### Cloudflare Authenticated Origin Pull
 
-Cloudflare presents a client certificate to your origin. NGINX verifies it, ensuring only Cloudflare can reach your ingress. This is the pattern used in this repository via `cloudflare-lib`.
+Cloudflare presents a client certificate to your origin. NGINX verifies it, ensuring only Cloudflare can reach your ingress. This is the pattern used in this repository via `cloudflare-lib` (fleet-specific helper).
 
 ```yaml
-# Ingress annotations (via cloudflare-lib template)
+# Ingress annotations (via cloudflare-lib template — fleet-specific)
 annotations:
   nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
   nginx.ingress.kubernetes.io/auth-tls-secret: "default/cloudflare-origin-pull-ca"
@@ -638,7 +638,7 @@ spec:
 
 ## CIS Kubernetes Benchmark Quick Reference
 
-Top 20 checks organized by severity. Run `kube-bench` for automated assessment.
+Top 20 checks organized by severity. Run `kube-bench` for automated assessment. Check numbering varies by benchmark version — verify against the current CIS Kubernetes Benchmark before citing in audits.
 
 ### Critical
 

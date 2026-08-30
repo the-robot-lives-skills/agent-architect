@@ -227,5 +227,5 @@ graph TD
 
 - STRIDE threat modeling: Microsoft SDL Threat Modeling Tool documentation
 - OWASP Top 10 2021: https://owasp.org/Top10/
-- CIS Kubernetes Benchmark v1.8
+- CIS Kubernetes Benchmark v1.8 (numbering varies by benchmark version — verify against the current CIS Kubernetes Benchmark before citing in audits)
 - NIST SP 800-190: Application Container Security Guide
