@@ -7,12 +7,12 @@ description: >-
 extended_description: >
   Architect non-fragile frontend UI test suites — Cypress-centric selector schemas, command
   layers, step libraries, fixture seams, and anti-flake discipline. Use this skill
-  (/trl-ui-test-engineer) to design UI test architecture, write Cypress e2e/component tests,
+  (/ui-test-engineer) to design UI test architecture, write Cypress e2e/component tests,
   add data-cy attributes, fix flaky tests, build test commands or page/step objects, design
   fixture seams, or audit attribute coverage — even without the words "test architecture."
   Also trigger on: cy.session, cy.intercept, selector strategy, test isolation, seeded test
-  data. NOT for unit-test frameworks, usability walkthroughs (trl-site-walkthrough), acceptance-
-  criteria verification (trl-story-to-release), or React implementation (trl-react-engineer).
+  data. NOT for unit-test frameworks, usability walkthroughs (site-walkthrough), acceptance-
+  criteria verification (story-to-release), or React implementation (react-engineer).
 ch-description: >-
   建立耐改版 Cypress UI 測試：用 data-cy 選擇器、分層命令／步驟、資料接縫與防抖規則降低維護成本。適用
   E2E／元件測試、修復不穩定、cy.session／cy.intercept、隔離、種子資料及選擇器稽核。
@@ -50,7 +50,7 @@ Most UI test suites die the same death: selectors coupled to markup, waits coupl
 - **Designing fixture seams** — the backend has no test-support endpoints and tests share state
 - **Migrating a rough suite** — component-only Cypress, selector soup, documented-but-unimplemented commands
 
-> For verifying a shipped story against its acceptance criteria, see **trl-story-to-release** (`skills/trl-story-to-release/SKILL.md`). For human-lens usability walkthroughs, see **trl-site-walkthrough** (`skills/trl-site-walkthrough/SKILL.md`). For implementing the React components themselves, see **trl-react-engineer** (`skills/trl-react-engineer/SKILL.md`).
+> For verifying a shipped story against its acceptance criteria, see **story-to-release** (`skills/story-to-release/SKILL.md`). For human-lens usability walkthroughs, see **site-walkthrough** (`skills/site-walkthrough/SKILL.md`). For implementing the React components themselves, see **react-engineer** (`skills/react-engineer/SKILL.md`).
 
 ## Core Stances (Non-Negotiable)
 
@@ -153,11 +153,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-story-to-release** — verifies acceptance criteria on shipped stories; hands flows here to be encoded as regression specs
-- **trl-site-walkthrough** — human-lens usability walkthroughs; complementary to (not replaced by) automated flows
-- **trl-react-engineer** — implements the components this skill annotates; receives attribute-gap PRs
-- **trl-api-designer** — designs the real API surface; fixture-seam endpoints follow its conventions but are test-only
-- **trl-threat-modeler** — review fixture-seam gating (env flag + shared secret) before exposing seams on shared environments
+- **story-to-release** — verifies acceptance criteria on shipped stories; hands flows here to be encoded as regression specs
+- **site-walkthrough** — human-lens usability walkthroughs; complementary to (not replaced by) automated flows
+- **react-engineer** — implements the components this skill annotates; receives attribute-gap PRs
+- **api-designer** — designs the real API surface; fixture-seam endpoints follow its conventions but are test-only
+- **threat-modeler** — review fixture-seam gating (env flag + shared secret) before exposing seams on shared environments
 
 ## Bundled Resources
 

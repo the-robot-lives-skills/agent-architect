@@ -11,13 +11,12 @@ Four files: shared commands, type declarations, dual support files, and a config
 
 type QueryOpts = { timeout?: number; log?: boolean };
 
-function cyState(key: string): any {
-  return (cy as any).state(key);
-}
-
 function describeSiblings(role: string): string {
-  const doc: Document = cyState('document');
-  const ids = Cypress.$(`[data-cy="${role}"]`, doc)
+  // Intentional: Cypress.$ is a jQuery instance rooted at the app's root
+  // document (the AUT window in e2e, the mounted component's document in
+  // component mode), so plain queries resolve against the app — no
+  // undocumented cy.state lookups.
+  const ids = Cypress.$(`[data-cy="${role}"]`)
     .map((_, el) => el.getAttribute('data-cy-id') ?? '(no id)')
     .get();
   return ids.length
@@ -39,10 +38,9 @@ function makeQuery(
     this.set('timeout', opts.timeout ?? Cypress.config('defaultCommandTimeout'));
 
     return (subject?: JQuery<HTMLElement>) => {
-      const doc: Document = cyState('document');
       const $el: JQuery<HTMLElement> = subject?.length
         ? subject.find(selector)
-        : Cypress.$(selector, doc);
+        : Cypress.$(selector); // resolves against the app's root document — intentional
       if ($el.length === 0) {
         throw new Error(`${name}: expected ${selector}. ${describeSiblings(role)}`);
       }
@@ -126,7 +124,7 @@ export {};
 ```ts
 import './commands';
 import '@testing-library/cypress/add-commands'; // findByRole etc. — a11y contract in component tests
-import { mount } from 'cypress/react18';
+import { mount } from 'cypress/react19'; // React 19 mount (Cypress 14+); use 'cypress/react18' on React 18 — check current Cypress docs
 
 Cypress.Commands.add('mount', mount);
 
@@ -184,6 +182,6 @@ export default defineConfig({
 
 ## Install Notes
 
-- Dependencies: `cypress` (13/14), `@testing-library/cypress` (component tier), `typescript`.
+- Dependencies: `cypress` (13/14), `@testing-library/cypress` (component tier), `typescript`. Import the matching component mount (`cypress/react18` / `cypress/react19`) — check current Cypress docs for the latest supported framework versions.
 - Add `cypress/support/index.d.ts` to the tsconfig `include` used by spec files.
 - Adapt `baseUrl`/`apiUrl`/dev-server framework to the project; nothing else should need editing.

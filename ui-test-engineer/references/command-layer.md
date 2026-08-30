@@ -19,13 +19,11 @@ If you implement `getByCy` with `add`, the selector resolves once; a re-render t
 
 type QueryOpts = { timeout?: number; log?: boolean };
 
-function cyState(key: string): any {
-  return (cy as any).state(key);
-}
-
 function describeSiblings(role: string): string {
-  const doc: Document = cyState('document');
-  const ids = Cypress.$(`[data-cy="${role}"]`, doc)
+  // Intentional: Cypress.$ is a jQuery instance rooted at the app's root
+  // document (AUT window in e2e, the mounted component's document in
+  // component mode) — no undocumented cy.state lookups needed.
+  const ids = Cypress.$(`[data-cy="${role}"]`)
     .map((_, el) => el.getAttribute('data-cy-id') ?? '(no id)')
     .get();
   return ids.length
@@ -47,10 +45,9 @@ function makeQuery(
     this.set('timeout', opts.timeout ?? Cypress.config('defaultCommandTimeout'));
 
     return (subject?: JQuery<HTMLElement>) => {
-      const doc: Document = cyState('document');
       const $el: JQuery<HTMLElement> = subject?.length
         ? subject.find(selector)
-        : Cypress.$(selector, doc);
+        : Cypress.$(selector); // resolves against the app's root document — intentional
 
       if ($el.length === 0) {
         // Thrown errors are retried until timeout; the LAST error is what the
@@ -93,9 +90,8 @@ Cypress.Commands.addQuery('pair', function (role: string, id: string | number) {
   const mateSel = `[data-cy="${role}-list"][data-cy-for="${id}"]`;
   Cypress.log({ name: 'pair', message: `${role}#${id}` });
   return () => {
-    const doc: Document = cyState('document');
-    const root = Cypress.$(rootSel, doc);
-    const mate = Cypress.$(mateSel, doc);
+    const root = Cypress.$(rootSel);
+    const mate = Cypress.$(mateSel);
     if (!root.length || !mate.length) {
       throw new Error(`pair: missing ${!root.length ? rootSel : mateSel}. ${describeSiblings(role)}`);
     }

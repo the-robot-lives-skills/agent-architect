@@ -1,5 +1,5 @@
 ---
-skill: trl-ui-test-engineer
+name: ui-test-engineer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -73,13 +73,13 @@ outputs:
     - "Fixture seams add a gated test-support surface to the backend"
 
   handoff:
-    - skill: trl-story-to-release
+    - skill: story-to-release
       artifact: "Specs"
       description: "Encoded flows become the regression evidence for acceptance-criteria verification"
-    - skill: trl-site-walkthrough
+    - skill: site-walkthrough
       artifact: "Attribute audit report"
       description: "Annotated routes make agent-driven usability walkthroughs navigable"
-    - skill: trl-react-engineer
+    - skill: react-engineer
       artifact: "Attribute-gap PR"
       description: "Component owners land cyAttrs annotations during feature work"
 ```
@@ -115,10 +115,10 @@ conventions:
 ## Quick Examples
 
 ### Bootstrap
-`/trl-ui-test-engineer bootstrap a Cypress e2e suite for this repo — it currently only has component tests`
+`/ui-test-engineer bootstrap a Cypress e2e suite for this repo — it currently only has component tests`
 
 ### Flake triage
-`/trl-ui-test-engineer checkout-spec fails 1 in 5 runs on CI, passes locally — triage it`
+`/ui-test-engineer checkout-spec fails 1 in 5 runs on CI, passes locally — triage it`
 
 ### Attribute audit
-`/trl-ui-test-engineer audit data-cy coverage on /products and /checkout, open an annotation-only PR`
+`/ui-test-engineer audit data-cy coverage on /products and /checkout, open an annotation-only PR`

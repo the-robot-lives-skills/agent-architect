@@ -1,6 +1,6 @@
 # UI Test Engineer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-ui-test-engineer workflows. Designed for Claude Code
+> Agent-executable version of ui-test-engineer workflows. Designed for Claude Code
 > to run architecture bootstraps, attribute audits, flow-spec authoring, and flake triage.
 > This does NOT replace the human-facing documentation — it's a parallel execution layer.
 
