@@ -3,13 +3,14 @@
 > LLM-Age Aware SEO Optimization -- Research Library
 > Last updated: 2026-04-07
 > **Review by:** 2026-07-07
+> **Stats vintage:** all figures are Q1-2026 vintage and past their review-by date -- re-retrieve before high-stakes use.
 
 ---
 
 ## Quick Start
 
 - **New to this?** Read [summary.md](summary.md) first -- condensed reference for all 12 sources
-- **Need the skill?** Run `/trl-seo-guru` in Claude Code
+- **Need the skill?** Run `/seo-guru` in Claude Code
 - **Looking for sources?** See [00-sources-index.md](00-sources-index.md)
 
 ---

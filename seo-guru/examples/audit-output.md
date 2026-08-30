@@ -1,4 +1,4 @@
-# Example: `/trl-seo-guru audit` Output
+# Example: `/seo-guru audit` Output
 
 ## Assumptions Table
 
@@ -56,7 +56,7 @@ Allow: /
 **Impact:** 28-40% citation likelihood increase
 **Priority:** P1
 
-Nonprofit profile pages have user reviews but no FAQPage schema. Add JSON-LD to Django template rendering profile pages. See `${CLAUDE_SKILL_DIR}/kb/04-structured-data-for-llms.md` for implementation pattern.
+Nonprofit profile pages have user reviews but no FAQPage schema. Add JSON-LD to Django template rendering profile pages. See `04-structured-data-for-llms.md` in the skill's base directory (provided when the skill is invoked), under `kb/`, for the implementation pattern.
 
 ### Blog Posts Missing Article Schema
 

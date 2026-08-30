@@ -4,7 +4,7 @@ description: Audit and optimize content for search and AI answer engines so it r
 extended_description: Audit and optimize content for search engines and AI answer engines (ChatGPT, Perplexity, Google AI Overviews, Copilot). Covers GEO, AEO, schema markup, robots.txt, llms.txt, platform-specific citation optimization.
 ch-description: 稽核並優化搜尋引擎與 AI 答案引擎內容，以提升排名、引用率與可檢索性。適用於 SEO／GEO／AEO 稽核、結構化資料、robots.txt、llms.txt、引用優化、內容生成或成效衡量。
 argument-hint: "[audit|optimize|generate|measure] [target]"
-allowed-tools: Read Grep Glob Bash WebFetch WebSearch
+allowed-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 ---
 
 # SEO Guru
@@ -12,6 +12,10 @@ allowed-tools: Read Grep Glob Bash WebFetch WebSearch
 ## Purpose
 
 Audit, optimize, and generate SEO/GEO/AEO content for the GreatNonprofits platform. Operates in four modes across three pillars: crawlability, structure, authority.
+
+## Project Context
+
+The worked examples, file paths, and domain references use **GreatNonprofits (GNP)** as the working client. When operating on a different project, substitute that project's domain, repository paths, and deploy locations for the GNP equivalents -- the audit checklists, priority order, and output format are client-agnostic.
 
 ## CLAUDE.md Compliance
 
@@ -39,7 +43,7 @@ flowchart TD
 
 ## Knowledge Base
 
-Read `${CLAUDE_SKILL_DIR}/kb/summary.md` first for quick reference, then consult numbered files in `${CLAUDE_SKILL_DIR}/kb/` as needed:
+Read `summary.md` from the skill's base directory (provided when the skill is invoked), under `kb/`, first for quick reference, then consult the numbered files in that `kb/` directory as needed:
 
 | File | When to Read |
 |------|-------------|
@@ -82,7 +86,7 @@ Analyze current state against this checklist. Output a findings table.
 **Schema Markup**
 - [ ] Organization with `@id`, `sameAs`, `knowsAbout`
 - [ ] Article/BlogPosting with author, dates, publisher
-- [ ] FAQPage on FAQ sections (highest-impact AEO optimization)
+- [ ] FAQPage on FAQ sections (highest-impact AEO optimization; note: Google deprecated FAQ rich results for most sites in 2023 -- markup still aids AEO/citations)
 - [ ] BreadcrumbList for hierarchy
 - [ ] Validated with Google Rich Results Test
 
@@ -157,7 +161,7 @@ GreatNonprofits is a nonprofit review platform. Architecture: Vue/Vite SSR front
 - `BreadcrumbList` for category > cause > nonprofit hierarchy
 - `WebSite` with `SearchAction` for search functionality
 
-**File locations** (verify via `docs/PROJ-LAYOUT.summary.md`):
+**File locations** (verify via `docs/PROJ-LAYOUT.summary.md` -- or the active project's equivalent layout doc; GNP paths shown below):
 
 | What | Where |
 |------|-------|
@@ -276,4 +280,4 @@ This is useless. Every recommendation must name a specific file, specific change
 
 ## Summary
 
-Parse mode from `$ARGUMENTS[0]`. Read `summary.md` first, then relevant KB files. Audit against checklists, optimize by priority order, generate concrete artifacts, or produce executable measurement plans. Every recommendation includes pillar, platforms, quantified impact, and priority. Verify file paths via PROJ-LAYOUT before editing.
+Parse mode from `$ARGUMENTS[0]`. Read `summary.md` first, then relevant KB files. Audit against checklists, optimize by priority order, generate concrete artifacts, or produce executable measurement plans. Every recommendation includes pillar, platforms, quantified impact, and priority. Verify file paths via PROJ-LAYOUT (or the active project's equivalent) before editing.
