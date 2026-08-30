@@ -63,7 +63,7 @@ and reasoning pumps that make agent cognition legible. This skill provides:
   or section type fits a given requirement
 
 > For prompt compression, token budgets, and variant generation, see
-> **prompt-optimizer** (`references/npl-compression-integration.md`).
+> the **prompt-optimizer** skill.
 > For embedding NPL prompts inside full skill scaffolds, see
 > **skill-engineer**.
 

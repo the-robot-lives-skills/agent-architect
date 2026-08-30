@@ -53,7 +53,7 @@ outputs:
       format: markdown
       description: "Syntax preamble (fetched) + prompt body + thread example"
       example: |
-        NPLLoad(expression: "syntax#placeholder pumps#npl-cot")
+        NPLLoad(expression: "syntax#placeholder pumps#chain-of-thought")
         <!-- fetched preamble blocks -->
         ⌜my-agent|persona|NPL@1.0⌝ ...
 

@@ -14,7 +14,7 @@
 | Architecture | ✅ Done | 2026-08-26 |
 | Scaffold | ✅ Done | 2026-08-26 |
 | Content | ✅ Done | 2026-08-26 |
-| Validation | ☐ In progress | — |
+| Validation | ✅ Done | 2026-08-31 |
 
 ## File Tracker
 
@@ -35,6 +35,7 @@
 | Date | Score | Notes |
 |------|-------|-------|
 | 2026-08-26 | — | Pending checklist run |
+| 2026-08-31 | 8.5/10 | Review sweep: fixed Output Contract loader example (`pumps#npl-cot` → `pumps#chain-of-thought`); removed dangling ref to nonexistent `references/npl-compression-integration.md` (points at prompt-optimizer by name); deleted empty `scripts/` stub |
 
 ## Maintenance
 
