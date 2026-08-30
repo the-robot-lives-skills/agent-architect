@@ -54,6 +54,8 @@ provider "signoz" {
 | `alert` | yes | string | Alert display name |
 | `alert_type` | yes | string | See Alert Types table |
 | `severity` | yes | string | `critical`, `warning`, `info`, `p1`–`p5` |
+
+> `p1`–`p5` are legacy aliases carried over from older SigNoz alerting; prefer the named values. Verify accepted values against the [provider docs](https://registry.terraform.io/providers/SigNoz/signoz/latest/docs) for your provider/SigNoz version before use.
 | `rule_type` | yes | string | Always `"threshold_rule"` currently |
 | `version` | yes | string | Always `"v5"` for current SigNoz |
 | `schema_version` | yes | string | Always `"v2alpha1"` for current SigNoz |

@@ -32,26 +32,22 @@ A service account inherits the union of all assigned roles.
 
 ---
 
-## Env Vars in This Project
+## Env Vars
 
-Tokens for this project belong in `.envrc.dc` under the `signoz` section (currently empty):
+The standard setup uses **one Service Account token** everywhere:
 
-```yaml
-# .envrc.dc — signoz section
-dc_yaml --no-bump signoz cf --layer secrets <<'YAML'
-endpoint: https://signoz.greatnonprofits.org
-admin_token: <SIGNOZ_ADMIN_TOKEN>
-editor_token: <SIGNOZ_EDITOR_TOKEN>
-viewer_token: <SIGNOZ_VIEWER_TOKEN>
-YAML
+```bash
+export SIGNOZ_ENDPOINT="https://your-signoz.example.com"
+export SIGNOZ_ACCESS_TOKEN="<service-account-token>"
 ```
 
-Token selection guide:
-- **Terraform provider** → `editor_token` (least privilege for alert/dashboard CRUD)
-- **Read-only CI checks** → `viewer_token`
-- **Channel/user management** → `admin_token`
+Store the token in your secrets manager (Infisical, Vault, GitHub Secrets) — never in `.tf` files or shell history. Role selection happens on the service account: give the IaC service account Editor (least privilege for alert/dashboard CRUD); a separate read-only service account works for CI drift checks.
 
-Access via `dc get signoz.editor_token` or set env vars `SIGNOZ_EDITOR_TOKEN` etc.
+**Alternative: role separation for team environments.** Instead of one multi-role service account, create three single-role service accounts and select the token per operation:
+
+- **Terraform provider** → editor token (least privilege for alert/dashboard CRUD)
+- **Read-only CI checks** → viewer token
+- **Channel/user management** → admin token (via UI or API — not Terraform)
 
 ---
 
@@ -103,16 +99,16 @@ Response envelope:
 
 ```bash
 # List alerts
-curl "$SIGNOZ_ENDPOINT/api/v2/rules" -H "SIGNOZ-API-KEY: $VIEWER_TOKEN"
+curl "$SIGNOZ_ENDPOINT/api/v2/rules" -H "SIGNOZ-API-KEY: $SIGNOZ_TOKEN"
 
 # Test an alert rule without creating it
 curl -X POST "$SIGNOZ_ENDPOINT/api/v2/rules/test" \
-  -H "SIGNOZ-API-KEY: $EDITOR_TOKEN" \
+  -H "SIGNOZ-API-KEY: $SIGNOZ_TOKEN" \
   -H "Content-Type: application/json" -d @rule.json
 
 # Get alert firing history
 curl "$SIGNOZ_ENDPOINT/api/v2/rules/$ID/history/timeline" \
-  -H "SIGNOZ-API-KEY: $VIEWER_TOKEN"
+  -H "SIGNOZ-API-KEY: $SIGNOZ_TOKEN"
 ```
 
 ---
@@ -149,7 +145,7 @@ curl "$SIGNOZ_ENDPOINT/api/v2/rules/$ID/history/timeline" \
 ```bash
 # Export dashboard for Terraform import
 curl "$SIGNOZ_ENDPOINT/api/v1/dashboards/$UUID" \
-  -H "SIGNOZ-API-KEY: $VIEWER_TOKEN" | jq .data
+  -H "SIGNOZ-API-KEY: $SIGNOZ_TOKEN" | jq .data
 ```
 
 ---
@@ -201,7 +197,7 @@ NOW_MS=$(python3 -c "import time; print(int(time.time()*1000))")
 HOUR_AGO=$((NOW_MS - 3600000))
 
 curl -X POST "$SIGNOZ_ENDPOINT/api/v5/query_range" \
-  -H "SIGNOZ-API-KEY: $VIEWER_TOKEN" \
+  -H "SIGNOZ-API-KEY: $SIGNOZ_TOKEN" \
   -H "Content-Type: application/json" \
   -d "{\"start\":$HOUR_AGO,\"end\":$NOW_MS,\"step\":60,\"compositeQuery\":{\"queryType\":\"builder\",\"panelType\":\"graph\",\"builder\":{\"queryData\":[{\"dataSource\":\"metrics\",\"queryName\":\"A\",\"aggregateOperator\":\"sum\",\"aggregateAttribute\":{\"key\":\"http_requests_total\",\"dataType\":\"float64\",\"type\":\"Counter\",\"isColumn\":false},\"filters\":{\"op\":\"AND\",\"items\":[]}}]}}}"
 ```

@@ -39,7 +39,7 @@ This skill provides:
 ## Core Philosophy
 
 1. **jsonencode() over raw strings** — Every complex field (condition, layout, widgets, variables) is a JSON string. Use `jsonencode()` in HCL so the structure is readable and Terraform can diff it.
-2. **Pin the provider version** — The provider is pre-1.0 and has had breaking schema changes between minor versions. Always pin `~> 0.0.11`.
+2. **Pin the provider version** — The provider is pre-1.0 and has had breaking schema changes between minor versions. Always pin `~> 0.0.11`. Check the registry for the latest release before pinning a new project.
 3. **Service Account tokens only** — Use Service Account tokens (not user API keys) for CI. Rotate them on the same schedule as other infra credentials.
 4. **Import before you write** — For existing dashboards/alerts, always import first and generate config from state (`terraform show`). Hand-authoring complex widget JSON from scratch is error-prone.
 5. **Verify against SigNoz version** — The provider schema (`version: "v5"`, `schema_version: "v2alpha1"`) must match what your SigNoz backend expects. Self-hosted users: stay on >= v0.85.0.
@@ -54,7 +54,7 @@ This skill provides:
 - **CI/CD pipeline integration** — Inject `SIGNOZ_ACCESS_TOKEN` safely, run plan/apply in automation
 - **Upgrading provider version** — Breaking changes between versions and migration steps
 - **Direct REST API calls** — Querying metrics/logs/traces via `api/v5/query_range`, fetching alert history, managing channels, inspecting ingestion keys
-- **API key management** — Admin/Editor/Viewer token roles, storing in `.envrc.dc`, selecting right token per operation
+- **API key management** — Service Account tokens, role-based alternative (Admin/Editor/Viewer), selecting the right token per operation
 
 > For the full Terraform provider quirks catalog, see [references/provider-reference.md](references/provider-reference.md).
 > For the complete REST API reference (all v1–v5 endpoints, roles, query format), see [references/signoz-api-reference.md](references/signoz-api-reference.md).
@@ -66,7 +66,7 @@ This skill provides:
 | Item | Value |
 |------|-------|
 | Registry source | `SigNoz/signoz` |
-| Latest stable | `v0.0.11` (Nov 2025) |
+| Latest stable | `v0.0.11` as of Nov 2025 — check the [registry](https://registry.terraform.io/providers/SigNoz/signoz/latest) for the current release |
 | Terraform minimum | `>= 1.0` |
 | SigNoz minimum (self-hosted) | `>= v0.85.0` |
 | Resources | `signoz_alert`, `signoz_dashboard` |
@@ -165,6 +165,8 @@ terraform show -no-color > imported.tf
 3. Inject at runtime — never commit to `.tf` files or state
 4. Run `terraform plan` on PR, `terraform apply` on merge to main
 
+> Teams wanting role separation (separate Editor/Viewer/Admin service accounts per operation) — see the alternative in [references/signoz-api-reference.md](references/signoz-api-reference.md) § Env Vars.
+
 ## Reference Guide
 
 | Task | Read These |
@@ -182,15 +184,15 @@ terraform show -no-color > imported.tf
 
 ## Related Skills
 
-- **trl-terraform-engineer** — General Terraform patterns, module design, remote state, Terragrunt
-- **trl-kubernetes-engineer** — Helm charts and K8s resources that SigNoz runs on
-- **trl-threat-modeler** — Threat model for observability infrastructure and token exposure
+- **terraform-engineer** — General Terraform patterns, module design, remote state, Terragrunt
+- **kubernetes-engineer** — Helm charts and K8s resources that SigNoz runs on
+- **threat-modeler** — Threat model for observability infrastructure and token exposure
 
 ## Bundled Resources
 
 ### References
 - [provider-reference.md](references/provider-reference.md) — Complete Terraform provider reference: all fields, quirks, version history, known issues
-- [signoz-api-reference.md](references/signoz-api-reference.md) — Full SigNoz REST API: v1–v5 endpoints, token roles, query format, `.envrc.dc` setup
+- [signoz-api-reference.md](references/signoz-api-reference.md) — Full SigNoz REST API: v1–v5 endpoints, token roles, query format, env-var setup
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role + execution workflows for alert and dashboard authoring
 - [worked-example-alert-stack.md](references/worked-example-alert-stack.md) — End-to-end example: alert + dashboard + import + CI
 

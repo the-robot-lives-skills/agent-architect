@@ -34,7 +34,7 @@ terraform {
     }
   }
   backend "s3" {
-    bucket = "gnp-terraform-state"
+    bucket = "example-terraform-state"
     key    = "signoz/terraform.tfstate"
     region = "us-east-1"
   }
@@ -63,7 +63,7 @@ variable "signoz_access_token" {
 variable "service_name" {
   type        = string
   description = "Service being monitored"
-  default     = "gnp-backend"
+  default     = "example-web-service"
 }
 
 variable "error_rate_threshold" {
@@ -303,6 +303,8 @@ output "dashboard_id" {
 
 ## CI/CD (GitHub Actions)
 
+Tokens are injected via env vars only (never `-var=` flags — those leak into CI logs and state via `TF_VAR` echo in some setups; env vars are the safe channel). The plan job saves a plan artifact; the apply job applies **that exact reviewed plan** rather than re-planning with `-auto-approve`, so what was reviewed on the PR is what ships.
+
 ```yaml
 name: SigNoz IaC
 
@@ -328,10 +330,14 @@ jobs:
         env:
           SIGNOZ_ACCESS_TOKEN: ${{ secrets.SIGNOZ_ACCESS_TOKEN }}
           SIGNOZ_ENDPOINT: ${{ secrets.SIGNOZ_ENDPOINT }}
-      - run: terraform plan -var="signoz_endpoint=$SIGNOZ_ENDPOINT" -var="signoz_access_token=$SIGNOZ_ACCESS_TOKEN"
+      - run: terraform plan -out=tfplan
         env:
           SIGNOZ_ACCESS_TOKEN: ${{ secrets.SIGNOZ_ACCESS_TOKEN }}
           SIGNOZ_ENDPOINT: ${{ secrets.SIGNOZ_ENDPOINT }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan
+          path: signoz-iac/tfplan
 
   apply:
     needs: plan
@@ -345,11 +351,17 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.9.x"
-      - run: terraform init && terraform apply -auto-approve -var="signoz_endpoint=$SIGNOZ_ENDPOINT" -var="signoz_access_token=$SIGNOZ_ACCESS_TOKEN"
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan
+          path: signoz-iac
+      - run: terraform init && terraform apply -auto-approve tfplan
         env:
           SIGNOZ_ACCESS_TOKEN: ${{ secrets.SIGNOZ_ACCESS_TOKEN }}
           SIGNOZ_ENDPOINT: ${{ secrets.SIGNOZ_ENDPOINT }}
 ```
+
+> Note: applying an uploaded plan artifact assumes the checkout state hasn't changed between jobs; for stronger guarantees pin the commit and verify no new commits landed on `main` before apply (or use a plan-approval environment).
 
 ---
 

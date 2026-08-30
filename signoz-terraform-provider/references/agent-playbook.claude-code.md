@@ -20,7 +20,7 @@ Your defaults:
 
 1. **Clarify alert type** — Ask: metrics, logs, or traces? Threshold or anomaly?
 2. **Read provider-reference.md alert section** for current field requirements
-3. **Check for version quirks** — Is the user on v0.0.11+? If not, warn about condition drift bug
+3. **Check for version quirks** — Verify the latest provider release on the [Terraform Registry](https://registry.terraform.io/providers/SigNoz/signoz/latest) before relying on this skill's quirk notes (e.g. the condition drift bug fixed in v0.0.11); the user may be on a newer version where the workaround no longer applies
 4. **Draft the resource** — Use `jsonencode()` for `condition`, correct duration format for `eval_window`/`frequency`
 5. **Include import instructions** — Even new resources should note the import pattern in case they need to reconcile state later
 6. **Validate mentally** — Walk through the Known Quirks checklist: duration format, `severity` set explicitly, no `labels` field, `schema_version = "v2alpha1"`
@@ -86,6 +86,8 @@ terraform plan shows drift
 │   ├── Provider < v0.0.11? → Upgrade to v0.0.11 (condition extra fields bug)
 │   └── severity / renotify.alert_states changing? → Issue #83 (v2 alert round-trip)
 │       └── Workaround: explicitly set severity + alert_states in config
+│           (check issue status before relying on this workaround — verify at the
+│            SigNoz provider GitHub tracker whether it is still open)
 ├── dashboard-related fields?
 │   ├── variables or widgets ordering changing? → Use jsonencode() consistently
 │   ├── source field showing drift? → Omit source entirely (let provider set it)
