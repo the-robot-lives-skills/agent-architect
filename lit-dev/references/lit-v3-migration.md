@@ -110,8 +110,8 @@ Lit 3's most significant new capability. Stage 3 standard decorators use the `ac
 ```
 
 Requirements:
-- TypeScript 4.9+ (for `accessor` keyword)
-- TypeScript 5.2+ (for decorator metadata)
+- TypeScript 4.9+ (legacy `experimentalDecorators`; standard decorators require 5.2+)
+- TypeScript 5.2+ (for standard decorator metadata)
 - Babel: `@babel/plugin-proposal-decorators` version `"2023-05"`
 
 ---

@@ -198,7 +198,7 @@ import {eventOptions} from 'lit/decorators/event-options.js';
 @state() accessor _count = 0;
 ```
 
-Standard decorators require TypeScript 5.2+ with metadata support. Babel: `@babel/plugin-proposal-decorators` version `"2023-05"`.
+Standard decorators require TypeScript 5.2+ with metadata support (legacy `experimentalDecorators` work on TypeScript 4.9+). Babel: `@babel/plugin-proposal-decorators` version `"2023-05"`.
 
 ---
 

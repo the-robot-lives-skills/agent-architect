@@ -58,9 +58,9 @@ This skill transforms component requirements into production-ready Lit v3 web co
 - **Setting up component testing** — Web Test Runner, browser-based testing, shadow DOM queries
 - **Understanding Lit internals** — Lifecycle, update batching, Constructable Stylesheets, template parsing
 
-> For landing pages showcasing a component library, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For SEO optimization of component documentation sites, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
-> For packaging components as sellable digital products, see **trl-ai-templates**.
+> For landing pages showcasing a component library, see the **user-experience-engineer** skill — its `references/outputs/landing-pages.md` covers landing-page patterns.
+> For SEO optimization of component documentation sites, see the **seo-guru** skill — its `kb/01-ai-seo-complete-guide.md` covers AI-era SEO.
+> For packaging components as sellable digital products, see the **ai-templates** skill.
 
 ## Lit v3 at a Glance
 
@@ -258,10 +258,10 @@ Property change / requestUpdate()
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Design landing pages and product pages for component library documentation
-- **trl-skill-engineer** — Meta-skill for creating and evaluating skills
-- **trl-ai-templates** — Package component libraries as sellable digital products
-- **trl-seo-guru** — Optimize component library documentation for search engines
+- **user-experience-engineer** — Design landing pages and product pages for component library documentation
+- **skill-engineer** — Meta-skill for creating and evaluating skills
+- **ai-templates** — Package component libraries as sellable digital products
+- **seo-guru** — Optimize component library documentation for search engines
 
 ## Bundled Resources
 
@@ -292,12 +292,12 @@ Property change / requestUpdate()
 **Worked Examples**:
 - [worked-example-design-system.md](references/worked-example-design-system.md) — End-to-end: building a themed design system with Lit v3
 
-**External KB** (supplementary deep-dive articles in `components/docs/kb/`):
-- [lit-v3-core-concepts.md](../../components/docs/kb/lit-v3-core-concepts.md) — Installation, setup, CDN usage, class fields gotcha
-- [lit-v3-reactive-and-templates.md](../../components/docs/kb/lit-v3-reactive-and-templates.md) — Deep-dive on reactive update cycle and template composition
-- [lit-v3-advanced-patterns.md](../../components/docs/kb/lit-v3-advanced-patterns.md) — Controllers+directives composition, typed events, bidirectional events
-- [lit-v3-migration-and-whats-new.md](../../components/docs/kb/lit-v3-migration-and-whats-new.md) — Full release timeline, post-3.0 patches, anti-patterns, ecosystem libraries
-- [lit-v3-ssr-tooling-ecosystem.md](../../components/docs/kb/lit-v3-ssr-tooling-ecosystem.md) — SSR execution contexts, bundler comparison, Vite HMR, testing ecosystem
+**Deep-dive topics** (external KB articles are not bundled with this skill; each topic is summarized inline below and covered in depth by the local references above):
+- **Core concepts** — Installing Lit (npm or CDN), project setup, and the class-fields gotcha: plain field initializers are not reactive — declare reactive properties with `@property`/`@state`. See `references/lit-v3-core-api.md`.
+- **Reactive update cycle and templates** — How property changes schedule batched updates, and how `html` templates compose (nested templates, list rendering). See `references/lit-v3-reactive-properties.md` and `references/lit-v3-templates-directives.md`.
+- **Advanced patterns** — Composing reactive controllers with directives, typed custom events, and bidirectional (two-way) event patterns. See `references/lit-v3-composition-patterns.md`.
+- **Migration and what's new** — Lit release timeline through 3.x, notable post-3.0 patches, common anti-patterns, and ecosystem libraries. See `references/lit-v3-migration.md`.
+- **SSR tooling and ecosystem** — Where SSR executes (`@lit-labs/ssr` contexts), bundler choices, Vite HMR, and the component-testing ecosystem. See `references/lit-v3-ssr.md` and `references/lit-v3-testing-publishing.md`.
 
 ### Assets
 
