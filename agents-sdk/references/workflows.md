@@ -1,6 +1,6 @@
 # Workflows Integration
 
-Fetch https://developers.cloudflare.com/agents/api-reference/run-workflows/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/runtime/execution/run-workflows/ for complete documentation.
 
 ## Overview
 

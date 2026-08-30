@@ -1,6 +1,6 @@
 # MCP Integration
 
-Fetch https://developers.cloudflare.com/agents/api-reference/mcp-client-api/ and https://developers.cloudflare.com/agents/api-reference/mcp-agent-api/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/ and https://developers.cloudflare.com/agents/model-context-protocol/apis/agent-api/ for complete documentation.
 
 Agents include a multi-server MCP client for connecting to external MCP servers, and `McpAgent` for building MCP servers.
 
@@ -41,7 +41,7 @@ async onChatMessage() {
   };
 
   const result = streamText({
-    model: openai("gpt-4o"),
+    model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"), // workersai = createWorkersAI({ binding: this.env.AI }); any AI SDK model works
     messages: await convertToModelMessages(this.messages),
     tools: allTools
   });
@@ -155,7 +155,7 @@ export default {
 
 ## Transports
 
-Fetch https://developers.cloudflare.com/agents/api-reference/mcp-transports/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/model-context-protocol/protocol/transport/ for complete documentation.
 
 | Transport | Use for |
 |-----------|---------|
@@ -183,6 +183,6 @@ await this.addMcpServer("tools", url, {
 
 ## Securing MCP Servers
 
-Fetch https://developers.cloudflare.com/agents/api-reference/securing-mcp-servers/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/model-context-protocol/guides/securing-mcp-server/ for complete documentation.
 
 Use `@cloudflare/workers-oauth-provider` to add OAuth in front of your MCP server. See the securing docs for proxy patterns and `redirect_uri` validation.

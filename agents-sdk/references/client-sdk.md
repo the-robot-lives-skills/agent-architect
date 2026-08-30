@@ -1,6 +1,6 @@
 # Client SDK
 
-Fetch https://developers.cloudflare.com/agents/api-reference/client-sdk/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/communication-channels/chat/client-sdk/ for complete documentation.
 
 ## React: `useAgent`
 

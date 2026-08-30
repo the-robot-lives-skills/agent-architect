@@ -1,6 +1,6 @@
 # Streaming Chat with AIChatAgent
 
-Fetch https://developers.cloudflare.com/agents/api-reference/chat-agents/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/communication-channels/chat/chat-agents/ for complete documentation.
 
 `AIChatAgent` from `@cloudflare/ai-chat` provides streaming chat with automatic message persistence and resumable streams.
 
@@ -9,12 +9,13 @@ Fetch https://developers.cloudflare.com/agents/api-reference/chat-agents/ for co
 ```typescript
 import { AIChatAgent } from "@cloudflare/ai-chat";
 import { streamText, convertToModelMessages } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { createWorkersAI } from "workers-ai-provider";
 
 export class Chat extends AIChatAgent<Env> {
   async onChatMessage(onFinish, options) {
+    const workersai = createWorkersAI({ binding: this.env.AI });
     const result = streamText({
-      model: openai("gpt-4o"),
+      model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"),
       system: "You are a helpful assistant.",
       messages: await convertToModelMessages(this.messages),
       abortSignal: options?.abortSignal,
@@ -44,7 +45,7 @@ const tools = {
 export class Chat extends AIChatAgent<Env> {
   async onChatMessage(onFinish, options) {
     const result = streamText({
-      model: openai("gpt-4o"),
+      model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"), // setup above
       messages: await convertToModelMessages(this.messages),
       tools,
       abortSignal: options?.abortSignal,
@@ -55,16 +56,17 @@ export class Chat extends AIChatAgent<Env> {
 }
 ```
 
-## With Workers AI (no API keys)
+## With OpenAI (or other providers)
+
+Any AI SDK provider works the same way — e.g. `@ai-sdk/openai` (needs `OPENAI_API_KEY`):
 
 ```typescript
-import { createWorkersAI } from "workers-ai-provider";
+import { openai } from "@ai-sdk/openai";
 
 export class Chat extends AIChatAgent<Env> {
   async onChatMessage(onFinish, options) {
-    const workersai = createWorkersAI({ binding: this.env.AI });
     const result = streamText({
-      model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"),
+      model: openai("gpt-4o"),
       messages: await convertToModelMessages(this.messages),
       abortSignal: options?.abortSignal,
       onFinish
@@ -86,7 +88,7 @@ export class Chat extends AIChatAgent<Env> {
     const stream = createUIMessageStream({
       execute: async ({ writer }) => {
         const result = streamText({
-          model: openai("gpt-4o"),
+          model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"), // setup: first example
           messages: await convertToModelMessages(this.messages),
           onFinish
         });

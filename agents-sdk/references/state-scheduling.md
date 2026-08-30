@@ -1,6 +1,6 @@
 # State & Scheduling
 
-Fetch https://developers.cloudflare.com/agents/api-reference/store-and-sync-state/ and https://developers.cloudflare.com/agents/api-reference/schedule-tasks/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/runtime/lifecycle/state/ and https://developers.cloudflare.com/agents/runtime/execution/schedule-tasks/ for complete documentation.
 
 ## State Management
 

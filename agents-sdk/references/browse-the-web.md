@@ -1,6 +1,6 @@
 # Browse the Web (Experimental)
 
-Fetch https://developers.cloudflare.com/agents/api-reference/browse-the-web/ for complete documentation.
+Fetch https://developers.cloudflare.com/agents/tools/browser/ for complete documentation.
 
 CDP-powered browser tools that let agents scrape, screenshot, and interact with web pages.
 
@@ -28,7 +28,7 @@ export class MyAgent extends AIChatAgent<Env> {
     });
 
     const result = streamText({
-      model: openai("gpt-4o"),
+      model: workersai("@cf/meta/llama-4-scout-17b-16e-instruct"), // workersai = createWorkersAI({ binding: this.env.AI }); any AI SDK model works
       messages: await convertToModelMessages(this.messages),
       tools: { ...myTools, ...browserTools },
       onFinish
