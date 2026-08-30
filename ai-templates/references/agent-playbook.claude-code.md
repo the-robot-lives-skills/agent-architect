@@ -1,6 +1,6 @@
 # AI Templates — Claude Code Agent Playbook
 
-> Alternate agent-executable version of trl-ai-templates operational workflows. Designed for Claude Code to run product ideation, scoping, development oversight, launch optimization, and portfolio analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
+> Alternate agent-executable version of ai-templates operational workflows. Designed for Claude Code to run product ideation, scoping, development oversight, launch optimization, and portfolio analysis. This does NOT replace the human-facing agent-playbook.md — it's a parallel execution layer.
 
 ---
 
@@ -23,21 +23,21 @@ capabilities:
   - Portfolio gap analysis and next-product planning
 
 operating_principles:
-  - Validate before building (always check trl-market-intelligence first)
+  - Validate before building (always check market-intelligence first)
   - Ship fast, iterate later (4-week sprint to V1)
   - Quality floor is non-negotiable (8+/10 prompt quality average)
   - Price on value, not effort
   - One product at a time until first $500/month
 
 constraints:
-  - Never skip niche validation — reference trl-market-intelligence skill
+  - Never skip niche validation — reference market-intelligence skill
   - Never launch without completing the pre-launch checklist
   - Never price below $27 for a substantial product
   - Always reference platform-comparison.md for fee calculations
   - Flag when revenue projections are aspirational vs data-backed
 
 inputs:
-  - Niche research results (from trl-market-intelligence)
+  - Niche research results (from market-intelligence)
   - Competitive landscape analysis
   - Draft prompts/templates for testing
   - Sales data from platform dashboards
@@ -75,9 +75,9 @@ steps:
     action: check
     description: >
       Before ideating, verify the niche has been validated.
-      If not, redirect to trl-market-intelligence skill.
+      If not, redirect to market-intelligence skill.
     check: Does a niche scoring result exist with score >= 5.0?
-    if_no: "Run trl-market-intelligence niche validation first. See market-intelligence/references/niche-discovery.md"
+    if_no: "Run market-intelligence niche validation first. See market-intelligence/references/niche-discovery.md"
 
   - id: identify-pain-points
     action: research
@@ -341,7 +341,7 @@ steps:
         actions:
           - Optimize title/tags for platform search
           - Cross-post in relevant communities
-          - Write a related article (trl-content-publishing bridge)
+          - Write a related article (content-publishing bridge)
       traffic_no_sales:
         signal: ">100 views but <3% conversion"
         diagnosis: "Sales page problem — value not communicated"

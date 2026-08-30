@@ -367,15 +367,14 @@ This tells you which content drives sales — critical for knowing where to writ
 
 ### Pre-Launch (1-2 weeks before)
 
+Run the canonical pre-launch quality checklist in [templates-reference.md §4](templates-reference.md#4-pre-launch-quality-checklist), then complete the Gumroad-specific items below:
+
 - [ ] Product files finalized, tested, ZIP created
 - [ ] Gumroad product page created with all fields completed
-- [ ] Sales page description written using the structure above
 - [ ] Thumbnail designed and uploaded
 - [ ] Price set (with launch discount configured if using one)
 - [ ] 5 tags selected
 - [ ] Category selected
-- [ ] FAQ section addresses top 3 objections
-- [ ] 30-day money-back guarantee mentioned
 - [ ] Post-purchase content tab configured (quick-start + newsletter CTA)
 - [ ] Test purchase completed (use Gumroad's test mode)
 - [ ] Download works correctly and files are intact

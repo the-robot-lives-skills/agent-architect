@@ -104,7 +104,7 @@
 
 ## Technical Requirements
 
-- **AI Model Dependencies:** [GPT-4o, Claude, Mistral, None]
+- **AI Model Dependencies:** [a current frontier model, Claude, open-weights model, None]
 - **Integration Requirements:** [None / API keys / Zapier / Custom setup]
 - **User Skill Level:** [Beginner / Intermediate / Advanced]
 - **System Requirements:** [Browser only / Desktop / Mobile / etc]
@@ -183,7 +183,7 @@
 
 ### 3. Prompts
 **System-level:**
-- [ ] Create system prompts for Claude, GPT-4, other AI
+- [ ] Create system prompts for Claude and other current AI models
 - [ ] Include specific instructions for best results
 - [ ] Add temperature/parameter recommendations
 

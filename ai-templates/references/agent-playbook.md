@@ -193,7 +193,7 @@ Create a complete product scope for: [PRODUCT_IDEA]
    - Perceived value
 
 **Technical Requirements:**
-- LLM compatibility (GPT-4o, Claude, etc.)
+- LLM compatibility (current frontier models, Claude, etc.)
 - Input requirements
 - Output format
 - Edge cases to handle
@@ -535,32 +535,14 @@ Improvements:
 
 ### 5.1 Pre-Launch
 
+Run the canonical pre-launch quality checklist in `templates-reference.md` §4 ("Pre-Launch Quality Checklist") — it covers product quality, assets, sales page, and technical readiness. Add the delivery-specific items below:
+
 ```markdown
-## Pre-Launch Checklist
-
-**Product Quality:**
-- [ ] All prompts tested (>8/10 average)
-- [ ] Documentation complete
-- [ ] Examples included
-- [ ] Troubleshooting covers common issues
-
-**Assets:**
-- [ ] Product mockup images
-- [ ] Preview/sample content
 - [ ] Thumbnail (1200x628)
-- [ ] Logo/branding
-
-**Sales Page:**
 - [ ] Headline A/B options
-- [ ] Full copy written
-- [ ] FAQ complete
-- [ ] Pricing finalized
-
-**Technical:**
-- [ ] Files organized and named
+- [ ] Troubleshooting covers common issues
 - [ ] Delivery method tested
 - [ ] Payment processing verified
-- [ ] Email sequence ready
 ```
 
 ### 5.2 Launch Day

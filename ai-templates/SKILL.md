@@ -38,9 +38,9 @@ The AI Templates skill transforms technical expertise into revenue-generating di
 - **Planning a product line** — Decide what to build next, bundle strategy, portfolio gaps
 - **Optimizing sales** — A/B test headlines, improve conversions, reduce refunds
 
-> For niche research and market validation, see **trl-market-intelligence** (`references/niche-discovery.md` for discovery, `references/niche-research-templates.md` for scoring). Use it before this skill to validate demand.
+> For niche research and market validation, see **market-intelligence** (`references/niche-discovery.md` for discovery, `references/niche-research-templates.md` for scoring). Use it before this skill to validate demand.
 
-> For stream selection, see **trl-monetization-strategy** (`references/assessment.md`). For portfolio-level coordination, see **trl-conversion-engineer** (`references/portfolio-strategy.md`).
+> For stream selection, see **monetization-strategy** (`references/assessment.md`). For portfolio-level coordination, see **conversion-engineer** (`references/portfolio-strategy.md`).
 
 ## Product Types
 
@@ -85,7 +85,7 @@ The AI Templates skill transforms technical expertise into revenue-generating di
 3. Find your angle (differentiation)
 4. Validate via audience/community feedback
 
-> Use **trl-market-intelligence** skill for systematic niche discovery and scoring. Pre-researched niches are summarized below.
+> Use **market-intelligence** skill for systematic niche discovery and scoring. Pre-researched niches are summarized below.
 
 ### Phase 2: Product Scoping (1-2 days)
 
@@ -165,7 +165,7 @@ Start on Gumroad (zero monthly cost, built-in discovery), graduate to own site a
 | Small Business Operations | SOPs, customer service automation | $147-297 |
 | Technical Writing Automation | API docs, README generation | $97-197 |
 
-> Use the **trl-market-intelligence** skill for niche scoring and validation before building.
+> Use the **market-intelligence** skill for niche scoring and validation before building.
 
 ## Success Metrics
 
@@ -235,7 +235,7 @@ All products must pass before launch:
 ## Quick Start Checklist
 
 - [ ] Choose your niche (problem space you can solve)
-- [ ] Validate demand using **trl-market-intelligence** skill
+- [ ] Validate demand using **market-intelligence** skill
 - [ ] Identify your differentiation (why you vs. competitors)
 - [ ] Scope your first product using `references/agent-playbook.md`
 - [ ] Create product in a 4-week sprint
@@ -251,12 +251,12 @@ All products must pass before launch:
 
 | Skill | When to Invoke | Key File |
 |---|---|---|
-| **trl-market-intelligence** | Before building -- validate niche demand and score opportunity | `references/niche-research-templates.md` |
-| **trl-monetization-strategy** | Before choosing AI Templates as your stream -- compare options | `references/assessment.md` |
-| **trl-conversion-engineer** | When managing multiple streams -- sequencing, synergies, weekly cadences | `references/portfolio-strategy.md` |
-| **trl-content-publishing** | When writing articles that promote your templates -- content drives template sales | `references/agent-playbook.md` |
-| **trl-print-on-demand** | When your template community is large enough for branded merch | `SKILL.md` |
-| **trl-user-experience-engineer** | When building sales/landing pages for your template products | `references/outputs/landing-pages.md` |
+| **market-intelligence** | Before building -- validate niche demand and score opportunity | `references/niche-research-templates.md` |
+| **monetization-strategy** | Before choosing AI Templates as your stream -- compare options | `references/assessment.md` |
+| **conversion-engineer** | When managing multiple streams -- sequencing, synergies, weekly cadences | `references/portfolio-strategy.md` |
+| **content-publishing** | When writing articles that promote your templates -- content drives template sales | `references/agent-playbook.md` |
+| **print-on-demand** | When your template community is large enough for branded merch | `SKILL.md` |
+| **user-experience-engineer** | When building sales/landing pages for your template products | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 
@@ -265,7 +265,10 @@ All products must pass before launch:
 | File | When to Read |
 |---|---|
 | `references/agent-playbook.md` | During ideation, scoping, development, and testing — contains all agent prompts and workflows |
+| `references/agent-playbook.claude-code.md` | When executing via Claude Code — agent-executable workflows for each phase (parallel to agent-playbook.md) |
 | `references/templates-reference.md` | During launch prep — scoping frameworks, pricing strategies, launch checklists, listing optimization |
+| `references/platform-setup.md` | During launch — step-by-step Gumroad setup from account creation to live listing |
+| `references/worked-example-devops-prompt-kit.md` | When building a first product — end-to-end worked example from scope to launch |
 
 ### Assets
 

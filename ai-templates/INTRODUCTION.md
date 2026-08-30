@@ -1,5 +1,5 @@
 ---
-skill: trl-ai-templates
+skill: ai-templates
 version: "1.0"
 compatible_with:
   - claude-code
@@ -8,7 +8,7 @@ last_updated: 2026-05-28
 
 # AI Templates — Introduction
 
-The `trl-ai-templates` skill guides the full lifecycle of AI-powered digital products: prompt libraries, workflow templates, MCP server packages, and boilerplate kits. It covers ideation, scoping, development, launch copy, and post-launch iteration. Designed for technical practitioners who want to monetize expertise as sellable digital products on platforms like Gumroad, Stan Store, or a self-hosted storefront. Primary value: a structured sprint from niche concept to revenue-generating V1 in four weeks or less.
+The `ai-templates` skill guides the full lifecycle of AI-powered digital products: prompt libraries, workflow templates, MCP server packages, and boilerplate kits. It covers ideation, scoping, development, launch copy, and post-launch iteration. Designed for technical practitioners who want to monetize expertise as sellable digital products on platforms like Gumroad, Stan Store, or a self-hosted storefront. Primary value: a structured sprint from niche concept to revenue-generating V1 in four weeks or less.
 
 ## Input Contract
 
@@ -40,7 +40,7 @@ inputs:
 
     - pattern: "assets/niche-research-*.md"
       format: markdown
-      description: "Validated niche scoring output from trl-market-intelligence"
+      description: "Validated niche scoring output from market-intelligence"
       schema: "See market-intelligence/references/niche-discovery.md"
       example: |
         niche: Technical Writing Automation
@@ -48,7 +48,7 @@ inputs:
         demand_evidence: High (Forum requests, 3 competitors)
 
   context_expectations:
-    - "Niche validated via trl-market-intelligence before running ideation or scoping workflows"
+    - "Niche validated via market-intelligence before running ideation or scoping workflows"
     - "assets/ directory for project tracker (created if absent)"
     - "Optional: existing product files or draft prompts for testing workflows"
 ```
@@ -113,14 +113,14 @@ conventions:
   structure:
     - "One product per scope document"
     - "All prompts must be tested before launch (target 8+/10 average)"
-    - "Run trl-market-intelligence first; never skip niche validation"
+    - "Run market-intelligence first; never skip niche validation"
   anti_patterns:
     - "Do not skip niche validation and jump straight to scoping — unvalidated products waste build time"
     - "Do not price below $27 for a substantial product; undermines perceived value"
     - "Do not use :latest or vague platform advice — always check platform-comparison.md for current fees"
     - "Do not combine multiple product scopes in one document"
   prerequisites:
-    - "trl-market-intelligence niche validation with score >= 5.0 before ideation"
+    - "market-intelligence niche validation with score >= 5.0 before ideation"
     - "assets/ directory (created automatically if absent)"
 ```
 
@@ -137,14 +137,14 @@ conventions:
 ## Quick Examples
 
 ### Ideation from a niche
-`/trl-ai-templates Generate product ideas for technical writing automation`
+`/ai-templates Generate product ideas for technical writing automation`
 
 ### Scoping a concept
-`/trl-ai-templates Scope product: API Documentation Prompt Library`
+`/ai-templates Scope product: API Documentation Prompt Library`
 
 ### Launch copy
-`/trl-ai-templates Write launch copy for: CI/CD Prompt Library, $67, Gumroad`
+`/ai-templates Write launch copy for: CI/CD Prompt Library, $67, Gumroad`
 
 ### Handoff from market-intelligence
-After `/trl-market-intelligence` validates a niche (score >= 5.0), invoke:
-`/trl-ai-templates Generate product ideas for [validated-niche]`
+After `/market-intelligence` validates a niche (score >= 5.0), invoke:
+`/ai-templates Generate product ideas for [validated-niche]`
