@@ -45,17 +45,30 @@ function MyInput({ ref, ...props }: { ref?: React.Ref<HTMLInputElement> }) {
 }} />
 ```
 
-#### 3. `useContext` Render Path Change
+#### 3. Context as a Provider
 
 ```tsx
-// React 18: context change triggers re-render of the component that called useContext
-// React 19: context change can be accessed synchronously without re-render
+// React 18: <Context.Provider> required
+<TeamContext.Provider value={team}>
+  <Page />
+</TeamContext.Provider>
 
-import { useContext } from 'react';
-
-// If provider value changes, React 19 may skip re-render if the consumed
-// value hasn't actually changed (more efficient)
+// React 19: render the context directly as a provider
+<TeamContext value={team}>
+  <Page />
+</TeamContext>
 ```
+
+`<Context.Provider>` still works in React 19 but is deprecated in the docs —
+prefer the direct form for new code. Codemod: `npx react-codemod@latest` can
+rewrite providers automatically.
+
+> Note: `useContext` re-render semantics did **not** change in React 19 — a
+> context value change still re-renders every component that calls `useContext`
+> (or `use(Context)`) with that context. Re-render reduction comes from how you
+> structure provider values (splitting contexts, memoizing the value object),
+> not from React core. Verify edge cases against the official
+> [React 19 upgrade guide](https://react.dev/blog/2024/12/05/react-19-upgrade-guide).
 
 #### 4. String Refs Removed
 

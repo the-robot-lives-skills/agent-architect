@@ -4,14 +4,20 @@
 
 ---
 
-### CVE-2025-66478 (December 2025) - CVSS 10.0
+### CVE-2025-66478 (Next.js) / CVE-2025-55182 (React) (December 2025) - CVSS 10.0
 
 **Unauthenticated Remote Code Execution in React Server Components Protocol**
+
+> Known as "React2Shell". Two CVE IDs cover the same vulnerability:
+> **CVE-2025-55182** is the React-side ID (the flaw is in the RSC/Flight
+> protocol packages React ships); **CVE-2025-66478** is the Next.js-side ID
+> for the downstream exposure. Patch both `react`/`react-dom` and `next`.
 
 | Field | Detail |
 |:------|:-------|
 | **Severity** | CRITICAL (CVSS 10.0) |
-| **Affected** | Next.js 15.x, 16.x using React Server Components (RSC) |
+| **CVEs** | CVE-2025-55182 (React), CVE-2025-66478 (Next.js) |
+| **Affected** | React 19.0.0, 19.1.0, 19.1.1, 19.2.0 RSC packages; Next.js 15.x / 16.x using React Server Components |
 | **Fixed in** | React 19.0.1, 19.1.2, 19.2.1; Next.js patched releases |
 | **Attack vector** | Network (unauthenticated) |
 | **Impact** | Full remote code execution on the server |
@@ -79,6 +85,9 @@ export const config = {
 
 **Denial of Service in RSC Protocol**
 
+> CVE-2025-55184 is the React-side ID; the Next.js Dec 11 2025 advisory tracks
+> the downstream exposure of the same upstream React flaw.
+
 | Field | Detail |
 |:------|:-------|
 | **Severity** | HIGH (CVSS 7.5) |
@@ -103,6 +112,9 @@ Upgrade to patched Next.js release. Apply the middleware workaround from CVE-202
 ### CVE-2025-55183 (December 2025) - MEDIUM Severity
 
 **Source Code Exposure via RSC Protocol**
+
+> CVE-2025-55183 is the React-side ID (upstream React Server Functions);
+> Next.js patched releases address the downstream exposure.
 
 | Field | Detail |
 |:------|:-------|

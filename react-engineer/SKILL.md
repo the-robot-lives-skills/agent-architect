@@ -39,7 +39,7 @@ ch-description: >-
 - **Cost control**: Serverless function optimization, ISR tuning, edge runtime selection, caching strategy, bandwidth reduction
 - **Migration work**: Pages Router → App Router, React 18 → 19, Next.js 14 → 15/16, CRA → Vite/Next.js
 - **Debugging**: Hydration mismatches, stale closures, memory leaks, render loops, suspense waterfalls
-- **Security**: RSC vulnerability mitigation (CVE-2025-66478, CVE-2025-55184, CVE-2025-55183), Server Action input validation, middleware auth
+- **Security**: RSC vulnerability mitigation (CVE-2025-66478 / CVE-2025-55182, CVE-2025-55184, CVE-2025-55183), Server Action input validation, middleware auth
 
 ## Anti-Scope
 
@@ -47,11 +47,11 @@ This skill does NOT cover:
 - React Native (mobile-specific concerns)
 - Non-React frameworks (Vue, Svelte, Angular)
 - Backend infrastructure (databases, message queues, container orchestration)
-- Design system creation (see `trl-user-experience-engineer`)
+- Design system creation (see `user-experience-engineer`)
 
 > For mobile React Native engineering, use a dedicated mobile skill.
 > For backend API design beyond Next.js Route Handlers, use a backend engineering skill.
-> For UI/UX design and component libraries, see `trl-user-experience-engineer`.
+> For UI/UX design and component libraries, see `user-experience-engineer`.
 
 ## Visual Direction Mockups (Optional)
 
@@ -59,10 +59,10 @@ Advisory tier — run this when the user asks for visual direction or when
 starting a new public-facing surface; never block core React work on it.
 Before committing to a visual style for the surface, run the shared
 mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
-plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
-`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan +
-prompts** → generate → agent critique + user feedback loop → proceed only
-with the user-selected direction. Tool detection: `generate-media-prompt`
+plan 3–5 style directions → prepare `.media.prompt` prompts (provider
+choice per the workflow's provider quick reference) → **hard gate: user
+approves plan + prompts** → generate → agent critique + user feedback
+loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt`
 CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with
 disclosed downgrade.
 
@@ -81,7 +81,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 ### Implementing Deep Linking / Browser History
 1. Read [browser-navigation-guide.md](references/browser-navigation-guide.md) cover to cover
 2. Check [url-state-patterns.md](references/url-state-patterns.md) for your specific pattern
-3. Use the testing checklist in [browser-navigation-guide.md](references/browser-navigation-guide.md#testing-checklist)
+3. Use the testing checklist in [browser-navigation-guide.md](references/browser-navigation-guide.md#9-testing-checklist)
 
 ### Migrating to React 19 / Next.js 16
 1. Read [migration-guide.md](references/migration-guide.md) for breaking changes
@@ -130,9 +130,9 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Component library design, accessibility audits, UI mockups
-- **trl-kubernetes-engineer** — Deploying Next.js on Kubernetes with Helm charts
-- **trl-threat-modeler** — Security review of RSC endpoints and Server Actions
+- **user-experience-engineer** — Component library design, accessibility audits, UI mockups
+- **kubernetes-engineer** — Deploying Next.js on Kubernetes with Helm charts
+- **threat-modeler** — Security review of RSC endpoints and Server Actions
 - **media-generator** — `.media.prompt` authoring and generation for the screen style boards
 
 ## Bundled Resources
@@ -150,7 +150,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 - [ssr-ssg-isp-guide.md](references/ssr-ssg-isp-guide.md) — SSR/SSG/ISR/PPR decision matrix, streaming, SEO metadata, structured data, sitemaps, open graph
 - [cost-control-guide.md](references/cost-control-guide.md) — Serverless cost optimization, ISR tuning, DB cost reduction, edge vs nodejs, self-hosting, bandwidth
 - [migration-guide.md](references/migration-guide.md) — React 18->19, Next.js 14->15->16, Pages->App Router migration steps
-- [security-advisories.md](references/security-advisories.md) — CVE-2025-66478, CVE-2025-55184, CVE-2025-55183: impact, affected versions, mitigations
+- [security-advisories.md](references/security-advisories.md) — CVE-2025-66478 / CVE-2025-55182, CVE-2025-55184, CVE-2025-55183: impact, affected versions, mitigations
 - [typescript-patterns.md](references/typescript-patterns.md) — Strict React TypeScript: typed routes, typed actions, generic components, discriminated unions
 - [testing-guide.md](references/testing-guide.md) — Vitest, React Testing Library, MSW, Server Action testing, API route testing, Playwright E2E
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows
