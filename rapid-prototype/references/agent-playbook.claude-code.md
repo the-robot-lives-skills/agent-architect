@@ -1,6 +1,6 @@
 # Rapid Prototype — Claude Code Agent Playbook
 
-> Agent-executable version of trl-rapid-prototype workflows. Designed for Claude Code
+> Agent-executable version of rapid-prototype workflows. Designed for Claude Code
 > to run timeboxed spike-and-evaluate sessions. This does NOT replace the human-facing
 > documentation — it's a parallel execution layer.
 
@@ -65,6 +65,9 @@ Standard four-phase flow from concept to recommendation.
 ```yaml
 workflow: full-prototype
 duration: ~2-4 hours
+# Agent sessions translate wall-clock timeboxes to effort budgets (e.g. a 2h spike ≈
+# a bounded number of build/test iterations agreed with the user); the halfway
+# checkpoint applies at 50% of the effort budget.
 
 steps:
   - id: extract-hypothesis

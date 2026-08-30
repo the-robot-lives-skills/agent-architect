@@ -39,9 +39,9 @@ This skill transforms vague "could we...?" questions into concrete answers backe
 - **Integration check** — Need to prove two systems can talk to each other before designing the full integration
 - **Learning spike** — New domain or technology; build something small to develop intuition
 
-> For market validation of a product concept, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For building a production-ready version after go, see **trl-ai-templates** or the relevant execution skill.
-> For full architecture planning after feasibility is confirmed, see the Plan agent or **trl-skill-engineer** for skill-shaped outputs.
+> For market validation of a product concept, see the **market-intelligence** skill — its `references/niche-discovery.md` covers this.
+> For building a production-ready version after go, see **ai-templates** or the relevant execution skill.
+> For full architecture planning after feasibility is confirmed, see the Plan agent or **skill-engineer** for skill-shaped outputs.
 
 ## Prototype Workflow
 
@@ -77,6 +77,8 @@ Before any code, nail down exactly what you're testing.
 | Trivial (API call, library test) | 1 hour | 2 hours |
 | Moderate (integration, small feature) | 2 hours | 3 hours |
 | Complex (multi-component, novel algorithm) | 3 hours | 4 hours |
+
+> In agent-driven sessions, wall-clock timeboxes translate to effort budgets — e.g. a 2h spike becomes a bounded number of build/test iterations agreed with the user — and the halfway checkpoint applies at 50% of that effort budget.
 
 **Anti-scope list:** Explicitly name 3-5 things you will NOT build. This is the most important part of framing.
 
@@ -121,7 +123,7 @@ Systematic assessment, not vibes.
 - **2** — Significant concerns, high risk of production issues
 - **1** — Fundamental blocker or deal-breaker discovered
 
-**Overall threshold:** Average >= 3.0 for go, any single dimension at 1 is automatic no-go.
+**Overall threshold:** Average >= 3.0 to proceed to a recommendation (see Phase 4 for the GO vs GO WITH CONDITIONS split), any single dimension at 1 is automatic no-go.
 
 ### Phase 4: Recommend
 
@@ -190,7 +192,7 @@ Produce the decision document. Three possible outcomes:
 
 ## Visual Direction Mockups
 
-Before committing to a visual style for a spike's user-visible surface, run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+Before committing to a visual style for a spike's user-visible surface, use the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`) for tool detection and provider selection; the default fallback is inline SVG. The workflow: plan 3–5 style directions → prepare `.media.prompt` prompts → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction.
 
 - **Mockup artifacts:** UI direction boards for the demo
 - **Gate trigger:** spike has a user-visible surface
@@ -240,12 +242,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-market-intelligence** — Validate market demand before prototyping a product concept
-- **trl-ai-templates** — Build production digital products after a go decision
-- **trl-user-experience-engineer** — Design interfaces for concepts that pass feasibility
-- **trl-skill-engineer** — Meta-skill for when the prototype is itself a skill
-- **trl-threat-modeler** — Security assessment for prototypes that touch sensitive systems
-- **trl-dba-db-designer-and-tuning** — Database design guidance for prototypes with data persistence needs
+- **market-intelligence** — Validate market demand before prototyping a product concept
+- **ai-templates** — Build production digital products after a go decision
+- **user-experience-engineer** — Design interfaces for concepts that pass feasibility
+- **skill-engineer** — Meta-skill for when the prototype is itself a skill
+- **threat-modeler** — Security assessment for prototypes that touch sensitive systems
+- **dba-db-designer-and-tuning** — Database design guidance for prototypes with data persistence needs
 - **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups
 
 ## Bundled Resources

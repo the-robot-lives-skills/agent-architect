@@ -1,6 +1,6 @@
 # Prototype Variants
 
-Adapting the trl-rapid-prototype process for non-code spikes.
+Adapting the rapid-prototype process for non-code spikes.
 
 ## Design Spike
 
