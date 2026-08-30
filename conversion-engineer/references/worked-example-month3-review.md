@@ -8,7 +8,7 @@
 
 ### Executive Summary
 
-Three months in. Templates are generating revenue but below projections. Content is building audience slowly. POD hasn't launched yet (per plan). Total revenue: $487/month, well below the $300 Month 3 projection for combined — wait, actually above. The template revenue is carrying things, but growth is flattening. Content needs to start driving template traffic soon.
+Three months in. Templates are generating revenue ahead of projections. Content is building audience slowly. POD hasn't launched yet (per plan). Total revenue: $487/month, above the $300 Month 3 projection for combined. The template revenue is carrying things, but growth is flattening. Content needs to start driving template traffic soon.
 
 ---
 
@@ -32,14 +32,14 @@ Three months in. Templates are generating revenue but below projections. Content
 
 | Metric | Value | Target | Status |
 |--------|-------|--------|--------|
-| Revenue | $423 | $400 | **Ahead** |
+| Revenue | $487 | $400 | **Ahead** |
 | Products Live | 3 | 3 | On Track |
 | New Products | 1 (Docker Optimization Kit) | 1 | On Track |
 | Units Sold | 11 | 12 | Close |
-| Avg Price | $38.45 | $47 | Below (discounts) |
+| Avg Price | $44.27 | $47 | Below (discounts) |
 | Refund Rate | 4.5% (2/44 lifetime) | <10% | **Good** |
 | Hours Invested | 26h | 24h | Slightly Over |
-| Revenue/Hour | $16.27 | >$15 | **Good** |
+| Revenue/Hour | $18.73 | >$15 | **Good** |
 
 **Product breakdown:**
 
@@ -70,7 +70,7 @@ Three months in. Templates are generating revenue but below projections. Content
 | Hours Invested | 12h | 12h | On Track |
 | Revenue/Hour | $5.33 | N/A (pre-revenue) | N/A |
 
-**Where the $64 came from:** One Dev.to article was picked up by the platform's weekly digest, driving 4,200 views. This pushed 3 readers to the Python API template → $141 in sales. Attributing 45% to content effort = $64. (This is the Content→Templates bridge working.)
+**Where the $64 came from:** One Dev.to article was picked up by the platform's weekly digest, driving 4,200 views. This pushed 3 readers to the Python API template → $141 in sales. Attributing 45% to content effort = $64. (This is the Content→Templates bridge working. The $64 is attribution *within* the $487 template revenue, not additional income — Total Revenue stays $487.)
 
 **Article performance:**
 
@@ -121,7 +121,7 @@ Per the Moderate strategy, POD launches at month 6. No action needed.
 
 ### Bridge Assessment
 
-- **Content → Templates (0.07% of views):** Below the 0.5-2% benchmark, but the K8s article drove 3 direct purchases. The rate is low because the Docker article had low traffic, not because the bridge is broken. When articles get views, the bridge works.
+- **Content → Templates (0.07% of views):** Below the 0.5-2% end-to-end (of-readers) benchmark, but the K8s article drove 3 direct purchases. The rate is low because the Docker article had low traffic, not because the bridge is broken. When articles get views, the bridge works.
 - **Templates → Content (28% of buyers):** Above the 8-15% benchmark. The README CTA is working well. 12 of 43 total buyers have subscribed to the newsletter. This is excellent.
 
 ---
@@ -132,7 +132,7 @@ Per the Moderate strategy, POD launches at month 6. No action needed.
 
 | Stream | Hours/Week | Revenue/Month | RPH | Growth | Decision |
 |--------|-----------|--------------|-----|--------|----------|
-| Templates | 6.5h | $423 | $16.27 | +48% | **Maintain** |
+| Templates | 6.5h | $487 | $18.73 | +48% | **Maintain** |
 | Content | 3h | $64 (attributed) | $5.33 | Accelerating | **Maintain** |
 | POD | 0h | $0 | N/A | Not started | **Per plan** |
 
@@ -140,7 +140,7 @@ Per the Moderate strategy, POD launches at month 6. No action needed.
 
 | Rule | Condition | Met? | Action |
 |------|-----------|------|--------|
-| Double Down | RPH > $20 AND growing | No (RPH is $16.27) | Not triggered |
+| Double Down | RPH > $20 AND growing | No (RPH is $18.73) | Not triggered |
 | Maintain | RPH $8-20 AND stable | Yes (Templates) | Keep current hours |
 | Investigate | RPH < $8 for 2+ months | Content at $5.33, but expected pre-revenue | Not triggered (too early) |
 | Early Stage Exception | Stream < 3 months | Both streams qualify | Do not rebalance yet |

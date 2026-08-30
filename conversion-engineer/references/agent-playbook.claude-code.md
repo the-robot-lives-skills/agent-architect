@@ -1,6 +1,6 @@
 # Conversion Engineer — Claude Code Agent Playbook
 
-> Alternate agent-executable version of the trl-conversion-engineer operational workflows. Designed for Claude Code to run structured portfolio reviews, cross-promotion audits, and stream rebalancing. This does NOT replace the human-facing skill docs — it's a parallel execution layer.
+> Alternate agent-executable version of the conversion-engineer operational workflows. Designed for Claude Code to run structured portfolio reviews, cross-promotion audits, and stream rebalancing. This does NOT replace the human-facing skill docs — it's a parallel execution layer.
 
 ---
 
@@ -222,7 +222,7 @@ steps:
     per_bridge:
       - bridge: content_to_templates
         metrics: [mentions, clicks, conversions, rate]
-        benchmark: "0.5-2% of article readers"
+        benchmark: "0.5-2% of article readers (end-to-end purchase rate; not the 2-5% CTR / 10-20% of-clicks funnel stages)"
       - bridge: templates_to_content
         metrics: [post_purchase_subscribes, rate]
         benchmark: "8-15% of buyers"
@@ -257,7 +257,7 @@ steps:
       ### Bridge Performance
       | Bridge | Active? | Mentions | Clicks | Conversions | Rate | Benchmark | Status |
       |--------|---------|---------|--------|-------------|------|-----------|--------|
-      | Content → Templates | Y/N | X | X | X | X% | 0.5-2% | |
+      | Content → Templates | Y/N | X | X | X | X% | 0.5-2% (of readers, end-to-end) | |
       | Templates → Content | Y/N | X | X | X | X% | 8-15% | |
       | Content → Merch | Y/N | X | X | X | X% | 0.5-1% | |
       | Merch → Content | Y/N | X | X | X | X% | 3-5% | |
@@ -443,7 +443,7 @@ steps:
     action: assess
     description: >
       Check whether expansion streams are warranted.
-      Reference trl-monetization-strategy SKILL.md "Expansion Streams" section.
+      Reference monetization-strategy SKILL.md "Expansion Streams" section.
     criteria:
       - email_subscribers > 500
       - core_stream_revenue > 1000_per_month

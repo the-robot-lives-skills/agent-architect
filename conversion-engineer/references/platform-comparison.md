@@ -1,6 +1,8 @@
 # Platform Comparison
 
 > Canonical pricing, fees, pros/cons for all selling and monetization platforms referenced across skills. All other skills should reference this file instead of maintaining their own pricing info.
+>
+> **Review needed:** Fee/tier claims below were last verified 2026-03-25 — re-check against current platform pricing before high-stakes use.
 
 ---
 
@@ -226,7 +228,7 @@ Developer who wants API control?
   --> Buttondown (API-first, markdown-native)
 ```
 
-> For full newsletter platform comparison, see `content-publishing/SKILL.md` section "Newsletter Platform Comparison."
+> For full newsletter platform comparison, see the content-publishing skill's "Newsletter Platform Comparison" section.
 
 **Discovery / Audience Building (not monetization platforms, but essential for traffic):**
 ```

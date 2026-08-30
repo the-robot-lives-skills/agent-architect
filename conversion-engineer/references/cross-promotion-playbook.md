@@ -1,6 +1,6 @@
 # Cross-Promotion Playbook
 
-> Concrete tactics for promoting between AI Templates, Content Publishing, and Print on Demand. The trl-conversion-engineer's core operational manual: when to cross-promote, what to say, and how to avoid being annoying.
+> Concrete tactics for promoting between AI Templates, Content Publishing, and Print on Demand. The conversion-engineer's core operational manual: when to cross-promote, what to say, and how to avoid being annoying.
 
 ---
 
@@ -53,7 +53,7 @@ Every pair of streams has a natural bridge — a transition that feels helpful r
 
 | Bridge | Direction | Mechanism | Conversion Rate |
 |--------|-----------|-----------|-----------------|
-| 1 | Content → Templates | Tutorial → "I packaged this into a product" | 2-5% of article readers |
+| 1 | Content → Templates | Tutorial → "I packaged this into a product" | 2-5% of article readers (click-through to CTA, not purchases) |
 | 2 | Templates → Content | Product readme → "Get weekly tips" | 8-15% of buyers |
 | 3a | Content → Merch | Newsletter → "Show your [niche] pride" | 0.5-2% of subscribers |
 | 3b | Merch → Content | Packaging/inserts → newsletter signup | 3-8% of buyers |
@@ -81,7 +81,7 @@ Write a tutorial that solves a problem manually, then offer a template that auto
 
 **Why it works:** The article proved your competence. The template offer is congruent — same person, same topic, just packaged differently.
 
-**Conversion benchmark:** 2-5% of article readers who reach the CTA click through; 10-20% of click-throughs purchase.
+**Conversion benchmark:** 2-5% of article readers who reach the CTA click through; 10-20% of click-throughs purchase. (Two-stage funnel rates — of-readers click, then of-clickers purchase. Different units from the 0.5-2% *of-readers* end-to-end purchase benchmark in the measurement tables; don't grade one against the other.)
 
 ### Tactic 1.2: The Content Series Seed
 
@@ -345,7 +345,7 @@ If you find yourself exceeding 30%, you're eroding trust faster than you're buil
 
 | Bridge | Metric | Target | Tracking Method |
 |--------|--------|--------|-----------------|
-| Content → Templates | Article-to-purchase rate | 0.5-2% of readers | UTM links per article |
+| Content → Templates | Article-to-purchase rate | 0.5-2% of readers (end-to-end article→purchase; not the 2-5% CTR / 10-20% of-clicks funnel stages) | UTM links per article |
 | Templates → Content | Post-purchase subscribe rate | 8-15% of buyers | Gumroad → newsletter tracking |
 | Content → Merch | Newsletter-to-merch rate | 0.5-1% per mention | UTM links in newsletter |
 | Merch → Content | Insert-to-subscribe rate | 3-5% of orders | Dedicated landing page URL |
@@ -401,7 +401,7 @@ For tracking which bridge drove a conversion:
 
 ---
 
-*This is the trl-conversion-engineer's core operational manual. For portfolio-level strategy and monthly reviews, see [portfolio-strategy.md](portfolio-strategy.md). For platform pricing and fees, see [platform-comparison.md](platform-comparison.md).*
+*This is the conversion-engineer's core operational manual. For portfolio-level strategy and monthly reviews, see [portfolio-strategy.md](portfolio-strategy.md). For platform pricing and fees, see [platform-comparison.md](platform-comparison.md).*
 
 ---
 
