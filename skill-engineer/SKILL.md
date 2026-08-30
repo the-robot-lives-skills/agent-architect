@@ -14,8 +14,8 @@ extended_description: >
   doesn't say "skill engineering." Also trigger on building Claude skills, agent
   instruction design, skill scaffolding, MCP tool selection,
   DYNAMIC_SKILLSET_TAILOR, or NPL_MCP_ENABLED_SKILLS. For testing or
-  scoring a finished skill across scenarios, hand off to trl-skill-evaluator;
-  for generating/scoring the prompt variants themselves, trl-prompt-optimizer.
+  scoring a finished skill across scenarios, hand off to skill-evaluator;
+  for generating/scoring the prompt variants themselves, prompt-optimizer.
 ch-description: >
   設計、建構、整合並稽核 AI 代理技能、操作手冊、MCP/CLI 工具、提示詞變體與覆寫層。
   適用於 Claude 技能工程、觸發語設計、DYNAMIC_SKILLSET_TAILOR 或
@@ -59,10 +59,10 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 - **Scaffolding quickly** — Provide a detailed brief and skip straight to generation
 - **Tailoring a skill to a use case** — Build variant-group layouts, `.USE-CASE/` overlays, or npl-mcp fetch stubs (flag-gated; see Prompt Tailoring Modes)
 
-> For generating and eval-scoring the prompt variants a tailored skill consumes, see **trl-prompt-optimizer** (`references/file-mode-convention.md`).
-> For niche validation before building a skill-based product, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For landing pages and product pages for a published skill, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For SEO optimization of skill documentation, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For generating and eval-scoring the prompt variants a tailored skill consumes, see **prompt-optimizer** (`references/file-mode-convention.md`).
+> For niche validation before building a skill-based product, see **market-intelligence** (`references/niche-discovery.md`).
+> For landing pages and product pages for a published skill, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For SEO optimization of skill documentation, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
 
 ## Skill Anatomy
 
@@ -193,11 +193,11 @@ Five structural patterns cover most skill designs:
 
 | Archetype | Example | Structure | Best For |
 |-----------|---------|-----------|----------|
-| **Catalog** | trl-seo-guru | Heavy KB, numbered files, light process | Reference-heavy domains |
-| **Workflow** | trl-ai-templates | Phased process, moderate KB | Step-by-step methodologies |
-| **Service** | trl-user-experience-engineer | Deep reference library, cross-cutting | Multi-format output skills |
-| **Strategy** | trl-monetization-strategy | Decision framework, light execution | Advisory/analytical skills |
-| **Meta** | trl-skill-engineer | Teaches a practice, generates artifacts | Self-referential tools |
+| **Catalog** | seo-guru | Heavy KB, numbered files, light process | Reference-heavy domains |
+| **Workflow** | ai-templates | Phased process, moderate KB | Step-by-step methodologies |
+| **Service** | user-experience-engineer | Deep reference library, cross-cutting | Multi-format output skills |
+| **Strategy** | monetization-strategy | Decision framework, light execution | Advisory/analytical skills |
+| **Meta** | skill-engineer | Teaches a practice, generates artifacts | Self-referential tools |
 
 > For detailed archetype specifications, see [references/patterns/skill-structure-patterns.md](references/patterns/skill-structure-patterns.md).
 
@@ -276,7 +276,7 @@ Two **opt-in, flag-gated** scaffold modes let a skill's instructional files be t
 | **Dynamic tailoring** | `DYNAMIC_SKILLSET_TAILOR=enabled` | Each instructional/KB `{FILE}.md` becomes a variant group — `{FILE}.md.prompt` spec (eval rules + dataset), `.{FILE}.md/` variants dir seeded with `baseline`, live file as a selection symlink — plus checked-in `.USE-CASE/{slug}` overlays: sparse override declarations, a mirrored symlink tree mountable as the skill root, and a `meta.lock` drift ledger with a mirror → drift-check → re-evaluate → override → lock refresh cycle |
 | **MCP fetch stubs** | `NPL_MCP_ENABLED_SKILLS=true` | Instructional files emitted as npl-mcp `Prompt.Get` stubs (`name@variant@version` addressing, mandatory local fallback) instead of full bodies; composable with dynamic tailoring as an `mcp-stub` variant |
 
-The per-file convention (spec format, variants, symlink/pin selection) is owned by **trl-prompt-optimizer**; this skill applies it skill-wide and adds the overlay + enable/disable layer. A use-case-aware `llm-toolkit skill enable --use-case/--intent [--optimize]` flow is specced (not yet implemented) that matches existing variants against the stated usage and hands off to trl-prompt-optimizer only when nothing satisfies.
+The per-file convention (spec format, variants, symlink/pin selection) is owned by **prompt-optimizer**; this skill applies it skill-wide and adds the overlay + enable/disable layer. A use-case-aware `llm-toolkit skill enable --use-case/--intent [--optimize]` flow is specced (not yet implemented) that matches existing variants against the stated usage and hands off to prompt-optimizer only when nothing satisfies.
 
 > For the full mechanics, see [references/dynamic-prompt-tailoring.md](references/dynamic-prompt-tailoring.md) and [references/npl-mcp-prompt-stubs.md](references/npl-mcp-prompt-stubs.md).
 
@@ -361,22 +361,22 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 ## Related Skills
 
 **Adjacent meta-skills (know the boundary — see NOT-clauses below):**
-- **trl-skill-evaluator** — Runs task-flow, dialogue, and exam-based *evals* against a finished skill. skill-engineer *builds and self-checks*; skill-evaluator *tests at depth across scenarios/models*. Hand off after scaffolding.
-- **trl-agent-architect** — Designs standalone agent/subagent definitions (`.claude/agents/*.md`). Use it when the deliverable is an *agent*, not a *skill module*.
-- **trl-agentic-harness-engineer** — Designs the runtime harness (loops, tool sandboxing, guardrails, red-teaming) an agent runs inside.
-- **trl-mcp-architect / trl-mcp-builder / trl-mcp-forge** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
-- **trl-plugin-architect** — Designs Claude Code plugins (bundled commands/hooks/agents), a layer above individual skills.
-- **trl-prompt-optimizer** — Compresses/restyles individual prompts and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
+- **skill-evaluator** — Runs task-flow, dialogue, and exam-based *evals* against a finished skill. skill-engineer *builds and self-checks*; skill-evaluator *tests at depth across scenarios/models*. Hand off after scaffolding.
+- **agent-architect** — Designs standalone agent/subagent definitions (`.claude/agents/*.md`). Use it when the deliverable is an *agent*, not a *skill module*.
+- **agentic-harness-engineer** — Designs the runtime harness (loops, tool sandboxing, guardrails, red-teaming) an agent runs inside.
+- **mcp-architect / mcp-builder / mcp-forge** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
+- **plugin-architect** — Designs Claude Code plugins (bundled commands/hooks/agents), a layer above individual skills.
+- **prompt-optimizer** — Compresses/restyles individual prompts and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
 
 **Portfolio / downstream skills:**
-- **trl-user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
-- **trl-market-intelligence** — Validate niche demand before building a skill-based product
-- **trl-ai-templates** — Package skills as sellable digital products (prompt libraries, workflow templates)
-- **trl-content-publishing** — Write tutorials and articles that demonstrate skill capabilities
-- **trl-seo-guru** — Optimize skill documentation for discoverability in search and AI engines
-- **trl-conversion-engineer** — Coordinate skill-based products into a multi-stream portfolio
+- **user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
+- **market-intelligence** — Validate niche demand before building a skill-based product
+- **ai-templates** — Package skills as sellable digital products (prompt libraries, workflow templates)
+- **content-publishing** — Write tutorials and articles that demonstrate skill capabilities
+- **seo-guru** — Optimize skill documentation for discoverability in search and AI engines
+- **conversion-engineer** — Coordinate skill-based products into a multi-stream portfolio
 
-> **Trigger boundary:** if the user wants to *test/score/regress* a skill across scenarios or models → **trl-skill-evaluator**. If they want to *build or audit the skill module itself* → this skill.
+> **Trigger boundary:** if the user wants to *test/score/regress* a skill across scenarios or models → **skill-evaluator**. If they want to *build or audit the skill module itself* → this skill.
 
 ## Bundled Resources
 

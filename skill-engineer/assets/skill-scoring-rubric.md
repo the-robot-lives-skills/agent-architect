@@ -104,7 +104,7 @@ Rate each criterion 1-10. Multiply by weight for weighted score.
 - [ ] project-tracker.md in assets/
 
 **Scoring guide:**
-- 9-10: Perfect compliance; follows trl-user-experience-engineer exemplar formatting
+- 9-10: Perfect compliance; follows user-experience-engineer exemplar formatting
 - 7-8: All required elements present; minor formatting deviations
 - 5-6: Missing 1-2 required sections or files
 - 3-4: Missing multiple required elements

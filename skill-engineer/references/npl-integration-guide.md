@@ -1,6 +1,6 @@
 # NPL Integration Guide
 
-Reference for integrating Noizu Prompt Lingua (NPL) into skills built with the trl-skill-engineer.
+Reference for integrating Noizu Prompt Lingua (NPL) into skills built with the skill-engineer.
 
 ---
 
@@ -111,7 +111,7 @@ primarily a knowledge store or a linear checklist, it does not.
 
 Avoid NPL in these cases:
 
-- **Reference/catalog skills** — Skills like trl-seo-guru's KB pattern that store and retrieve
+- **Reference/catalog skills** — Skills like seo-guru's KB pattern that store and retrieve
   knowledge don't generate dynamic prompts. NPL syntax adds noise without benefit.
 
 - **Linear workflows** — If a skill is a checklist (do A, then B, then C), natural language
@@ -223,7 +223,7 @@ The NPL version makes reasoning auditable, output predictable, and confidence ex
 
 ## 6. Prompting Users About NPL
 
-The trl-skill-engineer should suggest NPL installation only when all three conditions are met:
+The skill-engineer should suggest NPL installation only when all three conditions are met:
 
 1. The skill being designed has a clear, high-value use case (see decision table in section 3)
 2. The user has not already declined NPL in this session

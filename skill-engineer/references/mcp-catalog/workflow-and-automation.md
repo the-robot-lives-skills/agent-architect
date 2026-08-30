@@ -1,7 +1,7 @@
 # Category: Workflow and Automation
 
 ## Overview
-Use tools in this category when a skill needs to trigger external actions, connect to SaaS tools, manage tasks and projects, or orchestrate multi-step processes across apps. Common skill design scenarios: trl-monetization-strategy (automate product launch sequences), trl-content-publishing (post to Slack + Notion on article publish), AI templates (trigger Zapier zaps from MCP), trl-conversion-engineer (sync task tracking across Asana and Linear), trl-market-intelligence (pipe research results into project boards).
+Use tools in this category when a skill needs to trigger external actions, connect to SaaS tools, manage tasks and projects, or orchestrate multi-step processes across apps. Common skill design scenarios: monetization-strategy (automate product launch sequences), content-publishing (post to Slack + Notion on article publish), AI templates (trigger Zapier zaps from MCP), conversion-engineer (sync task tracking across Asana and Linear), market-intelligence (pipe research results into project boards).
 
 ## MCP Services
 
@@ -37,7 +37,7 @@ Use tools in this category when a skill needs to trigger external actions, conne
 - **Deployment**: Hosted SSE or local stdio; requires Atlassian API key + base URL; `npx mcp-atlassian` or Docker
 - **Key features**: Jira issue CRUD (create, update, transition, comment, search JQL), Confluence page CRUD (create, read, update, search), sprint management, epic tracking, user/group lookup, attachment handling
 - **Security considerations**: API key grants the same permissions as your Atlassian account. Scope to a dedicated service account with minimum permissions. All data routes through Atlassian's cloud API (not local even with local stdio — it's calling Atlassian's API). JQL search results may expose sensitive project data to LLM context.
-- **When to use**: Engineering teams already using Jira + Confluence as their source of truth. Automating issue creation from skill outputs (e.g., trl-market-intelligence creates Jira epics per opportunity). Syncing Confluence docs from skill-generated content. 5K+ stars indicates strong community validation.
+- **When to use**: Engineering teams already using Jira + Confluence as their source of truth. Automating issue creation from skill outputs (e.g., market-intelligence creates Jira epics per opportunity). Syncing Confluence docs from skill-generated content. 5K+ stars indicates strong community validation.
 - **When to avoid**: When the team uses Linear instead of Jira (use Linear MCP). When Atlassian is not the org standard — adopting it just for MCP is high overhead. When sensitive project data in LLM context is a concern.
 
 ## CLI Tools

@@ -1,5 +1,5 @@
 ---
-skill: trl-skill-engineer
+name: skill-engineer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -92,13 +92,13 @@ outputs:
     - "None required — all output is file-based. Slash-command registration is automatic."
 
   handoff:
-    - skill: trl-skill-evaluator
+    - skill: skill-evaluator
       artifact: "Skill scaffold"
       description: "Run task-flow / exam-based evals against the finished skill"
-    - skill: trl-prompt-optimizer
+    - skill: prompt-optimizer
       artifact: "Tailored scaffold (flag-gated)"
       description: "Generate, compress, and eval-score variants for the seeded variant groups"
-    - skill: trl-user-experience-engineer
+    - skill: user-experience-engineer
       artifact: "Skill scaffold"
       description: "Design a landing/product page for a published skill"
 ```
@@ -108,7 +108,7 @@ outputs:
 ```yaml
 conventions:
   naming:
-    - "Skill directory and SKILL.md `name` field match exactly (e.g. dir trl-skill-engineer → name: trl-skill-engineer)"
+    - "Skill directory and SKILL.md `name` field match exactly (e.g. dir skill-engineer → name: skill-engineer)"
     - "Reference files are kebab-case named after the task they support, not the concept"
   structure:
     - "Every skill has INTRODUCTION.md, SKILL.md, references/, assets/, scripts/"
@@ -133,10 +133,10 @@ conventions:
 ## Quick Examples
 
 ### Build from scratch
-`/trl-skill-engineer build a skill for debugging failing REST API integrations`
+`/skill-engineer build a skill for debugging failing REST API integrations`
 
 ### Evaluate an existing skill
-`/trl-skill-engineer audit skills/api-debugger against the quality checklist`
+`/skill-engineer audit skills/api-debugger against the quality checklist`
 
 ### Fast path with a brief
-Fill `assets/skill-brief-worksheet.md`, then `/trl-skill-engineer scaffold from this brief`
+Fill `assets/skill-brief-worksheet.md`, then `/skill-engineer scaffold from this brief`

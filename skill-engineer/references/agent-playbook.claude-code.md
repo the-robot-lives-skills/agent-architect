@@ -1,6 +1,6 @@
 # Skill Engineer — Claude Code Agent Playbook
 
-> Alternate agent-executable version of trl-skill-engineer operational workflows. Designed for Claude Code to run the full skill lifecycle: interactive discovery, architecture design, scaffold generation, quality auditing, and MCP tool selection. This complements the human-facing SKILL.md entry point — it's a parallel execution layer optimized for tool-assisted workflows.
+> Alternate agent-executable version of skill-engineer operational workflows. Designed for Claude Code to run the full skill lifecycle: interactive discovery, architecture design, scaffold generation, quality auditing, and MCP tool selection. This complements the human-facing SKILL.md entry point — it's a parallel execution layer optimized for tool-assisted workflows.
 
 ---
 
@@ -85,7 +85,7 @@ steps:
   - id: acknowledge-and-frame
     action: respond
     description: >
-      Confirm the trl-skill-engineer skill is active. State that discovery runs
+      Confirm the skill-engineer skill is active. State that discovery runs
       before any architecture or scaffold work. Explain the 8 dimensions that
       must be covered and that you'll track completeness as you go.
       Show the current score: "Discovery: 0/8 dimensions covered."
@@ -270,23 +270,23 @@ steps:
     archetypes:
       catalog:
         signal: "Heavy reference material, numbered knowledge base files, light process"
-        example: trl-seo-guru
+        example: seo-guru
         structure: "SKILL.md + kb/ directory with numbered files"
       workflow:
         signal: "Step-by-step methodology, phased execution, moderate knowledge base"
-        example: trl-ai-templates
+        example: ai-templates
         structure: "SKILL.md + references/ with playbook and phase documents"
       service:
         signal: "Multi-format outputs, deep reference library, cross-cutting concerns"
-        example: trl-user-experience-engineer
+        example: user-experience-engineer
         structure: "SKILL.md + references/outputs/ + references/guides/ + references/tools/"
       strategy:
         signal: "Decision framework, advisory/analytical role, light execution"
-        example: trl-monetization-strategy
+        example: monetization-strategy
         structure: "SKILL.md + references/ with decision trees and evaluation frameworks"
       meta:
         signal: "Teaches a practice, generates artifacts, self-referential"
-        example: trl-skill-engineer
+        example: skill-engineer
         structure: "SKILL.md + references/ with specs, patterns/, mcp-catalog/"
     output: "Selected archetype with justification (2-3 sentences)"
 
@@ -358,7 +358,7 @@ steps:
       one-sentence summary + "Use this skill when [primary triggers]... even if
       they don't say [skill name]... Also trigger when [secondary triggers]."
       Check the existing skill descriptions for trigger competition. Flag any
-      overlap with trl-market-intelligence, trl-ai-templates, trl-user-experience-engineer,
+      overlap with market-intelligence, ai-templates, user-experience-engineer,
       or other skills. Adjust to differentiate.
       Check that the description is 3-8 lines — shorter descriptions miss
       triggers; longer ones dilute precision.
@@ -888,7 +888,7 @@ steps:
       Review the shortlisted tools for any that would introduce trigger
       conflicts with existing skills. For example, if the skill needs web
       search and the tool is already integrated into search-and-web.md for
-      use by trl-seo-guru, flag this — the tool may already be available without
+      use by seo-guru, flag this — the tool may already be available without
       needing a new integration step. Also flag if any tool requires
       permissions that conflict with the skill's security model.
 

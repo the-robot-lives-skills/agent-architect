@@ -50,7 +50,7 @@ these roots into the canonical `skills/` source tree:
 
 ```bash
 export SKILL_REPO=/path/to/Noizu/skills
-llm-toolkit skill enable skills trl-skill-engineer --provider claude   # also: codex / grok
+llm-toolkit skill enable skills skill-engineer --provider claude   # also: codex / grok
 llm-toolkit skill audit skills --strict
 ```
 
@@ -116,7 +116,7 @@ canonical layered structure (lean SKILL.md, depth in references/) and Grok gets 
 
 Grok is the strictest on names: 2–64 chars, `[a-z0-9-]`, alphanumeric at both ends.
 Since it's the tightest constraint, adopt it as the universal rule — any name valid for
-Grok is valid everywhere. (All `trl-*` names in this repo comply.)
+Grok is valid everywhere. (All `*` names in this repo comply.)
 
 ## What Ports Cleanly vs. What Doesn't
 

@@ -65,7 +65,7 @@ skill-name/
 - `index.md` maps user questions to file numbers
 - `summary.md` provides compressed context the agent loads every invocation
 
-### Exemplar: trl-seo-guru
+### Exemplar: seo-guru
 
 ```
 seo-guru/
@@ -136,7 +136,7 @@ skill-name/
 - Templates live separately so they can be referenced without reading methodology
 - One worked example per major product type or use case
 
-### Exemplar: trl-ai-templates
+### Exemplar: ai-templates
 
 ```
 ai-templates/
@@ -149,7 +149,7 @@ ai-templates/
     └── worked-example-devops-prompt-kit.md
 ```
 
-The SKILL.md contains a full product type table with price ranges and dev time estimates, a "When to Use" section, a phase-by-phase workflow, and cross-references to `trl-market-intelligence` and `trl-monetization-strategy`.
+The SKILL.md contains a full product type table with price ranges and dev time estimates, a "When to Use" section, a phase-by-phase workflow, and cross-references to `market-intelligence` and `monetization-strategy`.
 
 ---
 
@@ -205,7 +205,7 @@ Subdirectories by output type, not by topic:
 - `process/` — how to do the work
 - `styles/` — stylistic variation guides
 
-### Exemplar: trl-user-experience-engineer
+### Exemplar: user-experience-engineer
 
 ```
 user-experience-engineer/
@@ -296,7 +296,7 @@ Flat `references/` with four canonical files:
 3. Roadmap generator — converts decision to action plan
 4. Worked example — shows a realistic decision process end-to-end
 
-### Exemplar: trl-monetization-strategy
+### Exemplar: monetization-strategy
 
 ```
 monetization-strategy/
@@ -308,7 +308,7 @@ monetization-strategy/
     └── worked-example-backend-dev.md
 ```
 
-The SKILL.md leads with "Three Income Streams" comparison tables, then "When to Use This Skill" as a decision guide. Cross-references throughout route to `trl-ai-templates`, `trl-content-publishing`, `trl-print-on-demand`, and `trl-conversion-engineer`.
+The SKILL.md leads with "Three Income Streams" comparison tables, then "When to Use This Skill" as a decision guide. Cross-references throughout route to `ai-templates`, `content-publishing`, `print-on-demand`, and `conversion-engineer`.
 
 ---
 
@@ -362,7 +362,7 @@ Three layers:
 2. Patterns (subdirectory) — reusable structural patterns
 3. Examples (separate top-level dir) — complete worked examples
 
-### Exemplar: trl-skill-engineer
+### Exemplar: skill-engineer
 
 ```
 skill-engineer/

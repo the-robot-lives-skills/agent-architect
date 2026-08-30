@@ -7,16 +7,17 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 ## 1. Structural Compliance
 
 - [ ] `skills/{name}/` directory exists
-- [ ] `INTRODUCTION.md` exists at the skill root with valid YAML frontmatter (`skill`, `version`, `compatible_with`, `last_updated`)
+- [ ] `INTRODUCTION.md` exists at the skill root with valid YAML frontmatter (`name`, `version`, `compatible_with`, `last_updated`)
 - [ ] `SKILL.md` exists with valid YAML frontmatter (parseable, no syntax errors)
-- [ ] `name` field matches the directory name exactly (kebab-case; the shared `trl-` prefix, if present, is part of both)
+- [ ] `name` field matches the directory name exactly (kebab-case, no org prefix — an installed skill name like `skill-engineer` is canonical; a `trl-`-prefixed variant in either the name or the directory is a naming-drift defect to fix)
+- [ ] No stale `trl-`-prefixed skill names anywhere in the skill (grep for `trl-` across SKILL.md, INTRODUCTION.md, references/, assets/ — zero matches required)
 - [ ] `description` field uses "Use this skill when..." trigger pattern
 - [ ] `references/` directory exists with at least one file
 - [ ] `references/agent-playbook.claude-code.md` exists
 - [ ] At least one `references/worked-example-*.md` exists
 - [ ] `assets/` directory exists with at least `project-tracker.md`
-- [ ] `scripts/` directory exists (may be empty)
-- [ ] H1 title matches `name` in Title Case, minus any `trl-` prefix (e.g. `trl-api-debugger` → `# API Debugger`)
+- [ ] `scripts/` directory, if present, is non-empty (empty `scripts/` stubs with only `.gitkeep` are defects — omit the directory until there is a script)
+- [ ] H1 title matches `name` in Title Case (e.g. `api-debugger` → `# API Debugger`)
 - [ ] All 11 required SKILL.md sections present, in order:
   - [ ] H1 title
   - [ ] One-line subtitle (immediately after the H1)
@@ -40,14 +41,14 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 - [ ] Description avoids false positives — test with 5+ non-matching scenarios
 - [ ] Uses the full trigger formula: **what** (capability) + **when** (context) + **implicit** (unstated synonyms) + **keywords** (surface terms)
 - [ ] No trigger competition with the adjacent **meta-skills** — these overlap most and need explicit NOT-clauses:
-  - [ ] `trl-skill-evaluator` — testing/scoring/regressing a finished skill across scenarios & models (skill-engineer *builds*; skill-evaluator *evals*)
-  - [ ] `trl-agent-architect` — designing standalone agent/subagent definitions (`.claude/agents/*.md`)
-  - [ ] `trl-agentic-harness-engineer` — agent runtime harness: loops, tool sandboxing, guardrails, red-teaming
-  - [ ] `trl-mcp-architect` / `trl-mcp-builder` / `trl-mcp-forge` — specifying and building MCP *servers* (skill-engineer only *wires existing* MCP tools)
-  - [ ] `trl-plugin-architect` — Claude Code plugin design (bundled commands/hooks/agents)
+  - [ ] `skill-evaluator` — testing/scoring/regressing a finished skill across scenarios & models (skill-engineer *builds*; skill-evaluator *evals*)
+  - [ ] `agent-architect` — designing standalone agent/subagent definitions (`.claude/agents/*.md`)
+  - [ ] `agentic-harness-engineer` — agent runtime harness: loops, tool sandboxing, guardrails, red-teaming
+  - [ ] `mcp-architect` / `mcp-builder` / `mcp-forge` — specifying and building MCP *servers* (skill-engineer only *wires existing* MCP tools)
+  - [ ] `plugin-architect` — Claude Code plugin design (bundled commands/hooks/agents)
 - [ ] No trigger competition with **portfolio skills** whose surface can look similar:
-  - [ ] `trl-user-experience-engineer` — UI design, landing pages, wireframes, style guides
-  - [ ] `trl-seo-guru`, `trl-content-publishing`, `trl-ai-templates` — content/product packaging for a *published* skill, not building the skill
+  - [ ] `user-experience-engineer` — UI design, landing pages, wireframes, style guides
+  - [ ] `seo-guru`, `content-publishing`, `ai-templates` — content/product packaging for a *published* skill, not building the skill
 - [ ] Description length is 3–8 lines (too short = poor coverage, too long = noisy)
 
 **Remediation:** Rewrite description using the trigger formula. Score recall and precision with 10 test prompts before finalizing.
@@ -113,7 +114,7 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 
 - [ ] Mentally run the agent playbook against 3 distinct test scenarios — all produce coherent output
 - [ ] Score with `skill-scoring-rubric.md` — must achieve **7.0+ / 10**
-- [ ] Self-bootstrap test (if applicable): trl-skill-engineer skill can evaluate itself using this checklist
+- [ ] Self-bootstrap test (if applicable): skill-engineer skill can evaluate itself using this checklist
 - [ ] Peer review: someone unfamiliar with the skill can pick it up and execute a workflow without asking questions
 
 **Remediation:** If score is below 7.0, identify the lowest-scoring rubric dimension and address it before re-scoring. Do not ship on a waiver.

@@ -1,7 +1,7 @@
 # Category: Security and Auth
 
 ## Overview
-Use tools in this category when a skill needs to manage secrets, scan code for vulnerabilities, audit dependencies, or enforce compliance policies. Common skill design scenarios: AI templates (secure API key injection), content publishing (dependency scanning before deploy), trl-skill-engineer (validate MCP server safety before recommending), any skill that provisions infrastructure or handles credentials.
+Use tools in this category when a skill needs to manage secrets, scan code for vulnerabilities, audit dependencies, or enforce compliance policies. Common skill design scenarios: AI templates (secure API key injection), content publishing (dependency scanning before deploy), skill-engineer (validate MCP server safety before recommending), any skill that provisions infrastructure or handles credentials.
 
 ## MCP Services
 

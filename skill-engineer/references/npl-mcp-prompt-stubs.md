@@ -1,8 +1,10 @@
 # NPL-MCP Prompt Stubs
 
+> **SPEC MODE — do not execute.** This document describes *planned* tooling not yet live. Produce design output only; do not invoke the named commands or generate stubs against a nonexistent prompt store.
+
 Scaffold mode in which a skill's instructional files are not full prompt bodies but **fetch stubs** — short directives that tell the consuming agent to pull the actual prompt from the npl-mcp prompt store at load time, optionally pinned to a variant and version. This trades a tool round-trip for centralized versioning, per-caller defaults, and bandit-driven selection.
 
-> **STATUS: SPEC-DEPENDENT.** Stubs target the MCP prompt store specified in `skills/trl-prompt-optimizer/references/mcp-prompt-entries.md`, which is itself **not live yet** (target implementation: `libs/elixir-mcp`). Generate stubs only when the user opts in AND understands the store dependency; every stub must carry a working local fallback.
+> **STATUS: SPEC-DEPENDENT.** Stubs target the MCP prompt store specified in `skills/prompt-optimizer/references/mcp-prompt-entries.md`, which is itself **not live yet** (target implementation: `libs/elixir-mcp`). Generate stubs only when the user opts in AND understands the store dependency; every stub must carry a working local fallback.
 
 ---
 

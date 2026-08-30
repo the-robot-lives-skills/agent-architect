@@ -1,6 +1,6 @@
 # Scaffold Specification
 
-Exact output format for generated skills. Use this as the blueprint when the trl-skill-engineer generates a new skill scaffold.
+Exact output format for generated skills. Use this as the blueprint when the skill-engineer generates a new skill scaffold.
 
 ## Generated File Tree
 
@@ -57,7 +57,7 @@ The description field is the most critical part of the skill — it controls rou
 4. **Keywords** — "Also trigger when users mention..." followed by 4-8 domain terms
 
 **Quality checks:**
-- Does it catch someone asking obliquely? ("how do I make my site faster" → trl-seo-guru)
+- Does it catch someone asking obliquely? ("how do I make my site faster" → seo-guru)
 - Does it avoid false positives? (a casual mention of "design" shouldn't trigger UXE if it's about database design)
 - Is it specific enough? Generic descriptions compete with other skills
 
@@ -266,7 +266,7 @@ If the skill needs additional commands (e.g., a shortcut like `/quick-scaffold`)
 ---
 name: quick-scaffold
 description: >
-  Quick-scaffold a new skill from a brief. Shortcut for trl-skill-engineer's fast path.
+  Quick-scaffold a new skill from a brief. Shortcut for skill-engineer's fast path.
 ---
 
 {Command instructions here}
@@ -280,7 +280,7 @@ After scaffold generation, verify:
 - [ ] `INTRODUCTION.md` exists with I/O contract (see `introduction-specification.md`)
 - [ ] SKILL.md has all 11 required sections
 - [ ] YAML frontmatter has `name` and a **concise** `description` (3–8 lines) with trigger language
-- [ ] `name` field matches directory name exactly (shared `trl-` prefix included on both)
+- [ ] `name` field matches directory name exactly (shared `` prefix included on both)
 - [ ] At least one cross-reference blockquote to a related skill
 - [ ] `agent-playbook.claude-code.md` exists with role definition
 - [ ] At least one `worked-example-*.md` exists

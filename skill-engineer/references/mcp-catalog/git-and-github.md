@@ -34,7 +34,7 @@ Use tools in this category when a skill needs to interact with version control, 
 - **Deployment**: Hosted SSE via Atlassian OAuth. Supports both Jira Software and Confluence Cloud.
 - **Key features**: Create/update Jira issues, transition ticket status, query JQL, read/write Confluence pages, manage sprint boards
 - **Security considerations**: OAuth token scoped to Atlassian account — can access all projects the user has permission for. Use a dedicated service account for automation. Treat token as a secret.
-- **When to use**: Enterprise environments where Jira is the canonical project tracker. Market-intelligence and trl-conversion-engineer skills benefit from Jira integration for tracking initiative status.
+- **When to use**: Enterprise environments where Jira is the canonical project tracker. Market-intelligence and conversion-engineer skills benefit from Jira integration for tracking initiative status.
 - **When to avoid**: GitHub Issues or Linear shops; lightweight projects where Jira overhead isn't justified
 
 ## CLI Tools
