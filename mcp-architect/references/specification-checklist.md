@@ -1,9 +1,9 @@
 # MCP Server Specification Checklist
 
-> The core artifact of the trl-mcp-architect skill. Walk through all 8 sections before writing implementation code. Each section includes mandatory questions, decision criteria, red flags, and "Done" criteria.
+> The core artifact of the mcp-architect skill. Walk through all 8 sections before writing implementation code. Each section includes mandatory questions, decision criteria, red flags, and "Done" criteria.
 
-> For ecosystem context, see **trl-mcp-builder** (`references/mcp-ecosystem-overview.md`).
-> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For ecosystem context, see **mcp-builder** — its `references/mcp-ecosystem-overview.md`.
+> For implementation, see **mcp-forge** — its `references/scaffold-nodejs-production.md`.
 
 ---
 
@@ -33,6 +33,7 @@
 | 1.5 | What is explicitly OUT of scope? | Exclusions prevent scope creep. "We will NOT handle X" is as important as "we will handle Y." |
 | 1.6 | Is MCP the right protocol, or would a REST API / GraphQL / CLI tool serve better? | MCP adds complexity. If the server is only consumed by your own app (not by LLM clients), a REST API is simpler. |
 | 1.7 | What is the expected request volume? (per minute, per hour, per day) | Volume determines transport, hosting, and rate limiting decisions downstream. |
+| 1.8 | Will the server use newer MCP primitives (elicitation, sampling, completions, structured tool output)? Decide yes/no per primitive. | Many clients do not support these yet; defaulting to "no" keeps the tool surface portable. Design decisions need a record, not an accident. |
 
 ### Decision Criteria: MCP vs REST API
 
@@ -193,6 +194,7 @@ If different tools require different permissions, define a matrix:
 - [ ] Per-tool permission matrix defined (if applicable)
 - [ ] Secrets storage mechanism chosen
 - [ ] Auth failure behavior defined
+- [ ] Remote (HTTP) servers with auth implement the MCP authorization-spec flow (OAuth 2.1 + RFC 9728/8414 metadata discovery + 401 `WWW-Authenticate` challenge), not generic OAuth 2.0 -- see `references/auth-patterns.md` "MCP Authorization Spec (2025-06-18)"
 - [ ] ADR written for auth decision (if non-trivial)
 
 ### Example: Weather API Server

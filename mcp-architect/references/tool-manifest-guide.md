@@ -3,8 +3,8 @@
 > How to design MCP tool manifests that LLMs can actually use well. Covers naming, descriptions, JSON Schema, annotations, versioning, and grouping.
 
 > For the fillable template, see `assets/tool-manifest-template.md`.
-> For ecosystem context, see **trl-mcp-builder** (`references/mcp-ecosystem-overview.md`).
-> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For ecosystem context, see **mcp-builder** — its `references/mcp-ecosystem-overview.md`.
+> For implementation, see **mcp-forge** — its `references/scaffold-nodejs-production.md`.
 
 ---
 

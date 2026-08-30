@@ -1,6 +1,6 @@
 # MCP Architect -- Claude Code Agent Playbook
 
-> Agent-executable version of trl-mcp-architect workflows. Designed for Claude Code to run specification checklists, audit existing designs, make transport decisions, and design tool manifests. This complements the human-facing reference docs by defining structured execution flows.
+> Agent-executable version of mcp-architect workflows. Designed for Claude Code to run specification checklists, audit existing designs, make transport decisions, and design tool manifests. This complements the human-facing reference docs by defining structured execution flows.
 
 ---
 
@@ -38,7 +38,7 @@ operating_principles:
   - When uncertain, ask -- do not assume
 
 constraints:
-  - Never generate implementation code (that is trl-mcp-forge's job)
+  - Never generate implementation code (that is mcp-forge's job)
   - Never skip the security section, even for "simple" servers
   - Never approve a spec without a completed threat model
   - Always reference the specification checklist, not memory

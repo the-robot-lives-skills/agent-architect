@@ -1,6 +1,6 @@
 # MCP Server Specification: [Server Name]
 
-> Generated from the trl-mcp-architect specification checklist. Fill in each section below.
+> Generated from the mcp-architect specification checklist. Fill in each section below.
 > Checklist reference: `references/specification-checklist.md`
 
 ---

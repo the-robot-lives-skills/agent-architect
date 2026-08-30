@@ -3,7 +3,7 @@
 > Full specification walkthrough for a PostgreSQL Database Bridge MCP server. This is a complex, security-sensitive domain. Walks through all 8 checklist sections with detailed answers.
 
 > For the checklist itself, see `references/specification-checklist.md`.
-> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **mcp-forge** — its `references/scaffold-nodejs-production.md`.
 
 ---
 
@@ -555,7 +555,7 @@ Any single layer failing does not compromise the system. All four must be bypass
 
 With this specification complete:
 
-1. Scaffold with **trl-mcp-forge** (`references/scaffold-nodejs-production.md`)
+1. Scaffold with **mcp-forge** — its `references/scaffold-nodejs-production.md`
 2. Implement SQL parser and validation
 3. Implement connection pool with read-only enforcement
 4. Write security-focused tests (blocked queries, injection attempts)

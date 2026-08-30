@@ -3,7 +3,7 @@
 > Full specification walkthrough for a Weather API MCP server. Walks through all 8 checklist sections with concrete answers. This is a simple domain -- good for learning the methodology.
 
 > For the checklist itself, see `references/specification-checklist.md`.
-> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **mcp-forge** — its `references/scaffold-nodejs-production.md`.
 
 ---
 
@@ -472,7 +472,7 @@ See `references/adr-template-guide.md` for the full ADR text.
 
 With this specification complete, the next phase is implementation:
 
-1. Scaffold the project using **trl-mcp-forge** (`references/scaffold-nodejs-production.md`)
+1. Scaffold the project using **mcp-forge** — its `references/scaffold-nodejs-production.md`
 2. Implement the 4 tools
 3. Add rate limiting middleware
 4. Add caching layer

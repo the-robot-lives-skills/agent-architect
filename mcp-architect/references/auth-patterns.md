@@ -3,7 +3,7 @@
 > Implementation patterns for auth in MCP servers. Covers no-auth, API key, OAuth 2.0, JWT, and per-tool authorization.
 
 > For the specification checklist (Section 3), see `references/specification-checklist.md`.
-> For implementation, see **trl-mcp-forge** (`references/scaffold-nodejs-production.md`).
+> For implementation, see **mcp-forge** — its `references/scaffold-nodejs-production.md`.
 
 ---
 
@@ -222,9 +222,28 @@ class ApiKeyMiddleware(BaseHTTPMiddleware):
 
 mcp = FastMCP("weather-api")
 
-# Add middleware when running as HTTP
-# mcp.run(transport="streamable-http", middleware=[ApiKeyMiddleware])
+# Note: how middleware is wired into FastMCP HTTP transports is
+# FastMCP-version-specific — check your installed FastMCP docs
+# (commonly a Starlette/ASGI middleware layer wrapping the HTTP app).
 ```
+
+---
+
+## MCP Authorization Spec (2025-06-18)
+
+Remote (HTTP-transport) MCP servers that use auth SHOULD conform to the MCP
+authorization spec (rev 2025-06-18+), which goes beyond generic OAuth 2.0:
+
+- **OAuth 2.1 baseline** — auth servers MUST implement OAuth 2.1 (draft) security: PKCE for all clients, HTTPS-only endpoints, `Authorization: Bearer` header on every request (never in query strings).
+- **Protected Resource Metadata (RFC 9728)** — MCP servers MUST publish `/.well-known/oauth-protected-resource` with an `authorization_servers` field pointing clients at their AS.
+- **Authorization Server Metadata (RFC 8414)** — clients MUST discover AS endpoints via `/.well-known/oauth-authorization-server` rather than hardcoding them.
+- **Dynamic Client Registration (RFC 7591)** — ASs SHOULD support DCR so clients self-register; non-DCR ASs must provide an alternative way to obtain client IDs.
+- **401 challenge discovery** — on `401 Unauthorized`, servers MUST return a `WWW-Authenticate` header pointing at the resource-metadata URL; clients MUST parse it to bootstrap discovery.
+- **Token audience binding (RFC 8707)** — clients MUST send the `resource` parameter; servers MUST reject tokens not issued for them (no token passthrough to downstream APIs).
+
+Design implication: a spec-conformant remote server acts as an OAuth 2.1
+*resource server* delegating issuance to an AS — it does not run its own
+token endpoint. See https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.
 
 ---
 
