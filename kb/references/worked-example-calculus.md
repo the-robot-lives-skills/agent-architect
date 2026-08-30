@@ -1,6 +1,6 @@
 # Worked Example: "I Want to Learn Calculus From Scratch"
 
-This document walks through the complete `trl-kb` skill execution for a real request, showing every step from intake to final output. It serves as both a reference for how the skill operates and a template for the quality of output expected.
+This document walks through the complete `kb` skill execution for a real request, showing every step from intake to final output. It serves as both a reference for how the skill operates and a template for the quality of output expected.
 
 ---
 
@@ -71,10 +71,10 @@ This is a **Workflow 1: Full Knowledge Base** request:
 
 ```mermaid
 sequenceDiagram
-    participant O as trl-kb Orchestrator
-    participant R as trl-kb-research
-    participant D as trl-kb-digest
-    participant C as trl-kb-curriculum
+    participant O as kb Orchestrator
+    participant R as kb-research
+    participant D as kb-digest
+    participant C as kb-curriculum
 
     O->>O: Profile learner (complete)
     O->>R: Find calculus resources (ML focus, re-learner)
@@ -89,7 +89,7 @@ sequenceDiagram
 
 ---
 
-## Step 3: trl-kb-research Results
+## Step 3: kb-research Results
 
 ### Dispatch Prompt
 
@@ -102,7 +102,8 @@ sequenceDiagram
 #### 1. Calculus: Early Transcendentals
 - **Type**: Book
 - **Author(s)**: James Stewart
-- **ISBN/URL**: 978-1-337-61392-7 [High confidence]
+- **ISBN/URL**: 978-1-337-61392-7
+- **Confidence**: [High confidence]
 - **Publisher/Platform**: Cengage Learning
 - **Edition/Date**: 9th Edition, 2020
 - **Difficulty**: Intermediate
@@ -115,7 +116,8 @@ sequenceDiagram
 #### 2. Calculus
 - **Type**: Book
 - **Author(s)**: Michael Spivak
-- **ISBN/URL**: 978-0-914098-91-1 [High confidence]
+- **ISBN/URL**: 978-0-914098-91-1
+- **Confidence**: [High confidence]
 - **Publisher/Platform**: Publish or Perish
 - **Edition/Date**: 4th Edition, 2008
 - **Difficulty**: Advanced
@@ -128,7 +130,8 @@ sequenceDiagram
 #### 3. Calculus Made Easy
 - **Type**: Book
 - **Author(s)**: Silvanus P. Thompson, Martin Gardner (revision)
-- **ISBN/URL**: 978-0-312-18548-0 [High confidence]
+- **ISBN/URL**: 978-0-312-18548-0
+- **Confidence**: [High confidence]
 - **Publisher/Platform**: St. Martin's Press
 - **Edition/Date**: Revised Edition, 1998 (original 1910)
 - **Difficulty**: Beginner
@@ -141,7 +144,8 @@ sequenceDiagram
 #### 4. Mathematics for Machine Learning
 - **Type**: Book
 - **Author(s)**: Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong
-- **ISBN/URL**: 978-1-108-47004-9 [High confidence]
+- **ISBN/URL**: 978-1-108-47004-9
+- **Confidence**: [High confidence]
 - **Publisher/Platform**: Cambridge University Press
 - **Edition/Date**: 1st Edition, 2020
 - **Difficulty**: Intermediate-Advanced
@@ -155,6 +159,7 @@ sequenceDiagram
 - **Type**: Open Courseware
 - **Author(s)**: David Jerison (lecturer)
 - **ISBN/URL**: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+- **Confidence**: [Verified]
 - **Difficulty**: Intermediate
 - **Time Estimate**: 30-40 hours (video lectures + problem sets)
 - **Synopsis**: Complete MIT calculus course with video lectures, lecture notes, problem sets with solutions, and exams. The "Scholar" version includes additional study materials. Excellent video complement to Stewart's textbook.
@@ -166,6 +171,7 @@ sequenceDiagram
 - **Type**: Open Courseware
 - **Author(s)**: Denis Auroux (lecturer)
 - **ISBN/URL**: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+- **Confidence**: [Verified]
 - **Difficulty**: Intermediate-Advanced
 - **Time Estimate**: 30-40 hours
 - **Synopsis**: Extends single-variable calculus to multiple dimensions. Covers partial derivatives, gradients, multiple integrals, and vector calculus. Directly relevant to understanding gradient descent in high-dimensional parameter spaces.
@@ -177,6 +183,7 @@ sequenceDiagram
 - **Type**: Video Course
 - **Author(s)**: Grant Sanderson
 - **ISBN/URL**: https://www.3blue1brown.com/topics/calculus
+- **Confidence**: [Verified]
 - **Difficulty**: Beginner-Intermediate
 - **Time Estimate**: 3-4 hours
 - **Synopsis**: A 12-video series that builds visual intuition for calculus from the ground up. Uses exceptional animations to show what derivatives and integrals mean geometrically. Does not replace a textbook for technique, but transforms understanding of what the techniques mean.
@@ -188,6 +195,7 @@ sequenceDiagram
 - **Type**: Video Course
 - **Author(s)**: Grant Sanderson
 - **ISBN/URL**: https://www.3blue1brown.com/topics/linear-algebra
+- **Confidence**: [Verified]
 - **Difficulty**: Beginner-Intermediate
 - **Time Estimate**: 3-4 hours
 - **Synopsis**: Visual introduction to linear algebra -- vectors, matrices, transformations, eigenvalues. Builds the geometric intuition that makes multivariable calculus and ML math click. Included because linear algebra and multivariable calculus are deeply intertwined.
@@ -199,6 +207,7 @@ sequenceDiagram
 - **Type**: Paper/Article
 - **Author(s)**: Terence Parr, Jeremy Howard
 - **ISBN/URL**: https://arxiv.org/abs/1802.01528
+- **Confidence**: [Verified]
 - **Difficulty**: Intermediate-Advanced
 - **Time Estimate**: 4-6 hours
 - **Synopsis**: A focused paper that covers exactly the matrix calculus needed for deep learning -- Jacobians, the chain rule for vector-valued functions, and backpropagation derivation. Written for programmers, not mathematicians. Bridges the gap between "I know calculus" and "I can derive backpropagation."
@@ -210,6 +219,7 @@ sequenceDiagram
 - **Type**: Interactive Course
 - **Author(s)**: Khan Academy
 - **ISBN/URL**: https://www.khanacademy.org/math/calculus-1
+- **Confidence**: [Verified]
 - **Difficulty**: Beginner
 - **Time Estimate**: Variable (use as supplement, not primary)
 - **Synopsis**: Bite-sized video lessons with interactive exercises. Useful for filling specific gaps rather than end-to-end study. The pre-calculus section is particularly useful for refreshing rusty foundations.
@@ -220,7 +230,8 @@ sequenceDiagram
 #### 11. Deep Learning
 - **Type**: Book
 - **Author(s)**: Ian Goodfellow, Yoshua Bengio, Aaron Courville
-- **ISBN/URL**: 978-0-262-03561-3 [High confidence]
+- **ISBN/URL**: 978-0-262-03561-3
+- **Confidence**: [High confidence]
 - **Publisher/Platform**: MIT Press
 - **Edition/Date**: 1st Edition, 2016
 - **Difficulty**: Advanced
@@ -233,7 +244,8 @@ sequenceDiagram
 #### 12. Pre-Calculus (Stewart, Redlin, Watson)
 - **Type**: Book
 - **Author(s)**: James Stewart, Lothar Redlin, Saleem Watson
-- **ISBN/URL**: 978-1-305-07175-9 [Moderate]
+- **ISBN/URL**: 978-1-305-07175-9
+- **Confidence**: [Moderate]
 - **Publisher/Platform**: Cengage Learning
 - **Edition/Date**: 7th Edition, 2015
 - **Difficulty**: Beginner
@@ -245,7 +257,7 @@ sequenceDiagram
 
 ---
 
-## Step 4: trl-kb-curriculum Results
+## Step 4: kb-curriculum Results
 
 ### Dispatch Prompt
 
@@ -401,7 +413,7 @@ If you can answer "yes" to all four milestones, you have achieved the stated goa
 
 ---
 
-## Step 5: trl-kb-digest Results
+## Step 5: kb-digest Results
 
 ### Dispatch Prompt
 

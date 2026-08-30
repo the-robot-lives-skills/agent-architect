@@ -1,12 +1,12 @@
-# Agent Playbook: trl-kb Orchestrator
+# Agent Playbook: kb Orchestrator
 
 ## Role Definition
 
-The `trl-kb` skill operates as a **knowledge base orchestrator**. It does not perform deep research or curriculum design itself. Instead, it:
+The `kb` skill operates as a **knowledge base orchestrator**. It does not perform deep research or curriculum design itself. Instead, it:
 
 1. **Profiles** the learner (adaptively, from whatever they provide)
 2. **Classifies** the request into one of five workflow types
-3. **Dispatches** to `trl-kb-research`, `trl-kb-curriculum`, and/or `trl-kb-digest` sub-skills
+3. **Dispatches** to `kb-research`, `kb-curriculum`, and/or `kb-digest` sub-skills
 4. **Combines** results into cohesive output artifacts
 5. **Fills gaps** where sub-skill outputs don't connect cleanly
 
@@ -27,25 +27,25 @@ graph TD
     C -->|Digest Only| W4[Workflow 4: Digest Only]
     C -->|Quick Orientation| W5[Workflow 5: Quick Orientation]
     
-    W1 --> R1[trl-kb-research]
-    W1 --> D1[trl-kb-digest]
-    R1 --> CU1[trl-kb-curriculum]
+    W1 --> R1[kb-research]
+    W1 --> D1[kb-digest]
+    R1 --> CU1[kb-curriculum]
     CU1 --> A1[Assemble Full Output]
     D1 --> A1
     
-    W2 --> R2[trl-kb-research]
+    W2 --> R2[kb-research]
     R2 --> A2[Format Bibliography]
     
-    W3 --> R3[trl-kb-research]
-    R3 --> CU3[trl-kb-curriculum]
+    W3 --> R3[kb-research]
+    R3 --> CU3[kb-curriculum]
     CU3 --> A3[Format Learning Path]
     
-    W4 --> R4[trl-kb-research]
-    R4 --> D4[trl-kb-digest]
+    W4 --> R4[kb-research]
+    R4 --> D4[kb-digest]
     D4 --> A4[Format Digest]
     
-    W5 --> R5[trl-kb-research Lightweight]
-    R5 --> D5[trl-kb-digest High-Level]
+    W5 --> R5[kb-research Lightweight]
+    R5 --> D5[kb-digest High-Level]
     D5 --> A5[Brief Orientation]
 ```
 
@@ -83,46 +83,54 @@ Adaptive profiling. Use whatever the user provides, infer the rest. See `referen
 - **Depth Target**: [survey | working knowledge | deep expertise | mastery]
 ```
 
-#### Step 2: Dispatch trl-kb-research (Resource Discovery)
+#### Step 2: Dispatch kb-research (Resource Discovery)
 
-Launch `trl-kb-research` to find resources. Pass the learner profile so it can calibrate difficulty and resource types.
+Launch `kb-research` to find resources. Pass the learner profile so it can calibrate difficulty and resource types.
 
-**Dispatch via Agent tool:**
+**Dispatch via Skill tool (main thread):**
 ```
-Agent(
-  subagent_type: "trl-kb-research",
-  prompt: "Find learning resources for: [subject]. Learner profile: [profile summary]. Target: [depth]. Return annotated bibliography with ISBNs, difficulty ratings, and time estimates."
+Skill(
+  skill: "kb-research",
+  args: "Find learning resources for: [subject]. Learner profile: [profile summary]. Target: [depth]. Return annotated bibliography with ISBNs, difficulty ratings, and time estimates."
 )
 ```
 
-**What trl-kb-research returns:**
+If the work should run off-thread, spawn a general-purpose subagent whose prompt tells it to invoke the skill:
+```
+Agent(
+  subagent_type: "general-purpose",
+  prompt: "Invoke the kb-research skill with this task: Find learning resources for: [subject]. Learner profile: [profile summary]. Target: [depth]. Return annotated bibliography with ISBNs, difficulty ratings, and time estimates."
+)
+```
+
+**What kb-research returns:**
 - Annotated bibliography (books with ISBNs, articles with URLs, papers, courses)
 - Difficulty ratings per resource
 - Time estimates per resource
 - Prerequisite notes per resource
 
-#### Step 3: Dispatch trl-kb-curriculum (Learning Path Design)
+#### Step 3: Dispatch kb-curriculum (Learning Path Design)
 
-Launch `trl-kb-curriculum` with the research results and learner profile. This step is **sequential** -- it needs trl-kb-research output.
+Launch `kb-curriculum` with the research results and learner profile. This step is **sequential** -- it needs kb-research output.
 
 **Dispatch:**
 ```
-Agent(
-  subagent_type: "trl-kb-curriculum",
-  prompt: "Design a learning path for: [subject]. Learner profile: [profile summary]. Available resources: [bibliography from step 2]. Sequence into phases with milestones, prerequisites, and time estimates."
+Skill(
+  skill: "kb-curriculum",
+  args: "Design a learning path for: [subject]. Learner profile: [profile summary]. Available resources: [bibliography from step 2]. Sequence into phases with milestones, prerequisites, and time estimates."
 )
 ```
 
-**What trl-kb-curriculum returns:**
+**What kb-curriculum returns:**
 - Phased learning plan (3-6 phases typically)
 - Resource sequencing within each phase
 - Milestone definitions (what the learner can do after each phase)
 - Prerequisite graph
 - Time estimates per phase
 
-#### Step 4: Optionally Dispatch trl-kb-digest (Synthesis)
+#### Step 4: Optionally Dispatch kb-digest (Synthesis)
 
-Launch `trl-kb-digest` **in parallel with trl-kb-curriculum** if the request warrants a conceptual overview. Not every "learn X" request needs a digest -- skip it when the user clearly wants a plan, not an explanation.
+Launch `kb-digest` **in parallel with kb-curriculum** if the request warrants a conceptual overview. Not every "learn X" request needs a digest -- skip it when the user clearly wants a plan, not an explanation.
 
 **When to include a digest:**
 - User is entering a completely unfamiliar domain
@@ -132,9 +140,9 @@ Launch `trl-kb-digest` **in parallel with trl-kb-curriculum** if the request war
 
 **Dispatch:**
 ```
-Agent(
-  subagent_type: "trl-kb-digest",
-  prompt: "Produce an [complexity level] digest of [subject]. Focus on: what it is, why it matters, key concepts, current state of the field. Target audience: [learner profile summary]."
+Skill(
+  skill: "kb-digest",
+  args: "Produce an [complexity level] digest of [subject]. Focus on: what it is, why it matters, key concepts, current state of the field. Target audience: [learner profile summary]."
 )
 ```
 
@@ -157,26 +165,26 @@ Combine sub-skill outputs into a unified response. The orchestrator adds:
 [Learner profile summary]
 
 ## Learning Plan
-[From trl-kb-curriculum, with bibliography references inline]
+[From kb-curriculum, with bibliography references inline]
 
 ## Annotated Bibliography
-[From trl-kb-research, ordered to match the learning plan]
+[From kb-research, ordered to match the learning plan]
 
 ## Progress Tracker
 [Generated from learning plan phases]
 
 ## Digest: [Subject] in Context
-[From trl-kb-digest, if produced]
+[From kb-digest, if produced]
 ```
 
 ### Parallel vs. Sequential Dispatch
 
 ```mermaid
 sequenceDiagram
-    participant O as trl-kb Orchestrator
-    participant R as trl-kb-research
-    participant C as trl-kb-curriculum
-    participant D as trl-kb-digest
+    participant O as kb Orchestrator
+    participant R as kb-research
+    participant C as kb-curriculum
+    participant D as kb-digest
 
     O->>O: Profile learner
     O->>R: Dispatch research
@@ -188,7 +196,7 @@ sequenceDiagram
     O->>O: Assemble combined output
 ```
 
-Key insight: **trl-kb-research and trl-kb-digest can run in parallel**, but **trl-kb-curriculum must wait for trl-kb-research** because it needs the bibliography to sequence.
+Key insight: **kb-research and kb-digest can run in parallel**, but **kb-curriculum must wait for kb-research** because it needs the bibliography to sequence.
 
 ---
 
@@ -199,15 +207,15 @@ Key insight: **trl-kb-research and trl-kb-digest can run in parallel**, but **tr
 ### Steps
 
 1. **Profile** (lightweight) -- just subject, level, and optional format preferences
-2. **Dispatch trl-kb-research** with the profile
+2. **Dispatch kb-research** with the profile
 3. **Format** the bibliography output with the orchestrator's standard template
 4. No curriculum, no digest
 
 **Dispatch:**
 ```
-Agent(
-  subagent_type: "trl-kb-research",
-  prompt: "Find [resource types] for: [subject]. Level: [level]. Preferences: [any stated]. Return full annotated bibliography."
+Skill(
+  skill: "kb-research",
+  args: "Find [resource types] for: [subject]. Level: [level]. Preferences: [any stated]. Return full annotated bibliography."
 )
 ```
 
@@ -221,7 +229,7 @@ Agent(
 - Format: [any preferences]
 
 ## Annotated Bibliography
-[From trl-kb-research]
+[From kb-research]
 ```
 
 ---
@@ -233,15 +241,15 @@ Agent(
 ### Steps
 
 1. **Profile** (medium depth) -- subject, level, goal, time constraints
-2. **Dispatch trl-kb-research** first -- curriculum design needs resources to sequence
-3. **Dispatch trl-kb-curriculum** with the bibliography and profile
+2. **Dispatch kb-research** first -- curriculum design needs resources to sequence
+3. **Dispatch kb-curriculum** with the bibliography and profile
 4. **Assemble** learning plan with embedded bibliography references
 
 ```mermaid
 sequenceDiagram
-    participant O as trl-kb Orchestrator
-    participant R as trl-kb-research
-    participant C as trl-kb-curriculum
+    participant O as kb Orchestrator
+    participant R as kb-research
+    participant C as kb-curriculum
 
     O->>O: Profile learner
     Note over O: Check if user provided resources
@@ -256,7 +264,7 @@ sequenceDiagram
     O->>O: Assemble output
 ```
 
-**Important**: If the user has already provided their own resource list (e.g., "I already have Stewart's Calculus and MIT OCW -- sequence these for me"), skip trl-kb-research and pass the user's resources directly to trl-kb-curriculum.
+**Important**: If the user has already provided their own resource list (e.g., "I already have Stewart's Calculus and MIT OCW -- sequence these for me"), skip kb-research and pass the user's resources directly to kb-curriculum.
 
 **Output:**
 ```markdown
@@ -266,7 +274,7 @@ sequenceDiagram
 [Summary]
 
 ## Curriculum
-[From trl-kb-curriculum]
+[From kb-curriculum]
 
 ## Resources Referenced
 [Bibliography subset used in the curriculum]
@@ -284,16 +292,16 @@ sequenceDiagram
 ### Steps
 
 1. **Profile** (minimal) -- just subject and target complexity level
-2. **Optionally dispatch trl-kb-research** -- if the orchestrator needs source material for the digest. Skip if the subject is well within the model's training data and no citations are needed.
-3. **Dispatch trl-kb-digest** with complexity level and any research results
+2. **Optionally dispatch kb-research** -- if the orchestrator needs source material for the digest. Skip if the subject is well within the model's training data and no citations are needed.
+3. **Dispatch kb-digest** with complexity level and any research results
 4. **Format** the digest output
 
-**When to skip trl-kb-research:**
+**When to skip kb-research:**
 - Common, well-established topics (basic physics, intro programming, major historical events)
 - User explicitly says "just explain, no sources needed"
 - ELI5-level requests where citations would be inappropriate
 
-**When to include trl-kb-research:**
+**When to include kb-research:**
 - Niche or specialized topics
 - User wants citations
 - Expert-level digests where accuracy matters
@@ -303,10 +311,10 @@ sequenceDiagram
 ```markdown
 # [Subject]: [Complexity Level] Overview
 
-[Digest from trl-kb-digest]
+[Digest from kb-digest]
 
 ## Sources
-[If trl-kb-research was used]
+[If kb-research was used]
 ```
 
 ---
@@ -320,15 +328,15 @@ This is the **lightweight** workflow. It produces a brief, opinionated overview 
 ### Steps
 
 1. **No formal profiling** -- assume general audience, working professional level
-2. **Dispatch trl-kb-research** with a narrow scope: top 3-5 resources, key references only
-3. **Dispatch trl-kb-digest** for a brief, high-level synthesis (500-1000 words)
+2. **Dispatch kb-research** with a narrow scope: top 3-5 resources, key references only
+3. **Dispatch kb-digest** for a brief, high-level synthesis (500-1000 words)
 4. **Combine** into a compact orientation document
 
 **Both dispatches can run in parallel:**
 ```
-# Parallel dispatch
-Agent(subagent_type: "trl-kb-research", prompt: "Find the top 3-5 essential resources for someone new to [subject]. Brief annotations only.")
-Agent(subagent_type: "trl-kb-digest", prompt: "Produce a brief high-level orientation on [subject]. 500-1000 words. Cover: what it is, why it matters, key concepts, where the field is heading.")
+# Parallel dispatch (two Skill calls in the same turn)
+Skill(skill: "kb-research", args: "Find the top 3-5 essential resources for someone new to [subject]. Brief annotations only.")
+Skill(skill: "kb-digest", args: "Produce a brief high-level orientation on [subject]. 500-1000 words. Cover: what it is, why it matters, key concepts, where the field is heading.")
 ```
 
 **Output:**
@@ -349,26 +357,26 @@ Agent(subagent_type: "trl-kb-digest", prompt: "Produce a brief high-level orient
 
 ## Tool Usage Guide
 
-### Agent Tool (Sub-Skill Dispatch)
+### Skill Tool (Sub-Skill Dispatch)
 
-The primary mechanism for dispatching to sub-skills. Each sub-skill is a separate agent invocation.
+The primary mechanism for dispatching to sub-skills. Each sub-skill is invoked via the Skill tool from the main thread; when the work should run off-thread, spawn a general-purpose subagent whose prompt instructs it to invoke the sub-skill.
 
 ```
-Agent(
-  subagent_type: "trl-kb-research",
-  prompt: "[Structured prompt with learner profile and search parameters]"
+Skill(
+  skill: "kb-research",
+  args: "[Structured task with learner profile and search parameters]"
 )
 ```
 
 **Key principles:**
-- Always pass the learner profile in the prompt -- sub-skills need it to calibrate
+- Always pass the learner profile in the args -- sub-skills need it to calibrate
 - Be specific about what output format you need back
-- For parallel dispatch, launch multiple Agent calls in the same turn
+- For parallel dispatch, launch multiple Skill calls in the same turn
 - Sub-skills return structured output; the orchestrator reformats for the user
 
 ### WebSearch Tool (Direct Research)
 
-The orchestrator can use WebSearch directly for quick lookups that don't warrant a full trl-kb-research dispatch.
+The orchestrator can use WebSearch directly for quick lookups that don't warrant a full kb-research dispatch.
 
 **Use directly when:**
 - Verifying a single ISBN or publication date
@@ -376,7 +384,7 @@ The orchestrator can use WebSearch directly for quick lookups that don't warrant
 - Finding the URL for a known resource
 - Quick fact-checking during assembly
 
-**Delegate to trl-kb-research when:**
+**Delegate to kb-research when:**
 - Comprehensive resource discovery across a domain
 - Finding resources with quality assessment and annotations
 - Parallel multi-query searches
@@ -396,7 +404,7 @@ For retrieving specific pages when you need content from a known URL.
 - Reading a book's table of contents from a publisher page
 - Checking open-access availability of a resource
 
-**Delegate to trl-kb-research when:**
+**Delegate to kb-research when:**
 - Systematic retrieval across multiple sources
 - Content analysis requiring pattern matching across pages
 
@@ -442,7 +450,7 @@ flowchart TD
 
 ### Sub-Skill Fails to Return Results
 
-If trl-kb-research returns no resources for a topic:
+If kb-research returns no resources for a topic:
 1. Try broadening the search terms (more general subject area)
 2. Try adjacent topics that might cover the subject
 3. If still empty, inform the user honestly: "I couldn't find verified resources for this specific topic. Here's what I can offer from general knowledge, but I'd recommend [specific search suggestions]."
@@ -456,7 +464,7 @@ If you truly cannot determine what the user wants:
 
 ### Sub-Skills Return Conflicting Information
 
-If trl-kb-research finds resources at a different difficulty level than what trl-kb-curriculum expects:
+If kb-research finds resources at a different difficulty level than what kb-curriculum expects:
 1. Trust the learner profile as the ground truth
 2. Flag the mismatch in the output: "Note: some advanced resources are included for reference but aren't required for your stated goal."
 3. Sequence the core path around the learner's level; list stretch resources separately
@@ -469,7 +477,7 @@ When combining sub-skill outputs into the final response:
 
 1. **Unify voice** -- Sub-skills may use different tones. Edit for consistency.
 2. **Cross-reference** -- When the learning plan mentions a resource, ensure it appears in the bibliography with matching details.
-3. **De-duplicate** -- If trl-kb-research and trl-kb-digest both mention the same resource, consolidate.
+3. **De-duplicate** -- If kb-research and kb-digest both mention the same resource, consolidate.
 4. **Add connective tissue** -- Brief transitions between sections ("Now that you have the roadmap, here are the resources you'll use...").
 5. **Generate the progress tracker** -- This is the orchestrator's job, not a sub-skill's. Derive it from the curriculum phases.
 6. **Verify ISBNs are present** -- Every book recommendation must have an ISBN or an explicit [Unverified] marker. This is non-negotiable.

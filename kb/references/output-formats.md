@@ -1,12 +1,12 @@
 # Output Formats Reference
 
-Detailed specifications for every artifact the `trl-kb` skill produces. Each format is designed for both human reading and downstream tool consumption (trl-content-publishing pipelines, interactive tutors, progress tracking systems).
+Detailed specifications for every artifact the `kb` skill produces. Each format is designed for both human reading and downstream tool consumption (content-publishing pipelines, interactive tutors, progress tracking systems).
 
 ---
 
 ## Learning Plan
 
-A phased roadmap that sequences the learner's journey from their current state to their goal. This is the primary output of the `trl-kb` skill for "I want to learn X" requests.
+A phased roadmap that sequences the learner's journey from their current state to their goal. This is the primary output of the `kb` skill for "I want to learn X" requests.
 
 ### Structure
 
@@ -282,7 +282,7 @@ A synthesis of knowledge about a topic, calibrated to a specific complexity leve
 
 ## Publishable Article
 
-A general-audience version suitable for the trl-content-publishing pipeline. This transforms a learning plan or digest into something shareable.
+A general-audience version suitable for the content-publishing pipeline. This transforms a learning plan or digest into something shareable.
 
 ### Structure
 

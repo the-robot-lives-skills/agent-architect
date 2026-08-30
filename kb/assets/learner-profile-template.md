@@ -63,6 +63,6 @@ _For the agent to fill when profiling from minimal input:_
 
 ## Profile Summary
 
-_One paragraph capturing the learner in a way that downstream skills (trl-kb-research, trl-kb-curriculum, trl-kb-digest) can use to calibrate their output._
+_One paragraph capturing the learner in a way that downstream skills (kb-research, kb-curriculum, kb-digest) can use to calibrate their output._
 
 > [Learner name/identifier] is a [role/background] looking to learn [subject] to [goal]. They have [level] prior experience and [adjacent expertise]. They can commit [time] per week with [deadline/no deadline]. They prefer [format] and [any notable constraints].

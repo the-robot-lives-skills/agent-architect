@@ -1,6 +1,6 @@
 # Pedagogical Frameworks Reference
 
-This document is a practitioner's guide to the learning theories that underpin the `trl-kb` skill's curriculum design, resource selection, and difficulty calibration. It is intended to be self-sufficient -- someone with no background in education theory should be able to read this file and understand how and why these frameworks are applied.
+This document is a practitioner's guide to the learning theories that underpin the `kb` skill's curriculum design, resource selection, and difficulty calibration. It is intended to be self-sufficient -- someone with no background in education theory should be able to read this file and understand how and why these frameworks are applied.
 
 ---
 
@@ -45,7 +45,7 @@ graph BT
 - Glossaries and term lists
 - Introductory textbook chapters (definition sections)
 
-**How trl-kb uses this**: Resources tagged "Beginner" that emphasize terminology and foundational facts map here. These are placed first in learning paths.
+**How kb uses this**: Resources tagged "Beginner" that emphasize terminology and foundational facts map here. These are placed first in learning paths.
 
 #### Level 2: Understand
 
@@ -64,7 +64,7 @@ graph BT
 - Lecture series with worked examples
 - Visual diagrams and animations
 
-**How trl-kb uses this**: Resources that explain "why" rather than just "what." Placed after foundational recall resources in a learning path.
+**How kb uses this**: Resources that explain "why" rather than just "what." Placed after foundational recall resources in a learning path.
 
 #### Level 3: Apply
 
@@ -83,7 +83,7 @@ graph BT
 - Lab manuals and coding challenges
 - Textbooks with worked examples and end-of-chapter problems
 
-**How trl-kb uses this**: This is where "doing" begins. Learning paths transition from reading to practice at this level. Exercise-heavy resources are sequenced here.
+**How kb uses this**: This is where "doing" begins. Learning paths transition from reading to practice at this level. Exercise-heavy resources are sequenced here.
 
 #### Level 4: Analyze
 
@@ -102,7 +102,7 @@ graph BT
 - Comparative analyses and review articles
 - Advanced textbooks that emphasize trade-offs and design decisions
 
-**How trl-kb uses this**: Resources placed in intermediate-to-advanced phases. Learners ready for analysis have completed the apply phase and can now reason about alternatives.
+**How kb uses this**: Resources placed in intermediate-to-advanced phases. Learners ready for analysis have completed the apply phase and can now reason about alternatives.
 
 #### Level 5: Evaluate
 
@@ -121,7 +121,7 @@ graph BT
 - Professional standards and best practices guides
 - Expert commentary and opinion pieces with substantive argumentation
 
-**How trl-kb uses this**: Advanced phase resources. Learners at this level can assess quality, not just produce work. Learning paths include evaluation activities like "read X and Y, then write a comparison arguing which approach is better for Z."
+**How kb uses this**: Advanced phase resources. Learners at this level can assess quality, not just produce work. Learning paths include evaluation activities like "read X and Y, then write a comparison arguing which approach is better for Z."
 
 #### Level 6: Create
 
@@ -140,9 +140,9 @@ graph BT
 - Open-ended challenge sets
 - "Build X from scratch" books and tutorials
 
-**How trl-kb uses this**: Final phase of mastery-oriented learning paths. These are culminating activities, not starting points.
+**How kb uses this**: Final phase of mastery-oriented learning paths. These are culminating activities, not starting points.
 
-### Applying Bloom's in trl-kb
+### Applying Bloom's in kb
 
 **Default usage**: Most learning paths follow a Bloom's progression. Phase 1 covers Remember/Understand, Phase 2 covers Understand/Apply, Phase 3 covers Apply/Analyze, Phase 4 covers Analyze/Evaluate/Create.
 
@@ -171,14 +171,14 @@ Howard Gardner proposed in 1983 (with subsequent updates) that intelligence is n
 
 ### Detecting Learner Strengths
 
-The `trl-kb` skill does not administer intelligence tests. Instead, it infers dominant modalities from:
+The `kb` skill does not administer intelligence tests. Instead, it infers dominant modalities from:
 
 - **Stated preferences**: "I learn best from videos" (spatial), "I prefer reading" (linguistic), "I need to build things to understand them" (bodily-kinesthetic)
 - **Profession**: Software engineers tend toward logical-mathematical; designers toward spatial; writers toward linguistic
 - **Question style**: Abstract reasoning questions suggest logical-mathematical; "how does this relate to..." suggests interpersonal; "what does this look like?" suggests spatial
 - **Stated frustrations**: "I've tried reading textbooks but nothing sticks" may indicate a non-linguistic dominant modality
 
-### How trl-kb Uses This
+### How kb Uses This
 
 When building a bibliography, the orchestrator diversifies resource types to cover at least 2-3 modalities:
 - Always include **linguistic** resources (books/articles) as the backbone
@@ -222,9 +222,9 @@ graph LR
 
 ### Scaffolding
 
-Scaffolding is the support structure that makes ZPD learning possible. In the context of `trl-kb`:
+Scaffolding is the support structure that makes ZPD learning possible. In the context of `kb`:
 
-| Scaffold Type | How trl-kb Implements It |
+| Scaffold Type | How kb Implements It |
 |---|---|
 | **Prerequisite sequencing** | Resources ordered so each builds on the last |
 | **Worked examples before exercises** | Textbooks with examples placed before problem sets |
@@ -233,7 +233,7 @@ Scaffolding is the support structure that makes ZPD learning possible. In the co
 | **Checkpoint milestones** | "After this phase, you should be able to..." statements |
 | **Fallback resources** | "If you're struggling with X, try Y first" annotations |
 
-### Calibrating Difficulty in trl-kb
+### Calibrating Difficulty in kb
 
 The orchestrator calibrates difficulty using the learner profile:
 
@@ -292,7 +292,7 @@ graph LR
 
 ### Review Schedule Recommendations
 
-When spaced repetition is relevant (retention-critical domains), the `trl-kb` skill recommends review schedules:
+When spaced repetition is relevant (retention-critical domains), the `kb` skill recommends review schedules:
 
 | Domain Characteristics | Review Schedule |
 |---|---|
@@ -357,7 +357,7 @@ Given a DAG, topological sorting produces a linear ordering where for every dire
 4. Repeat until all nodes are ordered.
 5. If nodes remain but all have incoming edges, there is a cycle -- the graph is not a valid DAG.
 
-**Multiple valid orderings**: When several nodes have no incoming edges simultaneously, any can be chosen next. The `trl-kb` skill uses learner goals and difficulty to break ties -- prefer the path most relevant to the learner's stated goal.
+**Multiple valid orderings**: When several nodes have no incoming edges simultaneously, any can be chosen next. The `kb` skill uses learner goals and difficulty to break ties -- prefer the path most relevant to the learner's stated goal.
 
 ### Cycle Detection
 
@@ -402,7 +402,7 @@ graph LR
 - What are the constraints? (Time, format, budget, accessibility)
 - What does success look like? (Measurable outcomes)
 
-**How trl-kb implements this**: Learner profiling (see `references/learner-profiling.md`). The orchestrator completes the Analyze phase before dispatching any sub-skills.
+**How kb implements this**: Learner profiling (see `references/learner-profiling.md`). The orchestrator completes the Analyze phase before dispatching any sub-skills.
 
 #### Design
 
@@ -414,7 +414,7 @@ graph LR
 - Select pedagogical approach (lecture, project-based, self-study)
 - Define milestones and assessments
 
-**How trl-kb implements this**: trl-kb-curriculum handles Design. It produces phased plans with milestones defined as "after this phase, you should be able to [Bloom's verb] [topic]."
+**How kb implements this**: kb-curriculum handles Design. It produces phased plans with milestones defined as "after this phase, you should be able to [Bloom's verb] [topic]."
 
 #### Develop
 
@@ -425,7 +425,7 @@ graph LR
 - Create supplementary materials if needed
 - Assemble the resource package
 
-**How trl-kb implements this**: trl-kb-research handles Develop. It curates existing resources rather than creating new instructional materials. The output is an annotated bibliography.
+**How kb implements this**: kb-research handles Develop. It curates existing resources rather than creating new instructional materials. The output is an annotated bibliography.
 
 #### Implement
 
@@ -436,7 +436,7 @@ graph LR
 - Provide resources in sequence
 - Support the learner through the process
 
-**How trl-kb implements this**: The assembled output (learning plan + bibliography + tracker) is the implementation artifact. The learner self-implements using the plan.
+**How kb implements this**: The assembled output (learning plan + bibliography + tracker) is the implementation artifact. The learner self-implements using the plan.
 
 #### Evaluate
 
@@ -446,7 +446,7 @@ graph LR
 - Formative evaluation: ongoing checks during learning (self-assessment prompts in the progress tracker)
 - Summative evaluation: end-of-path assessment ("Can you now [do the thing]?")
 
-**How trl-kb implements this**: Progress tracker includes self-assessment prompts at each milestone. The skill can be re-invoked with an updated learner profile if the first pass didn't work.
+**How kb implements this**: Progress tracker includes self-assessment prompts at each milestone. The skill can be re-invoked with an updated learner profile if the first pass didn't work.
 
 ---
 
@@ -499,7 +499,7 @@ graph RL
 
 Only now do you select textbooks, design exercises, and sequence topics. The activities are justified by what they help the learner demonstrate.
 
-### How trl-kb Uses Backward Design
+### How kb Uses Backward Design
 
 Backward design is particularly useful when the learner has a clear goal ("I need to understand X to do Y"). The orchestrator:
 
