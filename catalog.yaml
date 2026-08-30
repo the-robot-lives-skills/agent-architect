@@ -136,6 +136,27 @@ skills:
     notes: "Hold a persona for the session duration"
     category: agents
 
+  foreman:
+    tags: [agents, multi-agent, coordination, tobor, coordinator]
+    work_types: [agents, planning, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Topmost team lead coordinating an autonomous multi-agent SDLC team via tobor npl-mcp (tickets, rooms, member lifecycle)"
+    category: agents
+
+  team-member:
+    tags: [agents, multi-agent, coordination, tobor, qa]
+    work_types: [agents, feature-dev, qa]
+    providers: [claude, codex, grok]
+    notes: "Base operating contract for foreman-spawned fleet members: member cycle, ticket/chat/memory protocols, context hygiene"
+    category: agents
+
+  qa-engineer:
+    tags: [qa, quality, review, agents, multi-agent, tobor]
+    work_types: [qa, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "STUB v0.9 — QA gate for foreman teams: verify against acceptance criteria, approve/reject with reproducible evidence"
+    category: agents
+
   # ── Mobile & desktop ─────────────────────────────────────────────────────
   trl-ios-mobile-engineer:
     tags: [mobile, ios, swiftui, apple]

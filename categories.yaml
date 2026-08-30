@@ -61,6 +61,9 @@ categories:
       - trl-prompt-optimizer
       - prompt-optimizer
       - npl-prompt-author
+      - foreman
+      - team-member
+      - qa-engineer
 
   mobile-desktop:
     title: Mobile & Desktop Engineering
