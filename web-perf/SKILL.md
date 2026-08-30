@@ -18,7 +18,7 @@ Your knowledge of web performance metrics, thresholds, and tooling APIs may be o
 
 ## FIRST: Verify MCP Tools Available
 
-**Run this before starting.** Try calling `navigate_page` or `performance_start_trace`. If unavailable, STOP—the chrome-devtools MCP server isn't configured.
+**Run this before starting.** Try calling `navigate_page` or `performance_start_trace`. If unavailable, STOP—the chrome-devtools MCP server isn't configured. If a different browser-automation MCP is available, adapt the trace/snapshot steps to its equivalents; if no browser tool exists, fall back to the Lighthouse path above plus static codebase analysis (Phase 5).
 
 Ask the user to add this to their MCP config:
 
@@ -110,6 +110,16 @@ performance_analyze_insight(insightSetId: "<id-from-trace>", insightName: "LCPBr
 - CLS: < 0.1 / < 0.25 / > 0.25
 - Speed Index: < 3.4s / < 5.8s / > 5.8s
 
+**Threshold caveat:** INP is a field metric (real-user interaction data). Lab traces approximate it via long-interaction/EventTiming data — treat lab INP as directional only, not a pass/fail verdict.
+
+### No MCP? Lighthouse fallback
+
+```bash
+npx lighthouse <url> --output=json --chrome-flags="--headless"
+```
+
+Extract `audits["largest-contentful-paint"].numericValue`, `audits.interaction-to-next-paint` (or `total-blocking-time`), `audits["cumulative-layout-shift"].numericValue`, plus `audits["render-blocking-resources"]` and `audits["uses-long-cache-ttl"]` details.
+
 ### Phase 3: Network Analysis
 
 List all network requests to identify optimization opportunities:
@@ -140,7 +150,7 @@ take_snapshot(verbose: true)
 
 **Flag high-level gaps:**
 - Missing or duplicate ARIA IDs
-- Elements with poor contrast ratios (check against WCAG AA: 4.5:1 for normal text, 3:1 for large text)
+- **Missing or weak contrast**: The a11y tree is not a reliable source for contrast (some stacks expose low-contrast AXNodes; most do not). Check computed styles on suspect text via a JS evaluate step — compare `getComputedStyle(el).color` vs the effective `background-color` against WCAG AA (4.5:1 normal text, 3:1 large text) — or use a dedicated contrast tool.
 - Focus traps or missing focus indicators
 - Interactive elements without accessible names
 
