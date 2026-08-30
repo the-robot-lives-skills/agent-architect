@@ -1,7 +1,7 @@
 # Metal Graphics Dev — Project Tracker
 
 ## Skill Metadata
-- **Name**: trl-metal-graphics-dev
+- **Name**: metal-graphics-dev
 - **Domain**: Apple Metal GPU programming
 - **Target Date**: 2026-05-12
 - **Status**: Scaffold

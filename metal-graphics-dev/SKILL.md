@@ -55,8 +55,8 @@ This skill covers the full lifecycle of Metal-based graphics and compute applica
 - **Integrating Metal with SwiftUI** — Representable wrappers, frame synchronization, input handling
 - **Building a game engine** — ECS integration, scene graph rendering, asset pipelines, mesh loading
 
-> For UI design and layout of the application shell around a Metal view, see **trl-user-experience-engineer** (`references/outputs/nextjs.md` or `references/outputs/svg-mockups.md`).
-> For SEO and discoverability of a published graphics tool or game, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For UI design and layout of the application shell around a Metal view, see **user-experience-engineer** (its `references/outputs/nextjs.md` and `svg-mockups.md` cover Next.js shells and SVG mockups).
+> For SEO and discoverability of a published graphics tool or game, see **seo-guru** (its `kb/01-ai-seo-complete-guide.md` is the complete AI-SEO guide).
 
 ## Metal API Architecture
 
@@ -189,12 +189,18 @@ kernel void compute_main(
 ### Shared Memory Patterns
 
 ```metal
+// NOTE: assumes tg_size is a power of two (e.g. 256) — the s >>= 1 tree
+// reduction is only correct for power-of-two threadgroup sizes. The
+// dispatching host must guarantee this; input[tid] also reads out of bounds
+// unless the grid size is an exact multiple of the threadgroup size (pad the
+// input buffer or gate the load with `tid < input_count`).
 kernel void reduce_sum(
     device float *input [[buffer(0)]],
     device float *output [[buffer(1)]],
     threadgroup float *shared [[threadgroup(0)]],
     uint tid [[thread_position_in_grid]],
     uint lid [[thread_position_in_threadgroup]],
+    uint tgid [[threadgroup_position_in_grid]],
     uint tg_size [[threads_per_threadgroup]]
 ) {
     shared[lid] = input[tid];
@@ -352,10 +358,10 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Design the application UI shell, controls, and chrome around Metal views
-- **trl-skill-engineer** — Meta-skill used to create this skill; useful for extending it
-- **trl-ai-templates** — Package Metal shader libraries or compute utilities as sellable templates
-- **trl-content-publishing** — Write tutorials about Metal development to build authority
+- **user-experience-engineer** — Design the application UI shell, controls, and chrome around Metal views
+- **skill-engineer** — Meta-skill used to create this skill; useful for extending it
+- **ai-templates** — Package Metal shader libraries or compute utilities as sellable templates
+- **content-publishing** — Write tutorials about Metal development to build authority
 
 ## Bundled Resources
 

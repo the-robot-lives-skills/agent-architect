@@ -187,3 +187,7 @@ Shaders/
 ```
 
 All `.metal` files in the target are compiled into a single default library. Use `#include` for shared headers.
+
+### Validating Standalone Snippets
+
+Before relying on a standalone MSL snippet, compile it: `xcrun -sdk macosx metal -c snippet.metal -o /dev/null`. Compute kernels should also be smoke-tested with real buffer sizes (actual element counts and threadgroup sizes), since type-checking alone will not catch out-of-bounds indexing.

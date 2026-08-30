@@ -1,6 +1,6 @@
 # Metal Graphics Dev — Claude Code Agent Playbook
 
-> Agent-executable version of trl-metal-graphics-dev workflows. Designed for Claude Code
+> Agent-executable version of metal-graphics-dev workflows. Designed for Claude Code
 > to scaffold Metal projects, write shaders, debug rendering issues, and guide
 > performance optimization. This does NOT replace the human-facing documentation
 > — it's a parallel execution layer.
