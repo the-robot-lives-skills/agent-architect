@@ -33,7 +33,7 @@ A Claude Code skill for authoring **`.media.prompt`** files (asset-prompt-payloa
 
 ## Provider stance
 
-Neutral. Grok and Imagen/Gemini are documented as tradeoff-equivalent. The skill never silently forces one; per-prompt `service:`/`quality:` (or CLI `--service`/`--model`) is the decider.
+Neutral with one fleet exception. Grok and Imagen/Gemini are documented as tradeoff-equivalent, and per-prompt `service:`/`quality:` (or CLI `--service`/`--model`) is the decider — but fleet policy forbids Gemini/Imagen for image generation by default: images default to Grok, Gemini/Imagen only via explicit opt-in when the user asks.
 
 ## What it is NOT
 

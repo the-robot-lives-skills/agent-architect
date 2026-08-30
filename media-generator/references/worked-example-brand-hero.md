@@ -20,8 +20,10 @@ media/mascot-emo-robot.media.prompt
 schema: '0.4'
 id: mascot-emo-robot
 type: image
-quality: high
-# service: grok   # uncomment to pin Grok; omit to let quality + set keys decide
+service: grok
+# quality: high   # alternative to the pin — but for images, quality-only selection
+                  # at `high` auto-selects Gemini/Imagen, which fleet policy forbids
+                  # unless explicitly requested. Keep the service pin.
 prompt:
   text: |
     Anime-style friendly robot mascot character portrait, square 1:1 framing,
@@ -112,7 +114,7 @@ If a defect keeps recurring (say, text sneaking in), tighten the rubric in the f
 State for the user:
 - **Prompt:** `media/mascot-emo-robot.media.prompt`
 - **Output:** `media/mascot-emo-robot.png`
-- **Provider:** (whatever `--dry-run` resolved, e.g. Imagen at `quality: high`, or Grok if pinned/key-limited)
+- **Provider:** (whatever `--dry-run` resolved — for this example, `service: grok`; Gemini/Imagen only if the user explicitly opted in)
 - **Eval:** pass @ score (or which criterion failed)
 
 ## Variations

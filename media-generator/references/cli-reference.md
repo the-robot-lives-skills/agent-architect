@@ -93,14 +93,15 @@ Candidates are **filtered at runtime by which API key is set**; a provider with 
 | `MEDIA_PREP_MODEL` | Override the prompt-prep model |
 | `MEDIA_FIM_INJECT` | Control FIM injection into the prep agent |
 | `MEDIA_EVAL_MODEL` | Override the eval grader model |
-| `EVAL_URL` | Override the eval endpoint base URL (same as `--eval-url`) |
+| `EVAL_URL` | Base URL of the eval grader endpoint (same as `--eval-url`). Must point at the fleet's LAN Qwen endpoint, which is set in the operator environment. **If unset, eval grading is skipped** — do not silently depend on this infra being present. |
 
 Provider keys for the generation backends themselves (Imagen/Gemini, Grok, Suno, Veo, ElevenLabs, OpenAI-TTS, Anthropic, …) are read from the environment by each provider driver; the matrix only considers providers whose keys are present.
 
 ## Eval gating
 
 - **No `eval` block** ⇒ the tool accepts the first generation.
-- **With an `eval` block** ⇒ a Qwen grader (default on a LAN endpoint, overridable via `--eval-url`/`--eval-model`) scores the output against `criteria`; if below `pass_threshold`, it iterates fallback providers until the threshold is met or `max_attempts` is exhausted.
+- **With an `eval` block** ⇒ a Qwen grader scores the output against `criteria`; if below `pass_threshold`, it iterates fallback providers until the threshold is met or `max_attempts` is exhausted.
+  - The grader runs on the fleet's **LAN Qwen endpoint**. `EVAL_URL` / `--eval-url` must point at that endpoint and is set in the operator environment; if it is unset, eval grading is skipped — do not assume the grader exists on other environments.
 - `--no-eval` skips grading entirely (raw accept).
 
 See [eval-and-iteration.md](eval-and-iteration.md).

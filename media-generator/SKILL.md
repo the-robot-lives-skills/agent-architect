@@ -27,7 +27,7 @@ Author `.media.prompt` files in the canonical asset-prompt-payload v0.4 format a
 - **One format, every asset type.** A single `.media.prompt` YAML file describes an image, music, voice, audio, video, component, react-page, html, style-guide, diagram, or document — the type lives *inside* the YAML, not in the extension.
 - **Author → place → run → eval → refine.** A repeatable workflow that turns a prompt into a generated, eval-gated, iterated asset on disk.
 - **Knows the runtime.** This skill is the home for the `generate-media-prompt` CLI — its flags, invocation patterns, the `lab` web UI, and the env vars that select providers at runtime.
-- **Provider-neutral.** The v0.4 quality tiers auto-select among candidate providers (filtered by which API keys are set). Grok and Imagen/Gemini are documented as equals; per-prompt `service:`/`quality:` is the decider — no baked house default.
+- **Provider-neutral within fleet policy.** The v0.4 quality tiers auto-select among candidate providers (filtered by which API keys are set), but image generation must **not** use Gemini/Imagen by default — that is an active fleet policy. Grok is the default image provider; Gemini/Imagen only via explicit `service:` pin when the user asks for it.
 - **Cascading generation.** `depends_on` forms a DAG the tool resolves topologically, so composites, variants, and post-processing chains generate in the right order.
 - **Schema authority is shared.** The full YAML spec lives in `../shared/asset-prompt-payload-schema.md`; this skill is the fast reference + the runtime guide.
 
@@ -36,7 +36,7 @@ Author `.media.prompt` files in the canonical asset-prompt-payload v0.4 format a
 1. **The file is the contract.** A `.media.prompt` is self-contained and reproducible: prompt, provider hints, output spec, and eval rubric in one versionable file. Prefer editing the file over memorizing CLI incantations.
 2. **Generate, then judge.** Always pair a `prompt` with an `eval` block. Eval gating (weighted criteria + fail signals + hard rejects) is what turns "a generated image" into "a shippable asset."
 3. **Type inside, not in the name.** The extension is always `.media.prompt`. Declare `type:` in the YAML. This keeps tooling uniform across image, music, voice, video, and code.
-4. **Neutral on providers.** Present Grok and Imagen/Gemini (and Suno/Veo/ElevenLabs/etc.) as tradeoff-equivalent options. Document the override precedence (`--service`/`--model` → YAML `service:` → quality table) so the user, not the skill, picks.
+4. **Neutral on providers — one exception.** Present Grok and Imagen/Gemini (and Suno/Veo/ElevenLabs/etc.) as tradeoff-equivalent options, **except for the fleet policy: image generation must not use Gemini/Imagen unless explicitly requested** — pin Grok (or another provider) instead of relying on `quality:`-only auto-selection, which resolves to Gemini/Imagen at `high`. Document the override precedence (`--service`/`--model` → YAML `service:` → quality table) so the user, not the skill, picks.
 5. **Place assets deliberately.** Repo-root `media/<id>.media.prompt` for standalone marketing art; asset-sibling `<stem>.<ext>.media.prompt` for art that belongs to a specific target file. The tool writes output beside the prompt.
 
 ## When to Use This Skill
@@ -100,13 +100,15 @@ Output lands beside the prompt file, derived from its name (`hero.media.prompt` 
 
 Quality tier auto-selects among candidate providers, **filtered at runtime by which API key is set**. Override precedence: **CLI `--service`/`--model` → YAML `service:` → quality table.** Without an `eval` block the tool accepts the first generation; with one, a Qwen grader iterates fallback providers until `pass_threshold` is met.
 
-| Type | Typical `high` candidates | Notes |
+> **Fleet policy:** image generation must not use Gemini/Imagen unless the user explicitly requests it. `quality: high` alone auto-selects Gemini/Imagen — pin `service: grok` (the default in the bundled template) or another provider instead.
+
+| Type | Typical candidates | Notes |
 |------|---------------------------|-------|
-| image | Imagen / Gemini image, Grok | Both are first-class; pick via `service:` or `quality`. |
+| image | Grok | **No Gemini/Imagen by default (fleet policy)** — explicit `service:` opt-in only. |
 | video | Veo, Grok video | — |
 | music | Suno | `provider_options` carries `customMode`/`style`/`title`/`negativeTags`. |
 | voice | ElevenLabs, OpenAI-TTS, Qwen-TTS | `type: audio` with no service is treated as `voice`. |
-| code/doc/diagram | Anthropic, Gemini-chat, OpenAI-chat | — |
+| code/doc/diagram | Anthropic, Gemini-chat, OpenAI-chat | chat providers only — the image policy doesn't apply here. |
 
 > For the full quality→provider matrix, key-driven filtering, and the Grok-vs-Imagen tradeoffs, see [references/provider-matrix.md](references/provider-matrix.md).
 
@@ -127,7 +129,9 @@ Quality tier auto-selects among candidate providers, **filtered at runtime by wh
 ### 3. Cascade dependent assets
 1. Add `depends_on` edges (`ref` to another prompt, `as` alias, `collapse: file|inline|context`).
 2. The tool resolves the DAG topologically and processes in order.
-3. Special pipelines (e.g. glyph chroma-key) may bypass the CLI: generate a plate via `image_gen`, then run `_tools/chroma_key.py <raw> <out>`.
+3. Special pipelines (e.g. glyph chroma-key) may bypass the CLI: generate a plate via `image_gen`, then run the project's `_tools/` post-processing script (e.g. `chroma_key.py <raw> <out>`).
+
+> `image_gen` refers to the fleet's local image-generation CLI available in this environment. On other environments, gate with an availability check (`command -v image_gen`) and fall back to author-only mode per the documented degradation path.
 
 > For placement rules, the `depends_on` DAG, `.raw/` convention, and post-processing pipelines: [references/placement-and-cascade.md](references/placement-and-cascade.md).
 
@@ -193,7 +197,3 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 - [media-prompt.template.yaml](assets/media-prompt.template.yaml) — Fill-in image-type `.media.prompt` with inline comments.
 - [project-tracker.md](assets/project-tracker.md) — Progress tracker for a media-generation effort.
-
-### Scripts
-
-- `scripts/.gitkeep` — Reserved for future automation.

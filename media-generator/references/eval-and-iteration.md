@@ -54,7 +54,7 @@ eval:
 ## How scoring + fallback works
 
 1. Generation produces a candidate.
-2. A **Qwen grader** (default on a LAN endpoint; override via `--eval-url`/`--eval-model` or `EVAL_URL`/`MEDIA_EVAL_MODEL`) scores each criterion and checks `reject_if`.
+2. A **Qwen grader** (on the fleet's LAN Qwen endpoint — `EVAL_URL`/`--eval-url` must point at it and is set in the operator environment; if unset, eval grading is skipped — override model via `MEDIA_EVAL_MODEL`/`--eval-model`) scores each criterion and checks `reject_if`.
 3. Weighted score ≥ `pass_threshold` AND all `required_pass` pass ⇒ accept.
 4. Otherwise, the tool iterates **fallback providers** (next candidate in the quality matrix) up to `max_attempts`.
 

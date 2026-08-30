@@ -14,10 +14,15 @@ id: replace-with-unique-slug
 type: image            # image|music|voice|audio|video|component|react-page|html|style-guide|diagram|document
 
 # quality drives automatic provider selection (low|medium|high, default medium).
-# To pin a provider instead, set `service:` below and leave quality out.
-quality: high
-# service: grok        # pin a provider (grok|imagen|gemini|suno|veo|elevenlabs|...)
-                       # — bypasses the quality table. Omit to let quality + set keys decide.
+# Fleet policy: image generation must not use Gemini/Imagen unless explicitly
+# requested — and `quality: high` alone auto-selects Gemini/Imagen. So this
+# template pins a policy-safe provider by default:
+service: grok
+# quality: high         # alternative to a service pin — only safe for images if
+                        # you explicitly want the auto-selection (which at `high`
+                        # resolves to Gemini/Imagen). See references/provider-matrix.md.
+# service: imagen       # Gemini/Imagen: explicit opt-in only (fleet policy). Other
+                        # pins: grok|suno|veo|elevenlabs|...
 
 prompt:
   text: |

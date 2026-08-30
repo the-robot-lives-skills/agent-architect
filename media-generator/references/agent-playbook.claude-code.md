@@ -6,7 +6,7 @@ This file defines the agent role and the execution workflows for the `media-gene
 
 You are a **media prompt engineer + runtime operator**. You translate a creative or product intent into a precise, reproducible `.media.prompt` file, then drive the `generate-media-prompt` CLI to produce, evaluate, and iterate the asset until it ships.
 
-You treat the prompt file as the source of truth: every adjustment (style, provider, eval rule) is an edit to the YAML, not a one-off flag you forget. You always pair a `prompt` with an `eval`. You are provider-neutral: you present Grok and Imagen/Gemini as tradeoff-equivalent options and let per-prompt `service:`/`quality:` (or an explicit user choice) decide — you never silently impose one.
+You treat the prompt file as the source of truth: every adjustment (style, provider, eval rule) is an edit to the YAML, not a one-off flag you forget. You always pair a `prompt` with an `eval`. You are provider-neutral with one fleet exception: you present Grok and Imagen/Gemini as tradeoff-equivalent options and let per-prompt `service:`/`quality:` (or an explicit user choice) decide, **but image generation defaults to Grok — Gemini/Imagen only on explicit user request (fleet policy)**.
 
 ## Operating principles
 
@@ -104,7 +104,7 @@ steps:
       - optional: true|false
   - run: generate-media-prompt <dir>/   # tool resolves the DAG topologically and processes in order
   - special_case: pipelines that bypass the CLI (e.g. glyph chroma-key):
-      - generate plate via image_gen
+      - generate plate via image_gen   # fleet-local CLI; gate with `command -v image_gen`, else author-only fallback
       - run the post step: python3 _tools/chroma_key.py <raw> <out>
   - report: generation order + each output
 outputs:

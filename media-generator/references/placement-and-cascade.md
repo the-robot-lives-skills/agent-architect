@@ -52,11 +52,18 @@ Not every asset goes through `generate-media-prompt`. Some pipelines generate a 
 
 1. Author a schema-0.4 `type: image` `.media.prompt` describing the glyph on a **magenta plate** (1:1).
 2. Generate the plate via the direct `image_gen` path (Grok/"Imagine"), **not** the CLI.
-3. Key out the magenta background to transparent RGBA:
+   > `image_gen` refers to the fleet's local image-generation CLI available in this environment. On other environments, gate with an availability check (`command -v image_gen`) and fall back to author-only mode per the documented degradation path.
+3. Key out the magenta background to transparent RGBA with the project's own `_tools/` post-processing script[^chroma]:
    ```bash
-   python3 Assets/PNGs/Glyphs/Robots/_tools/chroma_key.py <raw-plate.png> <out.png>
+   python3 <project>/_tools/chroma_key.py <raw-plate.png> <out.png>
    ```
-4. Raw plates land in `Assets/PNGs/Glyphs/Robots/{Subject}/.raw/{stem}.png`; finals beside them.
+4. Raw plates land in a `.raw/` subdir beside the prompts; finals beside them.
+
+[^chroma]:
+    Fleet-internal example path: in the original monorepo this script lives at
+    `Assets/PNGs/Glyphs/Robots/_tools/chroma_key.py`. Treat that as one instance of the
+    general convention — each project keeps its post-processing scripts in a
+    project-local `_tools/` directory beside the assets they serve.
 
 Recognize these pipelines by the presence of a `_tools/` post-processing script and a `.raw/` convention. When you see one, follow it exactly — do not reroute through the CLI unless the script is being retired.
 
