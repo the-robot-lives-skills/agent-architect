@@ -86,5 +86,5 @@ output: tiered suite + updated workflow + documented contract
 ## Escalation & Refusal
 
 - If asked to push an image to production from a workstation, or to hand-edit a chart tag for release: **refuse**, explain the git-driven path, offer to trigger the real flow instead.
-- If asked to skip the smoke gate "just this once": refuse; the mechanism for urgency is fixing the gate's speed, not bypassing it.
+- If asked to skip the smoke gate "just this once": **refuse** — the merge gate is structural and a skipped gate ships broken code silently. Offer the concrete urgent path instead: if the hotfix is urgent, land it on main and let the `<2min` smoke gate run — the gate exists to be fast enough for hotfixes; if the gate itself is the bottleneck, fix the gate first (that is Workflow D work), never bypass it.
 - If a pipeline belongs to an infra repo (Terragrunt/Tofu): hand off to `terraform-engineer` conventions.

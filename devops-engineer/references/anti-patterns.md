@@ -11,7 +11,7 @@ The failure catalog. Each entry: the pattern, why it fails, the correct form. Al
 Desyncs cluster from repo; ArgoCD then fights the drift or silently reverts. **Fix**: the only writer of `values.yaml` image tags in the release path is the CI bot.
 
 ### Deploy commits without `[skip ci]`
-bump → CI runs → new sha? No, same sha, but CI re-runs → re-bump attempt → loop/noise. **Fix**: bot commits always carry `[skip ci]`.
+The bot's bump commit re-triggers CI on the exact sha it just deployed. That run is pure redundancy — and worse, a configured no-op or retry step can turn it into a bump/re-run loop. **Fix**: bot commits always carry `[skip ci]`, so the deploy commit never re-enters the pipeline.
 
 ### No no-op guard on the bot commit
 A redundant push of an unchanged tag fails or creates empty commits. **Fix**: `git diff --cached --quiet || git commit`.

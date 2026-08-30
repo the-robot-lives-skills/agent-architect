@@ -53,6 +53,7 @@ extended_description: >-
 - **Terraform/OpenTofu provisioning** — infra modules, state, cloud resources → `terraform-engineer`
 - **App-level test authoring** — writing the tests themselves → `ui-test-engineer` (E2E), project test suites
 - **MCP server CI specifics** — hardened MCP build/test/deploy pipelines → `mcp-forge`
+- **ArgoCD/GitOps runtime ops** — ArgoCD Application manifests, sync policies, app-of-apps wiring, in-cluster sync debugging → `kubernetes-engineer`. This skill owns the release flow only up to the bot's chart-tag bump commit and *assumes* ArgoCD auto-sync is already configured (boundary arbitrated with kubernetes-engineer).
 - **Infra repo (monorepo) TF stacks** — Terragrunt orchestration lives in the platform repo docs, not here
 
 ## The Speed-First Pipeline Shape
@@ -67,7 +68,7 @@ graph TD
     S --> PUSH
     PUSH[push images<br/>sha-tagged → registry] --> BC[bump-chart<br/>CI bot: sed sha tag,<br/>commit [skip ci], push]
     BC --> A[ArgoCD auto-sync]
-    N[nightly full regression<br/>cron off :00, own<br/>concurrency group] -.async.-> T1
+    T1[test-backend<br/>smoke tier] -.async nightly.-> N[nightly full regression<br/>cron off :00, own<br/>concurrency group]
 ```
 
 Key properties:
@@ -137,7 +138,7 @@ Key properties:
 - `references/pipeline-tuning.md` — canonical workflow skeleton, artifact transfer vs cache rebuild, timers, concurrency
 - `references/deploy-tiering-and-gates.md` — smoke/acceptance/nightly contracts, git-driven release flow, ArgoCD wiring
 - `references/fleet-conventions.md` — noizu fleet specifics: registry, CI bot identities, QEMU/OTP flags, secret fail-fast
-- `references/worked-example-meetme-pipeline.md` — end-to-end walkthrough of a proven 5-job pipeline
+- `references/worked-example-meetme-pipeline.md` — end-to-end walkthrough of a proven 6-job pipeline
 - `references/anti-patterns.md` — the failure catalog with root causes
 
 ### Assets

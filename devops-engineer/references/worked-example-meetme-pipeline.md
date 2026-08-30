@@ -4,7 +4,7 @@ End-to-end demonstration of this skill applied to a real fleet pipeline (`Portfo
 
 ## Starting state
 
-`.github/workflows/ci.yml` — 5 jobs:
+`.github/workflows/ci.yml` — 6 jobs:
 
 ```
 test-backend ──────────────┐

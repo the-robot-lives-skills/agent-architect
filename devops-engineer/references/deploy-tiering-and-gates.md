@@ -14,8 +14,9 @@ Two independent gate systems: **test tiers** (what confidence blocks a merge) an
 ### Tag scheme (Elixir/ExUnit pattern)
 
 ```elixir
-# test_helper.exs
-ExUnit.configure(exclude: [smoke: false, acceptance: true])
+# test_helper.exs — full/nightly runs: exclude the acceptance tier (smoke
+# tests are tagged :smoke, not "not-smoke", so no smoke entry belongs here)
+ExUnit.configure(exclude: [:acceptance])
 ```
 
 - `@tag :smoke` — fast, hermetic; the gate: `mix test --only smoke`

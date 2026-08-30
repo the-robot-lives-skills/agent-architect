@@ -1,6 +1,6 @@
 # Pipeline Audit Checklist
 
-Score each section 0–2 (0 = absent/violated, 1 = partial, 2 = fully satisfied). Maximum 40. **Below 28 = do not ship changes until P0/P1 findings are fixed.** Attach evidence (step timings, log excerpts) per row.
+Score each section 0–2 (0 = absent/violated, 1 = partial, 2 = fully satisfied). **Maximum 44 (40 core + 4 hygiene bonus).** **Below 28 = do not ship changes until P0/P1 findings are fixed.** Attach evidence (step timings, log excerpts) per row.
 
 ## 1. Job graph & parallelism (8)
 
@@ -49,12 +49,15 @@ Score each section 0–2 (0 = absent/violated, 1 = partial, 2 = fully satisfied)
 
 ## 6. Hygiene & instrumentation (across sections, bonus up to +4)
 
+Rows score 0–2 (section max 8). The bonus added to the core 40 = section-6 score ÷ 2, rounded up, capped at +4 (a fully satisfied section contributes exactly +4).
+
 | # | Check | Score | Evidence |
 |---|---|---|---|
 | 6.1 | `concurrency` group + `cancel-in-progress` on CI (separate for nightly) | | |
 | 6.2 | Wall-clock timers on steps >30s | | |
 | 6.3 | Explicit cache-warm compile/build step before first consumer | | |
 | 6.4 | Missing-secret fail-fast guards (`NPM_TOKEN` etc.) | | |
+| 6.5 | No step echoes secret values to logs; secrets passed via env/captured vars, `::add-mask::` used for any value that could surface in output | | |
 
 ## Scoring
 

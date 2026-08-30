@@ -50,6 +50,6 @@ Fleet-specific constants and rules that pipeline work in this org must respect. 
 
 | Repo | What to copy it for |
 |---|---|
-| `Portfolio/WebApps/Product/meetme.noizu.com` (`.github/workflows/ci.yml`, `nightly.yml`) | 5-job artifact-transfer pipeline, critical-subset gate, nightly cron |
+| `Portfolio/WebApps/Product/meetme.noizu.com` (`.github/workflows/ci.yml`, `nightly.yml`) | 6-job artifact-transfer pipeline, critical-subset gate, nightly cron |
 | `Portfolio/WebApps/Developer/therobotdrafts.com` (`.github/workflows/ci.yml`) | cache-warm rebuild-at-push variant, timers everywhere, `:smoke`/`:acceptance` tags, `workflow_dispatch` full job |
 | `Portfolio/Entertainment/Games/bladeofeternity.com` | the template both of the above derived from |
