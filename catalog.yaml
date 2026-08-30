@@ -778,6 +778,13 @@ skills:
     notes: "User stories → shipped release, constrained by style guides and persona expectations"
     category: infrastructure
 
+  sdlc-engineer:
+    tags: [stories, delivery, planning, implementation, qa, experiments, coordination]
+    work_types: [feature-dev, planning, qa]
+    providers: [claude, codex, grok]
+    notes: "Full SDLC loop orchestrator — personas/stories → build → release → monitoring/feedback/experiments → new tickets; not deep single-domain execution"
+    category: infrastructure
+
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
 
   noizu-frameworks:

@@ -279,6 +279,7 @@ All reference paths are relative to `references/`.
 - **trl-content-publishing** — Publish findings as articles, newsletters, or tutorials
 - **trl-market-intelligence** — Specialized hypothesis testing for market/niche validation
 - **trl-dba-db-designer-and-tuning** — When experiments involve database performance measurement
+- **sdlc-engineer** — product-facing sibling: applies hypothesis discipline to shipped software (A/B, bandits, alpha/beta programs); this skill covers the formal methodology beneath its `experimentation` practice
 
 ## Bundled Resources
 

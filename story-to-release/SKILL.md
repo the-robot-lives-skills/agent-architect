@@ -220,6 +220,7 @@ All reference paths are relative to `references/`.
 - **trl-marketing** — downstream: launch announcements and campaigns built from this skill's release notes
 - **trl-technical-writer** — downstream: polishes changelogs, release notes, and user-facing docs
 - **trl-site-walkthrough** — complementary: persona-driven journey validation of the deployed result
+- **sdlc-engineer** — umbrella: orchestrates the whole improvement loop this skill's pipeline sits inside (Plan→Release for one story); hands stories here for single-story execution
 
 ## Bundled Resources
 

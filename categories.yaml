@@ -121,6 +121,7 @@ categories:
       - trl-signoz-terraform-provider
       - trl-api-designer
       - trl-story-to-release
+      - sdlc-engineer
 
   elixir:
     title: Elixir Framework Reference

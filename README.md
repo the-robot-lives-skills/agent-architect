@@ -110,6 +110,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [trl-plugin-architect](trl-plugin-architect/) | Design plugin architectures for extensible software — extension points, registries, lifecycle management, SDK generation |
 | [trl-api-designer](trl-api-designer/) | API contract design and evolution — REST/GraphQL/gRPC modeling, OpenAPI workflows, versioning, auth, error taxonomy |
 | [trl-story-to-release](trl-story-to-release/) | Implement user stories from backlog to shipped release, constrained by style guides and persona expectations |
+| [sdlc-engineer](sdlc-engineer/) | Orchestrate the full SDLC as a continuous improvement loop — personas, stories, build, release, monitoring, feedback, and experiments feeding back into new tickets |
 
 ### Elixir Framework Reference
 
