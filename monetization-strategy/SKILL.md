@@ -63,6 +63,8 @@ This skill helps you evaluate which income streams align with your skills, inter
 - **Y1 ceiling (top quartile):** $1,000/month
 - **Y1 median (consistent executor):** $100-400/month
 
+> *Note: the Y1 ceiling and median figures above are internal estimates from operating experience with these streams, not sourced market data — treat them as planning ranges, not forecasts.*
+
 ## Assessment Framework
 
 ### Skills Inventory
@@ -100,7 +102,7 @@ This skill helps you evaluate which income streams align with your skills, inter
 | **Revenue Scale** | $500-5K/mo | $2-10K+/mo | $200-2K/mo |
 | **Audience Required** | Small (niche) | Medium (1K+ subs) | Small (niche) |
 | **Learning Curve** | Steep (prompts) | Moderate (writing) | Steep (design) |
-| **Capital Required** | $0 | $0 | $0 |
+| **Capital Required** | $0 required; optional $100-500/mo ads | $0 | $0 |
 | **Ad-Spend Worthy** | Yes (high LTV) | Yes (lifetime) | No (low margin) |
 
 > *For personalized stream comparison, see [references/stream-comparison.md](references/stream-comparison.md)*
@@ -163,7 +165,7 @@ Focus 100% on AI Templates to $5K/month. All effort on validation, build, scale.
 ## Red Flags
 
 **AI Templates:**
-- Oversaturated niches fail fast — validate with trl-market-intelligence first
+- Oversaturated niches fail fast — validate with market-intelligence first
 - High refund rates without proper scoping — test with buyers early
 - Platform competition growing — act fast on underserved niches
 
@@ -183,8 +185,8 @@ Answer these 5 questions:
 
 1. **Primary strength?** Technical → Templates | Writing → Content | Creative → POD
 2. **Weekly hours?** <5 → POD | 5-10 → Any | 10+ → Content
-3. **Risk tolerance?** Conservative → POD | Moderate → Templates | Aggressive → Content
-4. **Timeline?** Need money NOW → POD/Templates | 3-6 months → Any | 12+ months → Content
+3. **Risk tolerance?** Conservative → POD (zero upfront cost, no inventory risk — preserves capital) | Moderate → Templates | Aggressive → Content
+4. **Timeline?** Need money NOW → POD/Templates | 3-6 months → Any | 12+ months → Diversified portfolio (incl. content)
 5. **Portfolio or focus?** One stream → Single focus | Multiple → Start primary, add secondary in Q2
 
 > *For a detailed implementation roadmap based on your answers, see [references/roadmap-generator.md](references/roadmap-generator.md)*
@@ -207,7 +209,7 @@ The three core streams (AI Templates, Content Publishing, POD) are the foundatio
 
 ### When to Revisit
 
-Add expansion streams to your portfolio review (see **trl-conversion-engineer** `references/portfolio-strategy.md`) at the 6-month and 12-month marks. The criteria: you have a validated niche, an audience of 500+, and your core streams are generating $1K+/month.
+Add expansion streams to your portfolio review (see **conversion-engineer** `references/portfolio-strategy.md`) at the 6-month and 12-month marks. The criteria: you have a validated niche, an audience of 500+, and your core streams are generating $1K+/month.
 
 ---
 
@@ -215,12 +217,12 @@ Add expansion streams to your portfolio review (see **trl-conversion-engineer** 
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **trl-market-intelligence** | After choosing a stream -- validate niche demand before building | `references/niche-discovery.md` |
-| **trl-conversion-engineer** | When managing multiple streams -- sequencing, synergies, portfolio tracking | `references/portfolio-strategy.md` |
-| **trl-ai-templates** | When building AI-powered digital products (your chosen stream) | `SKILL.md` |
-| **trl-content-publishing** | When building authority through newsletters and writing | `SKILL.md` |
-| **trl-print-on-demand** | When designing and selling niche merchandise | `SKILL.md` |
-| **trl-user-experience-engineer** | When designing landing pages, products, or brand identity | `references/outputs/landing-pages.md` |
+| **market-intelligence** | After choosing a stream -- validate niche demand before building | `references/niche-discovery.md` |
+| **conversion-engineer** | When managing multiple streams -- sequencing, synergies, portfolio tracking | `references/portfolio-strategy.md` |
+| **ai-templates** | When building AI-powered digital products (your chosen stream) | `SKILL.md` |
+| **content-publishing** | When building authority through newsletters and writing | `SKILL.md` |
+| **print-on-demand** | When designing and selling niche merchandise | `SKILL.md` |
+| **user-experience-engineer** | When designing landing pages, products, or brand identity | `references/outputs/landing-pages.md` |
 
 ## Bundled Resources
 
@@ -228,6 +230,8 @@ Add expansion streams to your portfolio review (see **trl-conversion-engineer** 
 - [assessment.md](references/assessment.md) — Comprehensive self-assessment prompt: skills inventory, constraints mapping, timeline reality check, dependency analysis, and personalized recommendation
 - [stream-comparison.md](references/stream-comparison.md) — Detailed stream comparison prompt for your specific situation: effort/timeline, revenue potential, audience requirements, ad spend, sustainability analysis
 - [roadmap-generator.md](references/roadmap-generator.md) — 90-day and 12-month roadmap generator: week-by-week implementation plan, platform strategy, revenue milestones, traffic plan, risk mitigation
+- [worked-example-backend-dev.md](references/worked-example-backend-dev.md) — Full worked walkthrough of the assessment for a backend dev with 8 hrs/week and no audience: filled worksheet, stream scoring, and selection rationale
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Claude Code operational playbook: structured YAML workflows for running assessments, constraint analysis, and roadmap generation agentically
 
 ### Assets
 - [decision-worksheet.md](assets/decision-worksheet.md) — Fillable worksheet to work through the assessment framework and record your stream selection
