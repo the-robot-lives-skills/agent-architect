@@ -195,4 +195,4 @@ Full screen reader testing of every element is impractical. Prioritize:
 
 5. **`tabindex` on `<body>`:** Don't. It causes unpredictable behavior. Move focus to `<main>` or an `<h1>` instead.
 
-6. **Multiple `h1`s:** Not a WCAG failure (h1 can appear in each section), but many screen reader users expect one `h1` per page. When in doubt, use one.
+6. **Multiple `h1`s:** Not a WCAG failure, but a single `h1` per page keeps navigation predictable for screen reader users and avoids heading-level confusion in assistive-tech roving. When in doubt, use one.

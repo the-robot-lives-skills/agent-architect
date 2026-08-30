@@ -49,7 +49,8 @@ A modal overlays the page, blocking interaction with content behind it until dis
 ### Implementation Notes
 
 ```javascript
-// Focus trap (simplified)
+// Focus trap (simplified: naive first/last wrap that skips disabled/hidden
+// elements and shadow DOM — use a maintained focus-trap util in production)
 function trapFocus(container, event) {
   if (event.key !== 'Tab') return;
   const focusable = container.querySelectorAll(
@@ -329,7 +330,7 @@ Announce dynamic content changes: form validation, search results loading, toast
 </div>
 
 <!-- For dynamically populated regions, pre-declare the live region -->
-<div aria-live="polite" class="sr-only" id=" announcer"></div>
+<div aria-live="polite" class="sr-only" id="announcer"></div>
 <!-- Then update via JS: document.getElementById('announcer').textContent = 'Saved'; -->
 ```
 

@@ -97,7 +97,7 @@ function onRouteChange(newPath) {
   const heading = main.querySelector('h1');
   heading.setAttribute('tabindex', '-1');
   heading.focus();
-  // Announce route change
+  // Announce route change (announcer = pre-declared live region, see aria-patterns.md)
   announcer.textContent = `Navigated to ${pageTitle(newPath)}`;
 }
 ```

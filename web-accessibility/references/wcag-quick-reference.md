@@ -89,7 +89,8 @@ Interface components must be operable.
 | 2.4.6 (AA) | Headings and Labels | Headings and labels are descriptive. |
 | 2.4.7 (AA) | Focus Visible | Focused element has visible focus indicator. Don't remove `:focus` outline without replacement. Use `:focus-visible` for smart indicators. |
 | 2.4.11 (AA) | Focus Not Obscured (Minimum) | Focused element isn't entirely hidden by sticky headers/footers. |
-| 2.4.13 (AA) | Focus Not Obscured (All) | Focused element isn't hidden by any UI at any scroll position. |
+| 2.4.12 (AAA) | Focus Not Obscured (Enhanced) | Focused element isn't hidden by any UI at any scroll position. |
+| 2.4.13 (AAA) | Focus Appearance | Focus indicator is at least 2px thick with >= 3:1 contrast change between focused/unfocused states. |
 
 ### 2.5 Input Modalities
 
@@ -133,8 +134,8 @@ Content and operation must be understandable.
 | 3.3.2 (A) | Labels or Instructions | Every input has a programmatic label. Placeholder is NOT a label. Required fields have instruction. |
 | 3.3.3 (AA) | Error Suggestion | Errors include fix instructions ("Enter a valid email address" not just "Error"). |
 | 3.3.4 (AA) | Error Prevention (Legal/Financial) | Submissions are reversible, checked, confirmed, or undoable. |
-| 3.3.7 (AA) | Redundant Entry | Previously entered info auto-populated or selectable (no re-entry of same data). |
-| 3.3.8 (AA) | Authentic Minimum | Don't require cognitive function tests (memory puzzle, etc.) for auth. |
+| 3.3.7 (A) | Redundant Entry | Previously entered info auto-populated or selectable (no re-entry of same data). |
+| 3.3.8 (AA) | Accessible Authentication | Don't require cognitive function tests (memory puzzle, etc.) for auth. |
 
 ---
 

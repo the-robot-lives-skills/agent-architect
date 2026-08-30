@@ -134,7 +134,8 @@ Key criteria requiring manual review:
 | 2.5.8 Target Size | Are touch targets >= 24x24 CSS px? |
 | 3.2.1 On Focus | Does focusing any element trigger navigation or form submission? |
 | 3.3.3 Error Suggestion | Do error messages tell the user how to fix the problem? |
-| 3.3.7 Authentic Minimum | Does login require a puzzle or memory test? |
+| 3.3.7 Redundant Entry (A) | Does the same info have to be re-entered in the same process (e.g., shipping = billing with no autofill)? |
+| 3.3.8 Accessible Authentication (AA) | Does login require a puzzle or memory test? |
 
 ---
 
