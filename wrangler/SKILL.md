@@ -37,7 +37,7 @@ Wherever possible, you should use Wrangler instead of manually constructing API 
 ## Key Guidelines
 
 - **Use `wrangler.jsonc`**: Prefer JSON config over TOML. Newer features are JSON-only.
-- **Set `compatibility_date`**: Use a recent date (within 30 days). Check https://developers.cloudflare.com/workers/configuration/compatibility-dates/
+- **Set `compatibility_date`**: Pin a recent date at project start; for stable apps review/raise quarterly, and raise deliberately when adopting a new platform feature gated behind it. Check https://developers.cloudflare.com/workers/configuration/compatibility-dates/
 - **Generate types after config changes**: Run `wrangler types` to update TypeScript bindings.
 - **Local dev defaults to local storage**: Bindings use local simulation unless `remote: true`.
 - **Profile Worker startup**: Run `wrangler check startup` to measure startup time and detect scripts that exceed the startup time limit.
@@ -46,11 +46,11 @@ Wherever possible, you should use Wrangler instead of manually constructing API 
 ## Quick Start: New Worker
 
 ```bash
-# Initialize new project
-npx wrangler init my-worker
+# Scaffold new project (recommended — C3 handles frameworks, config, bindings)
+npm create cloudflare@latest my-app
 
-# Or with a framework
-npx create-cloudflare@latest my-app
+# Legacy: wrangler init still exists but is deprecated in favor of C3
+npx wrangler init my-worker
 ```
 
 ## Quick Reference: Core Commands
@@ -144,6 +144,26 @@ npx create-cloudflare@latest my-app
     }
   }
 }
+```
+
+### Routes & Custom Domains
+
+```jsonc
+{
+  // Serve on a custom domain (DNS must be on Cloudflare) or route pattern
+  "routes": [
+    { "pattern": "shop.example.com", "custom_domain": true },
+    { "pattern": "example.com/api/*" }
+  ],
+
+  // Disable the automatic *.workers.dev preview domain for production Workers
+  "workers_dev": false
+}
+```
+
+```bash
+# Apply trigger/route changes after `wrangler versions upload` (experimental)
+wrangler triggers deploy
 ```
 
 ### Generate Types from Config
@@ -277,6 +297,22 @@ wrangler rollback
 # Rollback to specific version
 wrangler rollback <VERSION_ID>
 ```
+
+### Gradual Deployments
+
+```bash
+# Upload a new version without routing traffic to it
+wrangler versions upload
+
+# Deploy versions with traffic percentage splits (interactive, or shorthand + -y)
+wrangler versions deploy <VERSION_ID_A>@90% <VERSION_ID_B>@10% -y
+
+# Instantly revert all traffic to the last stable deployment
+wrangler rollback
+```
+
+Use for canary/percentage rollouts; `wrangler deploy` remains the simple path
+for single-version deploys.
 
 ---
 
@@ -795,7 +831,36 @@ wrangler secrets-store secret delete <STORE_ID> my-secret
 
 ---
 
+## Workers Static Assets
+
+Modern path for serving a frontend + Worker from one project. Supersedes the
+legacy `wrangler pages` flow for **new** projects (Pages remains supported).
+
+```jsonc
+{
+  "name": "my-app",
+  "main": "src/index.ts",
+  "assets": {
+    "directory": "./dist",                       // built frontend output
+    "binding": "ASSETS",                         // optional: fetch(env.ASSETS) from the Worker
+    "not_found_handling": "single-page-application", // SPA fallback to index.html; "404-page" also supported
+    "run_worker_first": ["/api/*"]               // optional: run Worker before asset matching (true | string[])
+  }
+}
+```
+
+- `wrangler deploy` uploads the assets **and** the Worker; matching asset
+  requests are served directly from the edge, unmatched requests invoke the Worker.
+- `run_worker_first: true` (or a route array) reverses that order for all or
+  selected paths.
+- Full enum values for `not_found_handling`/`html_handling`: check
+  `node_modules/wrangler/config-schema.json` or the routing docs.
+
+---
+
 ## Pages (Frontend Deployment)
+
+> Legacy for new projects — prefer [Workers Static Assets](#workers-static-assets).
 
 ```bash
 # Create Pages project
@@ -916,7 +981,7 @@ wrangler docs configuration
 2. **Use automatic provisioning**: Omit resource IDs for auto-creation on deploy.
 3. **Run `wrangler types` in CI**: Add to build step to catch binding mismatches.
 4. **Use environments**: Separate staging/production with `env.staging`, `env.production`.
-5. **Set `compatibility_date`**: Update quarterly to get new runtime features.
+5. **Set `compatibility_date`**: Review quarterly on stable apps; pin and raise deliberately when adopting features gated behind a new date.
 6. **Use `.dev.vars` for local secrets**: Never commit secrets to config.
 7. **Test locally first**: `wrangler dev` with local bindings before deploying.
 8. **Use `--dry-run` before major deploys**: Validate changes without deployment.
