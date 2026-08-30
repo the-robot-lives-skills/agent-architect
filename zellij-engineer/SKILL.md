@@ -16,7 +16,7 @@ extended_description: >
   floating panes, stacked panes, plugin permissions, PipeMessage, ZellijWorker,
   wasm32-wasip1 plugins, cargo xtask, ScreenInstruction, PtyInstruction, or
   zellij-server internals. NOT for tmux/screen config, and NOT for general
-  terminal UI frameworks like ratatui or bubbletea (that is trl-tui-engineer).
+  terminal UI frameworks like ratatui or bubbletea (that is tui-engineer).
 ch-description: >
   開發 Zellij 外掛、KDL 配置/版面、快捷鍵、核心 Action、窗格/渲染與分支重整。
   適用 zellij-tile/WASM、PipeMessage、ZellijWorker、Screen/PtyInstruction、
@@ -68,9 +68,9 @@ maintenance — grounded in the actual source checkout rather than recalled API.
 - **Scripting a session** — `zellij action` / `zellij pipe` automation
 - **Maintaining a fork** — divergence inventory and upstream rebases
 
-> For general terminal UI frameworks (ratatui, bubbletea, Ink), see **trl-tui-engineer**.
-> For documenting a plugin or a Zellij change, see **trl-technical-writer**.
-> For carrying a Zellij feature from story to shipped release, see **trl-story-to-release**.
+> For general terminal UI frameworks (ratatui, bubbletea, Ink), see **tui-engineer**.
+> For documenting a plugin or a Zellij change, see **technical-writer**.
+> For carrying a Zellij feature from story to shipped release, see **story-to-release**.
 
 ## Ground Before You Answer
 
@@ -137,7 +137,8 @@ Every `Action` — from a keybind, the CLI, or a plugin — funnels through
 
 ## The Action Vocabulary
 
-**137 `Action` variants** (`zellij-utils/src/input/actions.rs:117`) back all three entry points:
+**137 `Action` variants** (`zellij-utils/src/input/actions.rs:117`) back all three entry points.
+> Re-count on checkout (drifts per release): `awk '/pub enum Action/,/^}/' zellij-utils/src/input/actions.rs | grep -cE '^\s+[A-Z][A-Za-z]+'`
 
 | Entry | Form |
 |---|---|
@@ -224,14 +225,14 @@ All paths relative to `references/`.
 
 ## Related Skills
 
-- **trl-tui-engineer** — General terminal UI frameworks (ratatui, bubbletea, Ink, ncurses). Use it
+- **tui-engineer** — General terminal UI frameworks (ratatui, bubbletea, Ink, ncurses). Use it
   for TUI *apps*; use this skill for Zellij *itself*.
-- **trl-technical-writer** — Document a plugin, a layout library, or a core change
-- **trl-story-to-release** — Carry a Zellij feature from backlog to verified release
-- **trl-threat-modeler** — Review the plugin permission surface or web-server exposure
+- **technical-writer** — Document a plugin, a layout library, or a core change
+- **story-to-release** — Carry a Zellij feature from backlog to verified release
+- **threat-modeler** — Review the plugin permission surface or web-server exposure
 
 > **Trigger boundary:** building a terminal app that *runs inside* a multiplexer →
-> **trl-tui-engineer**. Building or configuring *the multiplexer* → this skill.
+> **tui-engineer**. Building or configuring *the multiplexer* → this skill.
 
 ## Bundled Resources
 

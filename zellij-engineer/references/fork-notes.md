@@ -7,6 +7,10 @@
 > **Snapshot: 2026-07-16, against Zellij `0.45.0`** (fork at `~/Work/Space/Repos/3rd/zellij`).
 > The inventory below was read from `git diff`/`git status` at that moment and **goes stale as the
 > fork evolves**. Re-run the inventory commands before trusting it.
+>
+> This file is a dated snapshot of **one consumer's fork** (the path above). The **reusable**
+> content is the rebase workflow and the inventory commands below — run them against **your own**
+> checkout, not this one.
 
 ## Re-inventory First
 

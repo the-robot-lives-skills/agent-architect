@@ -113,6 +113,7 @@ register_plugin!(State);
 ### Event catalogue
 
 Read from `data.rs:945-1037`. Payloads abbreviated; check the source for exact tuple shapes.
+> Re-count on checkout (line range drifts per release): `rg -n 'pub enum Event' zellij-utils/src/data.rs`, then count variants to the closing brace.
 
 | Category | Variants |
 |---|---|
@@ -303,7 +304,7 @@ must be `Serialize + Deserialize`.
 ## The Shim (Host Functions)
 
 `zellij-tile/src/shim.rs` exports **202 `pub fn`s**. This is the plugin's entire capability
-surface. Grouped below; read the source for exact signatures before use.
+surface. Re-count on checkout (drifts per release): `rg -c '^pub fn' zellij-tile/src/shim.rs`. Grouped below; read the source for exact signatures before use.
 
 | Category | Representative functions |
 |---|---|

@@ -1,12 +1,12 @@
 ---
-skill: trl-zellij-engineer
+skill: zellij-engineer
 version: "1.0"
 compatible_with:
   - claude-code
   - claude-teams
   - codex
   - grok
-last_updated: 2026-07-16
+last_updated: 2026-08-31
 ---
 
 # Zellij Engineer — Introduction
@@ -84,13 +84,13 @@ outputs:
     - "Never runs a rebase, force-push, or destructive git operation without explicit confirmation"
 
   handoff:
-    - skill: trl-tui-engineer
+    - skill: tui-engineer
       artifact: "Plugin UI layout"
       description: "Terminal UI design patterns for plugin render surfaces"
-    - skill: trl-technical-writer
+    - skill: technical-writer
       artifact: "Plugin crate or core change"
       description: "README, changelog, and user-facing documentation"
-    - skill: trl-story-to-release
+    - skill: story-to-release
       artifact: "Core change plan"
       description: "Carry a Zellij feature from story through verified release"
 ```
@@ -110,7 +110,7 @@ conventions:
     - "Fork patches stay minimal and localized to reduce rebase conflict surface"
   anti_patterns:
     - "Do not answer Zellij API questions from memory — the API is version-specific and moves fast; read the checkout"
-    - "Do not use this skill for general terminal UI framework work (ratatui, bubbletea) — that is trl-tui-engineer"
+    - "Do not use this skill for general terminal UI framework work (ratatui, bubbletea) — that is tui-engineer"
     - "Do not use it for tmux/screen configuration — it is Zellij-specific"
     - "Do not add an Action or Event variant without updating every layer (KDL, CLI, protobuf, route, screen) — partial changes compile but fail at runtime"
     - "Do not rebase a fork without first inventorying the divergence"
@@ -141,13 +141,13 @@ conventions:
 ## Quick Examples
 
 ### Build a plugin
-`/trl-zellij-engineer write a plugin that lists open tabs and lets me fuzzy-jump to one`
+`/zellij-engineer write a plugin that lists open tabs and lets me fuzzy-jump to one`
 
 ### Author a layout
-`/trl-zellij-engineer make me a dev layout: editor on the left, two stacked shells right, logs floating`
+`/zellij-engineer make me a dev layout: editor on the left, two stacked shells right, logs floating`
 
 ### Extend core
-`/trl-zellij-engineer add a new action that toggles pane sync across all tabs`
+`/zellij-engineer add a new action that toggles pane sync across all tabs`
 
 ### Rebase a fork
-`/trl-zellij-engineer inventory our fork divergence and plan the rebase onto upstream main`
+`/zellij-engineer inventory our fork divergence and plan the rebase onto upstream main`
