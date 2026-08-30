@@ -57,8 +57,8 @@ It provides:
 - **Sizing hardware** — GPU selection for transcoding, storage capacity planning, network bandwidth provisioning
 - **Protocol selection** — Choosing between HLS, DASH, CMAF, WebRTC, RTMP, SRT based on latency, scale, and compatibility requirements
 
-> For Kubernetes infrastructure hosting these media workloads, see your cluster's `helm/` charts and `infra-config.yaml`.
-> For cost modeling as a strategic business decision, see **trl-monetization-strategy**.
+> For Kubernetes infrastructure hosting these media workloads, see your cluster's Helm charts and deployment configuration — for cluster/Helm work, hand off to the **kubernetes-engineer** skill.
+> For cost modeling as a strategic business decision, see **monetization-strategy**.
 
 ## Architecture Decision Framework
 
@@ -166,9 +166,9 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-kubernetes-engineer** — K8s cluster setup, Helm charts, and workload management for hosting media infrastructure
-- **trl-terraform-engineer** — Infrastructure provisioning for edge locations, DNS, and networking
-- **trl-dba-db-designer-and-tuning** — Database optimization for viewer analytics and content metadata at scale
+- **kubernetes-engineer** — K8s cluster setup, Helm charts, and workload management for hosting media infrastructure
+- **terraform-engineer** — Infrastructure provisioning for edge locations, DNS, and networking
+- **dba-db-designer-and-tuning** — Database optimization for viewer analytics and content metadata at scale
 
 ## Bundled Resources
 

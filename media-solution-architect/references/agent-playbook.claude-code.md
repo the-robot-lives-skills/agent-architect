@@ -127,6 +127,15 @@ steps:
       and cost-per-viewer-hour. Compare with cloud CDN alternative.
     output: cost model spreadsheet / markdown table
 
+  - id: verify-delivery-config
+    action: verify
+    description: >
+      Before handoff, validate the proposed CDN/origin configuration against
+      provider docs (cache rules, TTLs, byte-range support, manifest caching)
+      and, where a sample is available, ffprobe one segment end-to-end to
+      confirm codec/stream params match the ladder spec.
+    output: validated configuration + sample-segment stream params
+
   - id: produce-architecture-document
     action: write
     description: >
@@ -238,6 +247,15 @@ steps:
       4K but H.264 for mobile).
     output: optimized encoding ladder
 
+  - id: verify-encode
+    action: verify
+    description: >
+      After encoding with the recommended parameters, verify the output:
+      ffprobe the result to confirm codec, profile, resolution, bitrate, and
+      GOP match the spec, and spot-check VMAF on a representative sample
+      against the source to confirm the predicted quality delta holds.
+    output: verification results (stream params + VMAF delta)
+
   - id: produce-recommendations
     action: write
     description: >
@@ -332,6 +350,15 @@ steps:
       can't keep up with real-time, origin disk I/O bottleneck, edge
       cache miss due to low TTL, ABR ladder gaps, network egress saturation.
     output: root cause and fix
+
+  - id: verify-fix
+    action: verify
+    description: >
+      After applying the fix, re-run the diagnostic commands from
+      diagnostic-commands to confirm the symptom is actually resolved
+      (re-measure segment fetch times, cache hit ratio, latency, or quality
+      metrics) before writing the runbook.
+    output: post-fix measurements confirming resolution
 
   - id: produce-runbook
     action: write
