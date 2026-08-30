@@ -84,6 +84,6 @@ Internet → MX Records → Cloudflare Email Routing
 
 ## See Also
 
-- [Cloudflare Docs: Email Routing](https://developers.cloudflare.com/email-routing/)
-- [Cloudflare Docs: Email Workers](https://developers.cloudflare.com/email-routing/email-workers/)
+- [Cloudflare Docs: Email Routing](https://developers.cloudflare.com/email-service/)
+- [Cloudflare Docs: Email Workers](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/)
 - [postal-mime npm package](https://www.npmjs.com/package/postal-mime)

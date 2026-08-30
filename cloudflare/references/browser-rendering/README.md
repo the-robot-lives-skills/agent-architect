@@ -75,4 +75,4 @@
 
 ## See Also
 
-- [Cloudflare Docs](https://developers.cloudflare.com/browser-rendering/)
+- [Cloudflare Docs](https://developers.cloudflare.com/browser-run/)

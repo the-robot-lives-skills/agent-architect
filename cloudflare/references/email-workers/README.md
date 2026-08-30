@@ -144,7 +144,7 @@ Modern projects should use ES modules format shown above. Service Worker syntax 
 
 ## See Also
 
-- [Email Routing Documentation](https://developers.cloudflare.com/email-routing/)
+- [Email Routing Documentation](https://developers.cloudflare.com/email-service/)
 - [Workers Platform](https://developers.cloudflare.com/workers/)
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)
 - [postal-mime on npm](https://www.npmjs.com/package/postal-mime)

@@ -1,6 +1,6 @@
 # R2 Data Catalog Configuration
 
-Enable the catalog, create tokens, turn on automatic maintenance, connect clients. For exhaustive token/permission options and maintenance settings, pull `https://developers.cloudflare.com/r2/data-catalog/manage-catalogs/` and `.../table-maintenance/`.
+Enable the catalog, create tokens, turn on automatic maintenance, connect clients. For exhaustive token/permission options and maintenance settings, pull `https://developers.cloudflare.com/r2-data-catalog/manage-catalogs/` and `.../table-maintenance/`.
 
 ## Step 1: Create Bucket + Enable Catalog
 
@@ -74,7 +74,7 @@ print(catalog.list_namespaces())            # connection test
 
 ### PySpark / DuckDB / Trino / Snowflake
 
-Full, current engine configs live at `https://developers.cloudflare.com/r2/data-catalog/config-examples/`. A verified PySpark session template is in [patterns.md](patterns.md#pyspark-session) (needs Iceberg 1.6.1 and `X-Iceberg-Access-Delegation: vended-credentials`).
+Full, current engine configs live at `https://developers.cloudflare.com/r2-data-catalog/config-examples/`. A verified PySpark session template is in [patterns.md](patterns.md#pyspark-session) (needs Iceberg 1.6.1 and `X-Iceberg-Access-Delegation: vended-credentials`).
 
 ## Environment Variables Pattern
 

@@ -1,13 +1,7 @@
 ---
 name: cloudflare
-description: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), feature flags (Flagship), networking (Tunnel, Spectrum), security (WAF, DDoS), and IaC (Terraform, Pulumi). Use for any Cloudflare development task.
+description: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), feature flags (Flagship), networking (Tunnel, Spectrum), security (WAF, DDoS), and IaC (Terraform, Pulumi). Use for any Cloudflare development task. Deep cross-product reference: for focused tasks prefer the narrow sibling skills (wrangler, durable-objects, workers-best-practices, agents-sdk, cloudflare-one, cloudflare-email-service, turnstile-spin).
 extended_description: Prefer current Cloudflare docs over pre-trained knowledge for limits, APIs, types, and pricing.
-references:
-  - workers
-  - pages
-  - d1
-  - durable-objects
-  - workers-ai
 ---
 
 # Cloudflare Platform Skill

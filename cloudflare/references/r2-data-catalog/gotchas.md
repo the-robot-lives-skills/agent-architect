@@ -1,6 +1,6 @@
 # R2 Data Catalog Gotchas
 
-Common failure modes and operational behavior. For limits, recommendations, and supported settings, pull `https://developers.cloudflare.com/r2/data-catalog/` and `.../table-maintenance/`.
+Common failure modes and operational behavior. For limits, recommendations, and supported settings, pull `https://developers.cloudflare.com/r2-data-catalog/` and `.../table-maintenance/`.
 
 ## Connection / Auth
 
