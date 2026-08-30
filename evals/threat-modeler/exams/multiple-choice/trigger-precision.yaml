@@ -1,5 +1,5 @@
 type: multiple_choice
-skill: trl-threat-modeler
+skill: threat-modeler
 description: >
   Tests whether the skill correctly triggers on security/threat-modeling signals
   and rejects non-security requests. 5 questions, 4 options each.

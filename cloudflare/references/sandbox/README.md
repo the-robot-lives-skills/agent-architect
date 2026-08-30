@@ -59,7 +59,7 @@ export default {
 
 **Dockerfile**:
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9  # match installed @cloudflare/sandbox; docs examples may lag
 RUN pip3 install --no-cache-dir pandas numpy matplotlib
 EXPOSE 8080 3000  # Required for wrangler dev
 ```
@@ -86,7 +86,10 @@ EXPOSE 8080 3000  # Required for wrangler dev
 
 ## In This Reference
 - [configuration.md](./configuration.md) - Config, CLI, environment setup
+- [playbook.md](./playbook.md) - Operational playbook (lifecycle, tunnels, security)
 - [api.md](./api.md) - Programmatic API, testing patterns
+- [api-quick-ref.md](./api-quick-ref.md) - Method options and return types
+- [examples.md](./examples.md) - Example index
 - [patterns.md](./patterns.md) - Common workflows, CI/CD integration
 - [gotchas.md](./gotchas.md) - Issues, limits, best practices
 

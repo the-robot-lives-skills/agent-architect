@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-threat-modeler
+skill: threat-modeler
 description: >
   User asks to threat model a REST API. Tests that the skill activates,
   selects an appropriate methodology, and produces structured findings.
@@ -12,7 +12,7 @@ nodes:
       with JWT tokens, stores PII in PostgreSQL, and is exposed via
       an AWS ALB. We need to identify the top risks.
     expected_skills:
-      - trl-threat-modeler
+      - threat-modeler
     max_tokens: 200
 
   - id: action

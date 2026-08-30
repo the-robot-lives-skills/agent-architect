@@ -8,57 +8,56 @@ categories:
     title: Passive Income & Strategy
     description: Choose streams, validate niches, ship monetization products
     flow:
-      - trl-monetization-strategy
-      - trl-market-intelligence
-      - trl-ai-templates
-      - trl-content-publishing
-      - trl-print-on-demand
-      - trl-conversion-engineer
+      - monetization-strategy
+      - market-intelligence
+      - ai-templates
+      - content-publishing
+      - print-on-demand
+      - conversion-engineer
     skills:
-      - trl-monetization-strategy
-      - trl-market-intelligence
-      - trl-conversion-engineer
-      - trl-ai-templates
-      - trl-content-publishing
-      - trl-print-on-demand
-      - trl-marketing
+      - monetization-strategy
+      - market-intelligence
+      - conversion-engineer
+      - ai-templates
+      - content-publishing
+      - print-on-demand
+      - marketing
 
   knowledge:
     title: Knowledge Management & Learning
     description: Research, curricula, and digests
     flow:
-      - trl-kb-research
-      - trl-kb-curriculum
-      - trl-kb-digest
+      - kb-research
+      - kb-curriculum
+      - kb-digest
     skills:
-      - trl-kb
-      - trl-kb-research
-      - trl-kb-curriculum
-      - trl-kb-digest
+      - kb
+      - kb-research
+      - kb-curriculum
+      - kb-digest
 
   mcp:
     title: MCP Server Development
     description: Specify, implement, and coordinate MCP servers
     flow:
-      - trl-mcp-builder
-      - trl-mcp-architect
-      - trl-mcp-forge
+      - mcp-builder
+      - mcp-architect
+      - mcp-forge
     skills:
-      - trl-mcp-builder
-      - trl-mcp-architect
-      - trl-mcp-forge
+      - mcp-builder
+      - mcp-architect
+      - mcp-forge
 
   agents:
     title: AI & Agent Engineering
     description: Agents, harnesses, prototypes, personas
     skills:
-      - trl-agent-architect
-      - trl-agentic-harness-engineer
-      - trl-agentic-project-manager
-      - trl-rapid-prototype
-      - trl-research-and-development
-      - trl-persona-session
-      - trl-prompt-optimizer
+      - agent-architect
+      - agentic-harness-engineer
+      - agentic-project-manager
+      - rapid-prototype
+      - research-and-development
+      - persona-session
       - prompt-optimizer
       - npl-prompt-author
       - foreman
@@ -69,78 +68,73 @@ categories:
     title: Mobile & Desktop Engineering
     description: iOS, Android, macOS, Unity, Metal
     skills:
-      - trl-ios-mobile-engineer
-      - trl-android-mobile
-      - trl-osx-design-and-develop
-      - trl-unity-developer
-      - trl-metal-graphics-dev
+      - ios-mobile-engineer
+      - android-mobile
+      - osx-design-and-develop
+      - unity-developer
+      - metal-graphics-dev
 
   design-frontend:
     title: Design & Frontend
     description: UX, React, Lit, SEO, TUI, Zellij, Hologram
     skills:
-      - trl-user-experience-engineer
-      - trl-react-engineer
-      - trl-lit-dev
-      - trl-seo-guru
-      - trl-tui-engineer
-      - trl-zellij-engineer
-      - trl-hologram-engineer
-      - trl-theme-designer
-      - trl-ui-test-engineer
+      - user-experience-engineer
+      - react-engineer
+      - lit-dev
+      - seo-guru
+      - tui-engineer
+      - zellij-engineer
+      - hologram-engineer
+      - theme-designer
+      - ui-test-engineer
       - web-perf
       - media-generator
       - web-accessibility
 
   cloudflare:
     title: Cloudflare Platform
-    description: Workers, Wrangler, Durable Objects, Agents SDK, Zero Trust, email, Turnstile
+    description: Workers, Wrangler, Agents SDK, Turnstile; Zero Trust/email/DO/sandbox live under cloudflare/
     flow:
       - cloudflare
       - wrangler
-      - workers-best-practices
     skills:
       - cloudflare
       - wrangler
-      - workers-best-practices
-      - durable-objects
       - agents-sdk
-      - sandbox-sdk
-      - cloudflare-email-service
-      - cloudflare-one
-      - cloudflare-one-migrations
       - turnstile-spin
 
   infrastructure:
     title: Backend & Infrastructure
-    description: K8s, Terraform, DBA, security, media, plugins, SigNoz
+    description: K8s, Terraform, DBA, security, media, plugins, SigNoz, CI/CD
     skills:
-      - trl-kubernetes-engineer
-      - trl-terraform-engineer
-      - trl-dba-db-designer-and-tuning
-      - trl-threat-modeler
-      - trl-media-solution-architect
-      - trl-plugin-architect
-      - trl-signoz-terraform-provider
-      - trl-api-designer
-      - trl-story-to-release
+      - kubernetes-engineer
+      - terraform-engineer
+      - dba-db-designer-and-tuning
+      - threat-modeler
+      - media-solution-architect
+      - plugin-architect
+      - signoz-terraform-provider
+      - api-designer
+      - story-to-release
       - sdlc-engineer
       - refactoring-engineer
+      - devops-engineer
+      - app-hydrator
 
   elixir:
     title: Elixir Framework Reference
     description: Noizu library ecosystem
     skills:
-      - trl-noizu-frameworks
+      - noizu-frameworks
 
   docs-meta:
     title: Documentation, Professional Services & Meta
     description: Docs, proposals, content, skills meta, games, walkthroughs
     skills:
-      - trl-technical-writer
-      - trl-proposal-writer
-      - trl-content-generator
-      - trl-skill-engineer
-      - trl-skill-evaluator
-      - trl-game-design
-      - trl-site-walkthrough
+      - technical-writer
+      - proposal-writer
+      - content-generator
+      - skill-engineer
+      - skill-evaluator
+      - game-design
+      - site-walkthrough

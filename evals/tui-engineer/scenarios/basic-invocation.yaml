@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-tui-engineer
+skill: tui-engineer
 description: >
   User asks to build a terminal dashboard in Go. Tests that the skill activates,
   selects bubbletea/lipgloss, and produces a working layout skeleton.
@@ -12,7 +12,7 @@ nodes:
       (CPU, memory, disk) in a split-pane layout with a status bar at
       the bottom. I'd like to use Go. Can you scaffold this?
     expected_skills:
-      - trl-tui-engineer
+      - tui-engineer
     max_tokens: 200
 
   - id: action

@@ -176,6 +176,9 @@ npx wrangler deploy           # Deploy + auto-apply migrations
 - **[Configuration](./configuration.md)** - wrangler.jsonc setup, migrations, bindings, environments
 - **[API](./api.md)** - Class structure, ctx methods, alarms, WebSocket hibernation
 - **[Patterns](./patterns.md)** - Sharding, rate limiting, locks, real-time, sessions
+- **[Playbook](./playbook.md)** - RPC/SQLite/alarms quick start and anti-patterns
+- **[Rules](./rules.md)** - Storage, concurrency, RPC, alarms
+- **[Testing](./testing.md)** - Vitest pool workers
 - **[Gotchas](./gotchas.md)** - Limits, hibernation caveats, common errors
 
 ## See Also

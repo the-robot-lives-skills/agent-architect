@@ -1,5 +1,5 @@
 skill: mcp-architect
-name: trl-mcp-architect
+name: mcp-architect
 version: "1.0.0"
 description: >
   Eval suite for the MCP Architect skill — checklist-driven specification and design for MCP servers.

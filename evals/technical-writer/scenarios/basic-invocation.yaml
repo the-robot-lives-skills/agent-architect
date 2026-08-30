@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-technical-writer
+skill: technical-writer
 description: >
   Verify that the skill correctly identifies a documentation request and
   produces audience-calibrated technical writing following its methodology.

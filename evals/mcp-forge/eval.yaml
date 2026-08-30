@@ -1,5 +1,5 @@
 skill: mcp-forge
-name: trl-mcp-forge
+name: mcp-forge
 version: "1.0.0"
 description: >
   Eval suite for the MCP Forge skill — implementation and scaffolding engine for MCP servers.

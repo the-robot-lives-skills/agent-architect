@@ -1,5 +1,5 @@
 skill: print-on-demand
-name: trl-print-on-demand
+name: print-on-demand
 version: "1.0.0"
 description: >
   Eval suite for the Print on Demand skill — designing and selling niche merchandise through fulfillment partners.

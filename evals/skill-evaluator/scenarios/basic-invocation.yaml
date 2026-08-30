@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-skill-evaluator
+skill: skill-evaluator
 description: >
   Verify that the skill correctly identifies a request to evaluate another
   skill and produces a structured eval plan with dimensions and thresholds.

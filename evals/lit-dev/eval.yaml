@@ -1,5 +1,5 @@
 skill: lit-dev
-name: trl-lit-dev
+name: lit-dev
 version: "1.0.0"
 description: >
   Eval suite for the Lit Web Component Designer skill — production-ready Lit v3 web components and design systems.

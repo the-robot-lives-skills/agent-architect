@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-terraform-engineer
+skill: terraform-engineer
 description: >
   User asks to create a basic VPC module. Tests that the skill activates,
   produces idiomatic Terraform, and structures the module correctly.
@@ -11,7 +11,7 @@ nodes:
       I need a Terraform module that creates a VPC with public and private
       subnets across 3 availability zones in AWS. Include proper tagging.
     expected_skills:
-      - trl-terraform-engineer
+      - terraform-engineer
     max_tokens: 200
 
   - id: action

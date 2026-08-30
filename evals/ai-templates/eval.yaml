@@ -1,5 +1,5 @@
 skill: ai-templates
-name: trl-ai-templates
+name: ai-templates
 version: "1.0.0"
 description: >
   Eval suite for the AI Templates skill — building, launching, and scaling

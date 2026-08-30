@@ -1,5 +1,5 @@
 skill: kb-digest
-name: trl-kb-digest
+name: kb-digest
 version: "1.0.0"
 description: >
   Eval suite for the KB Digest skill — synthesizing research into knowledge digests calibrated to any complexity level.

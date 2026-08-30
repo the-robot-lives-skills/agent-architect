@@ -1,5 +1,5 @@
 skill: kubernetes-engineer
-name: trl-kubernetes-engineer
+name: kubernetes-engineer
 version: "1.0.0"
 description: >
   Eval suite for the Kubernetes Engineer skill — production-grade K8s and Helm engineering from chart authoring through cluster hardening.

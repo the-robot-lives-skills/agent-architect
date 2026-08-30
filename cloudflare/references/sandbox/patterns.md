@@ -76,7 +76,7 @@ export default {
 
 **Dockerfile**:
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9
 RUN npm install -g ws
 EXPOSE 8080
 ```

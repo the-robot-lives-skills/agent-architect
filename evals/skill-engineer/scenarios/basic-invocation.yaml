@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-skill-engineer
+skill: skill-engineer
 description: >
   Verify that the skill correctly identifies a request to create a new agent
   skill and produces a scaffolded file tree with trigger language.

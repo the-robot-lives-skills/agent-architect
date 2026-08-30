@@ -9,27 +9,25 @@ skills/
 ├── README.md
 ├── catalog.yaml · categories.yaml · tags.yaml
 ├── shared/                     # asset-manifest + prompt-payload schemas
-├── evals/                      # <unprefixed-slug>/{eval.yaml,exams,scenarios}
+├── evals/                      # <skill-slug>/{eval.yaml,exams,scenarios}
 ├── docs/
 │   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
 │   └── layout/skill-packages.md
-├── app-hydrator/               # SKILL.md + assets/ + references/
-├── cloudflare*/ wrangler/ …    # Unprefixed Cloudflare platform packs
-├── web-perf/                   # Unprefixed Core Web Vitals skill
-├── trl-*/                      # Canonical skill packages
+├── <skill-name>/               # Canonical skill packages
 │   ├── SKILL.md
 │   ├── INTRODUCTION.md         # optional
 │   ├── references/ | kb/ | examples/
 │   ├── assets/
 │   └── scripts/                # optional
-├── <unprefixed-empty>/         # legacy stubs (no content)
-└── trl-skill-engineer copy/    # accidental duplicate (noise)
+├── app-hydrator/               # SKILL.md + assets/ + references/
+├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
+└── web-perf/                   # Core Web Vitals skill
 ```
 
 ## Skill anatomy (one-liner)
 
 `SKILL.md` entry + progressive `references/` (or `kb/`) + `assets/` templates.
-Evals live under `evals/<slug>/` with **unprefixed** slugs.
+Evals live under `evals/<slug>/` with the same slug as the package dir.
 
 ## Metadata
 

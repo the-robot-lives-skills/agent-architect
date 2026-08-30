@@ -104,5 +104,6 @@ async tail(events: TraceItem[], env: Env, ctx: ExecutionContext): Promise<void>
 - [D1](../d1/README.md) - SQL database
 - [R2](../r2/README.md) - Object storage
 - [Durable Objects](../durable-objects/README.md) - Stateful coordination
+- [Workers best practices](../workers-best-practices/README.md) - Review rules, anti-patterns, type checks
 - [Queues](../queues/README.md) - Message queues
 - [Wrangler](../wrangler/README.md) - CLI tool reference

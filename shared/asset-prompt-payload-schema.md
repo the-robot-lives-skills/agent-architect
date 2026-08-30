@@ -932,11 +932,11 @@ tags: [logo, brand]
 
 | Skill | File | How Payload Is Used |
 |-------|------|---------------------|
-| `trl-print-on-demand` | `references/prompt-library.md` | Image style templates with full payloads |
-| `trl-user-experience-engineer` | `references/process/style-guide-construction.md` | Step 10 asset guidelines spec |
-| `trl-user-experience-engineer` | `references/outputs/styleguide-sections/12-screens.md` | Screen briefs with `data-*-brief` attributes |
-| `trl-user-experience-engineer` | `references/marketing-validation.md` | Section 6.3 rubric maps to eval criteria |
-| `trl-lit-dev` | `assets/component-scaffold-template.md` | `scaffold_pattern` maps to component scaffolds |
+| `print-on-demand` | `references/prompt-library.md` | Image style templates with full payloads |
+| `user-experience-engineer` | `references/process/style-guide-construction.md` | Step 10 asset guidelines spec |
+| `user-experience-engineer` | `references/outputs/styleguide-sections/12-screens.md` | Screen briefs with `data-*-brief` attributes |
+| `user-experience-engineer` | `references/marketing-validation.md` | Section 6.3 rubric maps to eval criteria |
+| `lit-dev` | `assets/component-scaffold-template.md` | `scaffold_pattern` maps to component scaffolds |
 
 ---
 

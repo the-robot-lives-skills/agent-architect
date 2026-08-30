@@ -1,135 +1,135 @@
 # llm-toolkit skill catalog for monorepo skills/
 # Point llm-toolkit skill config at this file:
 #   catalog: /path/to/Noizu/skills/catalog.yaml
-# Keys match skill directory names (trl-* and unprefixed counterparts).
+# Keys match skill directory names.
 version: 1
 
 skills:
   # ── Passive income & strategy ──────────────────────────────────────────────
-  trl-monetization-strategy:
+  monetization-strategy:
     tags: [business, strategy, monetization, passive-income]
     work_types: [planning, business]
     providers: [claude, codex, grok]
     notes: "Choose and sequence income streams first"
     category: passive-income
 
-  trl-market-intelligence:
+  market-intelligence:
     tags: [business, research, niches, validation]
     work_types: [planning, business, research]
     providers: [claude, codex, grok]
     notes: "Validate niche demand before building"
     category: passive-income
 
-  trl-conversion-engineer:
+  conversion-engineer:
     tags: [business, portfolio, conversion, strategy]
     work_types: [business, planning]
     providers: [claude, codex, grok]
     notes: "Orchestrate multi-stream portfolio"
     category: passive-income
 
-  trl-ai-templates:
+  ai-templates:
     tags: [business, products, templates, ai]
     work_types: [business, feature-dev]
     providers: [claude, codex, grok]
     category: passive-income
 
-  trl-content-publishing:
+  content-publishing:
     tags: [business, content, newsletter, writing]
     work_types: [business, content, docs]
     providers: [claude, codex, grok]
     category: passive-income
 
-  trl-print-on-demand:
+  print-on-demand:
     tags: [business, merch, design, pod]
     work_types: [business, design]
     providers: [claude, codex, grok]
     category: passive-income
 
-  trl-marketing:
+  marketing:
     tags: [marketing, launch, gtm, positioning, social, announcements]
     work_types: [business, content]
     providers: [claude, codex, grok]
-    notes: "Launch/GTM execution — not SEO (trl-seo-guru), not newsletters (trl-content-publishing)"
+    notes: "Launch/GTM execution — not SEO (seo-guru), not newsletters (content-publishing)"
     category: passive-income
 
   # ── Knowledge management ─────────────────────────────────────────────────
-  trl-kb:
+  kb:
     tags: [knowledge, learning, research]
     work_types: [research, learning, docs]
     providers: [claude, codex, grok]
     category: knowledge
 
-  trl-kb-research:
+  kb-research:
     tags: [knowledge, research, bibliography]
     work_types: [research, learning]
     providers: [claude, codex, grok]
     category: knowledge
 
-  trl-kb-curriculum:
+  kb-curriculum:
     tags: [knowledge, curriculum, learning]
     work_types: [learning, planning]
     providers: [claude, codex, grok]
     category: knowledge
 
-  trl-kb-digest:
+  kb-digest:
     tags: [knowledge, synthesis, writing]
     work_types: [research, docs, learning]
     providers: [claude, codex, grok]
     category: knowledge
 
   # ── MCP ──────────────────────────────────────────────────────────────────
-  trl-mcp-builder:
+  mcp-builder:
     tags: [mcp, agents, coordinator]
     work_types: [feature-dev, mcp, planning]
     providers: [claude, codex, grok]
     notes: "Parent coordinator for MCP lifecycle"
     category: mcp
 
-  trl-mcp-architect:
+  mcp-architect:
     tags: [mcp, design, architecture, security]
     work_types: [planning, mcp, feature-dev]
     providers: [claude, codex, grok]
     category: mcp
 
-  trl-mcp-forge:
+  mcp-forge:
     tags: [mcp, implementation, scaffold]
     work_types: [feature-dev, mcp]
     providers: [claude, codex, grok]
     category: mcp
 
   # ── AI & agents ──────────────────────────────────────────────────────────
-  trl-agent-architect:
+  agent-architect:
     tags: [agents, architecture, prompts, multi-agent]
     work_types: [agents, planning, feature-dev]
     providers: [claude, codex, grok]
     category: agents
 
-  trl-agentic-harness-engineer:
+  agentic-harness-engineer:
     tags: [agents, harness, production, security]
     work_types: [agents, feature-dev, security]
     providers: [claude, codex, grok]
     category: agents
 
-  trl-agentic-project-manager:
+  agentic-project-manager:
     tags: [agents, planning, parallelization, coordination, multi-agent, tobor]
     work_types: [planning, agents, feature-dev]
     providers: [claude, codex, grok]
     notes: "Work DAGs + interface-first fan-out; fleet staffing and cross-harness coordination via tobor rooms"
     category: agents
 
-  trl-rapid-prototype:
+  rapid-prototype:
     tags: [prototype, spike, feasibility]
     work_types: [feature-dev, research, planning]
     providers: [claude, codex, grok]
     category: agents
 
-  trl-research-and-development:
+  research-and-development:
     tags: [research, experiments, r-and-d]
     work_types: [research, planning]
     providers: [claude, codex, grok]
     category: agents
 
-  trl-persona-session:
+  persona-session:
     tags: [agents, persona, session]
     work_types: [agents, feature-dev]
     providers: [claude, codex, grok]
@@ -158,134 +158,134 @@ skills:
     category: agents
 
   # ── Mobile & desktop ─────────────────────────────────────────────────────
-  trl-ios-mobile-engineer:
+  ios-mobile-engineer:
     tags: [mobile, ios, swiftui, apple]
     work_types: [feature-dev, mobile]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
-  trl-android-mobile:
+  android-mobile:
     tags: [mobile, android, kotlin, compose]
     work_types: [feature-dev, mobile]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
-  trl-osx-design-and-develop:
+  osx-design-and-develop:
     tags: [desktop, macos, swiftui, apple]
     work_types: [feature-dev, desktop]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
-  trl-unity-developer:
+  unity-developer:
     tags: [games, unity, csharp, realtime]
     work_types: [feature-dev, games]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
-  trl-metal-graphics-dev:
+  metal-graphics-dev:
     tags: [graphics, metal, gpu, apple]
     work_types: [feature-dev, graphics]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
   # ── Design & frontend ────────────────────────────────────────────────────
-  trl-user-experience-engineer:
+  user-experience-engineer:
     tags: [ux, design, frontend, accessibility]
     work_types: [design, feature-dev, frontend]
     providers: [claude, codex, grok]
     category: design-frontend
 
-  trl-react-engineer:
+  react-engineer:
     tags: [frontend, react, nextjs, typescript]
     work_types: [feature-dev, frontend, migration]
     providers: [claude, codex, grok]
     notes: "React 19 / Next.js 15–16"
     category: design-frontend
 
-  trl-lit-dev:
+  lit-dev:
     tags: [frontend, lit, web-components]
     work_types: [feature-dev, frontend]
     providers: [claude, codex, grok]
     category: design-frontend
 
-  trl-seo-guru:
+  seo-guru:
     tags: [seo, geo, aeo, content]
     work_types: [content, docs, business]
     providers: [claude, codex, grok]
     category: design-frontend
 
-  trl-tui-engineer:
+  tui-engineer:
     tags: [tui, cli, terminal, ratatui]
     work_types: [feature-dev, desktop, cli]
     providers: [claude, codex, grok]
     category: design-frontend
 
-  trl-zellij-engineer:
+  zellij-engineer:
     tags: [zellij, terminal, multiplexer, plugins, wasm, rust, kdl]
     work_types: [feature-dev, cli, rust]
     providers: [claude, codex, grok]
-    notes: "Zellij itself — plugins, layouts, core, forks. Not general TUI frameworks (trl-tui-engineer)"
+    notes: "Zellij itself — plugins, layouts, core, forks. Not general TUI frameworks (tui-engineer)"
     category: design-frontend
 
-  trl-hologram-engineer:
+  hologram-engineer:
     tags: [frontend, hologram, templates, noizu, elixir]
     work_types: [feature-dev, frontend, elixir]
     providers: [claude, codex, grok]
     notes: "Hologram page/component system"
     category: design-frontend
 
-  trl-theme-designer:
+  theme-designer:
     tags: [themes, styleguide-engine, design-tokens, yaml, dark-mode]
     work_types: [design, frontend]
     providers: [claude, codex, grok]
-    notes: "Fine-tune styleguide-engine theme YAML from UXE treatises — not treatise/style-guide authoring (trl-user-experience-engineer)"
+    notes: "Fine-tune styleguide-engine theme YAML from UXE treatises — not treatise/style-guide authoring (user-experience-engineer)"
     category: design-frontend
 
-  trl-ui-test-engineer:
+  ui-test-engineer:
     tags: [testing, cypress, e2e, selectors, fixtures, anti-flake]
     work_types: [qa, feature-dev, frontend, audit]
     providers: [claude, codex, grok]
-    notes: "Non-fragile UI test architecture: data-cy schema, fluent commands, fixture seams, jump-to-SUT — not unit tests, not usability walkthroughs (trl-site-walkthrough)"
+    notes: "Non-fragile UI test architecture: data-cy schema, fluent commands, fixture seams, jump-to-SUT — not unit tests, not usability walkthroughs (site-walkthrough)"
     category: design-frontend
 
   # ── Backend & infrastructure ─────────────────────────────────────────────
-  trl-kubernetes-engineer:
+  kubernetes-engineer:
     tags: [infra, k8s, helm, gitops]
     work_types: [infra, deploy, feature-dev]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-terraform-engineer:
+  terraform-engineer:
     tags: [infra, terraform, iac, cloud]
     work_types: [infra, deploy]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-dba-db-designer-and-tuning:
+  dba-db-designer-and-tuning:
     tags: [database, postgres, schema, performance]
     work_types: [infra, feature-dev, debugging]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-threat-modeler:
+  threat-modeler:
     tags: [security, threat-model, stride, owasp]
     work_types: [security, planning, audit]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-media-solution-architect:
+  media-solution-architect:
     tags: [media, streaming, cdn, video]
     work_types: [infra, feature-dev, planning]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-plugin-architect:
+  plugin-architect:
     tags: [architecture, plugins, extensibility]
     work_types: [planning, feature-dev]
     providers: [claude, codex, grok]
     category: infrastructure
 
-  trl-signoz-terraform-provider:
+  signoz-terraform-provider:
     tags: [infra, observability, signoz, terraform]
     work_types: [infra, deploy, observability]
     providers: [claude, codex, grok]
@@ -298,12 +298,12 @@ skills:
     notes: "Hydrate/standardize/update portfolio apps from components/ starter scaffolds; wire Authentik OIDC SSO end-to-end."
     category: infrastructure
 
-  # ── Cloudflare platform (unprefixed; names match upstream skill packs) ───
+  # ── Cloudflare platform (names match upstream skill packs) ───────────────
   cloudflare:
     tags: [cloudflare, workers, infra, cloud]
-    work_types: [infra, feature-dev, deploy]
+    work_types: [infra, feature-dev, deploy, security, migration]
     providers: [claude, codex, grok]
-    notes: "Umbrella Cloudflare platform skill — retrieve from current docs"
+    notes: "Umbrella Cloudflare platform skill — One, email, DO, sandbox, workers review live in references/"
     category: cloudflare
 
   wrangler:
@@ -313,53 +313,11 @@ skills:
     notes: "Load before wrangler CLI commands"
     category: cloudflare
 
-  workers-best-practices:
-    tags: [cloudflare, workers, review, production]
-    work_types: [feature-dev, audit, infra]
-    providers: [claude, codex, grok]
-    notes: "Review/author Workers against production anti-patterns"
-    category: cloudflare
-
-  durable-objects:
-    tags: [cloudflare, workers, durable-objects, state]
-    work_types: [feature-dev, infra]
-    providers: [claude, codex, grok]
-    notes: "Stateful coordination, RPC, SQLite, alarms, WebSockets"
-    category: cloudflare
-
   agents-sdk:
     tags: [cloudflare, workers, agents, mcp]
     work_types: [agents, feature-dev]
     providers: [claude, codex, grok]
     notes: "Cloudflare Agents SDK — stateful agents, workflows, WebSockets, MCP"
-    category: cloudflare
-
-  sandbox-sdk:
-    tags: [cloudflare, sandbox, security]
-    work_types: [agents, security, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Isolated code execution for untrusted / interpreter workloads"
-    category: cloudflare
-
-  cloudflare-email-service:
-    tags: [cloudflare, email, deliverability]
-    work_types: [feature-dev, infra]
-    providers: [claude, codex, grok]
-    notes: "Transactional send/receive, routing, SPF/DKIM/DMARC"
-    category: cloudflare
-
-  cloudflare-one:
-    tags: [cloudflare, zero-trust, sase, security]
-    work_types: [security, infra, planning]
-    providers: [claude, codex, grok]
-    notes: "Access, Gateway, WARP, Tunnel, DLP, CASB, posture"
-    category: cloudflare
-
-  cloudflare-one-migrations:
-    tags: [cloudflare, zero-trust, sase, migration]
-    work_types: [migration, security, planning]
-    providers: [claude, codex, grok]
-    notes: "Zscaler / Palo Alto / VPN / SWG → Cloudflare One"
     category: cloudflare
 
   turnstile-spin:
@@ -377,22 +335,42 @@ skills:
     category: design-frontend
 
   # ── API & delivery (category: infrastructure) ────────────────────────────
-  trl-api-designer:
+  api-designer:
     tags: [api, rest, graphql, openapi, contracts, versioning]
     work_types: [feature-dev, planning, api]
     providers: [claude, codex, grok]
-    notes: "API contract design and evolution — not MCP (trl-mcp-*), not DB schema (trl-dba-*)"
+    notes: "API contract design and evolution — not MCP (mcp-*), not DB schema (dba-*)"
     category: infrastructure
 
-  trl-story-to-release:
+  story-to-release:
     tags: [stories, implementation, release, style-guide, personas, delivery]
     work_types: [feature-dev, planning, qa]
     providers: [claude, codex, grok]
     notes: "User stories → shipped release, constrained by style guides and persona expectations"
     category: infrastructure
 
+  devops-engineer:
+    tags: [infra, cicd, docker, deploy]
+    work_types: [infra, deploy, feature-dev]
+    providers: [claude, codex, grok]
+    category: infrastructure
+
+  sdlc-engineer:
+    tags: [stories, delivery, planning, implementation, qa, experiments, coordination]
+    work_types: [feature-dev, planning, qa]
+    providers: [claude, codex, grok]
+    notes: "Full SDLC loop orchestrator — personas/stories → build → release → monitoring/feedback/experiments → new tickets; not deep single-domain execution"
+    category: infrastructure
+
+  refactoring-engineer:
+    tags: [architecture, backend, parallelization, migration]
+    work_types: [feature-dev, debugging, migration]
+    providers: [claude, codex, grok]
+    notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
+    category: infrastructure
+
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
-  trl-noizu-frameworks:
+  noizu-frameworks:
     tags: [elixir, noizu, genai, beam]
     work_types: [elixir, feature-dev, research]
     providers: [claude, codex, grok]
@@ -400,62 +378,55 @@ skills:
     category: elixir
 
   # ── Docs, services, meta ─────────────────────────────────────────────────
-  trl-technical-writer:
+  technical-writer:
     tags: [docs, writing, readme]
     work_types: [docs, feature-dev, planning]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  trl-proposal-writer:
+  proposal-writer:
     tags: [docs, business, proposals, consulting]
     work_types: [planning, business, docs]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  trl-content-generator:
+  content-generator:
     tags: [content, research, publishing, ideas]
     work_types: [content, business, research]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  trl-skill-engineer:
+  skill-engineer:
     tags: [meta, skills, scaffold]
     work_types: [meta, agents, planning]
     providers: [claude, codex, grok]
     notes: "Build and validate new skills"
     category: docs-meta
 
-  trl-skill-evaluator:
+  skill-evaluator:
     tags: [meta, skills, evals, quality]
     work_types: [meta, agents, audit]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  trl-game-design:
+  game-design:
     tags: [games, design, monetization]
     work_types: [games, planning, design]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  trl-site-walkthrough:
+  site-walkthrough:
     tags: [ux, qa, walkthrough, accessibility]
     work_types: [audit, design, qa]
     providers: [claude, codex, grok]
     category: docs-meta
 
-  # ── Previously uncatalogued packages ──────────────────────────────────
-  trl-prompt-optimizer:
-    tags: [prompts, compression, evals, variants]
-    work_types: [agents, meta, content]
-    providers: [claude, codex, grok]
-    notes: "Compress/restyle prompts with measured loss; not skill-engineer or MCP implementation"
-    category: agents
-
+  # ── Additional packages ──────────────────────────────────────────────
   prompt-optimizer:
     tags: [prompts, compression, evals, variants]
     work_types: [agents, meta, content]
     providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-prompt-optimizer"
+    notes: "Compress/restyle prompts with measured loss; not skill-engineer or MCP implementation"
     category: agents
 
   npl-prompt-author:
@@ -479,402 +450,6 @@ skills:
     notes: "WCAG 2.2 audit and accessible component patterns"
     category: design-frontend
 
-  # ── Unprefixed counterparts (same packages; SKILL.md name matches dir) ─
-  monetization-strategy:
-    tags: [business, strategy, monetization, passive-income]
-    work_types: [planning, business]
-    providers: [claude, codex, grok]
-    notes: "Choose and sequence income streams first"
-    category: passive-income
-
-  market-intelligence:
-    tags: [business, research, niches, validation]
-    work_types: [planning, business, research]
-    providers: [claude, codex, grok]
-    notes: "Validate niche demand before building"
-    category: passive-income
-
-  conversion-engineer:
-    tags: [business, portfolio, conversion, strategy]
-    work_types: [business, planning]
-    providers: [claude, codex, grok]
-    notes: "Orchestrate multi-stream portfolio"
-    category: passive-income
-
-  ai-templates:
-    tags: [business, products, templates, ai]
-    work_types: [business, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-ai-templates"
-    category: passive-income
-
-  content-publishing:
-    tags: [business, content, newsletter, writing]
-    work_types: [business, content, docs]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-content-publishing"
-    category: passive-income
-
-  print-on-demand:
-    tags: [business, merch, design, pod]
-    work_types: [business, design]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-print-on-demand"
-    category: passive-income
-
-  marketing:
-    tags: [marketing, launch, gtm, positioning, social, announcements]
-    work_types: [business, content]
-    providers: [claude, codex, grok]
-    notes: "Launch/GTM execution — not SEO (trl-seo-guru), not newsletters (trl-content-publishing)"
-    category: passive-income
-
-  # ── Knowledge management ─────────────────────────────────────────────────
-
-  kb:
-    tags: [knowledge, learning, research]
-    work_types: [research, learning, docs]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-kb"
-    category: knowledge
-
-  kb-research:
-    tags: [knowledge, research, bibliography]
-    work_types: [research, learning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-kb-research"
-    category: knowledge
-
-  kb-curriculum:
-    tags: [knowledge, curriculum, learning]
-    work_types: [learning, planning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-kb-curriculum"
-    category: knowledge
-
-  kb-digest:
-    tags: [knowledge, synthesis, writing]
-    work_types: [research, docs, learning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-kb-digest"
-    category: knowledge
-
-  # ── MCP ──────────────────────────────────────────────────────────────────
-
-  mcp-builder:
-    tags: [mcp, agents, coordinator]
-    work_types: [feature-dev, mcp, planning]
-    providers: [claude, codex, grok]
-    notes: "Parent coordinator for MCP lifecycle"
-    category: mcp
-
-  mcp-architect:
-    tags: [mcp, design, architecture, security]
-    work_types: [planning, mcp, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-mcp-architect"
-    category: mcp
-
-  mcp-forge:
-    tags: [mcp, implementation, scaffold]
-    work_types: [feature-dev, mcp]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-mcp-forge"
-    category: mcp
-
-  # ── AI & agents ──────────────────────────────────────────────────────────
-
-  agent-architect:
-    tags: [agents, architecture, prompts, multi-agent]
-    work_types: [agents, planning, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-agent-architect"
-    category: agents
-
-  agentic-harness-engineer:
-    tags: [agents, harness, production, security]
-    work_types: [agents, feature-dev, security]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-agentic-harness-engineer"
-    category: agents
-
-  agentic-project-manager:
-    tags: [agents, planning, parallelization, coordination, multi-agent, tobor]
-    work_types: [planning, agents, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Work DAGs + interface-first fan-out; fleet staffing and cross-harness coordination via tobor rooms"
-    category: agents
-
-  rapid-prototype:
-    tags: [prototype, spike, feasibility]
-    work_types: [feature-dev, research, planning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-rapid-prototype"
-    category: agents
-
-  research-and-development:
-    tags: [research, experiments, r-and-d]
-    work_types: [research, planning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-research-and-development"
-    category: agents
-
-  persona-session:
-    tags: [agents, persona, session]
-    work_types: [agents, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Hold a persona for the session duration"
-    category: agents
-
-  # ── Mobile & desktop ─────────────────────────────────────────────────────
-
-  ios-mobile-engineer:
-    tags: [mobile, ios, swiftui, apple]
-    work_types: [feature-dev, mobile]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-ios-mobile-engineer"
-    category: mobile-desktop
-
-  android-mobile:
-    tags: [mobile, android, kotlin, compose]
-    work_types: [feature-dev, mobile]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-android-mobile"
-    category: mobile-desktop
-
-  osx-design-and-develop:
-    tags: [desktop, macos, swiftui, apple]
-    work_types: [feature-dev, desktop]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-osx-design-and-develop"
-    category: mobile-desktop
-
-  unity-developer:
-    tags: [games, unity, csharp, realtime]
-    work_types: [feature-dev, games]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-unity-developer"
-    category: mobile-desktop
-
-  metal-graphics-dev:
-    tags: [graphics, metal, gpu, apple]
-    work_types: [feature-dev, graphics]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-metal-graphics-dev"
-    category: mobile-desktop
-
-  # ── Design & frontend ────────────────────────────────────────────────────
-
-  user-experience-engineer:
-    tags: [ux, design, frontend, accessibility]
-    work_types: [design, feature-dev, frontend]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-user-experience-engineer"
-    category: design-frontend
-
-  react-engineer:
-    tags: [frontend, react, nextjs, typescript]
-    work_types: [feature-dev, frontend, migration]
-    providers: [claude, codex, grok]
-    notes: "React 19 / Next.js 15–16"
-    category: design-frontend
-
-  lit-dev:
-    tags: [frontend, lit, web-components]
-    work_types: [feature-dev, frontend]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-lit-dev"
-    category: design-frontend
-
-  seo-guru:
-    tags: [seo, geo, aeo, content]
-    work_types: [content, docs, business]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-seo-guru"
-    category: design-frontend
-
-  tui-engineer:
-    tags: [tui, cli, terminal, ratatui]
-    work_types: [feature-dev, desktop, cli]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-tui-engineer"
-    category: design-frontend
-
-  zellij-engineer:
-    tags: [zellij, terminal, multiplexer, plugins, wasm, rust, kdl]
-    work_types: [feature-dev, cli, rust]
-    providers: [claude, codex, grok]
-    notes: "Zellij itself — plugins, layouts, core, forks. Not general TUI frameworks (trl-tui-engineer)"
-    category: design-frontend
-
-  hologram-engineer:
-    tags: [frontend, hologram, templates, noizu, elixir]
-    work_types: [feature-dev, frontend, elixir]
-    providers: [claude, codex, grok]
-    notes: "Hologram page/component system"
-    category: design-frontend
-
-  theme-designer:
-    tags: [themes, styleguide-engine, design-tokens, yaml, dark-mode]
-    work_types: [design, frontend]
-    providers: [claude, codex, grok]
-    notes: "Fine-tune styleguide-engine theme YAML from UXE treatises — not treatise/style-guide authoring (trl-user-experience-engineer)"
-    category: design-frontend
-
-  ui-test-engineer:
-    tags: [testing, cypress, e2e, selectors, fixtures, anti-flake]
-    work_types: [qa, feature-dev, frontend, audit]
-    providers: [claude, codex, grok]
-    notes: "Non-fragile UI test architecture: data-cy schema, fluent commands, fixture seams, jump-to-SUT — not unit tests, not usability walkthroughs (trl-site-walkthrough)"
-    category: design-frontend
-
-  # ── Backend & infrastructure ─────────────────────────────────────────────
-
-  kubernetes-engineer:
-    tags: [infra, k8s, helm, gitops]
-    work_types: [infra, deploy, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-kubernetes-engineer"
-    category: infrastructure
-
-  terraform-engineer:
-    tags: [infra, terraform, iac, cloud]
-    work_types: [infra, deploy]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-terraform-engineer"
-    category: infrastructure
-
-  devops-engineer:
-    tags: [infra, cicd, docker, deploy]
-    work_types: [infra, deploy, feature-dev]
-    providers: [claude, codex, grok]
-    category: infrastructure
-
-  dba-db-designer-and-tuning:
-    tags: [database, postgres, schema, performance]
-    work_types: [infra, feature-dev, debugging]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-dba-db-designer-and-tuning"
-    category: infrastructure
-
-  threat-modeler:
-    tags: [security, threat-model, stride, owasp]
-    work_types: [security, planning, audit]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-threat-modeler"
-    category: infrastructure
-
-  media-solution-architect:
-    tags: [media, streaming, cdn, video]
-    work_types: [infra, feature-dev, planning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-media-solution-architect"
-    category: infrastructure
-
-  plugin-architect:
-    tags: [architecture, plugins, extensibility]
-    work_types: [planning, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-plugin-architect"
-    category: infrastructure
-
-  signoz-terraform-provider:
-    tags: [infra, observability, signoz, terraform]
-    work_types: [infra, deploy, observability]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-signoz-terraform-provider"
-    category: infrastructure
-
-  api-designer:
-    tags: [api, rest, graphql, openapi, contracts, versioning]
-    work_types: [feature-dev, planning, api]
-    providers: [claude, codex, grok]
-    notes: "API contract design and evolution — not MCP (trl-mcp-*), not DB schema (trl-dba-*)"
-    category: infrastructure
-
-  story-to-release:
-    tags: [stories, implementation, release, style-guide, personas, delivery]
-    work_types: [feature-dev, planning, qa]
-    providers: [claude, codex, grok]
-    notes: "User stories → shipped release, constrained by style guides and persona expectations"
-    category: infrastructure
-
-  sdlc-engineer:
-    tags: [stories, delivery, planning, implementation, qa, experiments, coordination]
-    work_types: [feature-dev, planning, qa]
-    providers: [claude, codex, grok]
-    notes: "Full SDLC loop orchestrator — personas/stories → build → release → monitoring/feedback/experiments → new tickets; not deep single-domain execution"
-    category: infrastructure
-
-  refactoring-engineer:
-    tags: [architecture, backend, parallelization, migration]
-    work_types: [feature-dev, debugging, migration]
-    providers: [claude, codex, grok]
-    notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
-    category: infrastructure
-
-  # ── Elixir / Noizu ───────────────────────────────────────────────────────
-
-  noizu-frameworks:
-    tags: [elixir, noizu, genai, beam]
-    work_types: [elixir, feature-dev, research]
-    providers: [claude, codex, grok]
-    notes: "Noizu Elixir library ecosystem reference"
-    category: elixir
-
-  # ── Docs, services, meta ─────────────────────────────────────────────────
-
-  technical-writer:
-    tags: [docs, writing, readme]
-    work_types: [docs, feature-dev, planning]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-technical-writer"
-    category: docs-meta
-
-  proposal-writer:
-    tags: [docs, business, proposals, consulting]
-    work_types: [planning, business, docs]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-proposal-writer"
-    category: docs-meta
-
-  content-generator:
-    tags: [content, research, publishing, ideas]
-    work_types: [content, business, research]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-content-generator"
-    category: docs-meta
-
-  skill-engineer:
-    tags: [meta, skills, scaffold]
-    work_types: [meta, agents, planning]
-    providers: [claude, codex, grok]
-    notes: "Build and validate new skills"
-    category: docs-meta
-
-  skill-evaluator:
-    tags: [meta, skills, evals, quality]
-    work_types: [meta, agents, audit]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-skill-evaluator"
-    category: docs-meta
-
-  game-design:
-    tags: [games, design, monetization]
-    work_types: [games, planning, design]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-game-design"
-    category: docs-meta
-
-  site-walkthrough:
-    tags: [ux, qa, walkthrough, accessibility]
-    work_types: [audit, design, qa]
-    providers: [claude, codex, grok]
-    notes: "Unprefixed counterpart of trl-site-walkthrough"
-    category: docs-meta
-
-
-# NoizuPromptLingo agent definitions (filename stems under agents/)
 agents:
   nb:
     tags: [knowledge, content, writing]
@@ -1080,17 +655,11 @@ work_types:
   feature-dev:
     description: Product feature implementation
     skills:
-      - trl-react-engineer
       - react-engineer
-      - trl-user-experience-engineer
       - user-experience-engineer
-      - trl-technical-writer
       - technical-writer
-      - trl-rapid-prototype
       - rapid-prototype
-      - trl-story-to-release
       - story-to-release
-      - trl-api-designer
       - api-designer
       - refactoring-engineer
     agents:
@@ -1116,22 +685,14 @@ work_types:
   frontend:
     description: Web UI and design systems
     skills:
-      - trl-react-engineer
       - react-engineer
-      - trl-lit-dev
       - lit-dev
-      - trl-user-experience-engineer
       - user-experience-engineer
-      - trl-hologram-engineer
       - hologram-engineer
-      - trl-seo-guru
       - seo-guru
-      - trl-theme-designer
       - theme-designer
-      - trl-ui-test-engineer
       - ui-test-engineer
       - web-perf
-      - trl-prompt-optimizer
       - prompt-optimizer
       - media-generator
       - web-accessibility
@@ -1142,11 +703,8 @@ work_types:
   mobile:
     description: iOS / Android mobile apps
     skills:
-      - trl-ios-mobile-engineer
       - ios-mobile-engineer
-      - trl-android-mobile
       - android-mobile
-      - trl-user-experience-engineer
       - user-experience-engineer
     agents: []
     commands: []
@@ -1155,11 +713,8 @@ work_types:
   desktop:
     description: macOS / TUI / native desktop
     skills:
-      - trl-osx-design-and-develop
       - osx-design-and-develop
-      - trl-tui-engineer
       - tui-engineer
-      - trl-metal-graphics-dev
       - metal-graphics-dev
     agents: [npl-build-master, npl-cpp-modernizer, npl-perf-profiler]
     commands: []
@@ -1168,20 +723,13 @@ work_types:
   infra:
     description: Cluster, IaC, databases, deploy
     skills:
-      - trl-kubernetes-engineer
       - kubernetes-engineer
-      - trl-terraform-engineer
       - terraform-engineer
-      - trl-dba-db-designer-and-tuning
       - dba-db-designer-and-tuning
-      - trl-signoz-terraform-provider
       - signoz-terraform-provider
-      - trl-media-solution-architect
       - media-solution-architect
       - cloudflare
       - wrangler
-      - workers-best-practices
-      - durable-objects
     agents: [npl-sql-architect]
     commands: [migrate-k8-config, update-schema-doc]
     editor_profiles: [vscode-infra]
@@ -1189,9 +737,7 @@ work_types:
   deploy:
     description: Deployment and release operations
     skills:
-      - trl-kubernetes-engineer
       - kubernetes-engineer
-      - trl-terraform-engineer
       - terraform-engineer
       - wrangler
     agents: [npl-project-coordinator]
@@ -1201,15 +747,11 @@ work_types:
   security:
     description: Threat modeling and hardening
     skills:
-      - trl-threat-modeler
       - threat-modeler
-      - trl-agentic-harness-engineer
       - agentic-harness-engineer
-      - trl-kubernetes-engineer
       - kubernetes-engineer
-      - cloudflare-one
+      - cloudflare
       - turnstile-spin
-      - sandbox-sdk
     agents: [npl-threat-modeler]
     commands: [reflect]
     editor_profiles: [vscode-infra]
@@ -1217,20 +759,14 @@ work_types:
   agents:
     description: Agent systems, MCP, personas
     skills:
-      - trl-agent-architect
       - agent-architect
-      - trl-agentic-harness-engineer
       - agentic-harness-engineer
-      - trl-mcp-builder
       - mcp-builder
-      - trl-mcp-architect
       - mcp-architect
-      - trl-mcp-forge
       - mcp-forge
-      - trl-persona-session
       - persona-session
       - agents-sdk
-      - sandbox-sdk
+      - cloudflare
     agents:
       - npl-author
       - npl-grader
@@ -1257,11 +793,8 @@ work_types:
   mcp:
     description: MCP server design and implementation
     skills:
-      - trl-mcp-builder
       - mcp-builder
-      - trl-mcp-architect
       - mcp-architect
-      - trl-mcp-forge
       - mcp-forge
     agents: [npl-author, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
     commands: [reflect]
@@ -1270,11 +803,8 @@ work_types:
   api:
     description: API contract design and evolution
     skills:
-      - trl-api-designer
       - api-designer
-      - trl-technical-writer
       - technical-writer
-      - trl-dba-db-designer-and-tuning
       - dba-db-designer-and-tuning
     agents: [npl-sql-architect, npl-technical-writer]
     commands: [update-schema-doc]
@@ -1283,9 +813,7 @@ work_types:
   elixir:
     description: Elixir / BEAM / Noizu framework work
     skills:
-      - trl-noizu-frameworks
       - noizu-frameworks
-      - trl-hologram-engineer
       - hologram-engineer
     agents: []
     commands: []
@@ -1294,13 +822,9 @@ work_types:
   planning:
     description: Specs, proposals, strategy
     skills:
-      - trl-technical-writer
       - technical-writer
-      - trl-proposal-writer
       - proposal-writer
-      - trl-monetization-strategy
       - monetization-strategy
-      - trl-market-intelligence
       - market-intelligence
     agents:
       - nimps
@@ -1330,13 +854,9 @@ work_types:
   research:
     description: Research, R&D, knowledge gathering
     skills:
-      - trl-research-and-development
       - research-and-development
-      - trl-kb-research
       - kb-research
-      - trl-kb
       - kb
-      - trl-market-intelligence
       - market-intelligence
     agents:
       - nb
@@ -1362,13 +882,9 @@ work_types:
   learning:
     description: Curricula and knowledge digests
     skills:
-      - trl-kb
       - kb
-      - trl-kb-research
       - kb-research
-      - trl-kb-curriculum
       - kb-curriculum
-      - trl-kb-digest
       - kb-digest
     agents: [nb, npl-technical-writer, npl-winnower]
     commands: [annotate]
@@ -1377,11 +893,8 @@ work_types:
   docs:
     description: Documentation and technical writing
     skills:
-      - trl-technical-writer
       - technical-writer
-      - trl-seo-guru
       - seo-guru
-      - trl-content-generator
       - content-generator
     agents: [nb, npl-prd-editor, npl-prd-manager, npl-technical-writer, npl-winnower]
     commands:
@@ -1404,13 +917,9 @@ work_types:
   content:
     description: Content strategy and publishing
     skills:
-      - trl-content-generator
       - content-generator
-      - trl-content-publishing
       - content-publishing
-      - trl-seo-guru
       - seo-guru
-      - trl-marketing
       - marketing
     agents: [nb, npl-author, npl-marketing-writer, npl-technical-writer]
     commands: [annotate, npl-update-faq-docs, npl-update-howto-docs]
@@ -1419,19 +928,12 @@ work_types:
   business:
     description: Monetization and portfolio
     skills:
-      - trl-monetization-strategy
       - monetization-strategy
-      - trl-market-intelligence
       - market-intelligence
-      - trl-conversion-engineer
       - conversion-engineer
-      - trl-ai-templates
       - ai-templates
-      - trl-print-on-demand
       - print-on-demand
-      - trl-proposal-writer
       - proposal-writer
-      - trl-marketing
       - marketing
     agents: [nimps, npl-marketing-writer]
     commands: [npl-update-state-of-the-union-docs]
@@ -1440,13 +942,9 @@ work_types:
   design:
     description: UX, visual design, walkthroughs
     skills:
-      - trl-user-experience-engineer
       - user-experience-engineer
-      - trl-site-walkthrough
       - site-walkthrough
-      - trl-game-design
       - game-design
-      - trl-theme-designer
       - theme-designer
       - media-generator
       - web-accessibility
@@ -1457,9 +955,7 @@ work_types:
   games:
     description: Game design and Unity development
     skills:
-      - trl-game-design
       - game-design
-      - trl-unity-developer
       - unity-developer
     agents: []
     commands: []
@@ -1468,9 +964,7 @@ work_types:
   graphics:
     description: GPU / Metal graphics work
     skills:
-      - trl-metal-graphics-dev
       - metal-graphics-dev
-      - trl-osx-design-and-develop
       - osx-design-and-develop
     agents: [npl-fim]
     commands: []
@@ -1479,9 +973,7 @@ work_types:
   observability:
     description: Metrics, traces, SigNoz
     skills:
-      - trl-signoz-terraform-provider
       - signoz-terraform-provider
-      - trl-kubernetes-engineer
       - kubernetes-engineer
       - web-perf
     agents: [npl-perf-profiler]
@@ -1491,19 +983,14 @@ work_types:
   audit:
     description: Reviews, walkthroughs, evals
     skills:
-      - trl-site-walkthrough
       - site-walkthrough
-      - trl-threat-modeler
       - threat-modeler
-      - trl-skill-evaluator
       - skill-evaluator
-      - trl-seo-guru
       - seo-guru
-      - trl-ui-test-engineer
       - ui-test-engineer
       - web-perf
-      - workers-best-practices
       - web-accessibility
+      - cloudflare
     agents:
       - npl-gopher-scout
       - npl-grader
@@ -1517,11 +1004,8 @@ work_types:
   debugging:
     description: Investigating failures
     skills:
-      - trl-dba-db-designer-and-tuning
       - dba-db-designer-and-tuning
-      - trl-kubernetes-engineer
       - kubernetes-engineer
-      - trl-rapid-prototype
       - rapid-prototype
       - refactoring-engineer
     agents:
@@ -1541,14 +1025,11 @@ work_types:
   migration:
     description: Framework or platform migrations
     skills:
-      - trl-react-engineer
       - react-engineer
-      - trl-terraform-engineer
       - terraform-engineer
-      - trl-technical-writer
       - technical-writer
-      - cloudflare-one-migrations
       - refactoring-engineer
+      - cloudflare
     agents: [npl-build-master, npl-cpp-modernizer]
     commands: [migrate-k8-config, reflect]
     editor_profiles: [vscode-web]
@@ -1556,13 +1037,9 @@ work_types:
   meta:
     description: Building and evaluating skills
     skills:
-      - trl-skill-engineer
       - skill-engineer
-      - trl-skill-evaluator
       - skill-evaluator
-      - trl-agent-architect
       - agent-architect
-      - trl-prompt-optimizer
       - prompt-optimizer
     agents: [npl-author, npl-grader, npl-templater]
     commands:
@@ -1577,13 +1054,9 @@ work_types:
   qa:
     description: Usability and site task validation
     skills:
-      - trl-site-walkthrough
       - site-walkthrough
-      - trl-user-experience-engineer
       - user-experience-engineer
-      - trl-story-to-release
       - story-to-release
-      - trl-ui-test-engineer
       - ui-test-engineer
     agents: [npl-grader, npl-tdd-debugger, npl-tdd-tester]
     commands: [reflect]
@@ -1592,9 +1065,7 @@ work_types:
   cli:
     description: Terminal / CLI tooling
     skills:
-      - trl-tui-engineer
       - tui-engineer
-      - trl-plugin-architect
       - plugin-architect
       - wrangler
     agents: [npl-tasker]

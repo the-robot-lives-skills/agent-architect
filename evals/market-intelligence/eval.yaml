@@ -1,5 +1,5 @@
 skill: market-intelligence
-name: trl-market-intelligence
+name: market-intelligence
 version: "1.0.0"
 description: >
   Eval suite for the Market Intelligence skill — identifying, validating, and scoring underserved niches and audiences.

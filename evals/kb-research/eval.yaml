@@ -1,5 +1,5 @@
 skill: kb-research
-name: trl-kb-research
+name: kb-research
 version: "1.0.0"
 description: >
   Eval suite for the KB Research skill — parallel subagent-driven resource discovery across books, articles, and papers.

@@ -1,5 +1,5 @@
 skill: mcp-builder
-name: trl-mcp-builder
+name: mcp-builder
 version: "1.0.0"
 description: >
   Eval suite for the MCP Builder skill — coordinator for three-phase MCP server development.

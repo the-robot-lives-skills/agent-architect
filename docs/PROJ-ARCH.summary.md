@@ -1,8 +1,8 @@
 # Architecture — Summary
 
-Skill pack submodule (`Portfolio/skills`): self-contained `trl-*` (and a few
-unprefixed) **prompt modules** for Claude Code / Codex / Grok — not a deployable
-service. Full: [`PROJ-ARCH.md`](PROJ-ARCH.md). Layout: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md).
+Skill pack submodule (`Portfolio/skills`): self-contained **prompt modules**
+for Claude Code / Codex / Grok — not a deployable service. Full:
+[`PROJ-ARCH.md`](PROJ-ARCH.md). Layout: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md).
 
 ## Model
 
@@ -18,9 +18,9 @@ Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
 
 | Layer | What |
 |-------|------|
-| Package | `trl-<name>/SKILL.md` + `references/` + `assets/` (+ optional `INTRODUCTION.md`, `kb/`, `scripts/`) |
+| Package | `<name>/SKILL.md` + `references/` + `assets/` (+ optional `INTRODUCTION.md`, `kb/`, `scripts/`) |
 | Metadata | `catalog.yaml` · `categories.yaml` · `tags.yaml` |
-| Evals | `evals/<unprefixed-slug>/{eval.yaml,scenarios,exams}` |
+| Evals | `evals/<skill-slug>/{eval.yaml,scenarios,exams}` |
 | Shared | `shared/*-schema.md` (media asset manifests — not invocable) |
 | Meta | engineer / evaluator / prompt-optimizer |
 
@@ -39,5 +39,4 @@ bundles (those live outside this tree).
 
 ## Caveats
 
-Incomplete eval coverage; empty legacy unprefixed dirs; accidental
-`trl-skill-engineer copy/`; `scripts/` mostly empty; README count may lag tree.
+Incomplete eval coverage; `scripts/` mostly empty; README count may lag tree.

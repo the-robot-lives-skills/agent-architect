@@ -1,7 +1,17 @@
 ---
 name: cloudflare
-description: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), feature flags (Flagship), networking (Tunnel, Spectrum), security (WAF, DDoS), and IaC (Terraform, Pulumi). Use for any Cloudflare development task. Deep cross-product reference: for focused tasks prefer the narrow sibling skills (wrangler, durable-objects, workers-best-practices, agents-sdk, cloudflare-one, cloudflare-email-service, turnstile-spin).
-extended_description: Prefer current Cloudflare docs over pre-trained knowledge for limits, APIs, types, and pricing.
+description: >
+  Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2),
+  AI (Workers AI, Vectorize, Agents SDK), Durable Objects, Sandbox, Email Service,
+  Zero Trust / Cloudflare One, feature flags (Flagship), networking (Tunnel, Spectrum),
+  security (WAF, DDoS), and IaC (Terraform, Pulumi). Use for any Cloudflare development
+  task except Wrangler CLI command syntax (wrangler), Agents SDK application code
+  (agents-sdk), and Turnstile widget+siteverify (turnstile-spin).
+extended_description: >
+  Prefer current Cloudflare docs over pre-trained knowledge for limits, APIs, types,
+  and pricing. Route product work to references/ (including cloudflare-one,
+  cloudflare-one-migrations, workers-best-practices, email-service, sandbox/playbook,
+  durable-objects/playbook). Keep wrangler, agents-sdk, and turnstile-spin as sibling skills.
 ---
 
 # Cloudflare Platform Skill
@@ -39,9 +49,10 @@ Need feature flags?
 
 ```
 Need to run code?
-├─ Serverless functions at the edge → workers/
+├─ Serverless functions at the edge → workers/ (+ workers-best-practices/ for review)
 ├─ Full-stack web app with Git deploys → pages/
-├─ Stateful coordination/real-time → durable-objects/
+├─ Stateful coordination/real-time → durable-objects/ (playbook.md for RPC/SQLite/alarms)
+├─ Isolated untrusted code / interpreters → sandbox/ (playbook.md)
 ├─ Long-running multi-step jobs → workflows/
 ├─ Run containers → containers/
 ├─ Multi-tenant (customers deploy code) → workers-for-platforms/
@@ -101,7 +112,9 @@ Need security?
 ├─ DDoS protection → ddos/
 ├─ Bot detection/management → bot-management/
 ├─ API protection → api-shield/
-├─ CAPTCHA alternative → turnstile/
+├─ CAPTCHA alternative → turnstile/ (widget+siteverify → sibling turnstile-spin)
+├─ Zero Trust / SASE (Access, Gateway, WARP, DLP, CASB) → cloudflare-one/
+├─ Migrate from Zscaler / Palo Alto / VPN / SWG → cloudflare-one-migrations/
 └─ Credential leak detection → waf/ (managed ruleset)
 ```
 
@@ -127,6 +140,15 @@ Need analytics?
 └─ Raw logs (Logpush to external tools) → Cloudflare docs
 ```
 
+### "I need email"
+
+```
+Need email?
+├─ Transactional send/receive (SPF/DKIM/DMARC, REST, Workers binding) → email-service/
+├─ Forward/route inbound mail by address → email-routing/
+└─ Process inbound mail in a Worker email() handler → email-workers/ (+ email-service/routing.md)
+```
+
 ### "I need infrastructure-as-code"
 
 ```
@@ -146,7 +168,7 @@ Need IaC? → pulumi/ (Pulumi), terraform/ (Terraform), or api/ (REST API)
 | Workers | `references/workers/` |
 | Pages | `references/pages/` |
 | Pages Functions | `references/pages-functions/` |
-| Durable Objects | `references/durable-objects/` |
+| Durable Objects | `references/durable-objects/` (start at `playbook.md`) |
 | Workflows | `references/workflows/` |
 | Containers | `references/containers/` |
 | Workers for Platforms | `references/workers-for-platforms/` |
@@ -222,7 +244,7 @@ Need IaC? → pulumi/ (Pulumi), terraform/ (Terraform), or api/ (REST API)
 | GraphQL Analytics API | `references/graphql-api/` |
 | Analytics Engine | `references/analytics-engine/` |
 | Web Analytics | `references/web-analytics/` |
-| Sandbox | `references/sandbox/` |
+| Sandbox | `references/sandbox/` (start at `playbook.md`) |
 | Workerd | `references/workerd/` |
 | Workers Playground | `references/workers-playground/` |
 
@@ -233,11 +255,19 @@ Need IaC? → pulumi/ (Pulumi), terraform/ (Terraform), or api/ (REST API)
 | Terraform | `references/terraform/` |
 | API | `references/api/` |
 
+### Zero Trust / Cloudflare One
+| Product | Reference |
+|---------|-----------|
+| Cloudflare One (Access, Gateway, WARP, Tunnel, DLP, CASB) | `references/cloudflare-one/` |
+| One migrations (Zscaler / Palo Alto / VPN / SWG) | `references/cloudflare-one-migrations/` |
+
 ### Other Services
 | Product | Reference |
 |---------|-----------|
+| Email Service (transactional send/receive, SPF/DKIM/DMARC) | `references/email-service/` |
 | Email Routing | `references/email-routing/` |
 | Email Workers | `references/email-workers/` |
+| Workers best-practices review | `references/workers-best-practices/` |
 | Static Assets | `references/static-assets/` |
 | Bindings | `references/bindings/` |
 | Cache Reserve | `references/cache-reserve/` |

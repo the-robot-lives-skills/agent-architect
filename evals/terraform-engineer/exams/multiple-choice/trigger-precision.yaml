@@ -1,5 +1,5 @@
 type: multiple_choice
-skill: trl-terraform-engineer
+skill: terraform-engineer
 description: >
   Tests whether the skill correctly triggers on Terraform/IaC signals
   and rejects non-Terraform requests. 5 questions, 4 options each.

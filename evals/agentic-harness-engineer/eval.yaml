@@ -1,5 +1,5 @@
 skill: agentic-harness-engineer
-name: trl-agentic-harness-engineer
+name: agentic-harness-engineer
 version: "1.0.0"
 description: >
   Eval suite for the Agentic Harness Engineer skill — designing, implementing, evaluating, and security-hardening LLM agentic systems from architecture through production deployment.

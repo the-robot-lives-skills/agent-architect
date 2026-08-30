@@ -84,6 +84,8 @@ Internet → MX Records → Cloudflare Email Routing
 
 ## See Also
 
+- [Email Service playbook](../email-service/) - transactional send/receive, SPF/DKIM/DMARC, REST, Workers binding
+- [Email Workers](../email-workers/) - inbound `email()` handler
 - [Cloudflare Docs: Email Routing](https://developers.cloudflare.com/email-service/)
 - [Cloudflare Docs: Email Workers](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/)
 - [postal-mime npm package](https://www.npmjs.com/package/postal-mime)

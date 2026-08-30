@@ -1,5 +1,5 @@
 skill: plugin-architect
-name: trl-plugin-architect
+name: plugin-architect
 version: "1.0.0"
 description: >
   Eval suite for the Plugin Architect skill — designing extensible software through plugin architectures.

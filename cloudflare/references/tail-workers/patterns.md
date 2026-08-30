@@ -169,7 +169,7 @@ export default {
 };
 ```
 
-See durable-objects skill for full implementation.
+See [durable-objects playbook](../durable-objects/playbook.md) for full implementation.
 
 ### Workers for Platforms
 

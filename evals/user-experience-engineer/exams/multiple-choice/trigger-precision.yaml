@@ -1,5 +1,5 @@
 type: multiple_choice
-skill: trl-user-experience-engineer
+skill: user-experience-engineer
 description: >
   Tests whether the skill correctly triggers on UX/design signals
   and rejects non-design requests. 5 questions, 4 options each.

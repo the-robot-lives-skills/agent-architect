@@ -1,8 +1,8 @@
 # Architecture — Portfolio/skills
 
-Git submodule of **executable skill modules** for Claude Code, Codex, and Grok
-(`trl-*` = the-robot-lives). Not a runtime app: content + metadata that coding
-agents load as progressive instruction packs. Monorepo path: `Portfolio/skills/`.
+Git submodule of **executable skill modules** for Claude Code, Codex, and Grok.
+Not a runtime app: content + metadata that coding agents load as progressive
+instruction packs. Monorepo path: `Portfolio/skills/`.
 
 Layout companion: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) · inventory:
 [`layout/skill-packages.md`](layout/skill-packages.md) · human catalog:
@@ -19,14 +19,14 @@ usually **symlinks** into provider skill dirs, not copies.
 Each skill is a **self-contained prompt program**: YAML frontmatter (trigger API)
 + lean `SKILL.md` body + on-demand `references/` (or `kb/`) + fillable `assets/`.
 Skills **may cross-reference** each other but must run alone. Meta-skills
-(`trl-skill-engineer`, `trl-skill-evaluator`, `trl-prompt-optimizer`) author,
+(`skill-engineer`, `skill-evaluator`, `prompt-optimizer`) author,
 score, and tailor the rest.
 
 Distribution is declarative:
 
 | Layer | Artifact | Consumer |
 |-------|----------|----------|
-| Package | `trl-<name>/SKILL.md` + tree | Agent harness (Claude/Codex/Grok) |
+| Package | `<name>/SKILL.md` + tree | Agent harness (Claude/Codex/Grok) |
 | Catalog | `catalog.yaml` keys = **dir names** | `llm-toolkit skill` list/enable |
 | Category index | `categories.yaml` | README flows + category field |
 | Tags | `tags.yaml` | Controlled vocabulary for catalog |
@@ -35,7 +35,7 @@ Distribution is declarative:
 ```mermaid
 flowchart LR
   User[User / agent session] -->|slash or enable| Harness[Claude / Codex / Grok]
-  Harness -->|load| Skill[trl-* package]
+  Harness -->|load| Skill[skill package]
   Skill --> Entry[SKILL.md frontmatter + body]
   Entry -->|progressive disclosure| Refs[references/ or kb/]
   Entry --> Assets[assets/ worksheets]
@@ -51,7 +51,7 @@ flowchart LR
 
 | Component | Path | Role |
 |-----------|------|------|
-| Skill packages | `trl-*/`, `app-hydrator/`, Cloudflare packs, `web-perf/` | Invocable units; `name` in frontmatter should match dir |
+| Skill packages | `<name>/` (kebab-case dir matching frontmatter `name`) | Invocable units; `name` in frontmatter should match dir |
 | Entry contract | `SKILL.md` | Trigger `description`, overview, workflows, resource index |
 | Optional intro | `INTRODUCTION.md` | Consumer I/O contract (skill-engineer canonical; partial adoption) |
 | Playbooks | `references/` | Domain depth; load by task, not wholesale |
@@ -63,9 +63,9 @@ flowchart LR
 | Categories | `categories.yaml` | Category → skills + recommended multi-skill flows |
 | Tags vocab | `tags.yaml` | Allowed tag ids |
 | Eval trees | `evals/<slug>/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
-| Meta: author | `trl-skill-engineer/` | Discovery → archetype → scaffold → quality gate |
-| Meta: test | `trl-skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
-| Meta: prompts | `trl-prompt-optimizer/` | Per-file variant convention (often uncatalogued) |
+| Meta: author | `skill-engineer/` | Discovery → archetype → scaffold → quality gate |
+| Meta: test | `skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
+| Meta: prompts | `prompt-optimizer/` | Per-file variant convention |
 
 ---
 
@@ -74,7 +74,7 @@ flowchart LR
 Canonical layout (most packages):
 
 ```
-trl-<name>/
+<name>/
 ├── SKILL.md                 # ★ invocable entry (YAML frontmatter + body)
 ├── INTRODUCTION.md          # optional consumer contract
 ├── references/              # playbooks, patterns, worked examples
@@ -106,11 +106,11 @@ Principle (skill-engineer): self-containment; cross-refs are advisory never requ
 
 | Archetype | Shape | Examples |
 |-----------|-------|----------|
-| Catalog | Heavy KB, light process | `trl-seo-guru`, `trl-noizu-frameworks` |
-| Workflow | Phased process | `trl-ai-templates`, MCP trio |
-| Service | Deep multi-format library | `trl-user-experience-engineer` |
-| Strategy | Decision frameworks | `trl-monetization-strategy` |
-| Meta | Generates/tests skills | `trl-skill-engineer`, `trl-skill-evaluator` |
+| Catalog | Heavy KB, light process | `seo-guru`, `noizu-frameworks` |
+| Workflow | Phased process | `ai-templates`, MCP trio |
+| Service | Deep multi-format library | `user-experience-engineer` |
+| Strategy | Decision frameworks | `monetization-strategy` |
+| Meta | Generates/tests skills | `skill-engineer`, `skill-evaluator` |
 
 ### Variant layouts
 
@@ -128,7 +128,7 @@ Principle (skill-engineer): self-containment; cross-refs are advisory never requ
 
 ```yaml
 skills:
-  trl-example:
+  example-skill:
     tags: [...]
     work_types: [...]
     providers: [claude, codex, grok]
@@ -177,7 +177,7 @@ Category definitions and flows: `categories.yaml` + README tables.
 In-repo fixtures (subset of packages):
 
 ```
-evals/<unprefixed-slug>/     # agent-architect ↔ trl-agent-architect
+evals/<skill-slug>/          # same kebab name as the package dir
 ├── eval.yaml                # dimensions, thresholds, models, file lists
 ├── scenarios/*.yaml         # task + directed flow graph
 └── exams/multiple-choice/   # trigger/knowledge batteries
@@ -185,7 +185,7 @@ evals/<unprefixed-slug>/     # agent-architect ↔ trl-agent-architect
 
 Runtime eval workspace (skill-evaluator schema) targets `~/.claude/evals/{skill}/`
 with results, baselines, issues, patches — **separate** from the checked-in
-`evals/` seeds. Mapping: strip `trl-` for eval slug.
+`evals/` seeds. Slug matches the package directory name.
 
 Coverage is **incomplete**: newer packages (hologram, zellij, theme-designer,
 ui-test, marketing, app-hydrator, …) often lack eval trees.
@@ -196,12 +196,12 @@ ui-test, marketing, app-hydrator, …) often lack eval trees.
 
 ```mermaid
 flowchart TD
-  Brief[Skill brief / discovery] --> SE[trl-skill-engineer]
+  Brief[Skill brief / discovery] --> SE[skill-engineer]
   SE --> Scaffold[SKILL.md + references + assets]
   Scaffold --> Cat[Register catalog.yaml + categories]
-  Scaffold --> EV[trl-skill-evaluator / evals/]
+  Scaffold --> EV[skill-evaluator / evals/]
   EV -->|issues + patches| SE
-  PO[trl-prompt-optimizer] -.->|optional variant groups| Scaffold
+  PO[prompt-optimizer] -.->|optional variant groups| Scaffold
 ```
 
 - **skill-engineer** — archetypes, trigger language, scaffold spec, quality rubric (ship ≥ ~7.0/10)  
@@ -223,14 +223,12 @@ Used by design/product skills that emit image/video asset graphs.
 
 ---
 
-## Non-packages / noise
+## Non-packages
 
 | Path | Status |
 |------|--------|
-| Empty unprefixed dirs (`react-engineer/`, …) | Legacy rename leftovers; no `SKILL.md` |
-| `trl-skill-engineer copy/` | Accidental full duplicate — not canonical |
-| `trl-prompt-optimizer/` | Has `SKILL.md`; may be missing from `catalog.yaml` |
-| `signoz-terraform-provider/` empty | Prefer `trl-signoz-terraform-provider/` |
+| `shared/` | Cross-skill schemas — not invocable |
+| `evals/` | Offline eval seeds keyed by package slug |
 
 ---
 
@@ -252,8 +250,8 @@ Used by design/product skills that emit image/video asset graphs.
 | Directory tree | [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) |
 | Tags / enable-sets / profiles | [`../catalog.yaml`](../catalog.yaml) |
 | Category index | [`../categories.yaml`](../categories.yaml) |
-| Build a skill | [`../trl-skill-engineer/`](../trl-skill-engineer/) |
-| Score a skill | [`../trl-skill-evaluator/`](../trl-skill-evaluator/) + [`../evals/`](../evals/) |
+| Build a skill | [`../skill-engineer/`](../skill-engineer/) |
+| Score a skill | [`../skill-evaluator/`](../skill-evaluator/) + [`../evals/`](../evals/) |
 | Shared media schemas | [`../shared/`](../shared/) |
 
 ---

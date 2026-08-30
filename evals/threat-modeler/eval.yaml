@@ -1,4 +1,4 @@
-skill: trl-threat-modeler
+skill: threat-modeler
 version: 1.0.0
 description: >
   Eval suite for the Threat Modeler skill. Measures trigger precision,

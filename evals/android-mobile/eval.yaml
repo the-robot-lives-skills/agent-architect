@@ -1,5 +1,5 @@
 skill: android-mobile
-name: trl-android-mobile
+name: android-mobile
 version: "1.0.0"
 description: >
   Eval suite for the Android Mobile skill — designing and building production-ready Android apps with Kotlin, Jetpack Compose, and Material Design 3.

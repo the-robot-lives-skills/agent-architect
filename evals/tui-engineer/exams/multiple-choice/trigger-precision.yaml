@@ -1,5 +1,5 @@
 type: multiple_choice
-skill: trl-tui-engineer
+skill: tui-engineer
 description: >
   Tests whether the skill correctly triggers on TUI/terminal-UI signals
   and rejects non-TUI requests. 5 questions, 4 options each.

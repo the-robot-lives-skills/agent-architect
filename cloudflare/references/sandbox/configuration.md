@@ -32,14 +32,14 @@ wrangler.jsonc `instance_type`:
 
 **Basic**:
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9
 RUN pip3 install --no-cache-dir pandas numpy
 EXPOSE 8080  # Required for wrangler dev
 ```
 
 **Scientific**:
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9
 RUN pip3 install --no-cache-dir \
     jupyter-server ipykernel matplotlib \
     pandas seaborn plotly scipy scikit-learn
@@ -47,11 +47,13 @@ RUN pip3 install --no-cache-dir \
 
 **Node.js**:
 ```dockerfile
-FROM docker.io/cloudflare/sandbox:0.7.0
+FROM docker.io/cloudflare/sandbox:0.12.9
 RUN npm install -g typescript ts-node
 ```
 
 **CRITICAL**: `EXPOSE` required for `wrangler dev` port access. Production auto-exposes all ports.
+
+**Pin** the image tag to the installed `@cloudflare/sandbox` npm version. Examples use `0.12.9` (2026-08); docs examples may still show `0.7.0`.
 
 ## CLI Commands
 

@@ -1,4 +1,4 @@
-skill: trl-skill-evaluator
+skill: skill-evaluator
 version: "1.0.0"
 description: >
   Evaluate the skill-evaluator's ability to run structured task scenarios,

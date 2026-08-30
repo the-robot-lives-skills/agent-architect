@@ -1,5 +1,5 @@
 skill: kb
-name: trl-kb
+name: kb
 version: "1.0.0"
 description: >
   Eval suite for the Knowledge Base skill — gathering, organizing, and

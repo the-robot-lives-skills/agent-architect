@@ -1,5 +1,5 @@
 skill: metal-graphics-dev
-name: trl-metal-graphics-dev
+name: metal-graphics-dev
 version: "1.0.0"
 description: >
   Eval suite for the Metal Graphics Dev skill — GPU-accelerated macOS application development with Apple's Metal API.

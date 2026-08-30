@@ -1,5 +1,5 @@
 name: basic-invocation
-skill: trl-user-experience-engineer
+skill: user-experience-engineer
 description: >
   User asks to design a landing page. Tests that the skill activates,
   produces a structured design process, and generates implementable output.
@@ -13,7 +13,7 @@ nodes:
       mid-size companies. I want it to convert visitors to sign up
       for a free trial.
     expected_skills:
-      - trl-user-experience-engineer
+      - user-experience-engineer
     max_tokens: 200
 
   - id: action

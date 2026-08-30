@@ -1,5 +1,5 @@
 skill: noizu-frameworks
-name: trl-noizu-frameworks
+name: noizu-frameworks
 version: "1.0.0"
 description: >
   Eval suite for the Noizu Frameworks skill — API reference for 13 interconnected Elixir libraries.

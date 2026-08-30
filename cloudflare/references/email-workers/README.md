@@ -144,6 +144,8 @@ Modern projects should use ES modules format shown above. Service Worker syntax 
 
 ## See Also
 
+- [Email Service playbook](../email-service/) - transactional send/receive, SPF/DKIM/DMARC, REST, Workers binding
+- [Email Routing](../email-routing/) - address rules and forwarding
 - [Email Routing Documentation](https://developers.cloudflare.com/email-service/)
 - [Workers Platform](https://developers.cloudflare.com/workers/)
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/)

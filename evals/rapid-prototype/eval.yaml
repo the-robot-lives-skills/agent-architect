@@ -1,5 +1,5 @@
 skill: rapid-prototype
-name: trl-rapid-prototype
+name: rapid-prototype
 version: "1.0.0"
 description: >
   Eval suite for the Rapid Prototype skill — feasibility validation from idea to go/no-go in a single session.
