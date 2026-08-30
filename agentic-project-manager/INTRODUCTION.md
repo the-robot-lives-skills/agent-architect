@@ -1,11 +1,11 @@
 ---
-skill: trl-agentic-project-manager
+skill: agentic-project-manager
 version: "1.0"
 compatible_with:
   - claude-code
   - codex
   - grok
-last_updated: 2026-07-16
+last_updated: 2026-08-31
 ---
 
 # Agentic Project Manager — Introduction
@@ -32,7 +32,7 @@ inputs:
     - pattern: "project-management/user-stories/*.md"
       format: markdown
       description: "Optional upstream stories/PRDs consumed at intake"
-      schema: "As produced by trl-user-experience-engineer / npl-prd-editor"
+      schema: "As produced by user-experience-engineer / npl-prd-editor"
       example: |
         # Story: Notification preferences
         As a user I want to control which emails I receive...
@@ -74,18 +74,18 @@ outputs:
       description: "Session + story + one ticket per work unit + chat room with pinned charter"
 
   side_effects:
-    - "Creates a tobor session (live surface today); story/ticket/room objects once the tobor surface exposes them — until then their state runs over repo files (see references/tobor-mcp-integration.md)"
-    - "Posts charter and status messages to the coordination room (tobor room when available; append-only room file otherwise)"
+    - "Creates a tobor session and provisions the coordination bus natively — session + chat room + one ticket per work unit (rooms/tickets verified live 2026-08-31); stories/epics stay on the plan file. When the MCP is unreachable, that state falls back to repo files (see references/tobor-mcp-integration.md)"
+    - "Posts charter and status messages to the coordination room (native Chat_* calls; append-only room file only as offline fallback)"
     - "No git commits — plans are files; committing is the user's call"
 
   handoff:
-    - skill: trl-story-to-release
+    - skill: story-to-release
       artifact: "Individual tickets"
       description: "Each track's work units execute as story-to-release runs"
-    - skill: trl-ui-test-engineer
+    - skill: ui-test-engineer
       artifact: "Selector-schema contract (C-series)"
       description: "Owns data-cy schema discipline for the e2e track"
-    - skill: trl-agent-architect
+    - skill: agent-architect
       artifact: "Fleet roster gaps"
       description: "Design missing specialist agents/personas"
 ```
@@ -125,10 +125,10 @@ conventions:
 ## Quick Examples
 
 ### Plan only
-`/trl-agentic-project-manager plan the parallelization of the checkout redesign story`
+`/agentic-project-manager plan the parallelization of the checkout redesign story`
 
 ### Plan → staff → coordinate
-`/trl-agentic-project-manager take user-stories/notification-preferences.md from plan to a live coordination room`
+`/agentic-project-manager take user-stories/notification-preferences.md from plan to a live coordination room`
 
 ### Audit
-`/trl-agentic-project-manager audit project-management/work-plans/checkout-redesign.md for hidden serialization`
+`/agentic-project-manager audit project-management/work-plans/checkout-redesign.md for hidden serialization`

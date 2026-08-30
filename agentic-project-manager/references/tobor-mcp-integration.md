@@ -2,7 +2,7 @@
 
 Concrete tool usage for coordinating a multi-agent initiative through the tobor-*
 MCP surface. **The surface is growing** — treat this file as a snapshot (verified
-2026-07-16), not a fixed contract. Run the discovery sweep in §1 at every session
+2026-08-31), not a fixed contract. Run the discovery sweep in §1 at every session
 start and trust what it returns over what is written here.
 
 ---
@@ -35,7 +35,7 @@ a tool exists because it is named in prose — confirm it in the catalog.
 
 ---
 
-## 2. Live surface (4 domains / 21 tools, verified 2026-07-16)
+## 2. Live surface (verified 2026-08-31)
 
 **Discovery meta-tools** (present on all three servers):
 
@@ -47,7 +47,7 @@ a tool exists because it is named in prose — confirm it in the catalog.
 | `ToolCall` | **Dispatcher** for hidden tools | `tool` (exact name, required), `arguments` (JSON); resolves old-name aliases |
 | `ToolHelp` | LLM-generated usage guidance | tool name |
 
-**Sessions** — umbrella for an initiative; groups (future) rooms, artifacts, tickets:
+**Sessions** — umbrella for an initiative; groups rooms, artifacts, tickets:
 
 | Tool | One-liner | Key args |
 |------|-----------|----------|
@@ -79,7 +79,58 @@ a tool exists because it is named in prose — confirm it in the catalog.
 | `Organization.List` | Enumerate | — |
 
 **Hierarchy:** Organization → Project → Session. A session groups its children under
-one context; today only the Session record itself is callable (see §5).
+one context. Rooms, tickets, artifacts, personas, and instruction prompts are all
+callable today (below); the one still-missing family is Story/Epic (§5).
+
+**Chat** — the coordination room, the protocol bus of this skill:
+
+| Tool | One-liner | Key args |
+|------|-----------|----------|
+| `Chat_Overview` | Domain intro | — |
+| `Chat_CreateRoom` | Create a room | **req** `organization`, `name`; **opt** `description`, `project`, `session_id` |
+| `Chat_JoinRoom` | Join + fetch recent backlog | `room_id`, `persona`; **opt** `minutes` (default 5) |
+| `Chat_SendMessage` | Post a message (markdown) | **req** `room_id`, `content`, `sender`; **opt** `parent_id` (threading) |
+| `Chat_ListMessages` | Read the stream | `room_id`; **opt** `before`/`after` (ISO8601), `limit` (default 50) |
+| `Chat_GetRoom` | Room details | `room_id` |
+| `Chat_ListMembers` | Roster | `room_id` |
+| `Chat_AddMember` | Add a persona | `room_id`, `persona`; **opt** `role` (`member` default / `admin`) |
+| `Chat_DM` | Direct room between 2+ personas | **req** `organization`, `members` (persona slugs); **opt** `content`, `sender` |
+
+**Tickets** — the work-unit state of record:
+
+| Tool | One-liner | Key args |
+|------|-----------|----------|
+| `Ticket_Overview` | Domain intro + ticket types/status counts | `organization` |
+| `Ticket_Create` | Create a ticket with typed fields | **req** `organization`, `title`; **opt** `description`, `assignee`, `priority`, `status`, `parent_id` (epics), `ticket_type` (`task`, `bug`, `epic`, `user_story`, …), `project` |
+| `Ticket_Get` | Fetch w/ fields, links, comments | `ticket_id` |
+| `Ticket_Update` | Mutate fields | `ticket_id`; opt `status`, `assignee`, `title`, `description`, `priority`, `custom_fields` |
+| `Ticket_Comment` | Add or list comments | **req** `ticket_id`; `action`=`add` (default, + `content`, `author`) or `list` |
+
+**Artifacts** — durable evidence/documents for an initiative:
+
+| Tool | One-liner | Key args |
+|------|-----------|----------|
+| `Artifact_Create` | New artifact + initial revision | **req** `organization`, `kind` (`code`, `document`, `image`, `wiki`, `config`, `binary`), `title`, `content`; **opt** `project`, `mime_type`, `metadata` |
+| `Artifact_Get` | Fetch w/ content (latest or by revision) | `artifact_id`; **opt** `revision_id` |
+| `Artifact_AddRevision` | Append a revision | **req** `artifact_id`, `content`; **opt** `note` |
+
+**Personas** — roster identities; also the `sender`/`persona` values for chat:
+
+| Tool | One-liner | Key args |
+|------|-----------|----------|
+| `Persona_Overview` | Domain intro + persona count | `organization` |
+| `Persona_List` | Enumerate (org-wide or per project) | `organization`; **opt** `project`, `status`, `tag` |
+| `Persona_Get` | One persona + journal/knowledge index | `organization`, `persona` |
+
+> **Naming note.** The catalog lists these tools with underscore names
+> (`Chat_SendMessage`, `Ticket_Create`). The dotted form (`Chat.SendMessage`) and
+> older aliases also dispatch through `ToolCall` (§7), but prefer the exact names a
+> discovery sweep returns.
+
+**Rooms/tickets are the primary transport now.** Run the coordination protocol over
+`Chat_*` + `Ticket_*` tools. The repo-file transport (§6) is the **fallback for when
+the MCP is unreachable** (headless run without creds, outage, no-FS-sandbox harness) —
+not the default.
 
 ### ToolCall examples
 
@@ -121,6 +172,31 @@ ToolCall(tool: "Session.Update", arguments: {
 })
 ```
 
+**D. Provision the coordination bus (native room + tickets).** After example A returns
+the session UUID, create the room under it and seed tickets:
+
+```jsonc
+ToolCall(tool: "Chat_CreateRoom", arguments: {
+  "organization": "noizu-labs",
+  "name":         "notif-prefs",
+  "description":  "Coordination room for the notif-prefs fan-out — charter pinned as first message",
+  "session_id":   "b2f1…-uuid"
+})
+```
+```jsonc
+ToolCall(tool: "Ticket_Create", arguments: {
+  "organization": "noizu-labs",
+  "title":        "U3 — backend endpoints track",
+  "description":  "Track T2 work units; ownership set + gate from work plan …/notif-prefs.md",
+  "assignee":     "codex-backend",
+  "priority":     "medium",
+  "project":      "npl"
+})
+```
+Then `Chat_SendMessage {room_id, content: "<filled charter>", sender: "<persona>"}` to
+pin the charter, and workers post `CLAIM`/`STATUS`/… messages the same way. Persona
+handles come from `Persona_List {organization}`.
+
 ---
 
 ## 3. Canonical flows
@@ -128,9 +204,12 @@ ToolCall(tool: "Session.Update", arguments: {
 **Register an initiative session** — the repo's mandatory first action:
 1. `echo $NPL_ORG` / `echo $NPL_PROJECT`; substitute literal slugs.
 2. `Session.Create` (example A). Keep `title` short; put pointers in `description`.
-3. **Put the plan-file path and room-file path in `description`** so any harness can
+3. **Put the plan-file path and room identifier in `description`** so any harness can
    bootstrap from the session record alone. Capture the returned UUID — every
    downstream object hangs off it.
+4. Provision the coordination bus native-first (example D): `Chat_CreateRoom` scoped
+   to the session, then `Ticket_Create` per work unit (parent epics for tracks if
+   useful), and post the filled charter as the room's first message.
 
 **Attach / clear a project:**
 - Attach: `Session.Update {session, project: "<slug>"}`.
@@ -139,8 +218,9 @@ ToolCall(tool: "Session.Update", arguments: {
 **Resume after drop:**
 1. `Session.List {organization, project, status:"active"}` (example B).
 2. `Session.Get {session}` on the match → read the `description`.
-3. Open the plan file and room file it points to; replay the room tail to rebuild
-   state, then `HANDOFF`-resume from the last `STATUS` (per the room protocol).
+3. Open the plan file it points to and `Chat_ListMessages {room_id, limit: 50}` (walk
+   backward via `before` as needed) to replay the room tail and rebuild state, then
+   `HANDOFF`-resume from the last `STATUS` (per the room protocol).
 
 **Close-out:**
 1. `Session.Update {session, status:"completed"}` when acceptance criteria are met.
@@ -156,34 +236,44 @@ project-management tools — do not use them for sessions, tickets, or coordinat
 
 ---
 
-## 5. Planned surface — NOT yet callable (verified 2026-07-16)
+## 5. Skill-concept ↔ tool-family map (verified 2026-08-31)
 
-> **⚠ Warning.** Session prose describes tickets, stories, rooms, personas,
-> instruction prompts, and artifacts as session children. A keyword sweep confirms
-> **none are callable today** — the live surface is Org/Project/Session CRUD plus the
-> discovery meta-tools (§2). Do **not** invent or guess these tool names. Carry each
-> concept on the interim transport (§6) until its family appears in a discovery sweep.
+> Most of the families the skill needs are **live today**. One is still planned: the
+> platform's prose describes stories/epics as session children, but no `Story.*`/`Epic.*`
+> tools appear in a discovery sweep yet — carry that concept on the plan file. Do **not**
+> invent tool names for it (or anything else); confirm each family in the §1 sweep first.
 
-| Skill concept | Expected future family | Interim transport (§6) |
-|---------------|------------------------|------------------------|
-| Story / Epic | `Story.*` / `Epic.*` | plan file header + acceptance criteria |
-| Ticket / Task (work unit) | `Ticket.*` / `Task.*` | `{slug}.tickets/U{n}.md` |
-| Chat room / message | `Room.*` / `Message.*` | `{slug}.room.md` (append-only) |
-| Persona / member | `Persona.*` / `Member.*` | persona sheet inside the ticket file |
-| Instruction prompt / template | `Prompt.*` / `Template.*` | template file referenced from the plan |
-| Artifact | `Artifact.*` | repo path recorded as `DONE` evidence |
+| Skill concept | Status | Transport |
+|---------------|--------|-----------|
+| Story / Epic | **Not callable yet** | plan file header + acceptance criteria (unchanged) |
+| Ticket / Task (work unit) | **Live** | `Ticket_Create` / `Ticket_Get` / `Ticket_Update` / `Ticket_Comment` |
+| Chat room / message | **Live** | `Chat_CreateRoom` / `Chat_SendMessage` / `Chat_ListMessages` / `Chat_JoinRoom` |
+| Persona / member | **Live** | `Persona_Get` / `Persona_List` (+ `Chat_AddMember`) |
+| Instruction prompt / template | **Live** | `Instruction_List` / `Instruction_Render` |
+| Artifact | **Live** | `Artifact_Create` / `Artifact_Get` / `Artifact_AddRevision` |
 
 **Detection recipe:** run the §1 sweep at session start — specifically
-`ToolSearch "ticket"`, `"story"`, `"room"`, `"persona"`. When a family appears,
-`ToolDefinition` it, migrate that concept's state off the file transport into the new
-tools, and post a room note recording the cutover so every harness switches together.
+`ToolSearch "story"` (for the missing family) and a `ToolSummary` pass over the Chat/
+Ticket/Artifact/Persona domains. When the story family appears, `ToolDefinition` it,
+move story state off the plan file, and post a room note recording the cutover so every
+harness switches together.
 
 ---
 
-## 6. Interim transports (the coordination bus today)
+## 6. Fallback transport — append-only repo files (MCP unavailable)
 
-The charter's protocol is **transport-agnostic**; until the room/ticket tools land it
-runs over repo-committed files. All paths live under `project-management/work-plans/`.
+Use this only when the tobor MCP is **unreachable** from the harness (headless run
+without service credentials, MCP outage, sandbox without MCP egress). The charter's
+protocol is **transport-agnostic**, so it runs unchanged over repo-committed files.
+All paths live under `project-management/work-plans/`.
+
+> **⚠ Concurrency rule for file transport.** When multiple agents in separate worktrees
+> share one room file, **never append concurrently to the same file** — that is the
+> file-transport equivalent of a clobbered room. Either (a) give each agent its own
+> **log shard**, `{slug}.{agent-handle}.log.md`, appended only by that agent and merged
+> in agent-id order at gates, or (b) **serialize all writes through one coordinator**
+> agent. Ticket files are safe as-is (one owner per file already); only the shared room
+> log needs sharding.
 
 | File | Role | Rules |
 |------|------|-------|
@@ -205,10 +295,11 @@ runs over repo-committed files. All paths live under `project-management/work-pl
 2026-07-16T15:10:22Z codex-1 DONE U3 — evidence: mix test tracks/backend, all green
 ```
 
-**Session `description` carries the pointers + coarse status** (plan path, room path,
-one-line state) so the session record alone bootstraps any harness. **Migration to the
-future `Room.*`/`Ticket.*` tools is mechanical** because the protocol does not depend
-on the transport — only the read/write calls change, not the message grammar or IDs.
+**Session `description` carries the pointers + coarse status** (plan path, room
+identifier, one-line state) so the session record alone bootstraps any harness.
+**Migration between native and fallback transport is mechanical** because the protocol
+does not depend on the transport — only the read/write calls change (`Chat_SendMessage`
+↔ file append, `Ticket_Update` ↔ ticket-file edit), not the message grammar or IDs.
 
 ---
 

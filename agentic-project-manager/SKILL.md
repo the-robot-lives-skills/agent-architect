@@ -18,8 +18,8 @@ extended_description: >
   fan-out plan, contract-first development, fleet roster, task claiming,
   coordination room, parallel implementation tracks, integration gates.
   NOT for timeline/Gantt/sprint-ceremony planning, designing agents themselves
-  (trl-agent-architect), harness internals (trl-agentic-harness-engineer), or
-  implementing a single story solo (trl-story-to-release).
+  (agent-architect), harness internals (agentic-harness-engineer), or
+  implementing a single story solo (story-to-release).
 ch-description: >-
   以介面優先的工作 DAG 規劃多代理軟體交付。適用於平行拆解、代理團隊分派、避免衝突的工作軌、跨執行框架協作與整合關卡；不適用於時程甘特圖、代理設計或單人實作。
 ---
@@ -57,11 +57,11 @@ Traditional project management plans **when** work happens (timelines, sprints).
 - **Merge-conflict triage** — Parallel work keeps colliding; you need ownership maps and integration gates
 - **Auditing an existing plan** — Reviewing a work breakdown for hidden serialization, contested files, or misassigned tasks
 
-> For designing the agents themselves (personas, prompts, memory), see **trl-agent-architect**.
-> For the runtime harness an agent executes inside (loops, sandboxing, guardrails), see **trl-agentic-harness-engineer**.
-> For implementing one story end-to-end as a single worker, see **trl-story-to-release**.
-> For the data-cy selector schema that test tracks key against, see **trl-ui-test-engineer**.
-> For designing the API contracts frozen in Phase 0, see **trl-api-designer**.
+> For designing the agents themselves (personas, prompts, memory), see **agent-architect**.
+> For the runtime harness an agent executes inside (loops, sandboxing, guardrails), see **agentic-harness-engineer**.
+> For implementing one story end-to-end as a single worker, see **story-to-release**.
+> For the data-cy selector schema that test tracks key against, see **ui-test-engineer**.
+> For designing the API contracts frozen in Phase 0, see **api-designer**.
 
 ## The Planning Model
 
@@ -133,7 +133,7 @@ All coordination state is modeled as tobor-* MCP objects:
 
 Agents in any harness that can reach the tobor MCP participate as peers. The room protocol (message types: `CLAIM`, `STATUS`, `BLOCKED`, `HANDOFF`, `CONTRACT-RFC`, `DONE`) is defined in [references/harness-coordination.md](references/harness-coordination.md); concrete tool calls in [references/tobor-mcp-integration.md](references/tobor-mcp-integration.md).
 
-**Surface status (verified 2026-07-16):** the live tobor tool surface is Organization/Project/Session CRUD plus the discovery meta-tools. Rooms, tickets, stories, artifacts, and instruction prompts are referenced by the platform but **not yet callable**. The protocol above is transport-agnostic: until those land, run it over an append-only room file plus repo-committed plan/ticket files, and re-check the surface with a discovery sweep at session start (both covered in tobor-mcp-integration.md).
+**Surface status (verified 2026-08-31):** the live tobor surface includes native chat rooms (`Chat_*`), tickets (`Ticket_*`), artifacts (`Artifact_*`), and personas (`Persona_*`) on top of Organization/Project/Session CRUD and the discovery meta-tools — run the protocol over those natively (the only still-planned family is Story/Epic; the plan file carries it). The protocol is transport-agnostic: when the MCP is unreachable, the same protocol runs over an append-only room file plus repo-committed plan/ticket files as a fallback. Either way, re-check the surface with a discovery sweep at session start (tobor-mcp-integration.md §1).
 
 ## Merge-Conflict Avoidance
 
@@ -141,10 +141,10 @@ Conflicts are prevented at plan time, not resolved at merge time:
 
 1. **Ownership map** — every file/glob is assigned to exactly one track (or marked `contract` / `integration`)
 2. **Contract freeze** — shared surfaces (types, schemas, selector attributes) are written once in Phase 0 and change only via `CONTRACT-RFC` through the coordinator
-3. **Workspace isolation** — per-track worktrees or staged copies (this monorepo's `staging/` git-init pattern), integrated in gate order
+3. **Workspace isolation** — per-track git worktrees (created from the project submodule's own `.git`) or gitignored `staging/` copies for experiments, integrated in gate order
 4. **Integration order** — gates land pairwise (front↔back before full integration) so each merge has one moving side
 
-> Full playbook including monorepo/subtree specifics: [references/merge-conflict-avoidance.md](references/merge-conflict-avoidance.md).
+> Full playbook including monorepo submodule specifics: [references/merge-conflict-avoidance.md](references/merge-conflict-avoidance.md).
 
 ## Execution Workflow
 
@@ -199,12 +199,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-agent-architect** — Designs the agents and personas this skill assigns; hand off when a needed specialist doesn't exist yet
-- **trl-agentic-harness-engineer** — Builds/hardens the harnesses agents run in; this skill only selects among existing harnesses
-- **trl-story-to-release** — Executes one story as a single worker; this skill is the layer above, splitting stories across many workers
-- **trl-ui-test-engineer** — Owns the Cypress selector-schema discipline (`data-cy` extended attributes) that the e2e test track keys against
-- **trl-api-designer** — Designs the API contracts frozen in Phase 0
-- **trl-user-experience-engineer** — Produces the UX specs, screen inventories, and personas consumed at intake
+- **agent-architect** — Designs the agents and personas this skill assigns; hand off when a needed specialist doesn't exist yet
+- **agentic-harness-engineer** — Builds/hardens the harnesses agents run in; this skill only selects among existing harnesses
+- **story-to-release** — Executes one story as a single worker; this skill is the layer above, splitting stories across many workers
+- **ui-test-engineer** — Owns the Cypress selector-schema discipline (`data-cy` extended attributes) that the e2e test track keys against
+- **api-designer** — Designs the API contracts frozen in Phase 0
+- **user-experience-engineer** — Produces the UX specs, screen inventories, and personas consumed at intake
 
 ## Bundled Resources
 
@@ -217,7 +217,7 @@ All reference paths are relative to `references/`.
 - [interface-first-patterns.md](references/interface-first-patterns.md) — Contract-first fan-out patterns: fullstack flagship + variants
 - [provider-strengths.md](references/provider-strengths.md) — Provider/model strength matrix and assignment heuristics
 - [harness-coordination.md](references/harness-coordination.md) — Cross-harness room protocol, message types, harness capability table
-- [tobor-mcp-integration.md](references/tobor-mcp-integration.md) — Concrete tobor-* usage: live Session ToolCalls today, plus the interim file transport carrying tickets/stories/rooms until those tool families land
+- [tobor-mcp-integration.md](references/tobor-mcp-integration.md) — Concrete tobor-* usage: native Session/Chat/Ticket/Artifact ToolCalls, plus the offline file-transport fallback
 - [merge-conflict-avoidance.md](references/merge-conflict-avoidance.md) — Ownership maps, contract freeze, workspace isolation, integration order
 - [persona-assignment.md](references/persona-assignment.md) — Persona-task matching and the npl-persona ecosystem
 - [worked-example-notification-preferences.md](references/worked-example-notification-preferences.md) — End-to-end: one feature planned, staffed, coordinated, integrated

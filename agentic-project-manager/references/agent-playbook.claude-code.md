@@ -1,6 +1,6 @@
 # Agent Playbook — Fleet Coordinator (Claude Code)
 
-> Agent-executable version of trl-agentic-project-manager workflows. This is the parallel-execution layer — the runnable procedures a coordinator agent follows — **not** a replacement for the conceptual docs. Read `SKILL.md` for the planning model (work DAG, interface-first fan-out, tiers) and `INTRODUCTION.md` for the I/O contract before running any workflow here. Concepts named below (U/C/T/G IDs, phase names, message types, provider classes) are defined there and used verbatim.
+> Agent-executable version of agentic-project-manager workflows. This is the parallel-execution layer — the runnable procedures a coordinator agent follows — **not** a replacement for the conceptual docs. Read `SKILL.md` for the planning model (work DAG, interface-first fan-out, tiers) and `INTRODUCTION.md` for the I/O contract before running any workflow here. Concepts named below (U/C/T/G IDs, phase names, message types, provider classes) are defined there and used verbatim.
 
 ## Agent Role Definition
 
@@ -172,7 +172,7 @@ Next: `provision` the coordination bus → Workflow 3.
 
 ## Workflow 3: provision-coordination
 
-Stand up the live tobor coordination bus: session, story, one ticket per work unit, chat room, pinned charter, and per-agent briefs. **All concrete tool calls (names, arguments, org/project slug resolution) defer to `references/tobor-mcp-integration.md`** — do not invent tool names here. As of 2026-07-16 only the session is a live tobor object; the story/ticket/room state runs over the interim file transport documented there until those tool families appear in a discovery sweep.
+Stand up the live tobor coordination bus: session, story, one ticket per work unit, chat room, pinned charter, and per-agent briefs. **All concrete tool calls (names, arguments, org/project slug resolution) defer to `references/tobor-mcp-integration.md`** — do not invent tool names here. Rooms, tickets, artifacts, and personas are native tobor tools (verified 2026-08-31); only the story remains plan-file carried. If the MCP is unreachable, fall back to the offline file transport documented there (with the per-agent log-shard concurrency rule).
 
 ### Trigger
 

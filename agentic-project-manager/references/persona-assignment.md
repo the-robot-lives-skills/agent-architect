@@ -35,7 +35,7 @@ Two unrelated things share the word "persona." Keep them apart.
 |---|----------------|------------------|
 | **Is** | A behavioral contract an agent *adopts* to execute a task | A user archetype the product *serves* |
 | **Lives** | On the ticket (embedded or linked sheet) | `project-management/personas/` |
-| **Produced by** | This skill's roster; the npl-persona ecosystem | `generate-personas-and-stories` / **trl-user-experience-engineer** |
+| **Produced by** | This skill's roster; the npl-persona ecosystem | `generate-personas-and-stories` / **user-experience-engineer** |
 | **Drives** | Voice, stance, style of produced work | Acceptance criteria, UX decisions, test scenarios |
 | **Example** | "Vex, adversarial test engineer" | "Dana, 62, low-vision retiree on a tablet" |
 

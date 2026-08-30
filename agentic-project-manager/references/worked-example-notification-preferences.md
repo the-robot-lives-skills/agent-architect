@@ -6,21 +6,27 @@
 > playbook, and `assets/`. Read those first; this file shows them working together, it does
 > not redefine them.
 
-**Transport note (read once).** As of the 2026-07-16 tobor surface, **chat rooms, tickets, and
-stories are not yet callable** — the live tools are Organization/Project/Session CRUD plus the
-discovery meta-tools. So this example creates the umbrella object with a **real** `Session.Create`
-`ToolCall` (org slug resolved from `$NPL_ORG` first, because the MCP layer does not expand env
-vars), and runs the entire room/ticket protocol over repo files:
+**Transport note (read once).** As of the 2026-08-31 tobor surface, chat rooms, tickets,
+artifacts, and personas are **native tools** (`Chat_*`, `Ticket_*`, `Artifact_*`,
+`Persona_*` — verified in the live catalog); only stories/epics are not yet callable.
+So this example registers the umbrella object with a **real** `Session.Create`
+`ToolCall` (org slug resolved from `$NPL_ORG` first, because the MCP layer does not
+expand env vars), and runs the room/ticket protocol over repo files **as the offline
+fallback demonstration** — use native `Chat_*`/`Ticket_*` calls whenever the MCP is
+reachable. The mapping is 1:1:
 
-| Protocol object | Interim file transport |
-|-----------------|------------------------|
-| Work plan | `project-management/work-plans/notification-preferences.md` |
-| Ticket (per work unit) | `project-management/work-plans/notification-preferences.tickets/U{n}.md` |
-| Room (append-only log) | `project-management/work-plans/notification-preferences.room.md` |
+| Protocol object | Native tool | Fallback file transport |
+|-----------------|-------------|-------------------------|
+| Work plan | plan file (also where Story/Epic lives today) | `project-management/work-plans/notification-preferences.md` |
+| Ticket (per work unit) | `Ticket_Create` / `Ticket_Update` | `project-management/work-plans/notification-preferences.tickets/U{n}.md` |
+| Room (append-only log) | `Chat_CreateRoom` + `Chat_SendMessage` / `Chat_ListMessages` | `project-management/work-plans/notification-preferences.room.md` |
 
-Room log line format is fixed: `{ISO8601} {handle} {TYPE} U{n} — {body}`. **The protocol is
-identical to the eventual MCP surface; migration is mechanical** — swap file appends for
-`Room.Post` calls and ticket writes for `Ticket.Update`, same IDs, same message types.
+Room log line format is fixed: `{ISO8601} {handle} {TYPE} U{n} — {body}`. **The protocol
+is identical across both transports; migration is mechanical** — swap file appends for
+`Chat_SendMessage` calls and ticket-file edits for `Ticket_Update`, same IDs, same
+message types. (If you do use the file fallback with multiple worktree agents, shard the
+room log per agent — `{slug}.{agent}.log.md` merged in agent-id order — or serialize
+through the coordinator; never concurrent appends to one file.)
 
 ---
 
@@ -339,6 +345,7 @@ ToolCall(tool: "Session.Update", arguments: {
   phase) and absorbed a provider outage via HANDOFF with zero lost work — netting the projected ≈2×
   end-to-end, with the contract phase and two on-path gates as the irreducible serial floor.
 
-**Migration reminder:** every `room.md` line and `U{n}.md` ticket here maps 1:1 onto the eventual
-`Room.Post` / `Ticket.Update` calls — same IDs, same six message types. When the tobor surface lands
-rooms and tickets, this whole run replays through the MCP unchanged.
+**Migration reminder:** every `room.md` line and `U{n}.md` ticket here maps 1:1 onto the native
+`Chat_SendMessage` / `Ticket_Update` calls — same IDs, same six message types. With the tobor
+room/ticket tools live (verified 2026-08-31), this whole run replays through the MCP unchanged;
+the file run above stands as the offline-fallback demonstration.

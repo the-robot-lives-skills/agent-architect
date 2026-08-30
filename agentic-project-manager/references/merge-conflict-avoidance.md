@@ -126,38 +126,54 @@ Ownership discipline prevents *logical* collisions; workspace choice decides how
 | Option | Isolation | Use when | Integration implication |
 |--------|-----------|----------|-------------------------|
 | **Shared tree + ownership discipline** | Logical only | Tracks truly disjoint, small fleet, one machine | No merge — all edits already in one tree; gates just verify |
-| **git worktrees per track** | Separate working dirs, shared `.git` | Standard (non-subtree) repo, one host | Merge/rebase branches in gate order |
-| **Subtree-monorepo pattern** (below) | Full, per project subtree | This monorepo — subtrees, worktrees discouraged repo-wide | Reconcile copies back into the subtree at the gate |
+| **git worktrees per track** | Separate working dirs, shared `.git` | Standard repo, one host | Merge/rebase branches in gate order |
+| **Submodule worktree pattern** (below) | Full, per portfolio project | This monorepo — projects are git submodules under `Portfolio/` | Push the submodule branch, then bump the monorepo gitlink |
+| **staging/ experiment copies** | Full, gitignored dir | Local experiments not ready to touch the submodule | Promote real work via the submodule remote + gitlink update |
 | **Remote / cloud isolated runners** | Full, per-machine | Untrusted code, heavy resource isolation, cross-provider fleet | Merge via PRs / patch exchange |
 
 **Selection:** smallest isolation that makes collisions impossible. A disjoint 3-track plan on one box needs only ownership discipline — worktrees add ceremony for no gain. Reach for stronger isolation when tracks share tooling state, when the harness can't be trusted to honor ownership, or when runners are on different machines/providers.
 
-### The subtree-monorepo pattern
+### The submodule-monorepo pattern
 
-This repo manages `projects/` as **git subtrees, not submodules**, so a repo-root `git worktree` is discouraged (per CLAUDE.md). Two sanctioned variants isolate a single project subdir:
+This monorepo manages portfolio projects as **git submodules** (`Portfolio/**`, each with
+its own remote — see `.gitmodules`), so a repo-root `git worktree` is discouraged (per
+CLAUDE.md). Two sanctioned isolation variants:
 
-**Variant A — git-init in place:**
+**Variant A — worktrees from the submodule's own `.git`** (preferred for parallel tracks
+on a real project):
+
 ```bash
-cd projects/<target>
-git init && git add -A && git commit -m "base"   # temp repo, this subdir only
-git worktree add ../.wt/<target>-T1 -b track/T1
-git worktree add ../.wt/<target>-T2 -b track/T2
-# ... tracks work in their worktrees ...
-# CLEANUP (mandatory — do not leave nested .git behind):
-git worktree remove ../.wt/<target>-T1
-git worktree remove ../.wt/<target>-T2
-rm -rf projects/<target>/.git ../.wt        # remove the temp repo + worktree root
+cd Portfolio/<category>/<target>          # the submodule checkout
+git worktree add ../../.wt/<target>-T1 -b track/T1   # branch from the submodule repo
+git worktree add ../../.wt/<target>-T2 -b track/T2
+# ... tracks work in their worktrees; gates merge branches in gate order (§7) ...
+
+# CLEANUP (mandatory — do not leave stale worktrees registered):
+git worktree remove ../../.wt/<target>-T1
+git worktree remove ../../.wt/<target>-T2
+git worktree prune
 ```
 
-**Variant B — staging copy:** copy the project into `Noizu/staging/`, then `git init` / worktree / cleanup there — leaves the live tree untouched entirely.
+Work and merge happen **inside the submodule repo**; at close-out, push the submodule
+branch/`main` to its remote, then bump the monorepo's gitlink for that path in a
+monorepo commit.
+
+**Variant B — staging copy** for experiments (local-only, gitignored — never registered
+as a submodule or pushed as a gitlink):
+
 ```bash
-cp -r projects/<target> staging/<target>
+cp -r Portfolio/<category>/<target> staging/<target>
 cd staging/<target> && git init && git add -A && git commit -m "base"
-# ... worktrees, work, reconcile ...
+# ... worktrees, work, experiments ...
 rm -rf staging/<target>                      # cleanup: remove the whole staging copy
 ```
 
-**Cleanup is mandatory in both.** A leftover nested `.git` inside a subtree corrupts subtree push/pull and pollutes `git status` at the root. Treat cleanup as part of the gate, not an afterthought.
+**Promotion path:** finished experiments go back through the submodule's remote (commit +
+push there), then the monorepo gitlink bump — not by registering the `staging/` path.
+
+**Cleanup is mandatory in both.** A leftover unregistered worktree or abandoned
+`staging/` copy drifts silently from the tracked submodule. Treat cleanup as part of the
+gate, not an afterthought.
 
 ## 7. Integration Order
 
