@@ -111,6 +111,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [trl-api-designer](trl-api-designer/) | API contract design and evolution — REST/GraphQL/gRPC modeling, OpenAPI workflows, versioning, auth, error taxonomy |
 | [trl-story-to-release](trl-story-to-release/) | Implement user stories from backlog to shipped release, constrained by style guides and persona expectations |
 | [sdlc-engineer](sdlc-engineer/) | Orchestrate the full SDLC as a continuous improvement loop — personas, stories, build, release, monitoring, feedback, and experiments feeding back into new tickets |
+| [refactoring-engineer](refactoring-engineer/) | Safe parallel refactors — freeze interfaces, ship shims, split non-overlapping agent tracks, and cut over strangler-style |
 
 ### Elixir Framework Reference
 

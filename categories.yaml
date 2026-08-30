@@ -125,6 +125,7 @@ categories:
       - trl-api-designer
       - trl-story-to-release
       - sdlc-engineer
+      - refactoring-engineer
 
   elixir:
     title: Elixir Framework Reference

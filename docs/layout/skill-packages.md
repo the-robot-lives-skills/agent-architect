@@ -100,6 +100,7 @@ slug (drop leading `trl-`).
 | `trl-signoz-terraform-provider` | SigNoz TF provider |
 | `trl-api-designer` | REST/GraphQL/gRPC contracts |
 | `trl-story-to-release` | Story → ship pipeline |
+| `refactoring-engineer` | Interface-first parallel refactors / strangler |
 | `app-hydrator` | Scaffold hydrate + Authentik OIDC (unprefixed) |
 
 ## Elixir frameworks

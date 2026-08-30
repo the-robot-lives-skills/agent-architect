@@ -806,6 +806,13 @@ skills:
     notes: "Full SDLC loop orchestrator — personas/stories → build → release → monitoring/feedback/experiments → new tickets; not deep single-domain execution"
     category: infrastructure
 
+  refactoring-engineer:
+    tags: [architecture, backend, parallelization, migration]
+    work_types: [feature-dev, debugging, migration]
+    providers: [claude, codex, grok]
+    notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
+    category: infrastructure
+
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
 
   noizu-frameworks:
@@ -1085,6 +1092,7 @@ work_types:
       - story-to-release
       - trl-api-designer
       - api-designer
+      - refactoring-engineer
     agents:
       - nimps
       - npl-build-master
@@ -1515,6 +1523,7 @@ work_types:
       - kubernetes-engineer
       - trl-rapid-prototype
       - rapid-prototype
+      - refactoring-engineer
     agents:
       - npl-build-master
       - npl-perf-profiler
@@ -1539,6 +1548,7 @@ work_types:
       - trl-technical-writer
       - technical-writer
       - cloudflare-one-migrations
+      - refactoring-engineer
     agents: [npl-build-master, npl-cpp-modernizer]
     commands: [migrate-k8-config, reflect]
     editor_profiles: [vscode-web]
