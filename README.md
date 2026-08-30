@@ -103,7 +103,6 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 |-------|-------------|
 | [trl-kubernetes-engineer](trl-kubernetes-engineer/) | Production K8s and Helm engineering — chart authoring, CRD design, security hardening, autoscaling (Karpenter, KEDA), GitOps, and operational cookbook |
 | [trl-terraform-engineer](trl-terraform-engineer/) | Production-grade Terraform infrastructure across AWS, GCP, Azure, Kubernetes, and Cloudflare — modules, state, CI/CD, testing, policy-as-code |
-| [trl-devops-engineer](trl-devops-engineer/) | Speed-first CI/CD pipeline engineering — parallel builds+tests, Docker layer-cache strategy, smoke-vs-regression tiering, git-driven ArgoCD deploys |
 | [trl-dba-db-designer-and-tuning](trl-dba-db-designer-and-tuning/) | Database schema design, query optimization, migration planning, and PostgreSQL tuning |
 | [trl-threat-modeler](trl-threat-modeler/) | Defensive security analysis using STRIDE, PASTA, and OWASP — threat modeling, compliance, hardening |
 | [trl-metal-graphics-dev](trl-metal-graphics-dev/) | GPU-accelerated macOS/iOS apps with Apple Metal — shaders, render/compute pipelines, profiling |
