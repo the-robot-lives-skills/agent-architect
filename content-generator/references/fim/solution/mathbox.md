@@ -3,7 +3,7 @@
 ## Setup
 ```html
 <!-- Three.js required -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <!-- MathBox -->
 <script src="https://cdn.jsdelivr.net/npm/mathbox@2.3.1/build/mathbox-bundle.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathbox@2.3.1/build/mathbox.css">

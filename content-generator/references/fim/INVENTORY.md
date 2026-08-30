@@ -2,21 +2,22 @@
 
 **Generated**: 2025-09-17 06:30:00 UTC
 **Updated**: 2026-06-14 — added 19 Publishing & Distribution output formats (see category below)
-**Total Files**: 227 markdown files (208 original + 19 publishing/distribution)
+**Total Files**: 229 markdown files (179 solutions + 27 use-case guides + 22 solution-nested use-case mappings + 1 system file)
 **Total Size**: ~1.0 MB
 
 ## Summary Statistics
 
-| Category | Count | Percentage |
-|----------|-------|------------|
-| **Total Files** | 208 | 100% |
-| **Solution Files** | 173 | 83.2% |
-| **Use-Case Files** | 34 | 16.3% |
-| **System Files** | 1 | 0.5% |
+| Category | Count | Share of Total |
+|----------|-------|----------------|
+| **Total Files** | 229 | 100% |
+| **Solution Files** | 179 | 78.2% |
+| **Use-Case Files (top-level)** | 27 | 11.8% |
+| **Solution-Nested Use-Case Mappings** | 22 | 9.6% |
+| **System Files** | 1 | 0.4% |
 
-## Use-Case Files (34 total)
+## Use-Case Files (49 total: 27 top-level + 22 solution-nested)
 
-### Concise Use-Cases (15 files)
+### Concise Use-Cases (16 files)
 - `3d-graphics.md` (2,062 bytes)
 - `creative-animation.md` (2,183 bytes)
 - `data-visualization.md` (1,831 bytes)
@@ -32,8 +33,9 @@
 - `networks-graphs.md` (2,018 bytes)
 - `prototyping.md` (2,217 bytes)
 - `python-code-generation.md` (1,769 bytes)
+- `prototyping-refinement-summary.md` (2,592 bytes)
 
-### Verbose Use-Cases (10 files)
+### Verbose Use-Cases (11 files)
 - `3d-graphics.verbose.md` (23,465 bytes)
 - `creative-animation.verbose.md` (39,834 bytes)
 - `data-visualization.verbose.md` (35,625 bytes)
@@ -42,15 +44,15 @@
 - `engineering-diagrams.verbose.md` (64,980 bytes)
 - `music-notation.verbose.md` (84,383 bytes)
 - `networks-graphs.verbose.md` (61,944 bytes)
+- `media-processing.verbose.md` (11,945 bytes)
 - `prototyping.verbose.md` (64,167 bytes)
 - `python-code-generation.verbose.md` (87,562 bytes)
 
-### Missing Verbose Files (5)
+### Missing Verbose Files (4)
 - `diagram-generation.verbose.md` (not generated)
 - `elixir-livebook-components.verbose.md` (not generated)
 - `geospatial-mapping.verbose.md` (not generated)
 - `mathematical-scientific.verbose.md` (not generated)
-- `media-processing.verbose.md` (not generated)
 
 ## Solution Files by Category
 
@@ -280,9 +282,9 @@ The following solutions have dedicated use-case mapping files in subdirectories:
 ## File Size Analysis
 
 ### Size Distribution
-- **Small files** (< 2KB): 15 concise use-case files
-- **Medium files** (2-50KB): 173 solution files, some verbose use-cases
-- **Large files** (> 50KB): 5 verbose use-case files (64-87KB)
+- **Small files** (< 2KB): concise use-case files
+- **Medium files** (2-50KB): 179 solution files, some verbose use-cases
+- **Large files** (> 50KB): 7 verbose use-case files (61-88KB)
 
 ### Largest Files (Top 5)
 1. `python-code-generation.verbose.md` - 87,562 bytes
@@ -294,24 +296,23 @@ The following solutions have dedicated use-case mapping files in subdirectories:
 ## Generation Status
 
 ### ✅ Completed
-- **173 solution files**: All primary solution metadata generated
-- **15 solution-specific use-case files**: Nested mappings created
-- **25 use-case files**: 15 concise + 10 verbose versions
+- **179 solution files**: All solution metadata generated
+- **22 solution-specific use-case files**: Nested mappings created
+- **27 use-case files**: 16 concise + 11 verbose versions
 - **Directory structure**: Organized by solution and use-case
 
 ### ⚠️ Incomplete
-- **5 missing verbose use-case files**:
+- **4 missing verbose use-case files**:
   - `diagram-generation.verbose.md`
   - `elixir-livebook-components.verbose.md`
   - `geospatial-mapping.verbose.md`
   - `mathematical-scientific.verbose.md`
-  - `media-processing.verbose.md`
 
 ### 📊 Completion Rate
-- **Overall**: 203/208 files (97.6% complete)
-- **Solution files**: 173/173 (100% complete)
-- **Use-case files**: 25/30 (83.3% complete)
-- **Nested mappings**: 15/15 (100% complete)
+- **Overall**: 100% of solution, use-case, and nested mapping files generated (228 files); 4 optional verbose use-case variants outstanding
+- **Solution files**: 179/179 (100% complete)
+- **Use-case files**: 27/27 present; verbose coverage 11/15 (4 concise guides without verbose versions)
+- **Nested mappings**: 22/22 (100% complete)
 
 ## Quality Assessment
 
@@ -329,17 +330,13 @@ The following solutions have dedicated use-case mapping files in subdirectories:
 
 ## System Files
 
-### Error Log
-- `ERROR_LOG.md` (602 bytes) - Generation process tracking
-- Status: Outdated (shows "not started" but generation completed)
-- Contains initial project setup information
+- `INVENTORY.md` — This inventory document.
 
 ## Recommendations
 
 ### Immediate Actions
-1. **Complete missing verbose use-case files** - Generate remaining 5 files
-2. **Update ERROR_LOG.md** - Reflect actual completion status
-3. **Validate cross-references** - Ensure all solution-to-use-case mappings are accurate
+1. **Complete missing verbose use-case files** - Generate remaining 4 files
+2. **Validate cross-references** - Ensure all solution-to-use-case mappings are accurate
 
 ### Future Enhancements
 1. **Add file checksums** - Implement integrity verification
@@ -349,4 +346,4 @@ The following solutions have dedicated use-case mapping files in subdirectories:
 
 ---
 
-**Inventory Complete**: NPL-FIM metadata generation project successfully delivered 203 of 208 planned files (97.6% completion rate) with comprehensive coverage across all major technology categories and use-cases.
+**Inventory Complete**: NPL-FIM metadata generation project delivered all 228 solution, use-case, and nested mapping files (4 optional verbose use-case variants outstanding) with comprehensive coverage across all major technology categories and use-cases.

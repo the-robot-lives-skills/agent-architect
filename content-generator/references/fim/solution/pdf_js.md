@@ -4,8 +4,8 @@ Mozilla's JavaScript library for rendering PDF documents in web browsers without
 ## Install/Setup
 ```bash
 # CDN (stable release)
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf_viewer.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf_viewer.min.css">
+<script type="module" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs"></script>
 
 # NPM
 npm install pdfjs-dist
@@ -16,7 +16,7 @@ npm install pdfjs-dist
 // Simple PDF rendering
 const pdfjsLib = window['pdfjs-dist/build/pdf'];
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js';
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 
 // Load and render PDF
 pdfjsLib.getDocument('path/to/document.pdf').promise.then(pdf => {
