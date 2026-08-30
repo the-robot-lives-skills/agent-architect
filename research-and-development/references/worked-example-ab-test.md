@@ -20,7 +20,7 @@ End-to-end walkthrough of "Does a shorter signup form increase conversions?"
 
 **H1:** Reducing the signup form from 6 fields to 3 fields will increase form completion rate by at least 20% (from 12% to 14.4%+) within 4 weeks.
 
-**H0:** There is no meaningful difference in form completion rate between the 6-field and 3-field forms (difference < 20% relative).
+**H0:** There is no difference in form completion rate between the 6-field and 3-field forms. (The 20% relative lift is the practical-significance threshold applied to the result — it is not part of the null.)
 
 **Variables:**
 - **IV:** Number of form fields (6 vs 3)
@@ -41,7 +41,7 @@ End-to-end walkthrough of "Does a shorter signup form increase conversions?"
 - Baseline: 12% completion rate
 - MDE: 20% relative lift (12% → 14.4%)
 - Power: 80%, α = 0.05
-- Required: ~3,800 per group → ~7,600 total
+- Required: ~3,100 per group → ~6,200 total
 - At 2,000 views/week: ~4 weeks
 
 **Protocol:**

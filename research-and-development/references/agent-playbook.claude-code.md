@@ -39,7 +39,7 @@ steps:
   - name: Prior Art Scan
     action: Check what's already known
     tools:
-      - trl-kb-research (if installed) for literature
+      - kb-research (if installed) for literature
       - WebSearch for existing studies
       - User's existing data or documentation
     output: Prior art summary with gaps identified
@@ -199,9 +199,9 @@ steps:
   - name: Format for KB
     action: Transform findings into KB-compatible format
     downstream:
-      - trl-kb-digest: Create a complexity-calibrated summary
-      - trl-kb-curriculum: Update learning paths if findings change understanding
-      - trl-content-publishing: Draft article if findings are publishable
+      - kb-digest: Create a complexity-calibrated summary
+      - kb-curriculum: Update learning paths if findings change understanding
+      - content-publishing: Draft article if findings are publishable
     output: KB entry + downstream dispatch recommendations
 ```
 
