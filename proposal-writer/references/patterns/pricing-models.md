@@ -77,6 +77,14 @@ Total Expected Hours: 142h
 → Round to: $29,500 or $30,000
 ```
 
+**Margin stacking (worked example):** stack buffers and profit margin multiplicatively, never by eye:
+
+```
+Base: 40h × $150/h = $6,000
++ 20% complexity buffer → $6,000 × 1.20 = $7,200
++ 25% margin → $7,200 × 1.25 = $9,000  ← never quote below this floor
+```
+
 ### Risk Allocation
 
 ```

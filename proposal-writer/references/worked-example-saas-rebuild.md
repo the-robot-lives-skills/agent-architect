@@ -1,6 +1,6 @@
 # Worked Example: SaaS Platform Rebuild Proposal
 
-A complete end-to-end walkthrough of the trl-proposal-writer skill in action.
+A complete end-to-end walkthrough of the proposal-writer skill in action.
 
 **Scenario:** Freelance developer (you) receives an inbound from Marble Creek Analytics — a 40-person B2B SaaS company. Their legacy dashboard is crumbling. They want a proposal for a full rebuild.
 

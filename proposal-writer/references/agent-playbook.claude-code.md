@@ -1,6 +1,6 @@
 # Proposal Writer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-proposal-writer workflows. Designed for Claude Code to run proposal/SOW generation, scoping, and review workflows.
+> Agent-executable version of proposal-writer workflows. Designed for Claude Code to run proposal/SOW generation, scoping, and review workflows.
 
 ---
 

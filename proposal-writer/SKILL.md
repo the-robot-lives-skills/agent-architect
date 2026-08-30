@@ -35,7 +35,7 @@ This skill systematizes the process of writing professional proposals and SOW do
 
 **Five Principles:**
 
-1. **Clarity closes deals** — A proposal the client can understand in one read beats a impressive-sounding document they have to decode; ambiguity breeds scope disputes
+1. **Clarity closes deals** — A proposal the client can understand in one read beats an impressive-sounding document they have to decode; ambiguity breeds scope disputes
 2. **Scope is a contract** — Every sentence in the scope section is a promise; be precise about what's included, explicit about what's excluded, and unambiguous about the boundary
 3. **Price follows scope** — Never discuss pricing before scope is locked; the price is a function of deliverables, timeline, and risk — not a number you back into
 4. **Assumptions are load-bearing** — Unstated assumptions become disputes; stated assumptions become shared understanding; every assumption is a risk that hasn't materialized yet
@@ -52,9 +52,9 @@ This skill systematizes the process of writing professional proposals and SOW do
 - **Handling scope changes** — Drafting change orders or addenda for mid-project scope modifications
 - **Polishing an existing proposal** — Reviewing and improving clarity, structure, and professionalism of a draft
 
-> For researching the client's market and competitive landscape before writing, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For designing the visual presentation of the proposal, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For SEO-optimized case studies that support proposals, see **trl-content-publishing** (`references/content-strategy.md`).
+> For researching the client's market and competitive landscape before writing, see the **market-intelligence** skill — its `references/niche-discovery.md`.
+> For designing the visual presentation of the proposal, see the **user-experience-engineer** skill — its `references/outputs/landing-pages.md`.
+> For SEO-optimized case studies that support proposals, see the **content-publishing** skill — its `references/writing-craft.md`.
 
 ## Document Types
 
@@ -349,12 +349,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-market-intelligence** — Research client's market, competitors, and industry context before writing the proposal
-- **trl-technical-writer** — Apply technical writing best practices to proposal prose quality
-- **trl-user-experience-engineer** — Design visually polished proposal presentations and pitch decks
-- **trl-content-publishing** — Write case studies and thought leadership that support proposal credibility
-- **trl-conversion-engineer** — Position proposals within a broader client acquisition pipeline
-- **trl-monetization-strategy** — Align proposal pricing with your overall revenue strategy
+- **market-intelligence** — Research client's market, competitors, and industry context before writing the proposal
+- **technical-writer** — Apply technical writing best practices to proposal prose quality
+- **user-experience-engineer** — Design visually polished proposal presentations and pitch decks
+- **content-publishing** — Write case studies and thought leadership that support proposal credibility
+- **conversion-engineer** — Position proposals within a broader client acquisition pipeline
+- **monetization-strategy** — Align proposal pricing with your overall revenue strategy
 
 ## Bundled Resources
 

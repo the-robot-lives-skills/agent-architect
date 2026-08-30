@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| Skill name | trl-proposal-writer |
+| Skill name | proposal-writer |
 | Domain | consulting / freelance |
 | Version | 1.0.0 |
 | Last updated | 2026-05-12 |
@@ -98,11 +98,11 @@ Run this for each active proposal. One column per proposal.
 
 | File | Path | Status |
 |------|------|--------|
-| Skill definition | `skills/trl-proposal-writer/SKILL.md` | [ ] Present |
-| Worked example | `skills/trl-proposal-writer/references/worked-example-saas-rebuild.md` | [x] Present |
-| Brief worksheet | `skills/trl-proposal-writer/assets/proposal-brief-worksheet.md` | [x] Present |
-| Review checklist | `skills/trl-proposal-writer/assets/review-checklist.md` | [x] Present |
-| Project tracker | `skills/trl-proposal-writer/assets/project-tracker.md` | [x] Present |
+| Skill definition | `skills/proposal-writer/SKILL.md` | [ ] Present |
+| Worked example | `skills/proposal-writer/references/worked-example-saas-rebuild.md` | [x] Present |
+| Brief worksheet | `skills/proposal-writer/assets/proposal-brief-worksheet.md` | [x] Present |
+| Review checklist | `skills/proposal-writer/assets/review-checklist.md` | [x] Present |
+| Project tracker | `skills/proposal-writer/assets/project-tracker.md` | [x] Present |
 
 ### Per-Proposal Files
 
