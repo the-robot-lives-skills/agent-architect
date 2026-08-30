@@ -360,11 +360,34 @@ fetch("https://api.example.com/webhook", { method: "POST", body: JSON.stringify(
 
 ### Be aware of platform limits
 
-Workers have a 10ms CPU time limit (Bundled) or 30s (Standard/Unbound). Heavy synchronous work — tight loops, large JSON parsing, compute-intensive crypto — can hit the CPU limit and terminate the request.
+CPU time is limited per invocation: **10ms on the Free plan; 30s default on Paid, configurable up to 5 minutes** via `limits.cpu_ms` in the wrangler config. Cron Triggers on Paid get 30s (intervals < 1 hour) or 15min (≥ 1 hour). Heavy synchronous work — tight loops, large JSON parsing, compute-intensive crypto — can hit the CPU limit and terminate the invocation.
 
 **Check**: compute-heavy operations that run synchronously. Consider breaking work into smaller chunks, offloading to Queues/Workflows, or using WebAssembly for CPU-intensive tasks.
 
 **Retrieve**: current limits at `/workers/platform/limits/`.
+
+### Scheduled (cron) handlers: idempotency and limits
+
+Cron Triggers invoke the `scheduled` handler and are **at-least-once** — treat invocations as potentially repeating and make handler work idempotent.
+
+**Check**: `scheduled(controller, env, ctx)` signature; no non-idempotent work (double-inserts, double-sends); CPU stays within plan limits (see [platform limits](#be-aware-of-platform-limits)); long work handed to Queues/Workflows instead of blocking the handler; subrequest budget respected (50 on Free, 1000 on Paid per invocation).
+
+```ts
+async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  // Idempotent: keyed upsert, not blind insert
+  await processDueJobs(env, controller.cron, controller.scheduledTime);
+}
+```
+
+### Use the Cache API deliberately
+
+The Cache API works on custom domains but is a **no-op on `workers.dev` domains and in preview/playground environments** — never gate correctness on cached values.
+
+**Check**: cache keys are deterministic and normalized (strip volatile query params at `put()` time — `ignoreSearch`/`ignoreVary` are unsupported in `cache.match()`); responses carry explicit `Cache-Control` headers; no unbounded `cache.put()` of user-specific data.
+
+### Consider Smart Placement for backend-heavy Workers
+
+If a Worker spends most of its time talking to a backend (database, origin API), Smart Placement (`"placement": { "mode": "smart" }` in wrangler config) can run it closer to that backend instead of the user. Fetch-handler Workers only; static assets still serve from the nearest edge.
 
 ---
 

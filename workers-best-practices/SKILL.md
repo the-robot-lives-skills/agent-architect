@@ -21,13 +21,7 @@ Fetch the **latest** versions before writing or reviewing Workers code. Do not r
 
 Before reviewing or writing Workers code, retrieve the current best practices page and relevant type definitions. If the project's `node_modules` has an older version, **prefer the latest published version**.
 
-```bash
-# Fetch latest workers types
-mkdir -p /tmp/workers-types-latest && \
-  npm pack @cloudflare/workers-types --pack-destination /tmp/workers-types-latest && \
-  tar -xzf /tmp/workers-types-latest/cloudflare-workers-types-*.tgz -C /tmp/workers-types-latest
-# Types at /tmp/workers-types-latest/package/index.d.ts
-```
+Fetch the latest `@cloudflare/workers-types` — exact retrieval commands in `references/review.md` (Workers types).
 
 ## Reference Documentation
 
