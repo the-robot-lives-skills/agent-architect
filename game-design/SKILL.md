@@ -64,12 +64,12 @@ Game design is a multi-disciplinary practice spanning creative vision, systems e
 - **Designing viral mechanics** — Social sharing, referral systems, UGC, cross-promotion
 - **Platform-specific optimization** — iOS guidelines, Android fragmentation, console certification
 
-> For market validation of a game concept, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For landing pages and store listings, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For iOS implementation details, see **trl-ios-mobile-engineer** (`SKILL.md`).
-> For Android implementation details, see **trl-android-mobile** (`SKILL.md`).
-> For Metal/GPU shader work, see **trl-metal-graphics-dev** (`SKILL.md`).
-> For rapid prototyping and feasibility validation, see **trl-rapid-prototype** (`SKILL.md`).
+> For market validation of a game concept, see **market-intelligence** (`references/niche-discovery.md`).
+> For landing pages and store listings, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For iOS implementation details, see **ios-mobile-engineer** (`SKILL.md`).
+> For Android implementation details, see **android-mobile** (`SKILL.md`).
+> For Metal/GPU shader work, see **metal-graphics-dev** (`SKILL.md`).
+> For rapid prototyping and feasibility validation, see **rapid-prototype** (`SKILL.md`).
 
 ## Skill Workflow
 
@@ -258,7 +258,7 @@ The K-factor (virality) formula: **K = invitations per user × conversion rate**
 
 Use `generate-media-prompt` (from the devops media-tools suite) to produce game art, audio, video, and playable mini-game prototypes directly from declarative YAML prompt files. This integrates media generation into every phase of game design — from concept art through production assets.
 
-> For the full media-tools reference, see the `content-media-engine` skill or the media-tools README.
+> For the full media-tools reference, see the `media-generator` skill or the media-tools README.
 
 ### Asset Types by Game Phase
 
@@ -280,7 +280,7 @@ Generate playable HTML5 game prototypes to validate mechanics before committing 
 
 ```yaml
 # prototype-tower-defense.media.prompt
-schema: "0.3"
+schema: "0.4"
 id: proto-td-001
 type: html
 service: z.ai
@@ -318,7 +318,7 @@ Chain asset generation using `depends_on` so outputs feed into downstream prompt
 
 ```yaml
 # character-base.media.prompt (tier 0)
-schema: "0.3"
+schema: "0.4"
 id: char-knight-001
 type: image
 service: gemini
@@ -340,7 +340,7 @@ tags: [character, portrait, rpg]
 
 ```yaml
 # character-action-pose.media.prompt (tier 1 — depends on portrait)
-schema: "0.3"
+schema: "0.4"
 id: char-knight-action-001
 type: image
 service: gemini
@@ -374,7 +374,7 @@ tags: [character, action, rpg, key-art]
 
 ```yaml
 # boss-theme.media.prompt
-schema: "0.3"
+schema: "0.4"
 id: audio-boss-theme-001
 type: audio
 service: suno
@@ -397,7 +397,7 @@ tags: [audio, music, boss-theme, rpg]
 
 ```yaml
 # npc-dialogue.media.prompt
-schema: "0.3"
+schema: "0.4"
 id: voice-npc-merchant-001
 type: audio
 service: openai-tts
@@ -420,7 +420,7 @@ tags: [audio, voice, npc, dialogue, rpg]
 
 ```yaml
 # game-trailer.media.prompt
-schema: "0.3"
+schema: "0.4"
 id: trailer-teaser-001
 type: video
 service: veo
@@ -454,7 +454,7 @@ tags: [video, trailer, cinematic, rpg]
 
 ```yaml
 # core-loop-diagram.media.prompt
-schema: "0.3"
+schema: "0.4"
 id: diagram-core-loop-001
 type: diagram
 service: anthropic
@@ -529,7 +529,7 @@ game-project/
 ```
 
 > For game-specific prompt templates, see [references/media-prompt-templates.md](references/media-prompt-templates.md).
-> For the full media-tools provider reference, see `content-media-engine` skill.
+> For the full media-tools provider reference, see `media-generator` skill.
 
 ## Quick Start Guides
 
@@ -621,15 +621,15 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 
 ## Related Skills
 
-- **trl-ios-mobile-engineer** — iOS app implementation, SwiftUI, App Store submission
-- **trl-android-mobile** — Android app implementation, Kotlin, Play Store submission
-- **trl-metal-graphics-dev** — GPU shader programming, render pipelines for Apple platforms
-- **trl-rapid-prototype** — Fast feasibility validation for game mechanics and tech choices
-- **trl-market-intelligence** — Validate game concept demand before building
-- **trl-user-experience-engineer** — UI/UX design for game menus, HUDs, store screens
-- **trl-monetization-strategy** — Higher-level business model decisions (complementary)
-- **trl-content-publishing** — Devlogs, game journalism, community content
-- **content-media-engine** — Full media-tools reference, provider selection, prompt templates for all media types
+- **ios-mobile-engineer** — iOS app implementation, SwiftUI, App Store submission
+- **android-mobile** — Android app implementation, Kotlin, Play Store submission
+- **metal-graphics-dev** — GPU shader programming, render pipelines for Apple platforms
+- **rapid-prototype** — Fast feasibility validation for game mechanics and tech choices
+- **market-intelligence** — Validate game concept demand before building
+- **user-experience-engineer** — UI/UX design for game menus, HUDs, store screens
+- **monetization-strategy** — Higher-level business model decisions (complementary)
+- **content-publishing** — Devlogs, game journalism, community content
+- **media-generator** — Full media-tools reference, provider selection, prompt templates for all media types
 
 ## Bundled Resources
 

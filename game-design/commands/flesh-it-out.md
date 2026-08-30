@@ -21,6 +21,16 @@ Expand a raw game concept seed into a fully fleshed-out single-file game design 
 
 Follow **`projects/game-workshop/FLESH-HOWTO.md`** end to end. Do not improvise the structure — that file is the source of truth for this command.
 
+## Fallback: workshop tree absent
+
+`FLESH-HOWTO.md`, the `aether-bloom` exemplar, and `overview.yaml` live in a `projects/game-workshop/` tree that may not exist in the current checkout. **Check for it first.** If absent, do not stop and do not go hunting for the files — say so in one line ("workshop tree not found; running self-contained path") and proceed:
+
+1. **Concept brief:** if no seed file was given, ask the user inline for the concept — core verb/loop, differentiating hook, target audience, genre. Create the seed yourself (e.g. `flesh/<slug>/SEED.md`) so there is a record.
+2. **Structure:** the 12-section table below IS the structure — use it directly. If deeper guidance is needed, derive section intent from the skill's 7-phase workflow (concept → loop/meta-loop → mechanics → world → narrative → personas/stories → monetization/production).
+3. **Scale:** target the same density (~450–700 lines); without the exemplar, keep H2/H3 headings exactly as the table names them.
+4. **Skip steps 5 and 6** (catalog entry, key-art PNG) — there is no `overview.yaml` schema or media pipeline to satisfy. Offer the user the catalog/key-art steps as an optional follow-up if they want to bootstrap the workshop tree.
+5. Everything in **Definition of done** applies minus the `overview.yaml` and key-art items.
+
 ## What to do
 
 1. **Read the seed** at the resolved path. Confirm it has a core verb/loop, a differentiating hook, and a target audience. If any are missing, fill them in the seed first (or ask the user) before proceeding.

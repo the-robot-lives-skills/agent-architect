@@ -2,7 +2,7 @@
 
 Ready-to-use `.media.prompt` templates organized by game asset type. Templates use schema v0.4 quality-based selection by default — adapt the `prompt.text`, `quality`, and `output.dimensions` to match your game's style and requirements. Service pinning (`service:`) remains available for advanced cases (e.g., pinning a specific text provider for SVG/diagram types).
 
-> For the full media-tools reference and provider options, see the `content-media-engine` skill or the media-tools README.
+> For the full media-tools reference and provider options, see the `media-generator` skill or the media-tools README.
 
 ---
 
