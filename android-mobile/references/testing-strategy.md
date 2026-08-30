@@ -9,10 +9,14 @@ Practical testing guide organized by the testing pyramid, with tooling recommend
         /  UI Tests \       ← Compose Test: screen-level interactions
        / Screenshot  \      ← Roborazzi: visual regression detection
       / Integration    \    ← Hilt Test + Room: data layer end-to-end
-     /   Unit Tests      \  ← JUnit 5 + Turbine + MockK: fast, isolated
+     /   Unit Tests      \  ← JUnit 4 (AGP default) + Turbine + MockK: fast, isolated
 ```
 
 ## Unit Tests
+
+> JUnit 4 is the AGP default test runner. The Jupiter-style samples below assume the optional
+> JUnit 5 setup (via the `android-junit5` plugin); for JUnit 4, swap `@ExtendWith` → `@Rule`
+> (MainDispatcherRule) and `@BeforeEach` → `@Before`.
 
 ### ViewModels
 
@@ -291,7 +295,7 @@ appId: com.example.app
 
 | Tool | Purpose | Speed | Reliability |
 |------|---------|-------|-------------|
-| JUnit 5 | Unit test runner | Fast | High |
+| JUnit 4 (AGP default) | Unit test runner | Fast | High |
 | Turbine | Flow testing (awaitItem, turbineScope) | Fast | High |
 | MockK | Kotlin-first mocking | Fast | High |
 | Truth | Assertion library (readable failures) | Fast | High |

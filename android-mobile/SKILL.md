@@ -48,10 +48,10 @@ This skill provides a complete methodology for building Android apps that ship. 
 - **Migrating from Views to Compose** — Incremental adoption strategy for existing projects
 - **Android performance optimization** — Profiling, reducing APK size, improving startup time
 
-> For web UI design and landing pages, see **trl-user-experience-engineer** (`references/outputs/landing-pages.md`).
+> For web UI design and landing pages, see **user-experience-engineer**.
 > For backend API design that mobile apps consume, see the project's backend documentation.
-> For app marketing and niche validation, see **trl-market-intelligence** (`references/niche-discovery.md`).
-> For ASO content optimization, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For app marketing and niche validation, see **market-intelligence**.
+> For ASO content optimization, see **seo-guru**.
 
 ## Android Technology Stack
 
@@ -211,7 +211,7 @@ Use `WindowSizeClass` from `material3-window-size-class` to detect and adapt.
 
 | Test Type | Tool | Coverage Target | Speed |
 |-----------|------|----------------|-------|
-| Unit tests | JUnit 5 + Turbine + MockK | ViewModels, use cases, repositories | Fast |
+| Unit tests | JUnit 4 (AGP default) + Turbine + MockK | ViewModels, use cases, repositories | Fast |
 | UI tests | Compose Test | Critical user flows, component behavior | Medium |
 | Screenshot tests | Roborazzi or Paparazzi | Visual regression for components | Medium |
 | Integration tests | Hilt test + Room in-memory | Data layer end-to-end | Medium |
@@ -237,7 +237,7 @@ Use `WindowSizeClass` from `material3-window-size-class` to detect and adapt.
 - [ ] Data safety form completed
 - [ ] Content rating questionnaire submitted
 - [ ] Store listing complete (title, short desc, full desc, screenshots, feature graphic)
-- [ ] Target API level meets Play Store requirements (currently API 34+)
+- [ ] Target API level meets Play Store requirements (currently API 35+)
 
 ### ASO (App Store Optimization)
 
@@ -325,12 +325,12 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-user-experience-engineer** — Design system, wireframes, and visual direction before implementing in Compose
-- **trl-market-intelligence** — Validate app niche and audience before building
-- **trl-seo-guru** — ASO optimization for Play Store discoverability
-- **trl-content-publishing** — App marketing through technical content and tutorials
-- **trl-ai-templates** — Package app templates or starter kits as digital products
-- **trl-mcp-builder** — Build MCP servers that mobile apps can interact with via API
+- **user-experience-engineer** — Design system, wireframes, and visual direction before implementing in Compose
+- **market-intelligence** — Validate app niche and audience before building
+- **seo-guru** — ASO optimization for Play Store discoverability
+- **content-publishing** — App marketing through technical content and tutorials
+- **ai-templates** — Package app templates or starter kits as digital products
+- **mcp-builder** — Build MCP servers that mobile apps can interact with via API
 
 ## Bundled Resources
 

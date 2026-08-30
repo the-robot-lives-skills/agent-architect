@@ -1,5 +1,5 @@
 ---
-skill: trl-android-mobile
+skill: android-mobile
 version: "1.0"
 compatible_with:
   - claude-code
@@ -44,8 +44,8 @@ inputs:
       schema: "[versions], [libraries], [plugins] TOML sections"
       example: |
         [versions]
-        kotlin = "2.0.0"
-        compose-bom = "2024.09.00"
+        kotlin = "2.1.0"
+        compose-bom = "2025.01.01"
 
     - pattern: "specs/app-spec.md"
       format: markdown
@@ -153,10 +153,10 @@ conventions:
 ## Quick Examples
 
 ### New app from scratch
-`/trl-android-mobile create a habit tracking app with offline support, Room DB, and a home screen showing today's habits`
+`/android-mobile create a habit tracking app with offline support, Room DB, and a home screen showing today's habits`
 
 ### Add a feature screen
-`/trl-android-mobile implement a Settings screen with dark mode toggle and notification preferences using DataStore`
+`/android-mobile implement a Settings screen with dark mode toggle and notification preferences using DataStore`
 
 ### Prepare for Play Store release
-`/trl-android-mobile play-store-release` — with `app/build.gradle.kts` present; skill audits version code, builds AAB guidance, and produces ASO listing copy
+`/android-mobile play-store-release` — with `app/build.gradle.kts` present; skill audits version code, builds AAB guidance, and produces ASO listing copy

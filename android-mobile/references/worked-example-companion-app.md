@@ -133,6 +133,7 @@ firebase-messaging = { module = "com.google.firebase:firebase-messaging-ktx" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics-ktx" }
 
 # Testing
+# Optional — JUnit 5 via the android-junit5 plugin (JUnit 4 is the AGP default runner)
 junit5 = { module = "org.junit.jupiter:junit-jupiter", version = "5.11.4" }
 turbine = { module = "app.cash.turbine:turbine", version = "1.2.0" }
 mockk = { module = "io.mockk:mockk", version = "1.13.13" }

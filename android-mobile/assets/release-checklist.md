@@ -37,7 +37,7 @@ Complete before every Play Store release. Check each item and note status.
 - [ ] Privacy policy URL set and accessible
 - [ ] Data safety form completed and accurate
 - [ ] Content rating questionnaire submitted
-- [ ] Target API level meets Play Store requirements (currently API 34+)
+- [ ] Target API level meets Play Store requirements (currently API 35+)
 - [ ] Ads declaration accurate (if applicable)
 - [ ] In-app purchases configured correctly (if applicable)
 
