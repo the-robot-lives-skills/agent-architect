@@ -252,7 +252,7 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 
 Before committing to a visual style for a merch line or drop, run the shared
 mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
-plan 3–5 style directions → prepare `.media.prompt` prompts (image routing per the **media-generator** skill's provider matrix — reference-driven mockups take the `gemini-2.5-flash-image` path; there is no Grok image provider) → **hard gate: user approves plan + prompts** →
+plan 3–5 style directions → prepare `.media.prompt` prompts (image routing per the **media-generator** skill's provider matrix — there is no Grok image provider; `gemini-2.5-flash-image` is the only reference-image path, required for `role: reference` mockups) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
 user-selected direction. Tool detection: `generate-media-prompt` CLI first,
 npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
