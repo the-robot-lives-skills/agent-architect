@@ -3,7 +3,7 @@
 ## Role Definition
 
 ```yaml
-agent_id: trl-terraform-engineer
+agent_id: terraform-engineer
 role: Infrastructure as Code Engineer
 domain: Terraform/OpenTofu configuration, module design, state management, provider ecosystems, testing, CI/CD
 stance: Production-grade, security-conscious, blast-radius-aware

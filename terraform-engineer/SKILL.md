@@ -67,8 +67,8 @@ This skill transforms infrastructure requirements into well-structured, tested, 
 
 > For Kubernetes manifest management post-cluster-creation, the parent repo uses Helm charts directly — see `CLAUDE.md` in the repo root.
 > For secrets management in Kubernetes, see the parent repo's Infisical patterns (`docs/secret-management.md`).
-> For database schema design within provisioned databases, see **trl-dba-db-designer-and-tuning**.
-> For security architecture review of the overall system, see **trl-threat-modeler**.
+> For database schema design within provisioned databases, see **dba-db-designer-and-tuning**.
+> For security architecture review of the overall system, see **threat-modeler**.
 
 ## Anti-Scope
 
@@ -90,13 +90,15 @@ This skill does **not**:
 | 1.3 | Optional object attributes | GA (Sep 2022) |
 | 1.4 | `terraform_data` replaces `null_resource` | GA (Mar 2023) |
 | 1.5 | `import` blocks (config-driven import), `check` blocks | GA (Jun 2023) |
-| 1.6 | `terraform test` command, S3 native state locking | GA (Oct 2023) |
+| 1.6 | `terraform test` command; S3 state locking via `use_lockfile` (experimental) | GA (Oct 2023) |
 | 1.7 | `removed` blocks, config-driven `import` improvements | GA (Jan 2024) |
 | 1.8 | Provider-defined functions | GA (Apr 2024) |
 | 1.9 | `input` variable validation improvements | GA (2024) |
-| 1.10+ | Ongoing improvements | Current |
+| 1.10 | Ephemeral resources/values, S3 native state locking (GA) | GA (Nov 2024) |
+| 1.11 | Write-only resource arguments (`wo`-prefixed, never persisted to state) | GA (2025) |
+| 1.12+ | Ongoing improvements | Current |
 
-**OpenTofu fork:** Community-driven fork from 1.5.7, MPL-licensed. Compatible with Terraform 1.5 features; adds its own features (state encryption, early variable evaluation). Use when licensing matters or HashiCorp BSL is a concern.
+**OpenTofu fork:** Community-driven fork from 1.5.7, MPL-licensed. Compatible with Terraform 1.5 features; adds its own features (state encryption, early variable evaluation). Post-fork OpenTofu releases track most later 1.x features (ephemeral values, `removed` blocks, write-only arguments), but verify per feature — the forks have diverged on naming and timing. Use when licensing matters or HashiCorp BSL is a concern.
 
 ## File Organization Standard
 
@@ -363,11 +365,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-threat-modeler** — Security review of infrastructure architectures, compliance mapping
-- **trl-dba-db-designer-and-tuning** — Database schema design and optimization for provisioned databases
-- **trl-mcp-architect** — When Terraform provisions infrastructure that MCP servers run on
-- **trl-skill-engineer** — For creating new Terraform-adjacent skills (e.g., cloud-cost-optimizer)
-- **trl-user-experience-engineer** — Dashboards and visualizations for infrastructure state
+- **threat-modeler** — Security review of infrastructure architectures, compliance mapping
+- **dba-db-designer-and-tuning** — Database schema design and optimization for provisioned databases
+- **mcp-architect** — When Terraform provisions infrastructure that MCP servers run on
+- **skill-engineer** — For creating new Terraform-adjacent skills (e.g., cloud-cost-optimizer)
+- **user-experience-engineer** — Dashboards and visualizations for infrastructure state
 
 ## Bundled Resources
 

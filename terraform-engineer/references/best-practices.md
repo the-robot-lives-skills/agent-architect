@@ -3,7 +3,7 @@
 > Production-ready reference for designing, organizing, securing, and deploying Terraform infrastructure at scale.
 >
 > **Terraform versions referenced:** 1.10+ (native S3 locking, ephemeral variables), 1.11+ (write-only arguments)
-> **Provider versions referenced:** AWS Provider ~> 5.40+, Google Provider ~> 5.0+, AzureRM ~> 3.80+
+> **Provider versions referenced:** AWS Provider `~> 5.40`, Google Provider `~> 5.0`, AzureRM `~> 3.80` (pessimistic constraint: patches allowed, next major excluded)
 
 ---
 
