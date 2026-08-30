@@ -2,7 +2,7 @@
 
 Selecting and specifying authentication and authorization for an API contract: OAuth 2.1/OIDC flows, API key lifecycle, mTLS, webhook signing, scope design, and multi-tenant authorization. Ends with a worked example.
 
-> Scope note: this file covers auth as a *contract design* decision. For adversarial review of the finished design, hand off to **trl-threat-modeler**.
+> Scope note: this file covers auth as a *contract design* decision. For adversarial review of the finished design, hand off to **threat-modeler**.
 
 ## Selection Matrix
 

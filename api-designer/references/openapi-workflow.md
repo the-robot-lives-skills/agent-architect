@@ -21,7 +21,7 @@ design doc ──▶ openapi.yaml ──▶ lint (spectral) ──▶ mock (pris
                     ├──▶ diff gate (oasdiff) on every PR ◀──────────────────┘
                     ├──▶ server stubs / request validation middleware
                     ├──▶ client SDKs (openapi-generator / oapi-codegen / openapi-ts)
-                    └──▶ published docs (redoc / scalar) ──▶ trl-technical-writer
+                    └──▶ published docs (redoc / scalar) ──▶ technical-writer
 ```
 
 | Stage | Tool (2026 defaults) | Gate |

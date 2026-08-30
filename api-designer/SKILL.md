@@ -1,16 +1,18 @@
 ---
 name: api-designer
+version: 1.0
+last_updated: 2026-08-31
 description: >-
   Design contract-first REST, GraphQL, gRPC, OpenAPI, and webhook APIs: schemas, auth, pagination, errors, versions, and deprecation. Use for new contracts, endpoint audits, protocol choice, or safe evolution; not implementation or MCP/database design.
 extended_description: >
   Design and evolve API contracts — REST resource modeling, GraphQL schemas, gRPC/protobuf,
   OpenAPI 3.1 schema-first workflows, versioning, auth, pagination, RFC 9457 errors, and
-  webhooks. Use this skill (or `/trl-api-designer`) to design a new API, review an endpoint
+  webhooks. Use this skill (or `/api-designer`) to design a new API, review an endpoint
   surface, plan versioning or deprecation, choose REST vs GraphQL vs gRPC, or author an
   OpenAPI spec — even if they don't say "API design." Also trigger on: REST, GraphQL,
   OpenAPI, swagger, contract-first, endpoint design, pagination, webhook design, API review.
-  NOT for MCP server design (trl-mcp-architect/builder/forge), database schema design
-  (trl-dba-db-designer-and-tuning), or implementing the backend service itself.
+  NOT for MCP server design (mcp-architect/builder/forge), database schema design
+  (dba-db-designer-and-tuning), or implementing the backend service itself.
 ch-description: >-
   設計與審查契約優先的 REST、GraphQL、gRPC、OpenAPI 與 webhook API，涵蓋結構、驗證、分頁、錯誤、版本與棄用。適用於新契約、端點稽核、協定選擇及安全演進；不適用於實作或 MCP／資料庫設計。
 ---
@@ -51,9 +53,9 @@ API Designer is the **contract phase** of service development. The API contract 
 - **Authoring an OpenAPI 3.1 spec** — schema-first authoring with reusable components, examples, and lint gates
 - **Defining cross-cutting standards** — org-wide error format, pagination, versioning, and webhook conventions
 
-> For MCP server tool-surface design, see **trl-mcp-architect** (`references/tool-manifest-guide.md`) — MCP tools are LLM-facing contracts with different design rules.
-> For the persistence schema behind your resources, see **trl-dba-db-designer-and-tuning** — resource models and table models should be designed separately and mapped deliberately.
-> For publishing API reference docs from the finished spec, see **trl-technical-writer** (`references/`).
+> For MCP server tool-surface design, see **mcp-architect** (its `references/tool-manifest-guide.md`) — MCP tools are LLM-facing contracts with different design rules.
+> For the persistence schema behind your resources, see **dba-db-designer-and-tuning** — resource models and table models should be designed separately and mapped deliberately.
+> For publishing API reference docs from the finished spec, see **technical-writer** (its `references/doc-types/api-documentation.md`).
 
 ## Protocol Selection
 
@@ -185,16 +187,17 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-mcp-architect** — designs MCP server tool surfaces; use it instead of this skill when the "API" is an MCP server consumed by LLMs
-- **trl-mcp-builder / trl-mcp-forge** — MCP ecosystem reference and implementation scaffolds; adjacent, not overlapping
-- **trl-dba-db-designer-and-tuning** — designs the persistence schema your resources map onto; hand off the resource model
-- **trl-technical-writer** — turns the finished OpenAPI spec into published reference docs and onboarding guides
-- **trl-threat-modeler** — STRIDE review of the auth model and attack surface once the contract is drafted
-- **trl-noizu-frameworks** — Elixir-side implementation context when the backend is a Noizu-stack Phoenix service
+- **mcp-architect** — designs MCP server tool surfaces; use it instead of this skill when the "API" is an MCP server consumed by LLMs
+- **mcp-builder / mcp-forge** — MCP ecosystem reference and implementation scaffolds; adjacent, not overlapping
+- **dba-db-designer-and-tuning** — designs the persistence schema your resources map onto; hand off the resource model
+- **technical-writer** — turns the finished OpenAPI spec into published reference docs and onboarding guides
+- **threat-modeler** — STRIDE review of the auth model and attack surface once the contract is drafted
+- **noizu-frameworks** — Elixir-side implementation context when the backend is a Noizu-stack Phoenix service
 
 ## Bundled Resources
 
 ### References
+- [INTRODUCTION.md](INTRODUCTION.md) — Skill-level input/output contract, conventions, and reading order; read before running any workflow
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and four executable workflows
 - [rest-resource-modeling.md](references/rest-resource-modeling.md) — REST resource design: nouns, relationships, actions, bulk ops, worked example
 - [graphql-schema-design.md](references/graphql-schema-design.md) — SDL design, mutations, connections, federation v2, worked example

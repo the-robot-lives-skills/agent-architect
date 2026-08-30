@@ -14,7 +14,7 @@ Start from the operation list in the brief, not from database tables. The mappin
 | "Export all transactions monthly" | Long-running job resource: `POST /exports` + `GET /exports/{id}` |
 | "Notify partners when a payout settles" | Webhook event, not a REST endpoint — see error-and-pagination-patterns.md |
 
-**Resource ≠ table.** A resource is a consumer-meaningful concept; it may aggregate several tables or expose a projection of one. Design the resource model for consumers, then hand the mapping problem to persistence design (trl-dba-db-designer-and-tuning).
+**Resource ≠ table.** A resource is a consumer-meaningful concept; it may aggregate several tables or expose a projection of one. Design the resource model for consumers, then hand the mapping problem to persistence design (dba-db-designer-and-tuning).
 
 ## Naming and URL Rules
 

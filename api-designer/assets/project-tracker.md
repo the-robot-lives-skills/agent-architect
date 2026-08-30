@@ -1,7 +1,7 @@
 # API Designer — Project Tracker
 
 ## Skill Metadata
-- **Name**: trl-api-designer
+- **Name**: api-designer
 - **Domain**: API contract design and evolution
 - **Target Date**: {date}
 - **Status**: Brief / Model / Contract / Review
@@ -54,9 +54,9 @@
 
 | Skill | Artifact | Status |
 |-------|----------|--------|
-| trl-dba-db-designer-and-tuning | Resource model | ☐ |
-| trl-technical-writer | OpenAPI spec | ☐ |
-| trl-threat-modeler | Auth design | ☐ |
+| dba-db-designer-and-tuning | Resource model | ☐ |
+| technical-writer | OpenAPI spec | ☐ |
+| threat-modeler | Auth design | ☐ |
 
 ## Quality Audit Log
 

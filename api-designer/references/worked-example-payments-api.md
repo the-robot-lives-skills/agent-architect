@@ -15,7 +15,7 @@ Filled worksheet (condensed):
 | Core operations | Create payment, fetch/list payments, refund (full/partial), list refunds, manage payment methods, receive settlement events |
 | Non-functional | Money must never double-charge on retry; partners are on unreliable networks; PCI scope minimized (no raw PANs — tokenized `source_id` from the PSP); 7-year auditability |
 | Compatibility constraints | Greenfield — no legacy clients. Public from day one → evolution policy needed at birth |
-| Explicitly out of scope | PSP integration internals, ledger schema (→ trl-dba-db-designer-and-tuning), invoicing (separate API) |
+| Explicitly out of scope | PSP integration internals, ledger schema (→ dba-db-designer-and-tuning), invoicing (separate API) |
 
 ## Phase 2: Model
 
@@ -87,7 +87,7 @@ Decision log:
 | 3 | Major | `source_id` lifetime undocumented — partners would cache expired PSP tokens | Added `expires_at` to PaymentMethod + `payment-method-expired` problem type |
 | 4 | Minor | Mixed `customerId`/`customer_id` in two examples | Normalized snake_case; spectral rule added |
 
-Checklist score after fixes: 41/43 (2 N/A — no offset pagination, no URI versioning). Sign-off recorded in the tracker; resource model handed to **trl-dba-db-designer-and-tuning** for ledger/payments schema; spec handed to **trl-technical-writer** for the partner docs site.
+Checklist score after fixes: 41/43 (2 N/A — no offset pagination, no URI versioning). Sign-off recorded in the tracker; resource model handed to **dba-db-designer-and-tuning** for ledger/payments schema; spec handed to **technical-writer** for the partner docs site.
 
 ## Lessons This Example Encodes
 

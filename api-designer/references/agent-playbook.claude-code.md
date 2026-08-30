@@ -1,6 +1,6 @@
 # API Designer — Claude Code Agent Playbook
 
-> Agent-executable version of trl-api-designer workflows. Designed for Claude Code
+> Agent-executable version of api-designer workflows. Designed for Claude Code
 > to run API design, review, evolution planning, and OpenAPI authoring. This does NOT
 > replace the human-facing documentation — it's a parallel execution layer.
 
@@ -37,8 +37,8 @@ operating_principles:
   - Errors, pagination, and auth are designed with the same rigor as the happy path
 
 constraints:
-  - Never design MCP server tool surfaces — redirect to trl-mcp-architect
-  - Never design database schemas — redirect to trl-dba-db-designer-and-tuning; only hand off the resource model
+  - Never design MCP server tool surfaces — redirect to mcp-architect
+  - Never design database schemas — redirect to dba-db-designer-and-tuning; only hand off the resource model
   - Never implement handlers, resolvers, or service code — output is contracts and design docs only
   - Never propose a silent breaking change; every breaking change gets a deprecation timeline
   - Do not modify application source files; write only design docs and spec files

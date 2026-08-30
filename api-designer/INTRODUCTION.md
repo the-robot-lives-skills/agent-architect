@@ -1,5 +1,5 @@
 ---
-skill: trl-api-designer
+skill: api-designer
 version: "1.0"
 compatible_with:
   - claude-code
@@ -77,13 +77,13 @@ outputs:
     - "None — all output is file-based or inline; never modifies application code"
 
   handoff:
-    - skill: trl-dba-db-designer-and-tuning
+    - skill: dba-db-designer-and-tuning
       artifact: "API design document (resource model)"
       description: "Resource model informs persistence schema design"
-    - skill: trl-technical-writer
+    - skill: technical-writer
       artifact: "OpenAPI 3.1 specification"
       description: "Spec feeds published API reference documentation"
-    - skill: trl-threat-modeler
+    - skill: threat-modeler
       artifact: "API design document (auth section)"
       description: "Auth and surface decisions feed a STRIDE review"
 ```
@@ -101,8 +101,8 @@ conventions:
     - "One API (bounded context) per design document and spec file"
     - "Every error response follows RFC 9457 problem details"
   anti_patterns:
-    - "Do not use this skill for MCP server design — that is trl-mcp-architect/trl-mcp-builder/trl-mcp-forge"
-    - "Do not use it for database schema design — that is trl-dba-db-designer-and-tuning"
+    - "Do not use this skill for MCP server design — that is mcp-architect/mcp-builder/mcp-forge"
+    - "Do not use it for database schema design — that is dba-db-designer-and-tuning"
     - "Do not ask it to implement handlers/resolvers — it designs contracts, not services"
     - "Do not version by breaking silently — every breaking change goes through the evolution workflow"
   prerequisites:
@@ -127,10 +127,10 @@ conventions:
 ## Quick Examples
 
 ### New API design
-`/trl-api-designer design a REST API for order fulfillment; consumers are our storefront and a partner webhook feed`
+`/api-designer design a REST API for order fulfillment; consumers are our storefront and a partner webhook feed`
 
 ### Review an existing contract
-`/trl-api-designer review openapi.yaml against the design checklist`
+`/api-designer review openapi.yaml against the design checklist`
 
 ### Plan an evolution
-`/trl-api-designer we need to split the customers resource into accounts and contacts without breaking v1 clients`
+`/api-designer we need to split the customers resource into accounts and contacts without breaking v1 clients`

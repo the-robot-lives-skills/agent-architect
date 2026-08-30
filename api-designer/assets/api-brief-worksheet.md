@@ -1,6 +1,6 @@
 # API Brief Worksheet
 
-Intake form for Phase 1 of the design process. Fill before (or during) `/trl-api-designer` invocation — unanswered items become the designer's first questions. Terse answers are fine; "unknown" is a valid answer that gets flagged, invented answers are not.
+Intake form for Phase 1 of the design process. Fill before (or during) `/api-designer` invocation — unanswered items become the designer's first questions. Terse answers are fine; "unknown" is a valid answer that gets flagged, invented answers are not.
 
 ## 1. Domain
 
