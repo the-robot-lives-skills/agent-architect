@@ -119,6 +119,15 @@ values → ingress carve-outs → DNS/TLS → deploy → killer-test verificatio
 
 See [references/authentik-oidc-playbook.md](references/authentik-oidc-playbook.md).
 
+## Visual Direction Mockups
+
+Before committing to a visual style for a new app's brand art (logo, hero, OG imagery), run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+- **Mockup artifacts:** logo/hero/OG direction set for the new app
+- **Gate trigger:** app scaffolding with brand art
+- **Lock-in output:** brand assets to hydrate with, per the chosen direction
+- **Bypass:** only on explicit "skip mockups" from the user — note it in the project tracker
+
 ## Quick Start Guides
 
 ### "New app example.com with SSO"
@@ -148,6 +157,7 @@ See [references/authentik-oidc-playbook.md](references/authentik-oidc-playbook.m
 | Wire or repair Authentik OIDC | `references/authentik-oidc-playbook.md` |
 | Agent execution workflows | `references/agent-playbook.claude-code.md` |
 | End-to-end demonstration | `references/worked-example-wire-oidc.md` |
+| Visual direction mockups (brand art) | `../shared/mockup-direction-workflow.md` |
 
 ## Related Skills
 
@@ -155,6 +165,7 @@ See [references/authentik-oidc-playbook.md](references/authentik-oidc-playbook.m
 - **noizu-frameworks** — the Elixir entity/repo layers the scaffold builds on
 - **threat-modeler** — deeper auth security review than the drift checklist
 - **terraform-engineer** — Authentik's own deployment (infra-services)
+- **media-generator** — `.media.prompt` authoring and generation for the logo/hero/OG mockup set
 
 ## Bundled Resources
 

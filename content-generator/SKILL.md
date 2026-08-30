@@ -242,6 +242,21 @@ Each solution file includes: installation, API overview, code examples, and use-
 - **Terminal demos**: `asciinema` (.cast → player/SVG/GIF)
 - **Modern diagrams**: `d2`, `excalidraw`
 
+## Visual Direction Mockups
+
+Before committing to a visual style for article or social visuals, run the shared
+mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
+`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
+generate → agent critique + user feedback loop → proceed only with the
+user-selected direction. Tool detection: `generate-media-prompt` CLI first,
+npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+This skill's mockups: article hero and social-card concepts.
+Gate trigger: any task producing article or social visual packages (cover art, OG cards, diagram styling).
+Lock-in: visual template per format, reused as `role: reference` for all later article/social media generation.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Research a Niche
@@ -278,6 +293,7 @@ Each solution file includes: installation, API overview, code examples, and use-
 | **Choosing visualization tools** | `references/media-reference.md` |
 | **Specific tool implementation** | `references/fim/solution/<tool>.md` |
 | **Media use-case overview** | `references/fim/use-case/<category>.md` |
+| **Planning visual/artwork style directions** | `../shared/mockup-direction-workflow.md` |
 
 ## Related Skills
 
@@ -287,6 +303,7 @@ Each solution file includes: installation, API overview, code examples, and use-
 - **ai-templates** — Package content expertise as sellable digital products
 - **conversion-engineer** — Multi-stream portfolio coordination across content + templates + merch
 - **technical-writer** — Prose craft, editing, documentation quality
+- **media-generator** — Author `.media.prompt` files + run `generate-media-prompt` to render direction mockups
 
 ## Bundled Resources
 
@@ -297,6 +314,7 @@ Each solution file includes: installation, API overview, code examples, and use-
 - [content-calendar.md](references/content-calendar.md) — Monthly calendar, content pillar mapping, series planning, and cross-posting templates
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows for Claude Code
 - [media-reference.md](references/media-reference.md) — Index and decision tree for 179 visualization/media tools across 13 categories
+- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing (see Visual Direction Mockups)
 
 ### FIM Library (references/fim/)
 Detailed implementation guides for visualization tools, document formats, and media processing:

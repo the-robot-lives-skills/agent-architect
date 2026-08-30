@@ -188,6 +188,15 @@ Produce the decision document. Three possible outcomes:
 - [Link/path to any diagrams or screenshots]
 ```
 
+## Visual Direction Mockups
+
+Before committing to a visual style for a spike's user-visible surface, run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+- **Mockup artifacts:** UI direction boards for the demo
+- **Gate trigger:** spike has a user-visible surface
+- **Lock-in output:** styled spike shell matching the chosen direction
+- **Bypass:** only on explicit "skip mockups" from the user — note it in the project tracker
+
 ## Quick Start Guides
 
 ### "Can we do X?" (Standard Path)
@@ -225,6 +234,7 @@ Produce the decision document. Three possible outcomes:
 | **Understanding evaluation criteria** | `feasibility-framework.md` |
 | **Seeing a full walkthrough** | `worked-example-api-integration.md` |
 | **Adapting for non-code prototypes** | `prototype-variants.md` |
+| **Planning visual style directions** | `../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -236,6 +246,7 @@ All reference paths are relative to `references/`.
 - **trl-skill-engineer** — Meta-skill for when the prototype is itself a skill
 - **trl-threat-modeler** — Security assessment for prototypes that touch sensitive systems
 - **trl-dba-db-designer-and-tuning** — Database design guidance for prototypes with data persistence needs
+- **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups
 
 ## Bundled Resources
 
@@ -248,6 +259,9 @@ All reference paths are relative to `references/`.
 **Guidance:**
 - [prototype-variants.md](references/prototype-variants.md) — Adapting the process for non-code prototypes (design spikes, data spikes, architecture spikes)
 - [worked-example-api-integration.md](references/worked-example-api-integration.md) — Full walkthrough: evaluating whether a third-party API meets latency and reliability requirements
+
+### Shared
+- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [prototype-brief.md](assets/prototype-brief.md) — Fillable intake form for hypothesis, success criteria, timebox, and anti-scope

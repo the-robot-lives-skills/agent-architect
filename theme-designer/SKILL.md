@@ -125,6 +125,15 @@ Run after every tuning round (`npx @noizu/styleguide serve <theme-parent-dir>`):
 
 Procedure, contrast math, and the drift audit: `references/verification-and-drift.md`.
 
+## Visual Direction Mockups
+
+Before committing to a visual style for a new theme (or when the treatise lacks visual anchors), run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+- **Mockup artifacts:** theme style boards (palette + type + mood scenes)
+- **Gate trigger:** new theme, or treatise lacks visual anchors
+- **Lock-in output:** theme seed + treatise annotations derived from the chosen direction
+- **Bypass:** only on explicit "skip mockups" from the user — note it in the project tracker
+
 ## Quick Start Guides
 
 ### Path 1: New theme from a treatise
@@ -160,6 +169,7 @@ Procedure, contrast math, and the drift audit: `references/verification-and-drif
 | **Serve loop, mode matrix, drift audit** | `verification-and-drift.md` |
 | **See the whole pipeline end-to-end** | `worked-example-ember-theme.md` |
 | **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
+| **Planning visual style directions** | `../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -168,6 +178,7 @@ All reference paths are relative to `references/`.
 - **trl-user-experience-engineer** — upstream: authors treatises, style guides, brand identity, and owns the engine output docs; hand back when drift needs a treatise change
 - **trl-react-engineer** — downstream: integrates the tuned theme into project frontends (Workflow C hosting, `npm run regen`)
 - **trl-story-to-release** — audits shipped features for style-guide conformance; consumes the same theme this skill tunes
+- **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups
 
 ## Bundled Resources
 
@@ -180,6 +191,9 @@ All reference paths are relative to `references/`.
 - [typography-and-rhythm-for-tuning.md](references/typography-and-rhythm-for-tuning.md) — Scale ratios, weight axes, line rhythm as engine vars
 - [verification-and-drift.md](references/verification-and-drift.md) — Serve loop, mode matrix, treatise-drift audit
 - [worked-example-ember-theme.md](references/worked-example-ember-theme.md) — End-to-end: treatise → seeds → facets → contrast fixes → conformance
+
+**Shared** (path relative to the skill root, not `references/`):
+- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [project-tracker.md](assets/project-tracker.md) — Per-theme progress tracker

@@ -2,7 +2,7 @@
 name: print-on-demand
 description: "Design, launch, and optimize inventory-free print-on-demand merchandise and listings. Use for niche merch, T-shirts, AI-assisted art, Redbubble, Printful, Printify, TeePublic, store setup, branding, or monetizing designs."
 extended_description: >
-  Used when user wants to design and sell niche merchandise through trl-print-on-demand fulfillment partners
+  Used when user wants to design and sell niche merchandise through print-on-demand fulfillment partners
   including apparel, accessories, stickers, and home goods. Use this skill when
   the user wants to create POD products, generate AI-assisted designs, set up
   a merch store, optimize product listings on Redbubble or similar platforms,
@@ -28,7 +28,7 @@ The Print on Demand (POD) skill generates passive income by designing merchandis
 - Minimal operational overhead
 - Low barrier to entry
 
-> For niche audience research, see **trl-market-intelligence** (`references/niche-research-templates.md`). For choosing POD vs. other revenue streams, see **trl-monetization-strategy** (`references/assessment.md`).
+> For niche audience research, see **market-intelligence** (`references/niche-research-templates.md`). For choosing POD vs. other revenue streams, see **monetization-strategy** (`references/assessment.md`).
 
 ---
 
@@ -119,7 +119,7 @@ The Print on Demand (POD) skill generates passive income by designing merchandis
 
 ### Technical Specifications
 - 300 DPI for print
-- CMYK color space
+- sRGB is accepted by most POD platforms (Redbubble, Printful, Printify); CMYK conversion can dull vibrancy — check each platform's spec before exporting
 - Platform-specific dimensions (see prompt library for details)
 
 ### Marketing Requirements
@@ -248,6 +248,20 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 | **Content Publishing** | Newsletter audience = built-in buyer pool |
 | **Both** | Reader finds blog -> subscribes -> sees merch -> wears shirt -> organic promotion |
 
+## Visual Direction Mockups
+
+Before committing to a visual style for a merch line or drop, run the shared
+mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+plan 3–5 style directions → prepare `.media.prompt` prompts (image routing per the **media-generator** skill's provider matrix — reference-driven mockups take the `gemini-2.5-flash-image` path; there is no Grok image provider) → **hard gate: user approves plan + prompts** →
+generate → agent critique + user feedback loop → proceed only with the
+user-selected direction. Tool detection: `generate-media-prompt` CLI first,
+npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+This skill's mockups: art direction sheets per product class (tees, stickers, mugs, posters).
+Gate trigger: any new merch line/drop or design series that needs a consistent art direction.
+Lock-in: approved line art direction, recorded in `design-direction/CHOSEN.md` (create it when a direction is approved; if no `CHOSEN.md` exists yet, ask the user to pick a direction before generating) and reused as `role: reference` for all product art.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ---
 
 ## Quick Start Checklist
@@ -272,12 +286,13 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 
 | Skill | When to Invoke | Key File |
 |-------|---------------|----------|
-| **trl-market-intelligence** | Before choosing a niche -- audience profiling and competition analysis | `references/niche-research-templates.md` |
-| **trl-monetization-strategy** | Before choosing POD as your stream -- compare options | `references/assessment.md` |
-| **trl-conversion-engineer** | When coordinating POD with other streams -- sequencing, portfolio tracking | `references/platform-comparison.md` |
-| **trl-ai-templates** | When your template community is large enough for cross-promotion | `SKILL.md` |
-| **trl-content-publishing** | When your newsletter audience can drive merch sales | `SKILL.md` |
-| **trl-user-experience-engineer** | When building a branded store or optimizing product pages | `references/outputs/landing-pages.md` |
+| **market-intelligence** | Before choosing a niche -- audience profiling and competition analysis | market-intelligence -- its `references/niche-research-templates.md` |
+| **monetization-strategy** | Before choosing POD as your stream -- compare options | monetization-strategy -- its `references/assessment.md` |
+| **conversion-engineer** | When coordinating POD with other streams -- sequencing, portfolio tracking | conversion-engineer -- its `references/platform-comparison.md` |
+| **ai-templates** | When your template community is large enough for cross-promotion | ai-templates -- its `SKILL.md` |
+| **content-publishing** | When your newsletter audience can drive merch sales | content-publishing -- its `SKILL.md` |
+| **user-experience-engineer** | When building a branded store or optimizing product pages | user-experience-engineer -- its `references/outputs/landing-pages.md` |
+| **media-generator** | Author `.media.prompt` files + run `generate-media-prompt` to render direction mockups | `SKILL.md` |
 
 ## Live catalog (product)
 
@@ -303,6 +318,7 @@ Skill `assets/` holds templates only; do not grow a second catalog there (`asset
 | `references/platform-research.md` | Reference | Marketplace vs fulfillment strategy, platform matrix |
 | `references/agent-playbook.md` | Reference | Niche discovery, product ideation, listing optimization, batch workflows |
 | `references/prompt-library.md` | Reference | AI image generation: style templates, negative prompts, technical specs |
+| `../shared/mockup-direction-workflow.md` | Reference | Mockup direction loop: explore art style directions with generated mockups before committing a line |
 | `assets/CATALOG.md` | Pointer | Where the live PrintOnDemand project lives |
 | `assets/project-tracker.md` | Template (deprecated) | Prefer `PrintOnDemand/tracker/project-tracker.md` |
 

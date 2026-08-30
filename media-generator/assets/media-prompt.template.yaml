@@ -14,15 +14,13 @@ id: replace-with-unique-slug
 type: image            # image|music|voice|audio|video|component|react-page|html|style-guide|diagram|document
 
 # quality drives automatic provider selection (low|medium|high, default medium).
-# Fleet policy: image generation must not use Gemini/Imagen unless explicitly
-# requested — and `quality: high` alone auto-selects Gemini/Imagen. So this
-# template pins a policy-safe provider by default:
-service: grok
-# quality: high         # alternative to a service pin — only safe for images if
-                        # you explicitly want the auto-selection (which at `high`
-                        # resolves to Gemini/Imagen). See references/provider-matrix.md.
-# service: imagen       # Gemini/Imagen: explicit opt-in only (fleet policy). Other
-                        # pins: grok|suno|veo|elevenlabs|...
+# Image chain: gemini (imagen-4.0-fast/generate/ultra by tier) with qwen-image
+# (qwen-image-3.0 / -pro) fallback. There is NO Grok image provider (grok is
+# video-only). Leave `service` unset to use quality-tier auto-selection, or pin:
+# service: gemini       # Imagen tiers; with attachments it switches to
+#                       # gemini-2.5-flash-image (the only reference-image path)
+# service: qwen-image   # DashScope alternate; model: qwen-image-3.0 or -pro
+quality: high
 
 prompt:
   text: |

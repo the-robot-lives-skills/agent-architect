@@ -270,6 +270,24 @@ All interpolated expressions are **auto HTML-escaped** (XSS-safe). State/props a
 | Transpilation limits / debugging | [hologram-transpilation-limits.md](references/hologram-transpilation-limits.md) |
 | Testing & deployment | [hologram-testing-and-deployment.md](references/hologram-testing-and-deployment.md) |
 
+## Visual Direction Mockups (Optional)
+
+Advisory tier — run this when the user asks for visual direction or when
+starting a new public-facing surface; never block core Hologram work on it.
+Before committing to a visual style for the surface, run the shared
+mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
+plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
+`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan +
+prompts** → generate → agent critique + user feedback loop → proceed only
+with the user-selected direction. Tool detection: `generate-media-prompt`
+CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with
+disclosed downgrade.
+
+This skill's mockups: screen style boards.
+Gate trigger: new public-facing surface (optional).
+Lock-in: the chosen board becomes the page styling reference.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Build an interactive page
@@ -309,6 +327,7 @@ All interpolated expressions are **auto HTML-escaped** (XSS-safe). State/props a
 | **UX interaction patterns** | `patterns/ux-interaction-patterns.md` |
 | **Accessibility** | `patterns/accessibility-patterns.md` |
 | **End-to-end build** | `worked-example-interactive-dashboard.md` |
+| **Visual direction mockups** | `../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -319,6 +338,7 @@ All reference paths are relative to `references/`.
 - **user-experience-engineer** — Visual design systems and landing pages
 - **lit-dev** — Standards-based web components for non-Elixir UIs
 - **skill-engineer** — Meta-skill for creating and evaluating skills
+- **media-generator** — `.media.prompt` authoring and generation for the screen style boards
 
 ## Bundled Resources
 

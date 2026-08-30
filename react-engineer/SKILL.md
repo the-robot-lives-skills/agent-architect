@@ -53,6 +53,24 @@ This skill does NOT cover:
 > For backend API design beyond Next.js Route Handlers, use a backend engineering skill.
 > For UI/UX design and component libraries, see `trl-user-experience-engineer`.
 
+## Visual Direction Mockups (Optional)
+
+Advisory tier — run this when the user asks for visual direction or when
+starting a new public-facing surface; never block core React work on it.
+Before committing to a visual style for the surface, run the shared
+mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
+plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
+`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan +
+prompts** → generate → agent critique + user feedback loop → proceed only
+with the user-selected direction. Tool detection: `generate-media-prompt`
+CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with
+disclosed downgrade.
+
+This skill's mockups: screen style boards.
+Gate trigger: new public-facing surface (optional).
+Lock-in: the chosen board becomes the component styling reference.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Building a New Next.js Feature
@@ -108,12 +126,14 @@ This skill does NOT cover:
 | Security advisories and mitigations | `references/security-advisories.md` |
 | TypeScript patterns for React | `references/typescript-patterns.md` |
 | Testing (Vitest, RTL, Playwright, Server Actions) | `references/testing-guide.md` |
+| Visual direction mockups (new public-facing surface) | `../shared/mockup-direction-workflow.md` |
 
 ## Related Skills
 
 - **trl-user-experience-engineer** — Component library design, accessibility audits, UI mockups
 - **trl-kubernetes-engineer** — Deploying Next.js on Kubernetes with Helm charts
 - **trl-threat-modeler** — Security review of RSC endpoints and Server Actions
+- **media-generator** — `.media.prompt` authoring and generation for the screen style boards
 
 ## Bundled Resources
 

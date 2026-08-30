@@ -20,10 +20,11 @@ media/mascot-emo-robot.media.prompt
 schema: '0.4'
 id: mascot-emo-robot
 type: image
-service: grok
-# quality: high   # alternative to the pin — but for images, quality-only selection
-                  # at `high` auto-selects Gemini/Imagen, which fleet policy forbids
-                  # unless explicitly requested. Keep the service pin.
+service: gemini
+# gemini serves both image paths: without attachments it hits the Imagen
+# endpoint (imagen-4.0 tiers via `quality:`); with attachments it uses
+# gemini-2.5-flash-image, the only reference-image path. There is no Grok
+# image provider (grok is video-only). `service: qwen-image` is the alternate.
 prompt:
   text: |
     Anime-style friendly robot mascot character portrait, square 1:1 framing,
@@ -114,7 +115,7 @@ If a defect keeps recurring (say, text sneaking in), tighten the rubric in the f
 State for the user:
 - **Prompt:** `media/mascot-emo-robot.media.prompt`
 - **Output:** `media/mascot-emo-robot.png`
-- **Provider:** (whatever `--dry-run` resolved — for this example, `service: grok`; Gemini/Imagen only if the user explicitly opted in)
+- **Provider:** (whatever `--dry-run` resolved — for this example, `service: gemini`; `qwen-image` is the alternate pin)
 - **Eval:** pass @ score (or which criterion failed)
 
 ## Variations

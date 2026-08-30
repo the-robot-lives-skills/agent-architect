@@ -1,7 +1,7 @@
 # POD Platform Research (2026)
 
 > Operational comparison of marketplaces vs fulfillment partners for tech/nerd merch.
-> Pricing fees: canonical source is `../../trl-conversion-engineer/references/platform-comparison.md`
+> Pricing fees: canonical source is `../../conversion-engineer/references/platform-comparison.md`
 > Last updated: 2026-08-04
 >
 > **Product copy (canonical):** `Portfolio/Apps/Creative/PrintOnDemand/docs/platform-research.md`
@@ -151,7 +151,7 @@ Consider Amazon Merch if apparel winners are clean IP-safe
 | `agent-playbook.md` | How to ideate / list / batch |
 | `prompt-library.md` | How to generate art |
 | `../assets/project-tracker.md` | Performance tracking |
-| `../../trl-conversion-engineer/references/platform-comparison.md` | Canonical fees |
+| `../../conversion-engineer/references/platform-comparison.md` | Canonical fees |
 
 ---
 

@@ -114,6 +114,21 @@ Message hierarchy     Outreach list warm    Seed testimonials   Cross-post wave 
 Landing copy          UTMs assigned         Dry-run demo        Metrics live
 ```
 
+## Visual Direction Mockups
+
+Before committing to a visual style for campaign or launch creative, run the shared
+mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
+`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
+generate → agent critique + user feedback loop → proceed only with the
+user-selected direction. Tool detection: `generate-media-prompt` CLI first,
+npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+This skill's mockups: campaign key visuals plus OG/social variants.
+Gate trigger: any campaign or launch that needs key-visual / campaign art direction.
+Lock-in: campaign key-visual spec, reused as `role: reference` for all downstream campaign assets.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Path 1: "I built something, help me launch it" (full launch, ~4 weeks)
@@ -147,6 +162,7 @@ Landing copy          UTMs assigned         Dry-run demo        Metrics live
 | **Set up funnels, UTMs; run the retro** | `launch-metrics.md` |
 | **See it all end-to-end** | `worked-example-devtool-launch.md` |
 | **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
+| **Plan campaign/key-visual art direction** | `../shared/mockup-direction-workflow.md` (shared doc, outside `references/`) |
 
 All reference paths are relative to `references/`.
 
@@ -158,6 +174,7 @@ All reference paths are relative to `references/`.
 - **user-experience-engineer** — Designs and implements the landing page this skill writes copy for
 - **monetization-strategy** — Chooses pricing and revenue streams; pricing appears in messaging but is decided there
 - **conversion-engineer** — Sequences marketing efforts across multiple products/streams
+- **media-generator** — Author `.media.prompt` files + run `generate-media-prompt` to render direction mockups
 
 ## Bundled Resources
 
@@ -170,6 +187,7 @@ All reference paths are relative to `references/`.
 - [press-and-outreach.md](references/press-and-outreach.md) — Press kits, embargoes, influencer/dev-advocate outreach
 - [launch-metrics.md](references/launch-metrics.md) — Activation funnels, UTM discipline, launch retro template
 - [worked-example-devtool-launch.md](references/worked-example-devtool-launch.md) — End-to-end launch of a fictional CLI product
+- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
 
 ### Assets
 - [project-tracker.md](assets/project-tracker.md) — Launch pipeline and metrics tracking template

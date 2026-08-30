@@ -1,6 +1,8 @@
 # AI Image Generator Tool Guide
 
-> Selecting and using AI image generators for trl-print-on-demand designs. Covers DALL-E 3, Midjourney, Stable Diffusion, Flux, Ideogram, and Recraft — when to use which, strengths per POD use case, and the full post-processing pipeline.
+> Selecting and using AI image generators for print-on-demand designs. Covers DALL-E 3, Midjourney, Stable Diffusion, Flux, Ideogram, and Recraft — when to use which, strengths per POD use case, and the full post-processing pipeline.
+
+> **Current-gen note:** This guide predates the `gpt-image-*` model line (OpenAI's successor to DALL-E 3) and Google's Gemini 2.x image models (`gemini-2.5-flash-image`, Imagen 4 tiers) — both are production-grade for POD art. Exact model names drift; treat the **media-generator** skill (`../media-generator/SKILL.md`, provider matrix) as the fleet's authoritative image-gen routing. The per-generator tradeoffs below remain useful as general strategy that transfers.
 
 ---
 

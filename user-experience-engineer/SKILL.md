@@ -366,6 +366,15 @@ Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 > For detailed process methodologies, see [references/process/](references/process/).
 > For market validation methodology, see [references/marketing-validation.md](references/marketing-validation.md).
 
+## Visual Direction Mockups
+
+Before committing to a visual style for a new page, site, or brand surface, run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+- **Mockup artifacts:** landing/product-page style boards, hero concepts
+- **Gate trigger:** new page/site/brand surface
+- **Lock-in output:** design tokens + design-brief style section derived from the chosen direction
+- **Bypass:** only on explicit "skip mockups" from the user — note it in the project tracker
+
 ## Quick Start Guides
 
 ### Scaffolding a New Project
@@ -460,6 +469,7 @@ Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 | **Package imports & component API** | `outputs/engine-styleguide.md` §10 |
 | **Feedback iteration** | `process/iteration.md` |
 | **Generating brand/OG/hero/screen art** | `outputs/media-prompts.md` |
+| **Planning visual style directions** | `../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -471,7 +481,7 @@ All reference paths are relative to `references/`.
 - **trl-ai-templates** — Build AI-powered digital products with UX-optimized landing pages
 - **trl-content-publishing** — Build authority through content with consistent visual identity
 - **trl-print-on-demand** — Design merchandise with brand-consistent visual systems
-- **media-generator** — Author .media.prompt files and run generate-media-prompt for brand/OG/hero art
+- **media-generator** — Author .media.prompt files + run generate-media-prompt to render direction mockups and brand/OG/hero art
 
 ## Bundled Resources
 
@@ -532,6 +542,9 @@ All reference paths are relative to `references/`.
 - [svg-logos.md](references/outputs/svg-logos.md) — SVG logo creation: logomarks, logotypes, combo marks, monograms, emblems, construction geometry, required variants, style integration
 - [figma-spec.md](references/outputs/figma-spec.md) — Design handoff specifications, component docs, export strategy
 - [media-prompts.md](references/outputs/media-prompts.md) — .media.prompt file convention for brand/OG/hero/screen asset generation
+
+**Shared:**
+- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [design-brief-worksheet.md](assets/design-brief-worksheet.md) — Fillable worksheet for capturing design requirements, constraints, and success criteria

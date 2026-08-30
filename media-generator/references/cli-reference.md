@@ -40,7 +40,7 @@ generate-media-prompt --force hero.media.prompt
 generate-media-prompt --refine hero.media.prompt
 
 # Pin a provider service (skips auto-selection)
-generate-media-prompt --service grok hero.media.prompt
+generate-media-prompt --service qwen-image hero.media.prompt
 
 # Interactive web UI
 generate-media-prompt lab

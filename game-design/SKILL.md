@@ -531,6 +531,21 @@ game-project/
 > For game-specific prompt templates, see [references/media-prompt-templates.md](references/media-prompt-templates.md).
 > For the full media-tools provider reference, see `media-generator` skill.
 
+## Visual Direction Mockups
+
+Before committing to a visual style at an art-direction milestone, run the shared
+mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
+`gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
+generate → agent critique + user feedback loop → proceed only with the
+user-selected direction. Tool detection: `generate-media-prompt` CLI first,
+npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+This skill's mockups: environment, character, and UI-skin direction boards.
+Gate trigger: art-direction milestones (stage-promotion art section, key art, or locking visual style before asset production).
+Lock-in: GDD art-direction section, with the chosen board kept as `role: reference` for all downstream asset generation.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Design a New Game from Scratch
@@ -609,6 +624,7 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 | **Genre-specific quality gates** | `genre-checklists.md` |
 | **Staging a concept** | `game-concept-directory-spec.md`, `stage-promotion-checklist.md` |
 | **Writing media prompts** | `media-prompt-guide.md` |
+| **Planning game art direction** | `../shared/mockup-direction-workflow.md` |
 | **Designing retention** | `engagement-and-viral/retention-patterns.md` |
 | **Planning viral growth** | `engagement-and-viral/viral-mechanics.md` |
 | **Designing story** | `story-and-narrative/narrative-architecture.md` |
@@ -674,6 +690,7 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 
 **Media & Asset Generation**:
 - [media-prompt-templates.md](references/media-prompt-templates.md) — Game-specific `.media.prompt` templates for art, audio, video, mini-game prototypes, and diagrams
+- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore art style directions with generated boards before committing (see Visual Direction Mockups)
 
 **Worked Examples**:
 - [worked-example-mobile-rpg.md](references/worked-example-mobile-rpg.md) — End-to-end: concept through soft launch for a mobile RPG

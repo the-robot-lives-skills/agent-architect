@@ -163,6 +163,24 @@ Each framework reference includes its idiomatic build setup. Cross-cutting conce
 
 > For testing strategies per framework, see [references/patterns/testing-strategies.md](references/patterns/testing-strategies.md).
 
+## Visual Direction Mockups (Optional)
+
+Advisory tier — run this when the user asks for visual direction or when
+starting the public-facing surfaces around a TUI (docs, site, branding);
+never block core TUI work on it. Before committing to a visual style for
+those surfaces, run the shared mockup-direction workflow
+(`../shared/mockup-direction-workflow.md`): plan 3–5 style directions →
+prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image`
+preferred) → **hard gate: user approves plan + prompts** → generate →
+agent critique + user feedback loop → proceed only with the user-selected
+direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp
+media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+
+This skill's mockups: surrounding-surface boards — the TUI itself stays text.
+Gate trigger: docs/site/branding around the TUI (optional).
+Lock-in: the chosen board becomes the doc/site style notes.
+Bypass: only on explicit "skip mockups" — note it in the project tracker.
+
 ## Quick Start Guides
 
 ### Design a TUI Layout
@@ -207,6 +225,7 @@ Each framework reference includes its idiomatic build setup. Cross-cutting conce
 | **Testing** | `patterns/testing-strategies.md` |
 | **Cross-platform issues** | `patterns/cross-platform.md` |
 | **Accessibility** | `patterns/accessibility.md` |
+| **Visual direction mockups** | `../shared/mockup-direction-workflow.md` |
 
 All paths relative to `references/`.
 
@@ -216,6 +235,7 @@ All paths relative to `references/`.
 - **trl-skill-engineer** — Meta-skill for designing and validating new skills; used to build this skill
 - **trl-mcp-builder** — MCP server scaffolding; TUI can serve as admin/debug interface for MCP servers
 - **trl-content-publishing** — Write tutorials about TUI development for audience building
+- **media-generator** — `.media.prompt` authoring and generation for the surrounding-surface style boards
 
 ## Bundled Resources
 

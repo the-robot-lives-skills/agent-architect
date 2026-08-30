@@ -11,7 +11,7 @@ A Claude Code skill for authoring **`.media.prompt`** files (asset-prompt-payloa
 - You need to write or edit a `.media.prompt` file.
 - You need to actually generate an asset (image, music, voice, video, code) from a prompt file.
 - You need to run the CLI in any mode — single file, directory, recursive pick, variants, dry-run, refine, or the `lab` web UI.
-- You need to reason about provider selection (Grok vs Imagen/Gemini, quality tiers) or eval gating.
+- You need to reason about provider selection (Gemini/Imagen vs qwen-image for images, quality tiers) or eval gating.
 
 ## Inputs
 
@@ -33,7 +33,7 @@ A Claude Code skill for authoring **`.media.prompt`** files (asset-prompt-payloa
 
 ## Provider stance
 
-Neutral with one fleet exception. Grok and Imagen/Gemini are documented as tradeoff-equivalent, and per-prompt `service:`/`quality:` (or CLI `--service`/`--model`) is the decider — but fleet policy forbids Gemini/Imagen for image generation by default: images default to Grok, Gemini/Imagen only via explicit opt-in when the user asks.
+Neutral. Providers are documented as tradeoff-equivalent options and per-prompt `service:`/`quality:` (or CLI `--service`/`--model`) is the decider. Note: there is no Grok image provider — grok exists only as `grok-video`; image candidates are `gemini` (Imagen tiers, plus the `gemini-2.5-flash-image` reference-image path) and `qwen-image`.
 
 ## What it is NOT
 
