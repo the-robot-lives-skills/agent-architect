@@ -64,9 +64,9 @@ This skill covers the full lifecycle of database work that falls on application 
 - **Designing JSONB schemas** — Semi-structured data in PostgreSQL: when to use JSONB vs relational, indexing strategies, query patterns
 - **Debugging ORM-generated queries** — ORM producing N+1 queries, inefficient joins, or unnecessary subqueries
 
-> For building MCP tools that interact with databases, see **trl-skill-engineer** (`references/mcp-catalog/data-and-databases.md`).
-> For SEO optimization of database-related technical documentation, see **trl-seo-guru** (`kb/01-ai-seo-complete-guide.md`).
-> For publishing database design tutorials and articles, see **trl-content-publishing** (`SKILL.md`).
+> For building MCP tools that interact with databases, see **skill-engineer** for the MCP catalog mapping.
+> For SEO optimization of database-related technical documentation, see **seo-guru**.
+> For publishing database design tutorials and articles, see **content-publishing** (`SKILL.md`).
 
 ## Database Design Process
 
@@ -147,7 +147,7 @@ Verify the design against requirements before implementation.
 | **Materialized view** | Expensive aggregations, dashboard queries, read-heavy denormalization | `CREATE MATERIALIZED VIEW mv AS SELECT ... WITH DATA;` + `REFRESH MATERIALIZED VIEW CONCURRENTLY mv;` |
 | **Partitioning (range)** | Time-series data, tables >100M rows, archival requirements | `CREATE TABLE events (...) PARTITION BY RANGE (created_at);` + monthly/quarterly child tables |
 | **Partitioning (list)** | Multi-tenant with partition-per-tenant, categorical splits | `PARTITION BY LIST (region)` with explicit child tables per value |
-| **Enum type** | Fixed, rarely-changing value sets (status, role) | `CREATE TYPE order_status AS ENUM ('pending', 'confirmed', 'shipped', 'delivered');` — add values with `ALTER TYPE ... ADD VALUE` (non-reversible in a transaction before PG 12) |
+| **Enum type** | Fixed, rarely-changing value sets (status, role) | `CREATE TYPE order_status AS ENUM ('pending', 'confirmed', 'shipped', 'delivered');` — add values with `ALTER TYPE ... ADD VALUE` (PG 12+ permits it in a transaction, but the new value can't be used until the transaction commits) |
 
 ## Indexing Strategy
 
@@ -393,11 +393,11 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 ## Related Skills
 
-- **trl-skill-engineer** — Meta-skill for designing, building, and validating new skills; includes the MCP/tool catalog with database tooling
-- **trl-content-publishing** — Write database design tutorials, migration guides, and PostgreSQL optimization articles
-- **trl-seo-guru** — Optimize technical database documentation for search engines and AI answer engines
-- **trl-mcp-builder** — Build MCP tools that interact with databases for schema introspection or query analysis
-- **trl-user-experience-engineer** — Design admin dashboards and database management UIs
+- **skill-engineer** — Meta-skill for designing, building, and validating new skills; includes the MCP/tool catalog with database tooling
+- **content-publishing** — Write database design tutorials, migration guides, and PostgreSQL optimization articles
+- **seo-guru** — Optimize technical database documentation for search engines and AI answer engines
+- **mcp-builder** — Build MCP tools that interact with databases for schema introspection or query analysis
+- **user-experience-engineer** — Design admin dashboards and database management UIs
 
 ## Bundled Resources
 
