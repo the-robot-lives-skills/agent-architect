@@ -39,7 +39,7 @@ This skill turns UI requirements into production Hologram code and well-designed
 - **Realtime, forms, and state** — SSE server push, isomorphic validation (incl. Ecto changesets), context, session, and cookies
 - **UX and accessibility** — infinite scroll, command palettes, optimistic UI, prefetch-on-interaction navigation, focus management, and ARIA for a framework that emits plain semantic HTML
 
-> Hologram is **pre-1.0** (v0.10.0, July 2026) and evolving fast. Verify APIs against the installed version and `/reference/client-runtime/elixir` before assuming a stdlib function transpiles. Cite docs at https://hologram.page/docs.
+> Hologram is **pre-1.0** (v0.10.0, July 2026) and evolving fast. Verify APIs against the installed version and `https://hologram.page/reference/client-runtime/elixir` before assuming a stdlib function transpiles. Cite docs at https://hologram.page/docs.
 
 ## Core Philosophy
 
@@ -69,14 +69,14 @@ This skill turns UI requirements into production Hologram code and well-designed
 
 This skill does NOT cover:
 - **Phoenix internals beyond the Hologram integration** (channels, contexts, Ecto schema design in depth) — use a Phoenix/Ecto skill
-- **JavaScript-framework SPAs** (React, Vue, Svelte) — see `trl-react-engineer`
+- **JavaScript-framework SPAs** (React, Vue, Svelte) — see `react-engineer`
 - **Server-state LiveView / Surface** as the primary tool — this skill contrasts with them but builds in Hologram
-- **General Elixir/OTP backend architecture** — see `trl-noizu-frameworks`
+- **General Elixir/OTP backend architecture** — see `noizu-frameworks`
 
-> For React/Next.js SPA engineering, see **trl-react-engineer**.
-> For Elixir framework and OTP backend patterns, see **trl-noizu-frameworks**.
-> For design-system / landing-page visual design, see **trl-user-experience-engineer**.
-> For web-component (Lit) UIs, see **trl-lit-dev**.
+> For React/Next.js SPA engineering, see **react-engineer**.
+> For Elixir framework and OTP backend patterns, see **noizu-frameworks**.
+> For design-system / landing-page visual design, see **user-experience-engineer**.
+> For web-component (Lit) UIs, see **lit-dev**.
 
 ## Hologram at a Glance
 
@@ -285,7 +285,7 @@ All interpolated expressions are **auto HTML-escaped** (XSS-safe). State/props a
 
 ### "Why won't this compile to JS?"
 1. Read [hologram-transpilation-limits.md](references/hologram-transpilation-limits.md)
-2. Check `/reference/client-runtime/elixir` for the specific function
+2. Check `https://hologram.page/reference/client-runtime/elixir` for the specific function
 3. Refactor privileged/unsupported code into a `command` (server-side)
 
 ### Design a snappy, accessible UI
@@ -314,11 +314,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-react-engineer** — JS-framework SPAs when Hologram/Elixir isn't the stack
-- **trl-noizu-frameworks** — Elixir/OTP backend patterns behind Hologram commands
-- **trl-user-experience-engineer** — Visual design systems and landing pages
-- **trl-lit-dev** — Standards-based web components for non-Elixir UIs
-- **trl-skill-engineer** — Meta-skill for creating and evaluating skills
+- **react-engineer** — JS-framework SPAs when Hologram/Elixir isn't the stack
+- **noizu-frameworks** — Elixir/OTP backend patterns behind Hologram commands
+- **user-experience-engineer** — Visual design systems and landing pages
+- **lit-dev** — Standards-based web components for non-Elixir UIs
+- **skill-engineer** — Meta-skill for creating and evaluating skills
 
 ## Bundled Resources
 

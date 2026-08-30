@@ -8,7 +8,7 @@ Only **client-reachable code** (reachable from action handlers and templates) is
 
 ## Overall coverage
 
-Elixir stdlib transpilation is **~88% complete** (a tracked set of ~1242 functions; hundreds still in progress). Always check `/reference/client-runtime/elixir` for a specific function before relying on it client-side.
+Elixir stdlib transpilation is **~88% complete** (a tracked set of ~1242 functions; hundreds still in progress). Always check `https://hologram.page/reference/client-runtime/elixir` for a specific function before relying on it client-side.
 
 ## Language features — fully supported (100%)
 
@@ -56,7 +56,7 @@ Elixir stdlib transpilation is **~88% complete** (a tracked set of ~1242 functio
 7. **Missing / colliding `cid`.** Stateful components need a unique `cid`; without it action/command targeting breaks.
 8. **Non-atom/string session keys.** Session keys must be atoms or strings; others raise.
 9. **Trusting Realtime delivery.** Fire-and-forget, at-most-once, unordered, no replay — never a source of truth.
-10. **Relying on an un-transpiled stdlib function.** ~88% coverage means some functions are missing; check `/reference/client-runtime/elixir`.
+10. **Relying on an un-transpiled stdlib function.** ~88% coverage means some functions are missing; check `https://hologram.page/reference/client-runtime/elixir`.
 11. **Pre-1.0 churn.** v0.10.0 — APIs may change between minor versions; pin the version and re-verify on upgrade.
 
 ## Diagnostic flow
@@ -66,7 +66,7 @@ Failure: client code errors / won't compile / doesn't run in browser
   1. Is the code client-reachable (from an action/template)? If not, it's a normal Elixir bug.
   2. Does it use a process? → move to a command (or drop it client-side).
   3. Does it use regex? → String functions, or validate in a command.
-  4. Does it call a stdlib fn not in /reference/client-runtime/elixir? → substitute or move server-side.
+  4. Does it call a stdlib fn not in https://hologram.page/reference/client-runtime/elixir? → substitute or move server-side.
   5. Is it JS interop running during SSR / outside an action? → guard it to action-reachable code.
   6. Bitstring computed/dynamic/UTF match? → refactor to supported matching or move server-side.
 ```

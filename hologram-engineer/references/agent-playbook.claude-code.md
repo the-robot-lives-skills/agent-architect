@@ -159,7 +159,7 @@ steps:
       Match the failure to a known category:
       A. Uses a process (spawn/GenServer/message passing) — DEFERRED on client
       B. Uses regex (Regex / `=~`) — not supported / partial
-      C. Calls a stdlib function not yet transpiled (check /reference/client-runtime/elixir)
+      C. Calls a stdlib function not yet transpiled (check https://hologram.page/reference/client-runtime/elixir)
       D. Uses JS interop during SSR (no-op) or outside action-reachable code
       E. Bitstring matching with computed/dynamic size or UTF match — unsupported
     output: Root-cause category

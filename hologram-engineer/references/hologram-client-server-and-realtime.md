@@ -39,7 +39,7 @@ Elixir client code can call into JavaScript. Type conversion across the JS bound
 | — | opaque JS values (bigint, function, symbol) → `Hologram.JS.NativeValue` struct |
 
 - **JS Promises automatically become Elixir `Task`s** — `await` them with `Task.await/1`.
-- The interop surface includes calling JS functions, constructing objects, reading/writing properties, `typeof`/`instanceof` checks, and evaluating/execing JS. (API names such as `JS.call`, `JS.new`, `JS.get`, `JS.set`, `JS.typeof`, `JS.instanceof` appear in the docs — verify exact arities against `/docs/javascript-interop` for your version.)
+- The interop surface includes calling JS functions, constructing objects, reading/writing properties, `typeof`/`instanceof` checks, and evaluating/execing JS. (API names such as `JS.call`, `JS.new`, `JS.get`, `JS.set`, `JS.typeof`, `JS.instanceof` appear in the docs — verify exact arities against `https://hologram.page/docs/javascript-interop` for your version.)
 
 ### Interop constraints (important)
 

@@ -41,7 +41,7 @@ def action(:open_dialog, _params, component) do
 end
 ```
 
-Verify the exact interop call for `element.focus()` against `/docs/javascript-interop` for your version.
+Verify the exact interop call for `element.focus()` against `https://hologram.page/docs/javascript-interop` for your version.
 
 ## Announcing dynamic content: ARIA live regions
 

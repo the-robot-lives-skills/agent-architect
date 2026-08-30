@@ -187,7 +187,7 @@ defmodule App.AdminPage do
   use Hologram.Page
   # ... route/layout ...
 
-  # (middleware wiring per your version's middleware API — verify against /docs/middleware)
+  # (middleware wiring per your version's middleware API — verify against https://hologram.page/docs/middleware)
   def command(:delete_all, _params, server) do
     App.Admin.wipe!()
     put_action(server, :wiped)
