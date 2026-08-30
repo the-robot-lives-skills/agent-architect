@@ -1,9 +1,9 @@
 ---
-skill: trl-unity-developer
+skill: unity-developer
 version: "1.0"
 compatible_with:
   - claude-code
-last_updated: 2026-06-21
+last_updated: 2026-08-31
 ---
 
 # Unity Developer — Introduction
@@ -62,11 +62,11 @@ outputs:
       format: markdown
       description: "Breaking-change identification + documented upgrade path"
   handoff:
-    - skill: trl-game-design
+    - skill: game-design
       description: "Hand off when the question is about mechanics/balance, not engineering"
-    - skill: trl-user-experience-engineer
+    - skill: user-experience-engineer
       description: "Hand off for UX/visual design of the screens this skill builds"
-    - skill: trl-metal-graphics-dev
+    - skill: metal-graphics-dev
       description: "Hand off for native Apple Metal GPU work below the Unity layer"
 ```
 
@@ -105,13 +105,13 @@ conventions:
 ## Quick Examples
 
 ### Start a project
-`/trl-unity-developer set up a cross-platform 2D pixel-art platformer with dynamic lighting`
+`/unity-developer set up a cross-platform 2D pixel-art platformer with dynamic lighting`
 
 ### Application UI
-`/trl-unity-developer build a kiosk dashboard in Unity that binds to a live machine-status feed`
+`/unity-developer build a kiosk dashboard in Unity that binds to a live machine-status feed`
 
 ### CAD in VR
-`/trl-unity-developer get a 1.8M-part CATIA assembly into Unity for Quest 3 design review`
+`/unity-developer get a 1.8M-part CATIA assembly into Unity for Quest 3 design review`
 
 ### Debug / optimize
-`/trl-unity-developer my game GCs 4ms/frame and has 2000 draw calls` (with scripts in context)
+`/unity-developer my game GCs 4ms/frame and has 2000 draw calls` (with scripts in context)

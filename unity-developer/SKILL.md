@@ -59,9 +59,9 @@ This skill is a generalist Unity engineering companion grounded in the **Unity 6
 - **Performance & scale** — DOTS/ECS/Burst/Jobs, GC/draw-call/build-size optimization, profiling.
 - **Migration & upgrades** — Unity 6 breaking changes, deprecated-API replacement.
 
-> For native Apple GPU programming outside Unity, see **trl-metal-graphics-dev** (`references/shaders/msl-reference.md`).
-> For game design (mechanics, systems, balance) rather than engineering, see **trl-game-design**.
-> For application UX/visual design of the screens this skill builds, see **trl-user-experience-engineer**.
+> For native Apple GPU programming outside Unity, see **metal-graphics-dev** (`references/shaders/msl-reference.md`).
+> For game design (mechanics, systems, balance) rather than engineering, see **game-design**.
+> For application UX/visual design of the screens this skill builds, see **user-experience-engineer**.
 
 ## Domain Map
 
@@ -140,11 +140,11 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **trl-metal-graphics-dev** — native Apple Metal GPU programming (lower-level than Unity).
-- **trl-game-design** — game mechanics, systems, and balance (the *what*, vs this skill's *how*).
-- **trl-user-experience-engineer** — UX and visual design of application screens.
-- **trl-ios-mobile-engineer** / **trl-android-mobile** — native mobile shells, store deployment, Unity-as-a-Library embedding.
-- **trl-technical-writer** — documenting the systems and tools this skill builds.
+- **metal-graphics-dev** — native Apple Metal GPU programming (lower-level than Unity).
+- **game-design** — game mechanics, systems, and balance (the *what*, vs this skill's *how*).
+- **user-experience-engineer** — UX and visual design of application screens.
+- **ios-mobile-engineer** / **android-mobile** — native mobile shells, store deployment, Unity-as-a-Library embedding.
+- **technical-writer** — documenting the systems and tools this skill builds.
 
 ## Bundled Resources
 

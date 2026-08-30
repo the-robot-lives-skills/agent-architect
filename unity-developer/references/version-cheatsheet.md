@@ -41,7 +41,7 @@ Fast lookup for "what is this called now / what version / what breaks." Cross-cu
 | PolySpatial | 2.4.3 |
 | Cinemachine | 3.1.7 · Input System 1.14.2 · Splines 2.7.2 · AI Navigation 2.0.13 |
 | Inference Engine | 2.2.2 · Behavior 1.0+ |
-| Addressables | ~2.3 (asset) / 3.1 (cited elsewhere — verify) |
+| Addressables | 2.3.x (2.3.16 latest, docs.unity3d.com, verified for Unity 6000.x) |
 | Netcode for GameObjects | 2.x (~2.4) |
 | Localization | ~1.5.x |
 | 2D: Animation / Pixel Perfect / Tilemap Extras | 12.x / 5.x / 8.x |
