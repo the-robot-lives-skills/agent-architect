@@ -68,7 +68,7 @@ extended_description: >-
 The foreman runs this loop once per cycle (autonomous tick or user "run a cycle"):
 
 1. **Resolve + session.** Resolve `$NPL_ORG` / `$NPL_PROJECT` in shell (MCP does NOT expand env vars), then `Session.Create` (or reuse the per-project session UUID) to anchor the cycle. Keep the UUID; chat room + tickets hang off it.
-2. **Ensure chat room.** `Chat.CreateRoom` `foreman-<project-slug>` if absent (or `Chat.ListRooms` to find it). Record `room_id`.
+2. **Ensure chat room.** `Chat.CreateRoom` `foreman-<project-slug>` if absent (or `Chat.ListRooms` to find it). Record room slug (uuid accepted but slug preferred) as returned by CreateRoom/GetRoom/ListRooms.
 3. **Pull board.** `Ticket.List` (organization, project, status `open` + `review`). Optionally `Chat.ListMessages` with `after=<last-seen>` for the incremental delta.
 4. **Delta.** Diff current board vs. last known state: newly-open, newly-review, stuck-in-review, unclaimed, blocked. No prior state? This cycle's board IS the baseline — reconstruct from ticket comments.
 5. **Audit the QA gate.** For each `review` ticket: did a QA member act this cycle (qa-approved/qa-rejected comment)? Approvals → verify `status=done` + approval comment exist. Tickets in `review` with no QA action ≥1 cycle → spawn/refresh a qa-engineer member. Stuck ≥2 cycles → escalate to user (see `escalate-blocked`).
@@ -108,7 +108,7 @@ flowchart TD
 ### Bootstrap a project team
 
 1. Resolve `$NPL_ORG` / `$NPL_PROJECT`; `Session.Create` (title "foreman <project>", project slug). Capture session UUID.
-2. `Chat.CreateRoom` name `foreman-<project-slug>`, project slug, session UUID. Capture `room_id`.
+2. `Chat.CreateRoom` name `foreman-<project-slug>`, project slug, session UUID. Record room slug (uuid accepted but slug preferred).
 3. Create the initiative epic: `Ticket.Create` (organization, title, ticket_type=epic, project). Children hang off it via `parent_id`.
 4. Seed tickets from the product idea or backlog (1 epic + its task/bug/user_story children). Status ladder: `open → in_progress → review → done`.
 5. Write the `team-roster-<project>` MCP instruction record (format: `pubsub-monitor/assets/roster-template.yaml`) naming each member slug, role_template, pubsub channels, and spawn_args; keep it current at every spawn/retire.

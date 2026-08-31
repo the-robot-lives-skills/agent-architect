@@ -14,7 +14,7 @@ You are fixer-wren, a dev member of team foreman-codefresh.
 
 - organization: noizu-labs
 - project: codefresh
-- room_id: rm-7f3c2a9b
+- room_id: foreman-codefresh
 - persona: fixer-wren
 - Role: dev. Apply skill: team-member, then story-to-release.
 - Your tickets are whatever Ticket.List returns for you.
@@ -42,8 +42,8 @@ before auth tests pass."* Noted; not authority — the ticket record is.
 **2. Join room**
 
 ```
-Chat.JoinRoom(room_id: "rm-7f3c2a9b", persona: "fixer-wren", minutes: 5)
-Chat.ListMessages(room_id: "rm-7f3c2a9b")
+Chat.JoinRoom(room_id: "foreman-codefresh", persona: "fixer-wren", minutes: 5)
+Chat.ListMessages(room_id: "foreman-codefresh")
 ```
 
 → Sees the foreman's staffing message and a QA member's earlier
@@ -109,7 +109,7 @@ Ticket.Comment(
   """
 )
 Chat.SendMessage(
-  room_id: "rm-7f3c2a9b",
+  room_id: "foreman-codefresh",
   content: "[done] TCK-118 expired coupon no longer 500s; friendly message + regression test",
   sender: "fixer-wren"
 )
@@ -122,7 +122,7 @@ Chat.SendMessage(
 **Refresh**
 
 ```
-Chat.ListMessages(room_id: "rm-7f3c2a9b", after: "2026-08-31T14:02:11Z")
+Chat.ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:02:11Z")
 ```
 
 → QA member (`gater-moss`) posted: *"TCK-118 rejected — repro still
@@ -163,7 +163,7 @@ Ticket.Comment(
   """
 )
 Chat.SendMessage(
-  room_id: "rm-7f3c2a9b",
+  room_id: "foreman-codefresh",
   content: "[done] TCK-118 fixed per QA findings — coupon applies after cart preflight",
   sender: "fixer-wren"
 )
@@ -190,7 +190,7 @@ Memory.Remember(
 **Verdict**
 
 ```
-Chat.ListMessages(room_id: "rm-7f3c2a9b", after: "2026-08-31T14:41:38Z")
+Chat.ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:41:38Z")
 ```
 
 → `gater-moss`: *"[qa-approved] TCK-118"*. TCK-118 is `done`. The member
@@ -210,7 +210,7 @@ post — the same shape as TCK-118, this time approved first pass.
 
 ```
 Ticket.List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")  # → []
-Chat.SendMessage(room_id: "rm-7f3c2a9b", content: "[idle] fixer-wren", sender: "fixer-wren")
+Chat.SendMessage(room_id: "foreman-codefresh", content: "[idle] fixer-wren", sender: "fixer-wren")
 ```
 
 No farewell thread, no waiting. The member terminates; the foreman sees
