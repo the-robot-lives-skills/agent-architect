@@ -121,6 +121,13 @@ skills:
     notes: "Base operating contract for foreman-spawned fleet members: member cycle, ticket/chat/memory protocols, context hygiene"
     category: agents
 
+  pubsub-monitor:
+    tags: [agents, multi-agent, pubsub, tobor, notifications, monitoring]
+    work_types: [agents, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Per-member pubsub watcher for tobor teams: Follow/FetchAll/Ack channel loop, ping/pong duty, foreman watchdog sweep"
+    category: agents
+
   qa-engineer:
     tags: [qa, quality, review, agents, multi-agent, tobor]
     work_types: [qa, feature-dev]

@@ -72,9 +72,10 @@ The foreman runs this loop once per cycle (autonomous tick or user "run a cycle"
 3. **Pull board.** `Ticket.List` (organization, project, status `open` + `review`). Optionally `Chat.ListMessages` with `after=<last-seen>` for the incremental delta.
 4. **Delta.** Diff current board vs. last known state: newly-open, newly-review, stuck-in-review, unclaimed, blocked. No prior state? This cycle's board IS the baseline — reconstruct from ticket comments.
 5. **Audit the QA gate.** For each `review` ticket: did a QA member act this cycle (qa-approved/qa-rejected comment)? Approvals → verify `status=done` + approval comment exist. Tickets in `review` with no QA action ≥1 cycle → spawn/refresh a qa-engineer member. Stuck ≥2 cycles → escalate to user (see `escalate-blocked`).
-6. **Assign open work.** For each unassigned `open` ticket: pick role (dev bug/task/user_story → dev member; user report → triage member; docs → technical-writer), `Ticket.Update` assignee if pre-assigning or leave claim-on-spawn, then spawn/refresh a member with a composed role prompt (template from `assets/instructions/` + ticket id + project slug + framework-contract excerpt). Update tickets blocked > 1 cycle: re-scope, split, or block with a comment.
-7. **Tear down idle members.** Any member that posted `[idle]` (qa-approved ticket + no next assignment) is done — do not message it again. A FRESH member is spawned next cycle; zero accumulated context is the anti-bloat mechanism.
-8. **Report ≤15 lines.** Emit the cycle status: board counts (open/review/done), moved tickets, spawned/retired members, escalations. Nothing else.
+6. **Assign open work.** For each unassigned `open` ticket: pick role (dev bug/task/user_story → dev member; user report → triage member; docs → technical-writer), `Ticket.Update` assignee if pre-assigning or leave claim-on-spawn, then spawn/refresh a member with a composed role prompt (template from `assets/instructions/` + ticket id + project slug + framework-contract excerpt + `pubsub channels: [...]` from the roster). Update tickets blocked > 1 cycle: re-scope, split, or block with a comment.
+7. **Roster + watchdog.** Write/update the `team-roster-<project>` MCP instruction record (format: `pubsub-monitor/assets/roster-template.yaml`) whenever a member is spawned or retired (slug, role_template, pubsub channels, spawn_args). Keep `pubsub-monitor/scripts/watchdog.sh` armed in a Monitor loop at the roster's `watchdog_interval_min`; on `member_offline` events with strikes >= 2, relaunch via the spawn formula (the member's `role_template` + its `pubsub channels: [...]` literal) — never message the stopped member itself. Roster drift guard: cross-check recent `[idle]` tags before relaunching — a cleanly-retired member is NOT relaunched; fix the roster record instead.
+8. **Tear down idle members.** Any member that posted `[idle]` (qa-approved ticket + no next assignment) is done — do not message it again. A FRESH member is spawned next cycle; zero accumulated context is the anti-bloat mechanism.
+9. **Report ≤15 lines.** Emit the cycle status: board counts (open/review/done), moved tickets, spawned/retired members, escalations, `watchdog: armed|down`. Nothing else.
 
 ## Team Topology
 
@@ -110,8 +111,9 @@ flowchart TD
 2. `Chat.CreateRoom` name `foreman-<project-slug>`, project slug, session UUID. Capture `room_id`.
 3. Create the initiative epic: `Ticket.Create` (organization, title, ticket_type=epic, project). Children hang off it via `parent_id`.
 4. Seed tickets from the product idea or backlog (1 epic + its task/bug/user_story children). Status ladder: `open → in_progress → review → done`.
-5. Follow `references/agent-playbook.claude-code.md` → `bootstrap-project` for exact yaml-steps.
-6. Record roster + board in `assets/project-tracker.md` (copy it next to your work; it is a template, not shared state).
+5. Write the `team-roster-<project>` MCP instruction record (format: `pubsub-monitor/assets/roster-template.yaml`) naming each member slug, role_template, pubsub channels, and spawn_args; keep it current at every spawn/retire.
+6. Follow `references/agent-playbook.claude-code.md` → `bootstrap-project` for exact yaml-steps.
+7. Record roster + board in `assets/project-tracker.md` (copy it next to your work; it is a template, not shared state).
 
 ### Take over an existing project
 
@@ -128,6 +130,13 @@ flowchart TD
 2. Read nothing from the repo. If a ticket needs source inspection, spawn a tasker/dev member to inspect and report a summary into the ticket comments.
 3. Close the cycle with the ≤15-line status block (format in `references/agent-playbook.claude-code.md` → `run-cycle`).
 4. If the autonomous loop continues, the NEXT cycle starts fresh: resolve slugs, refresh session, `Ticket.List`, room delta. Never "remember" the board — re-read it.
+
+### Watchdog (member liveness)
+
+1. Ensure the `team-roster-<project>` instruction record is current (members, channels, `lead`, `watchdog_interval_min`).
+2. Arm `pubsub-monitor/scripts/watchdog.sh` in a Monitor loop: env `WATCHDOG_LEAD` (your persona slug), `WATCHDOG_ROSTER_SLUG`, `WATCHDOG_INTERVAL` from the roster. It pings each member per sweep and emits `{"event":"member_offline","member":<slug>,"strikes":N}` for members with no pong.
+3. On `member_offline` with strikes >= 2: cross-check recent `[idle]` tags — if the member retired cleanly, fix the roster and skip; otherwise relaunch via the spawn formula with the member's `role_template` + `pubsub channels: [...]`. Never message the stopped member itself.
+4. Status carries one line: `watchdog: armed|down`.
 
 ### Add a new member role
 
@@ -148,6 +157,7 @@ flowchart TD
 | End-to-end worked cycle (bootstrap → 3 tickets → QA reject/approve → idle teardown → 8-line status) | `references/worked-example-therobotdrafts-cycle.md` |
 | Role spawn-prompt templates (sdlc-handoff, qa-review, dev-implement, triage-report) | `assets/instructions/*.md` |
 | Team roster + ticket-board tracking template | `assets/project-tracker.md` |
+| Member pubsub watching (Follow/FetchAll/Ack, ping/pong, watcher scripts, roster format) | `pubsub-monitor` (sibling skill) |
 
 ## Related Skills
 
@@ -159,6 +169,7 @@ flowchart TD
 | **agentic-harness-engineer** | Production harness implementation (loops, tool-calling, evals, guardrails). Foreman is a role played inside a harness, not the harness. |
 | **qa-engineer** | The skill a QA *member* applies when spawned with `assets/instructions/qa-review.md`. Foreman references it in the skill-routing table; it never performs QA itself. |
 | **team-member** | The generic member-side contract (claim/work/report). Foreman's role templates are the foreman-side projections of it. |
+| **pubsub-monitor** | Member-side channel watching + ping duty; the foreman arms its `scripts/watchdog.sh`, maintains the `team-roster-<project>` record, and relaunches offline members. |
 
 ## Bundled Resources
 

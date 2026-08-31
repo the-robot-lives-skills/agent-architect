@@ -87,6 +87,19 @@ steps:
       Do not respond to old messages unless ticket work requires it.
     output: room context + message cursor
 
+  - id: check-pubsub
+    action: mcp-call
+    description: >
+      If my spawn prompt names `pubsub channels: [...]`: PubSub.Follow each
+      channel (idempotent), arm pubsub-monitor/scripts/watch.sh in a Monitor
+      loop (30-60s), and arm a background Notifications.Poll long-poll
+      (wait_ms ~290000, kinds ping/dm/mention) via Bash run_in_background.
+      Then run the Check-PubSub drain: PubSub.FetchAll -> act only on
+      seq > per-channel high-water -> record findings to ticket/room ->
+      PubSub.Ack drained channels -> checkpoint high-water seqs. Full
+      contract: pubsub-monitor skill.
+    output: watchers armed; channels drained (skipped when no channels named)
+
   - id: list-tickets
     action: mcp-call
     description: >
