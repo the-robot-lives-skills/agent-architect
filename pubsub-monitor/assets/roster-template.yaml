@@ -1,0 +1,16 @@
+# Team roster seed — the foreman writes/maintains this as the MCP instruction
+# record `team-roster-<project>` (Instruction.Render renders it; watchdog.sh
+# parses member slugs from it; members receive `channels` as their
+# `pubsub channels: [...]` spawn literal).
+#
+# Replace every <placeholder>; keep the shapes exactly as below.
+project: <project-slug>
+room_id: <team room uuid>
+lead: <foreman persona slug | "main">
+watchdog_interval_min: 10
+channels: [ci-alerts, deploy-events]
+members:
+  - slug: dev-1
+    role_template: dev-implement   # instruction slug OR foreman assets/instructions/<role>.md
+    channels: [ci-alerts]
+    spawn_args: {org: noizu-labs, project: <project-slug>}
