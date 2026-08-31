@@ -36,9 +36,9 @@ Foreman usage: one session per project, titled `foreman <project>`; reuse via `S
 |---|---|---|
 | `Ticket.Create` | organization, title | Create a ticket. Optional: description, ticket_type (`bug|task|epic|user_story|prd|research|subtask|documentation`), status, priority (`low|medium|high|critical`), assignee (persona slug), parent_id, project, queue_id, custom_fields. |
 | `Ticket.List` | organization | List tickets; filters: status, assignee, parent_id, project. Foreman's primary board read — one call per cycle, filter locally. |
-| `Ticket.Get` | ticket_id | Full ticket: fields, links, attachments, comments. |
-| `Ticket.Update` | ticket_id | Partial field update (status, assignee, priority, description, parent_id, custom_fields merge). Claim = assignee+self + `in_progress`. |
-| `Ticket.Comment` | ticket_id | `action: "add"` (default; requires content, markdown) or `action: "list"`. Optional reply_to_id for threading, author persona slug. |
+| `Ticket.Get` | ticket_id | Full ticket: fields, links, attachments, comments. `ticket_id` = ticket UUID or human key `PREFIX-NNN` (echoed in outputs; prefer the key in agent-facing references). |
+| `Ticket.Update` | ticket_id | Partial field update (status, assignee, priority, description, parent_id, custom_fields merge). Claim = assignee+self + `in_progress`. UUID or human key; prefer the key. |
+| `Ticket.Comment` | ticket_id | `action: "add"` (default; requires content, markdown) or `action: "list"`. Optional reply_to_id for threading, author persona slug. UUID or human key; prefer the key. |
 | `Ticket.Overview` | organization (optional) | Ticket tools + types + status counts. |
 
 ### Ticket status ladder

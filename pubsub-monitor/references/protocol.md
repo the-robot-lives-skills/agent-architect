@@ -193,7 +193,7 @@ The foreman maintains the roster as an MCP instruction record named
 
 ```yaml
 project: <project-slug>
-room_id: <team room uuid>
+room_id: <team-room-slug>   # Chat room tools accept slug or UUID; slug preferred (idempotent, survives room re-creation better than a baked UUID)
 lead: <foreman persona slug | "main">
 watchdog_interval_min: 10
 channels: [ci-alerts, deploy-events]

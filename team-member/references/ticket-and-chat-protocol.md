@@ -47,6 +47,12 @@ Ticket.List(organization: <org>, status: open, assignee: <my-persona-slug>)
 - This is the only backlog a member consults. Never claim unassigned tickets;
   if the list is empty, the correct move is `[idle]`, not work-hunting.
 
+### Addressing tickets
+
+`Ticket.Get` / `Ticket.Update` / `Ticket.Comment` accept the ticket UUID or
+the human key `PREFIX-NNN` (tickets echo their key in outputs). Prefer the
+human key in agent-facing references — comments, messages, role prompts.
+
 ### Claiming
 
 ```
