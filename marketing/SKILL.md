@@ -2,19 +2,24 @@
 name: marketing
 description: >
   Plan and execute positioning, messaging, GTM launches, announcements, social campaigns,
-  demo scripts, and landing copy. Use for launch, publicity, press kits, Product Hunt,
-  Hacker News, or changelog marketing; excludes SEO, pricing, and page design.
+  demo scripts, landing copy, and landing-page conversion experiments (A/B and
+  multi-armed bandit). Use for launch, publicity, press kits, Product Hunt,
+  Hacker News, changelog marketing, or conversion testing of landing pages; excludes
+  SEO, pricing strategy, and page design.
 extended_description: >
   Product marketing and launch execution: positioning, messaging, go-to-market (GTM)
   planning, and announcement campaigns. Use this skill (or /marketing) to launch a
   product, position or message it, plan a Product Hunt or Hacker News launch, write
-  announcements or a press release, run a social campaign, promote a release, or write
-  landing-page copy — even if they don't say "marketing." Also trigger on: launch, GTM,
-  press kit, publicity, demo script, changelog marketing. NOT for SEO (seo-guru),
+  announcements or a press release, run a social campaign, promote a release, write
+  landing-page copy, or plan an A/B or multi-armed-bandit landing-page experiment —
+  even if they don't say "marketing." Also trigger on: launch, GTM,
+  press kit, publicity, demo script, changelog marketing, A/B test, split test,
+  bandit, variant testing, conversion experiment. NOT for SEO (seo-guru),
   newsletters (content-publishing), niche validation (market-intelligence),
-  page design (user-experience-engineer), or pricing (monetization-strategy).
+  page design (user-experience-engineer), or pricing strategy (monetization-strategy —
+  but designing the *test* of proposed price schemes lives here).
 ch-description: >
-  規劃產品定位、訊息、上市策略、公告、公關、社群、示範腳本及登陸頁文案。適用於發布、宣傳、媒體包、Product Hunt、Hacker News、更新日誌行銷；不含 SEO、定價、頁面設計。
+  規劃產品定位、訊息、上市策略、公告、公關、社群、示範腳本及登陸頁文案，並規劃登陸頁 A/B 與多臂老虎機轉換實驗。適用於發布、宣傳、媒體包、Product Hunt、Hacker News、更新日誌行銷；不含 SEO、定價策略、頁面設計。
 ---
 
 # Marketing
@@ -31,6 +36,7 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Social campaign execution** — X/LinkedIn/Reddit/Discord/Bluesky content patterns, thread architecture, and cadence planning
 - **Press & outreach** — press kits, embargo mechanics, and influencer/dev-advocate outreach sequences
 - **Launch measurement** — activation funnels, UTM discipline, and structured launch retros that feed the next launch
+- **Landing-page experimentation** — A/B and multi-armed-bandit experiment design (price schemes, copy, layout variants) with sticky consent-gated assignment, source-attributed funnels, and social-share-stable URLs
 
 ## Core Philosophy
 
@@ -51,12 +57,14 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Press and outreach** — Assembling a press kit, pitching newsletters/podcasts, recruiting dev advocates
 - **Landing-page messaging** — Headline/subhead/CTA copy hierarchy (copy only — not page design)
 - **Post-launch analysis** — Activation funnel review, UTM attribution, launch retro
+- **Planning landing-page experiments** — A/B or multi-armed-bandit tests of price schemes, copy, or layout, with sticky cookie/IP assignment (consent-gated), per-source funnel tracking, and share-stable variant URLs
 
 > For search-engine and AI-answer-engine optimization of your launch content, see **seo-guru** (`SKILL.md`).
 > For newsletters, tutorials, and long-term audience building, see **content-publishing** (`SKILL.md`).
 > For validating that a niche or audience exists before you build and launch, see **market-intelligence** (`SKILL.md`).
 > For landing-page visual design, wireframes, and component implementation, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
-> For pricing models and monetization stream selection, see **monetization-strategy** (`SKILL.md`).
+> For pricing models and monetization stream selection, see **monetization-strategy** (`SKILL.md`). It proposes the price schemes; designing the experiment that tests them is in scope here (`references/landing-experimentation.md`).
+> For rigorous fixed-sample experiment methodology beyond landing-page conversion, see **research-and-development** (`SKILL.md`).
 
 ## Launch-Type Selection
 
@@ -148,6 +156,12 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 2. Build the copy hierarchy — headline, subhead, CTA, three benefit blocks, objection row (`references/positioning-and-messaging.md`, "Landing-Page Copy Hierarchy")
 3. Hand copy to **user-experience-engineer** for page design and implementation
 
+### Path 4: "Set up a landing-page experiment" (~half day plan, 2+ weeks run)
+1. Pick the dimension family and bandit-vs-A/B type; fill `assets/experiment-worksheet.md` (`references/landing-experimentation.md`)
+2. Have **monetization-strategy** propose price schemes (if testing price) and draft copy variants from `positioning.md`
+3. Hand the spec to **user-experience-engineer**: variant URLs, consent-gated sticky assignment, event schema
+4. Wire campaign/social links to variant URLs with source UTMs; run per the stopping rule; close out into the retro and `positioning.md`
+
 ## Reference Guide
 
 ### When to Read Each Reference
@@ -160,6 +174,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **Plan platform posts, threads, cadence** | `social-campaign-patterns.md` |
 | **Build press kit; pitch newsletters/advocates** | `press-and-outreach.md` |
 | **Set up funnels, UTMs; run the retro** | `launch-metrics.md` |
+| **Plan A/B or bandit landing-page experiments** | `landing-experimentation.md` |
 | **See it all end-to-end** | `worked-example-devtool-launch.md` |
 | **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
 | **Plan campaign/key-visual art direction** | `../shared/mockup-direction-workflow.md` (shared doc, outside `references/`) |
@@ -172,7 +187,8 @@ All reference paths are relative to `references/`.
 - **content-publishing** — Long-term audience building via newsletters and articles; the launch audience becomes its subscriber base
 - **market-intelligence** — Validates the niche and audience *before* you position; feeds the messaging worksheet
 - **user-experience-engineer** — Designs and implements the landing page this skill writes copy for
-- **monetization-strategy** — Chooses pricing and revenue streams; pricing appears in messaging but is decided there
+- **monetization-strategy** — Chooses pricing and revenue streams; pricing appears in messaging but is decided there. Proposes the price schemes this skill experiments on
+- **research-and-development** — Rigorous experiment design and analysis for hypotheses beyond landing-page conversion
 - **conversion-engineer** — Sequences marketing efforts across multiple products/streams
 - **media-generator** — Author `.media.prompt` files + run `generate-media-prompt` to render direction mockups
 
@@ -186,6 +202,7 @@ All reference paths are relative to `references/`.
 - [social-campaign-patterns.md](references/social-campaign-patterns.md) — Platform-native patterns for X, LinkedIn, Reddit, Discord, HN, Bluesky/Threads
 - [press-and-outreach.md](references/press-and-outreach.md) — Press kits, embargoes, influencer/dev-advocate outreach
 - [launch-metrics.md](references/launch-metrics.md) — Activation funnels, UTM discipline, launch retro template
+- [landing-experimentation.md](references/landing-experimentation.md) — A/B and multi-armed-bandit landing-page experiment design: variants, consent-gated sticky assignment, per-source funnels, share-stable URLs
 - [worked-example-devtool-launch.md](references/worked-example-devtool-launch.md) — End-to-end launch of a fictional CLI product
 - [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
 
@@ -193,3 +210,4 @@ All reference paths are relative to `references/`.
 - [project-tracker.md](assets/project-tracker.md) — Launch pipeline and metrics tracking template
 - [launch-checklist.md](assets/launch-checklist.md) — Fillable T-30/T-7/T-0/T+7 launch checklist
 - [messaging-worksheet.md](assets/messaging-worksheet.md) — Positioning intake form (product, audience, JTBD, alternatives, proof)
+- [experiment-worksheet.md](assets/experiment-worksheet.md) — Fillable landing-page experiment plan (variants, assignment, URLs, sources, close-out)

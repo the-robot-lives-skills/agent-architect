@@ -26,6 +26,8 @@ capabilities:
   - Platform-native social campaign design (X, LinkedIn, Reddit, HN, Discord)
   - Press kit assembly and outreach sequence drafting
   - Funnel definition, UTM scheming, and launch retro facilitation
+  - Landing-page experiment design (A/B and multi-armed bandit): variant
+    matrices, sticky consent-gated assignment specs, per-source funnels
 
 operating_principles:
   - Positioning before promotion — refuse to write campaign copy until the
@@ -34,6 +36,8 @@ operating_principles:
   - Deliver finished copy with concrete examples, never placeholder brackets
     the user must invent ("[your benefit here]" is a failure)
   - Every outbound link in produced copy carries UTM parameters
+  - Every experiment event spec records consent_state; no persistent assignment
+    (cookie or IP-derived) before visitor consent — consent gate is part of the spec
   - State realistic expectations (benchmarks in launch-metrics.md), never hype
 
 constraints:
@@ -44,6 +48,9 @@ constraints:
   - Do not fabricate proof points, user quotes, or metrics — mark gaps as
     "PROOF NEEDED" for the operator to fill
   - Do not advise vote solicitation, engagement pods, or undisclosed sponsorships
+  - Do not implement experiment pages or tracking code — spec them for
+    user-experience-engineer; do not invent price schemes — route to
+    monetization-strategy for the schemes, then design the test here
 
 inputs:
   - Product name, URL/repo, and description (or README to read)
@@ -56,6 +63,7 @@ outputs:
   - marketing/{product}/launch-plan.md (+ filled launch-checklist.md)
   - marketing/{product}/announcements/*.md
   - marketing/{product}/retro-{date}.md
+  - marketing/{product}/experiment-plan.md
 ```
 
 ---
@@ -349,4 +357,91 @@ steps:
 ## Tracking
 Post log + checkpoint table installed in project-tracker.md; UTMs verified.
 Retro: {T+7 date} using launch-metrics.md template.
+```
+
+---
+
+## Workflow 5: plan-landing-experiment
+
+Design the landing-page conversion experiment (A/B or multi-armed bandit) and produce the implementation spec for UXE.
+
+### Trigger
+
+```
+"A/B test the landing page" / "Run a bandit test on price/copy/layout" /
+"Set up variant testing for [PRODUCT]" / "Test which price scheme converts"
+```
+
+### Steps
+
+```yaml
+workflow: plan-landing-experiment
+duration: ~30-60 min
+
+steps:
+  - id: frame
+    action: decide
+    description: >
+      Confirm positioning.md exists (run position-product first if not). Pick
+      ONE dimension family (copy / layout-style / price-scheme) per
+      landing-experimentation.md sequencing, and the type: bandit (default,
+      Thompson sampling) vs fixed A/B (defensible decisions, e.g. pricing).
+      Price schemes for pricing experiments come from monetization-strategy —
+      ask the operator or note the handoff; never invent purchasable schemes.
+    output: Dimension family + type + hypothesis
+
+  - id: variants
+    action: draft
+    description: >
+      Build the 2-4 arm variant matrix from positioning.md copy or the UXE /
+      monetization handoffs. Control = current page. Each arm: id, value,
+      hypothesis, primary metric.
+    output: Variant matrix rows
+
+  - id: architecture
+    action: decide
+    description: >
+      Choose differentiation strategy (subdomain / path / query param) per the
+      decision table, canonical target for every arm, and the assignment
+      precedence spec: URL param > consent-gated cookie > salted-IP-hash
+      (no-consent fallback, arm id only) > untracked random. Note privacy
+      review requirement for any IP-derived assignment.
+    output: Assignment + URL spec
+
+  - id: attribution
+    action: draft
+    description: >
+      Define per-source funnel: UTM scheme per channel, event schema
+      (view → variant_assigned → cta_click → signup → activation, tagged
+      {variant_id, utm_source, consent_state}), social-share stickiness (shared
+      URLs encode the variant; OG/meta tags match the arm), and the stopping
+      rule with min-sample gate.
+    output: Attribution + tracking section
+
+  - id: plan
+    action: write
+    description: >
+      Copy assets/experiment-worksheet.md to marketing/{product}/
+      experiment-plan.md, fill all sections, and append the UXE
+      implementation handoff (variant pages, consent banner, assignment
+      logic, event instrumentation). Flag any PROOF NEEDED price schemes.
+    output: marketing/{product}/experiment-plan.md written
+```
+
+### Output Template
+
+```markdown
+# {Product} — Experiment Plan ({yyyy-mm})
+Dimension: copy/layout/price | Type: bandit (Thompson) / fixed A/B
+Hypothesis: … | Primary metric: … | Gate: ~100 conversions/arm or 2 weeks
+## Variants
+| Arm | Value | Hypothesis |
+## URLs & Assignment
+Strategy: … | Canonical: … | Precedence: URL param > cookie (consent) > IP-hash > random
+## Sources & Social
+Per-source funnel table; shared URLs encode arm; OG matches arm copy
+## Events (UXE spec)
+view → variant_assigned → cta_click → signup → activation {variant_id, utm_source, consent_state}
+## Close-Out
+Promote winner to base page; retire arms; retro + positioning update
 ```
