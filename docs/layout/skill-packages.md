@@ -21,10 +21,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 
 | Package | Notes |
 |---------|--------|
-| `kb` | Knowledge orchestration |
-| `kb-research` | Source discovery |
-| `kb-curriculum` | Learning paths |
-| `kb-digest` | Depth-calibrated digests |
+| `knowledge-base` | Umbrella — research, curriculum, and digest playbooks under `references/` |
 
 ## MCP server development
 

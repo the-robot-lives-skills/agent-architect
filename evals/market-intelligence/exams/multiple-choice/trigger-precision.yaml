@@ -56,7 +56,7 @@ questions:
         correct: false
         distractor_type: close_confusion
       - label: D
-        text: kb-research
+        text: knowledge-base
         correct: false
         distractor_type: fabricated
     explanation: These are explicit triggers for market-intelligence.

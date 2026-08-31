@@ -32,12 +32,9 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 | Skill | Description |
 |-------|-------------|
-| [kb](kb/) | Gather, organize, and structure knowledge into learning paths, bibliographies, and research digests |
-| [kb-research](kb-research/) | Find and evaluate books, articles, papers, and open-access materials using parallel searches |
-| [kb-curriculum](kb-curriculum/) | Design structured learning paths with prerequisite mapping, difficulty calibration, and milestones |
-| [kb-digest](kb-digest/) | Synthesize research into knowledge digests calibrated from ELI5 through doctoral depth |
+| [knowledge-base](knowledge-base/) | Umbrella — learner-calibrated reading lists, curricula, and digests (research / curriculum / digest playbooks) |
 
-**Flow:** `kb-research` (find resources) → `kb-curriculum` (sequence them) → `kb-digest` (synthesize at target level)
+**Flow:** `knowledge-base` routes `references/research/` → `references/curriculum/` → `references/digest/`
 
 ### MCP Server Development
 

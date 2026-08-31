@@ -53,29 +53,13 @@ skills:
     category: passive-income
 
   # ── Knowledge management ─────────────────────────────────────────────────
-  kb:
-    tags: [knowledge, learning, research]
-    work_types: [research, learning, docs]
+  knowledge-base:
+    tags: [knowledge, learning, research, curriculum, bibliography, synthesis, writing]
+    work_types: [research, learning, docs, planning]
     providers: [claude, codex, grok]
+    notes: "Umbrella — research/curriculum/digest playbooks live in references/"
     category: knowledge
 
-  kb-research:
-    tags: [knowledge, research, bibliography]
-    work_types: [research, learning]
-    providers: [claude, codex, grok]
-    category: knowledge
-
-  kb-curriculum:
-    tags: [knowledge, curriculum, learning]
-    work_types: [learning, planning]
-    providers: [claude, codex, grok]
-    category: knowledge
-
-  kb-digest:
-    tags: [knowledge, synthesis, writing]
-    work_types: [research, docs, learning]
-    providers: [claude, codex, grok]
-    category: knowledge
 
   # ── MCP ──────────────────────────────────────────────────────────────────
   mcp-builder:
@@ -855,8 +839,7 @@ work_types:
     description: Research, R&D, knowledge gathering
     skills:
       - research-and-development
-      - kb-research
-      - kb
+      - knowledge-base
       - market-intelligence
     agents:
       - nb
@@ -882,10 +865,7 @@ work_types:
   learning:
     description: Curricula and knowledge digests
     skills:
-      - kb
-      - kb-research
-      - kb-curriculum
-      - kb-digest
+      - knowledge-base
     agents: [nb, npl-technical-writer, npl-winnower]
     commands: [annotate]
     editor_profiles: [vscode-docs]

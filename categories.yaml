@@ -25,16 +25,11 @@ categories:
 
   knowledge:
     title: Knowledge Management & Learning
-    description: Research, curricula, and digests
+    description: Research, curricula, and digests under knowledge-base/
     flow:
-      - kb-research
-      - kb-curriculum
-      - kb-digest
+      - knowledge-base
     skills:
-      - kb
-      - kb-research
-      - kb-curriculum
-      - kb-digest
+      - knowledge-base
 
   mcp:
     title: MCP Server Development

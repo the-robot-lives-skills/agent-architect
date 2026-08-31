@@ -163,7 +163,7 @@ Orchestration is **convention + catalog category flows**, not a runtime bus:
 | Domain | Sequence |
 |--------|----------|
 | Passive income | monetization-strategy → market-intelligence → (ai-templates \| content-publishing \| print-on-demand) → conversion-engineer |
-| Knowledge | kb-research → kb-curriculum → kb-digest (+ kb orchestrator) |
+| Knowledge | knowledge-base (research → curriculum → digest playbooks) |
 | MCP | mcp-builder → mcp-architect → mcp-forge |
 | Skills meta | skill-engineer (build) → skill-evaluator (test) → skill-engineer (patch) |
 | Delivery | story-to-release constrained by UX/persona skills |

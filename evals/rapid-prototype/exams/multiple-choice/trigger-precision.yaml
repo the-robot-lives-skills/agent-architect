@@ -56,7 +56,7 @@ questions:
         correct: false
         distractor_type: wrong_domain
       - label: D
-        text: kb-digest
+        text: knowledge-base
         correct: false
         distractor_type: fabricated
     explanation: "Sanity check" and "can-we-do-this" are explicit rapid-prototype triggers."

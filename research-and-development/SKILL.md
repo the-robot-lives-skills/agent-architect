@@ -49,9 +49,9 @@ The Research and Development skill brings scientific method rigor to technical a
 - **Building an evidence base** — "What does the data say about Z?" → systematic data collection and analysis
 - **Publishing findings** — "I ran an experiment and want to write it up" → finding synthesis and publication
 
-> For discovering and evaluating source materials, see **kb-research** (`references/output-formats.md`).
-> For structuring findings into learning paths, see **kb-curriculum** (`references/pedagogical-frameworks.md`).
-> For synthesizing findings at variable complexity, see **kb-digest** (SKILL.md).
+> For discovering and evaluating source materials, see **knowledge-base** (`references/research/`).
+> For structuring findings into learning paths, see **knowledge-base** (`references/curriculum/`).
+> For synthesizing findings at variable complexity, see **knowledge-base** (`references/digest/`).
 > For publishing findings as articles or newsletter content, see **content-publishing** (SKILL.md).
 > For validating market hypotheses specifically, see **market-intelligence** (`references/niche-discovery.md`).
 
@@ -211,24 +211,23 @@ Every experiment gets a structured log that tracks it from hypothesis through fi
 The R&D skill connects to the KB ecosystem at multiple points:
 
 ```
-kb-research → [prior art scan] → R&D Question Formation
+knowledge-base/research → [prior art scan] → R&D Question Formation
                                         ↓
                                Hypothesis → Experiment → Analysis
                                         ↓
-                               Findings → kb-digest [synthesis]
+                               Findings → knowledge-base/digest [synthesis]
                                         ↓
-                               kb-curriculum [learning paths]
+                               knowledge-base/curriculum [learning paths]
                                         ↓
                                content-publishing [articles]
 ```
 
 **Upstream (inputs to R&D):**
-- **kb-research** — Literature review and prior art discovery during question formation
-- **kb** — Existing knowledge that informs hypothesis design
+- **knowledge-base** (`references/research/`) — Literature review and prior art discovery during question formation
 
 **Downstream (outputs from R&D):**
-- **kb-digest** — Synthesize findings into digestible knowledge at any complexity level
-- **kb-curriculum** — Incorporate findings into learning paths when they change understanding
+- **knowledge-base** (`references/digest/`) — Synthesize findings into digestible knowledge at any complexity level
+- **knowledge-base** (`references/curriculum/`) — Incorporate findings into learning paths when they change understanding
 - **content-publishing** — Publish findings as articles, newsletters, or tutorials
 
 ## Quick Start Guides
@@ -272,10 +271,7 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **kb-research** — Resource discovery for prior art and literature review phases
-- **kb-curriculum** — Structure validated findings into learning paths
-- **kb-digest** — Synthesize findings into complexity-calibrated summaries
-- **kb** — Parent knowledge base skill; R&D feeds findings back into the KB
+- **knowledge-base** — Literature review, curricula, and digests; R&D feeds findings back into the KB
 - **content-publishing** — Publish findings as articles, newsletters, or tutorials
 - **market-intelligence** — Specialized hypothesis testing for market/niche validation
 - **dba-db-designer-and-tuning** — When experiments involve database performance measurement

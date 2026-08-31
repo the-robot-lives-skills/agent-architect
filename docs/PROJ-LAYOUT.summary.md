@@ -20,6 +20,7 @@ skills/
 │   ├── assets/
 │   └── scripts/                # optional
 ├── app-hydrator/               # SKILL.md + assets/ + references/
+├── knowledge-base/             # research / curriculum / digest playbooks
 ├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
 └── web-perf/                   # Core Web Vitals skill
 ```

@@ -52,7 +52,7 @@ questions:
         correct: false
         distractor_type: close_confusion
       - label: C
-        text: kb-curriculum
+        text: knowledge-base
         correct: false
         distractor_type: wrong_domain
       - label: D
@@ -72,7 +72,7 @@ questions:
         text: research-and-development
         correct: true
       - label: C
-        text: kb-research
+        text: knowledge-base
         correct: false
         distractor_type: wrong_domain
       - label: D
