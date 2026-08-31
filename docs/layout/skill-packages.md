@@ -27,9 +27,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 
 | Package | Notes |
 |---------|--------|
-| `mcp-builder` | Lifecycle coordinator |
-| `mcp-architect` | Spec / design |
-| `mcp-forge` | Implement / deploy |
+| `mcp-engineer` | Umbrella — architect and forge playbooks under `references/` |
 
 ## AI & agent engineering
 

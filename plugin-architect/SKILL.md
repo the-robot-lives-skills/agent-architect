@@ -56,7 +56,7 @@ Plugin systems are how software survives contact with users who need it to do th
 
 > For securing plugin boundaries against adversarial extensions, see **threat-modeler** (`SKILL.md`).
 > For designing the plugin management UI, see **user-experience-engineer** (`SKILL.md`).
-> For building an MCP server that exposes plugin capabilities, see **mcp-architect** (`SKILL.md`).
+> For building an MCP server that exposes plugin capabilities, see **mcp-engineer** (`references/architect/`).
 > For CLI-based plugin management interfaces, see **tui-engineer** (`SKILL.md`).
 
 ## Plugin Architecture Patterns
@@ -275,7 +275,7 @@ All reference paths are relative to `references/`.
 ## Related Skills
 
 - **threat-modeler** — Deep security analysis of plugin trust boundaries, capability models, and adversarial extension scenarios
-- **mcp-architect** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
+- **mcp-engineer** — MCP servers are themselves a plugin architecture; cross-pollinate patterns for tool registration and lifecycle
 - **tui-engineer** — CLI-based plugin management interfaces (`plugin install`, `plugin list`, `plugin enable`)
 - **user-experience-engineer** — Plugin marketplace UI, settings panels, extension management screens
 - **agentic-harness-engineer** — Agent tool systems are plugin architectures; shared patterns for registration, sandboxing, and lifecycle

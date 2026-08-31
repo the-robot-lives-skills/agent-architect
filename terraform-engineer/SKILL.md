@@ -367,7 +367,7 @@ All reference paths are relative to `references/`.
 
 - **threat-modeler** — Security review of infrastructure architectures, compliance mapping
 - **dba-db-designer-and-tuning** — Database schema design and optimization for provisioned databases
-- **mcp-architect** — When Terraform provisions infrastructure that MCP servers run on
+- **mcp-engineer** — When Terraform provisions infrastructure that MCP servers run on
 - **skill-engineer** — For creating new Terraform-adjacent skills (e.g., cloud-cost-optimizer)
 - **user-experience-engineer** — Dashboards and visualizations for infrastructure state
 

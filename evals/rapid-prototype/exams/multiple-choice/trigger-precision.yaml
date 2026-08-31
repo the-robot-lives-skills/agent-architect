@@ -15,7 +15,7 @@ questions:
         correct: false
         distractor_type: close_confusion
       - label: C
-        text: mcp-forge
+        text: mcp-engineer
         correct: false
         distractor_type: wrong_domain
       - label: D

@@ -11,7 +11,7 @@ extended_description: >
   surface, plan versioning or deprecation, choose REST vs GraphQL vs gRPC, or author an
   OpenAPI spec — even if they don't say "API design." Also trigger on: REST, GraphQL,
   OpenAPI, swagger, contract-first, endpoint design, pagination, webhook design, API review.
-  NOT for MCP server design (mcp-architect/builder/forge), database schema design
+  NOT for MCP server design (mcp-engineer), database schema design
   (dba-db-designer-and-tuning), or implementing the backend service itself.
 ch-description: >-
   設計與審查契約優先的 REST、GraphQL、gRPC、OpenAPI 與 webhook API，涵蓋結構、驗證、分頁、錯誤、版本與棄用。適用於新契約、端點稽核、協定選擇及安全演進；不適用於實作或 MCP／資料庫設計。
@@ -53,7 +53,7 @@ API Designer is the **contract phase** of service development. The API contract 
 - **Authoring an OpenAPI 3.1 spec** — schema-first authoring with reusable components, examples, and lint gates
 - **Defining cross-cutting standards** — org-wide error format, pagination, versioning, and webhook conventions
 
-> For MCP server tool-surface design, see **mcp-architect** (its `references/tool-manifest-guide.md`) — MCP tools are LLM-facing contracts with different design rules.
+> For MCP server tool-surface design, see **mcp-engineer** (`references/architect/tool-manifest-guide.md`) — MCP tools are LLM-facing contracts with different design rules.
 > For the persistence schema behind your resources, see **dba-db-designer-and-tuning** — resource models and table models should be designed separately and mapped deliberately.
 > For publishing API reference docs from the finished spec, see **technical-writer** (its `references/doc-types/api-documentation.md`).
 
@@ -187,8 +187,7 @@ All reference paths are relative to `references/`.
 
 ## Related Skills
 
-- **mcp-architect** — designs MCP server tool surfaces; use it instead of this skill when the "API" is an MCP server consumed by LLMs
-- **mcp-builder / mcp-forge** — MCP ecosystem reference and implementation scaffolds; adjacent, not overlapping
+- **mcp-engineer** — designs MCP server tool surfaces and scaffolds; use it instead of this skill when the "API" is an MCP server consumed by LLMs
 - **dba-db-designer-and-tuning** — designs the persistence schema your resources map onto; hand off the resource model
 - **technical-writer** — turns the finished OpenAPI spec into published reference docs and onboarding guides
 - **threat-modeler** — STRIDE review of the auth model and attack surface once the contract is drafted

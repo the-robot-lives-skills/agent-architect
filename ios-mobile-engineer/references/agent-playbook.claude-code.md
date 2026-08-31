@@ -996,5 +996,5 @@ What features do you need?
 - For App Store listing optimization (ASO): the **seo-guru** skill — ASO shares DNA with SEO
 - For packaging app templates as digital products: the **ai-templates** skill — its `references/product-types/` directory (in that skill's directory, not here)
 - For GPU-intensive iOS apps: the **metal-graphics-dev** skill (its SKILL.md and `references/agent-playbook.claude-code.md`)
-- For building APIs that the iOS app consumes: the **mcp-builder** skill, or project-specific backend docs
+- For building APIs that the iOS app consumes: the **mcp-engineer** skill, or project-specific backend docs
 - For Android companion app: the **android-mobile** skill (its SKILL.md)

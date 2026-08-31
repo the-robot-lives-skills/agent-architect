@@ -95,7 +95,7 @@ outputs:
     - "None — all output is file-based; no git commits, no deploys"
 
   handoff:
-    - skill: mcp-builder
+    - skill: mcp-engineer
       artifact: "Agent harness scaffold"
       description: "Extend with MCP server tool definitions"
     - skill: threat-modeler

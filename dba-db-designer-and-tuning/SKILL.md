@@ -396,7 +396,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **skill-engineer** — Meta-skill for designing, building, and validating new skills; includes the MCP/tool catalog with database tooling
 - **content-publishing** — Write database design tutorials, migration guides, and PostgreSQL optimization articles
 - **seo-guru** — Optimize technical database documentation for search engines and AI answer engines
-- **mcp-builder** — Build MCP tools that interact with databases for schema introspection or query analysis
+- **mcp-engineer** — Build MCP tools that interact with databases for schema introspection or query analysis
 - **user-experience-engineer** — Design admin dashboards and database management UIs
 
 ## Bundled Resources

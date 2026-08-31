@@ -310,7 +310,7 @@ All reference paths are relative to `references/`.
 - **user-experience-engineer** — Design security dashboards, compliance reporting UIs, or documentation sites
 - **seo-guru** — Optimize security-focused content for discoverability
 - **content-publishing** — Write security advisories, post-mortems, or educational articles
-- **mcp-architect** — Design secure MCP server architectures with auth strategies
+- **mcp-engineer** — Design secure MCP server architectures with auth strategies (`references/architect/`)
 - **knowledge-base** — Build structured learning paths for security topics
 
 ## Bundled Resources

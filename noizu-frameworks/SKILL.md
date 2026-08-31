@@ -60,7 +60,7 @@ The Noizu ecosystem provides:
 
 > For deploying Noizu services to Kubernetes, see **kubernetes-engineer**.
 > For Ecto schema design beyond what entities generates, see **dba-db-designer-and-tuning**.
-> For building MCP servers backed by GenAI, see **mcp-forge**.
+> For building MCP servers backed by GenAI, see **mcp-engineer**.
 
 ## Ecosystem at a Glance
 
@@ -155,7 +155,7 @@ Read `04-genai-core.md` + `05-genai-providers.md` (GenAI thread) + `07-elixir-we
 
 - **kubernetes-engineer** — Deploy Noizu service pools to Kubernetes clusters
 - **dba-db-designer-and-tuning** — Ecto schema design for entity persistence layers
-- **mcp-forge** — Build MCP servers backed by GenAI
+- **mcp-engineer** — Build MCP servers backed by GenAI
 - **terraform-engineer** — Provision infrastructure for Noizu services
 
 ## Bundled Resources

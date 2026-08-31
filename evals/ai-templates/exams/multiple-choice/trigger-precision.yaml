@@ -15,7 +15,7 @@ questions:
         correct: true
         distractor_type: null
       - label: B
-        text: mcp-forge
+        text: mcp-engineer
         correct: false
         distractor_type: close_confusion
       - label: C
@@ -28,7 +28,7 @@ questions:
         distractor_type: fabricated
     explanation: >
       Building a sellable AI product (ChatGPT plugin sold as a digital
-      product) is the core trigger for ai-templates. mcp-forge is about
+      product) is the core trigger for ai-templates. mcp-engineer is about
       server implementation, not product monetization.
 
   - id: tp-002
@@ -91,11 +91,11 @@ questions:
         correct: false
         distractor_type: over_generalized
       - label: B
-        text: mcp-architect
+        text: mcp-engineer
         correct: true
         distractor_type: null
       - label: C
-        text: mcp-forge
+        text: api-designer
         correct: false
         distractor_type: close_confusion
       - label: D
@@ -103,13 +103,13 @@ questions:
         correct: false
         distractor_type: wrong_domain
     explanation: >
-      MCP server tool surface design is mcp-architect territory.
-      mcp-forge is for scaffolding/implementation, not spec design.
+      MCP server tool surface design is mcp (architect playbook).
+      api-designer is REST/GraphQL; plugin-architect is generic hosts.
 
   - id: tp-005
     question: >
       Which scenario is closest to the boundary between ai-templates and
-      mcp-builder but should still trigger ai-templates?
+      mcp but should still trigger ai-templates?
     options:
       - label: A
         text: "I want to build and sell an MCP server as a digital product"
@@ -130,4 +130,4 @@ questions:
     explanation: >
       Selling an MCP server as a digital product triggers ai-templates
       because the intent is product monetization. Internal MCP server
-      building triggers mcp-builder instead.
+      building triggers mcp-engineer instead.

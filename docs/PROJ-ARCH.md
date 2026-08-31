@@ -107,7 +107,7 @@ Principle (skill-engineer): self-containment; cross-refs are advisory never requ
 | Archetype | Shape | Examples |
 |-----------|-------|----------|
 | Catalog | Heavy KB, light process | `seo-guru`, `noizu-frameworks` |
-| Workflow | Phased process | `ai-templates`, MCP trio |
+| Workflow | Phased process | `ai-templates`, `mcp-engineer` |
 | Service | Deep multi-format library | `user-experience-engineer` |
 | Strategy | Decision frameworks | `monetization-strategy` |
 | Meta | Generates/tests skills | `skill-engineer`, `skill-evaluator` |
@@ -164,7 +164,7 @@ Orchestration is **convention + catalog category flows**, not a runtime bus:
 |--------|----------|
 | Passive income | monetization-strategy → market-intelligence → (ai-templates \| content-publishing \| print-on-demand) → conversion-engineer |
 | Knowledge | knowledge-base (research → curriculum → digest playbooks) |
-| MCP | mcp-builder → mcp-architect → mcp-forge |
+| MCP | mcp-engineer (architect → forge playbooks) |
 | Skills meta | skill-engineer (build) → skill-evaluator (test) → skill-engineer (patch) |
 | Delivery | story-to-release constrained by UX/persona skills |
 

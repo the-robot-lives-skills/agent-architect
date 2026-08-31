@@ -33,15 +33,11 @@ categories:
 
   mcp:
     title: MCP Server Development
-    description: Specify, implement, and coordinate MCP servers
+    description: Specify, implement, and deploy MCP servers under mcp-engineer/
     flow:
-      - mcp-builder
-      - mcp-architect
-      - mcp-forge
+      - mcp-engineer
     skills:
-      - mcp-builder
-      - mcp-architect
-      - mcp-forge
+      - mcp-engineer
 
   agents:
     title: AI & Agent Engineering

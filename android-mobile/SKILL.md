@@ -330,7 +330,7 @@ All reference paths are relative to `references/`.
 - **seo-guru** — ASO optimization for Play Store discoverability
 - **content-publishing** — App marketing through technical content and tutorials
 - **ai-templates** — Package app templates or starter kits as digital products
-- **mcp-builder** — Build MCP servers that mobile apps can interact with via API
+- **mcp-engineer** — Build MCP servers that mobile apps can interact with via API
 
 ## Bundled Resources
 

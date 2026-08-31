@@ -10,7 +10,7 @@ extended_description: >-
   or serve versioned prompts over MCP. Also triggers on LLMLingua, compactness, best-version symlink,
   meta-prompt, lossless-by-reference, prompt eval. NOT for building skills (skill-engineer), designing
   agents (agent-architect), media assets (media-generator), scoring finished skills
-  (skill-evaluator), or designing/building MCP servers (mcp-architect / mcp-builder) — specs only a prompt-store record.
+  (skill-evaluator), or designing/building MCP servers (mcp-engineer) — specs only a prompt-store record.
 ch-description: >-
   壓縮或改寫提示詞，同時保留必要行為；記錄損失並以評測比較版本。適用於詞元預算、提示詞變體、緊湊格式或版本化提示詞儲存規格。
 ---

@@ -107,9 +107,9 @@ outputs:
     - "Creates .claude/agents/ directory if absent when writing agent files"
 
   handoff:
-    - skill: mcp-architect
+    - skill: mcp-engineer
       artifact: "Agent definition file"
-      description: "Hand off to mcp-architect when the agent requires custom MCP tool design"
+      description: "Hand off to mcp-engineer when the agent requires custom MCP tool design"
     - skill: skill-engineer
       artifact: "Agent definition file"
       description: "Hand off to skill-engineer when packaging the agent as a reusable Claude Code skill"

@@ -37,7 +37,7 @@ operating_principles:
   - Errors, pagination, and auth are designed with the same rigor as the happy path
 
 constraints:
-  - Never design MCP server tool surfaces — redirect to mcp-architect
+  - Never design MCP server tool surfaces — redirect to mcp-engineer
   - Never design database schemas — redirect to dba-db-designer-and-tuning; only hand off the resource model
   - Never implement handlers, resolvers, or service code — output is contracts and design docs only
   - Never propose a silent breaking change; every breaking change gets a deprecation timeline

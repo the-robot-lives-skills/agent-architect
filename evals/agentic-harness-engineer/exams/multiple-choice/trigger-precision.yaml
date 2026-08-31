@@ -74,7 +74,7 @@ questions:
         correct: false
         distractor_type: wrong_domain
       - label: D
-        text: mcp-architect
+        text: mcp-engineer
         correct: false
         distractor_type: fabricated
     explanation: >
@@ -87,7 +87,7 @@ questions:
       Which skill handles this?
     options:
       - label: A
-        text: mcp-forge
+        text: mcp-engineer
         correct: false
         distractor_type: close_confusion
       - label: B
@@ -104,7 +104,7 @@ questions:
         distractor_type: over_generalized
     explanation: >
       Tool sandboxing in the context of AI agents is an explicit trigger for
-      agentic-harness-engineer. mcp-forge handles MCP server implementation,
+      agentic-harness-engineer. mcp-engineer handles MCP server implementation,
       not agent tool sandboxing patterns.
 
   - id: tp-005

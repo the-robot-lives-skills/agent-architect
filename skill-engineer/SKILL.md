@@ -364,7 +364,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **skill-evaluator** — Runs task-flow, dialogue, and exam-based *evals* against a finished skill. skill-engineer *builds and self-checks*; skill-evaluator *tests at depth across scenarios/models*. Hand off after scaffolding.
 - **agent-architect** — Designs standalone agent/subagent definitions (`.claude/agents/*.md`). Use it when the deliverable is an *agent*, not a *skill module*.
 - **agentic-harness-engineer** — Designs the runtime harness (loops, tool sandboxing, guardrails, red-teaming) an agent runs inside.
-- **mcp-architect / mcp-builder / mcp-forge** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
+- **mcp-engineer** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
 - **plugin-architect** — Designs Claude Code plugins (bundled commands/hooks/agents), a layer above individual skills.
 - **prompt-optimizer** — Compresses/restyles individual prompts and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
 

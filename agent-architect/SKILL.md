@@ -38,7 +38,7 @@ Build powerful, reliable AI agents using 2025-2026 research-backed patterns, bat
 - **Integrating NPL into an agent** — Intuition pumps, psychodynamic state, runtime flags
 - **Evaluating agent quality** — Scoring rubric, checklist, scenario testing
 
-> For building MCP servers that agents consume, see **mcp-architect** or **mcp-forge**.
+> For building MCP servers that agents consume, see **mcp-engineer**.
 > For Kubernetes-specific agent patterns, see **kubernetes-engineer**.
 > For packaging agents as sellable products, see **ai-templates**.
 
@@ -261,8 +261,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 ## Related Skills
 
 - **skill-engineer** — Meta-skill for building any skill (not just agents)
-- **mcp-architect** — Design MCP servers that agents consume
-- **mcp-forge** — Build and deploy MCP servers
+- **mcp-engineer** — Design, build, and deploy MCP servers that agents consume
 - **kubernetes-engineer** — K8s-specific agent patterns
 - **threat-modeler** — Security analysis for agent systems
 - **ai-templates** — Package agents as products

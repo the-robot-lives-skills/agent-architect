@@ -60,25 +60,12 @@ skills:
     notes: "Umbrella — research/curriculum/digest playbooks live in references/"
     category: knowledge
 
-
   # ── MCP ──────────────────────────────────────────────────────────────────
-  mcp-builder:
-    tags: [mcp, agents, coordinator]
+  mcp-engineer:
+    tags: [mcp, agents, architecture, security, implementation, scaffold]
     work_types: [feature-dev, mcp, planning]
     providers: [claude, codex, grok]
-    notes: "Parent coordinator for MCP lifecycle"
-    category: mcp
-
-  mcp-architect:
-    tags: [mcp, design, architecture, security]
-    work_types: [planning, mcp, feature-dev]
-    providers: [claude, codex, grok]
-    category: mcp
-
-  mcp-forge:
-    tags: [mcp, implementation, scaffold]
-    work_types: [feature-dev, mcp]
-    providers: [claude, codex, grok]
+    notes: "Umbrella — architect/forge playbooks live in references/"
     category: mcp
 
   # ── AI & agents ──────────────────────────────────────────────────────────
@@ -745,9 +732,7 @@ work_types:
     skills:
       - agent-architect
       - agentic-harness-engineer
-      - mcp-builder
-      - mcp-architect
-      - mcp-forge
+      - mcp-engineer
       - persona-session
       - agents-sdk
       - cloudflare
@@ -777,9 +762,7 @@ work_types:
   mcp:
     description: MCP server design and implementation
     skills:
-      - mcp-builder
-      - mcp-architect
-      - mcp-forge
+      - mcp-engineer
     agents: [npl-author, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
     commands: [reflect]
     editor_profiles: [vscode-agents]

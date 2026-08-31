@@ -34,6 +34,7 @@ skills/   (Portfolio/skills)
 ├── <skill-name>/                 # Canonical skill packages
 ├── app-hydrator/                 # Portfolio app hydration
 ├── knowledge-base/               # Knowledge pack (research/curriculum/digest playbooks)
+├── mcp-engineer/                 # MCP pack (architect/forge playbooks)
 ├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
 └── web-perf/                     # Core Web Vitals skill
 ```

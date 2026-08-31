@@ -44,7 +44,7 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
   - [ ] `skill-evaluator` — testing/scoring/regressing a finished skill across scenarios & models (skill-engineer *builds*; skill-evaluator *evals*)
   - [ ] `agent-architect` — designing standalone agent/subagent definitions (`.claude/agents/*.md`)
   - [ ] `agentic-harness-engineer` — agent runtime harness: loops, tool sandboxing, guardrails, red-teaming
-  - [ ] `mcp-architect` / `mcp-builder` / `mcp-forge` — specifying and building MCP *servers* (skill-engineer only *wires existing* MCP tools)
+  - [ ] `mcp-engineer` — specifying and building MCP *servers* (skill-engineer only *wires existing* MCP tools)
   - [ ] `plugin-architect` — Claude Code plugin design (bundled commands/hooks/agents)
 - [ ] No trigger competition with **portfolio skills** whose surface can look similar:
   - [ ] `user-experience-engineer` — UI design, landing pages, wireframes, style guides

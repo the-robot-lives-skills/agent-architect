@@ -286,7 +286,7 @@ All reference paths are relative to `references/`.
 - **ai-templates** — Package app templates, starter kits, or SwiftUI component libraries for sale
 - **content-publishing** — Write tutorials about iOS development to build authority
 - **metal-graphics-dev** — GPU programming for games or graphics-intensive iOS apps
-- **mcp-builder** — Build MCP servers that iOS apps can communicate with via API
+- **mcp-engineer** — Build MCP servers that iOS apps can communicate with via API
 
 ## Bundled Resources
 

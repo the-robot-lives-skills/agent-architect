@@ -11,7 +11,7 @@ questions:
         text: plugin-architect
         correct: true
       - label: B
-        text: mcp-architect
+        text: mcp-engineer
         correct: false
         distractor_type: close_confusion
       - label: C
@@ -45,7 +45,7 @@ questions:
     question: '"Add-on system" and "middleware pipeline" are triggers for which skill?'
     options:
       - label: A
-        text: mcp-architect
+        text: mcp-engineer
         correct: false
         distractor_type: close_confusion
       - label: B
@@ -68,7 +68,7 @@ questions:
         text: plugin-architect
         correct: true
       - label: B
-        text: mcp-forge
+        text: mcp-engineer
         correct: false
         distractor_type: close_confusion
       - label: C
@@ -82,13 +82,13 @@ questions:
     explanation: Hot-reloading plugins is an explicit plugin-architect trigger.
 
   - id: tp-005
-    question: What distinguishes plugin-architect from mcp-architect?
+    question: What distinguishes plugin-architect from mcp-engineer-engineer?
     options:
       - label: A
-        text: "plugin-architect designs general extension systems; mcp-architect designs MCP protocol servers specifically"
+        text: "plugin-architect designs general extension systems; mcp-engineer designs MCP protocol servers specifically"
         correct: true
       - label: B
-        text: "mcp-architect replaces plugin-architect for all plugin work"
+        text: "mcp-engineer replaces plugin-architect for all plugin work"
         correct: false
         distractor_type: fabricated
       - label: C
@@ -99,4 +99,4 @@ questions:
         text: "plugin-architect only handles JavaScript"
         correct: false
         distractor_type: wrong_domain
-    explanation: plugin-architect is general-purpose; mcp-architect is MCP-protocol-specific.
+    explanation: plugin-architect is general-purpose; mcp-engineer is MCP-protocol-specific.

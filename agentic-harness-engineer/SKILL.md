@@ -39,7 +39,7 @@ Full-lifecycle skill for building production-grade LLM agentic systems. Covers a
 - **Deploying agents to production** — Scaling, rate limiting, failover, cost control
 - **Building agent UIs** — Chat interfaces, admin dashboards, tool approval workflows
 
-> For MCP server design and implementation, see **mcp-builder** / **mcp-architect** / **mcp-forge**.
+> For MCP server design and implementation, see **mcp-engineer**.
 > For Claude API specifics (caching, thinking, batch), see **claude-api**.
 > For threat modeling methodology (STRIDE, PASTA), see **threat-modeler**.
 > For database design backing agent memory, see **dba-db-designer-and-tuning**.
@@ -312,7 +312,7 @@ All paths relative to `references/`.
 ## Related Skills
 
 - **agent-architect** — For agent design and specification; this skill covers production harness implementation (guardrails, evals, runtime safety)
-- **mcp-builder** / **mcp-architect** / **mcp-forge** — For building MCP tool servers that agents consume
+- **mcp-engineer** — For building MCP tool servers that agents consume
 - **claude-api** — For Claude-specific API features (caching, thinking, batch, tool use)
 - **threat-modeler** — For formal threat modeling methodology (STRIDE, PASTA, attack trees)
 - **dba-db-designer-and-tuning** — For designing databases backing agent memory and state

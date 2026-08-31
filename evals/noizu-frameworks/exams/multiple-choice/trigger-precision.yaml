@@ -56,7 +56,7 @@ questions:
         correct: false
         distractor_type: wrong_domain
       - label: D
-        text: mcp-builder
+        text: mcp-engineer
         correct: false
         distractor_type: fabricated
     explanation: GenAI.Thread and InferenceProviderBehaviour are Noizu Elixir library APIs.

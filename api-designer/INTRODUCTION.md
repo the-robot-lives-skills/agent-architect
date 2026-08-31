@@ -101,7 +101,7 @@ conventions:
     - "One API (bounded context) per design document and spec file"
     - "Every error response follows RFC 9457 problem details"
   anti_patterns:
-    - "Do not use this skill for MCP server design — that is mcp-architect/mcp-builder/mcp-forge"
+    - "Do not use this skill for MCP server design — that is mcp-engineer"
     - "Do not use it for database schema design — that is dba-db-designer-and-tuning"
     - "Do not ask it to implement handlers/resolvers — it designs contracts, not services"
     - "Do not version by breaking silently — every breaking change goes through the evolution workflow"

@@ -40,11 +40,9 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 | Skill | Description |
 |-------|-------------|
-| [mcp-builder](mcp-builder/) | Parent coordinator for the full MCP lifecycle — routes between architect and forge phases |
-| [mcp-architect](mcp-architect/) | Checklist-driven specification and design: tool surface, transport, auth, security |
-| [mcp-forge](mcp-forge/) | Implementation engineer: scaffold, build, test, containerize, and deploy MCP servers |
+| [mcp-engineer](mcp-engineer/) | Umbrella — spec (architect playbook), scaffold/deploy (forge playbook), ecosystem/SDK/transport |
 
-**Flow:** `mcp-builder` (coordinate) → `mcp-architect` (design) → `mcp-forge` (build)
+**Flow:** `mcp-engineer` routes `references/architect/` → `references/forge/`
 
 ### AI & Agent Engineering
 
