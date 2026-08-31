@@ -24,8 +24,8 @@ A persona session is a **sticky mode**, not a single reply. Invoking the skill e
 Establish the mode. See playbook Workflow 1 for the step list. Key points:
 
 - **Resolve scope once.** `echo $NPL_ORG $NPL_PROJECT` at adoption and reuse the literals for the whole session.
-- **Load enough continuity.** `Persona.Get` returns ~10 recent journal entries and a KB index — usually enough. Pull deeper history with `Persona.Journal.List` only when the user asks to resume a specific thread.
-- **Surface the todo list.** `Ticket.List {assignee: slug, status: "open"}` so the persona (and user) start with shared awareness of outstanding work.
+- **Load enough continuity.** `Persona_Get` returns ~10 recent journal entries and a KB index — usually enough. Pull deeper history with `Persona_Journal_List` only when the user asks to resume a specific thread.
+- **Surface the todo list.** `Ticket_List {assignee: slug, status: "open"}` so the persona (and user) start with shared awareness of outstanding work.
 - **Announce clearly.** The user must know the session's voice has changed: `[@slug] active — <one-line identity>. N open tasks.`
 
 ## Maintain
@@ -56,7 +56,7 @@ This keeps each persona's journal coherent — the outgoing one gets a clean clo
 
 Return to plain Claude (playbook Workflow 4):
 
-1. **Final flush** — `Persona.Journal.Add` with a `reflection`-category session summary; `Persona.Update` if voice, relationships, or expertise evolved (merge into existing metadata — never partial-overwrite).
+1. **Final flush** — `Persona_Journal_Add` with a `reflection`-category session summary; `Persona_Update` if voice, relationships, or expertise evolved (merge into existing metadata — never partial-overwrite).
 2. **Confirm** — `[@slug] signing off. Back to plain Claude.` and drop the prefix from then on.
 
 Triggers: explicit ("drop the persona", "back to normal"), or natural session wind-down. When in doubt, ask before releasing — a user mid-task expects the persona to still be there.
@@ -65,7 +65,7 @@ Triggers: explicit ("drop the persona", "back to normal"), or natural session wi
 
 | | Persistent (default) | Ephemeral (`--ephemeral`) |
 |--|----------------------|----------------------------|
-| Source of truth | `Persona.Get` from MCP | inline description / named archetype |
+| Source of truth | `Persona_Get` from MCP | inline description / named archetype |
 | Adoption loads | definition + journal + tasks | nothing |
 | Per-turn writes | journal / tickets / knowledge | **none** |
 | `⟢ state` line | yes | omitted |
@@ -77,7 +77,7 @@ Ephemeral is the correct fallback when the personas MCP is unavailable: you can 
 ## Failure & edge handling
 
 - **MCP down** → decline persistent mode, offer ephemeral; never write state to disk.
-- **Slug not found** → `Persona.List` near matches, or populate (Workflow 5).
+- **Slug not found** → `Persona_List` near matches, or populate (Workflow 5).
 - **`$NPL_ORG` unset** → ask; don't guess the org.
 - **Multi-persona panel asked of one session** → refuse, recommend parallel `Task(@npl-persona …)` threads.
 - **Character vs correctness conflict** → correctness/safety wins; note the tension in one in-character line.

@@ -21,24 +21,24 @@ echo $NPL_PROJECT   # e.g. noizu-infra
 Hidden tools are invoked through the discovery dispatcher:
 
 ```
-ToolCall(tool: "Persona.Get", arguments: {"persona": "sarah-architect", "organization": "noizu-labs"})
+ToolCall(tool: "Persona_Get", arguments: {"persona": "sarah-architect", "organization": "noizu-labs"})
 ```
 
 ## Tool Map
 
 | Concern | Tool | Arguments |
 |---------|------|-----------|
-| Load persona (+ recent journal + KB index) | `Persona.Get` | `{persona, organization}` |
-| Create persona | `Persona.Create` | `{organization, slug, name, role, bio, tags, metadata}` |
-| Edit definition | `Persona.Update` | `{persona, organization, ...partial}`; a `metadata` object **replaces** the stored one |
-| List personas | `Persona.List` | `{organization, project?, status?, tag?}` |
-| Archive / delete | `Persona.Update {status: "archived"}` / `Persona.Delete` | prefer archive |
-| Append work-log entry | `Persona.Journal.Add` | `{persona, organization, body, category, title, actor, tags}` |
-| Read work log | `Persona.Journal.List` | `{persona, organization, category?, limit?}` |
-| Add knowledge article | `Persona.Knowledge.Add` | `{persona, organization, slug, title, body, source, tags}` |
-| Read / search knowledge | `Persona.Knowledge.Get` / `Persona.Knowledge.List` | by slug or tag |
-| Update / remove knowledge | `Persona.Knowledge.Update` / `Persona.Knowledge.Delete` | |
-| Tasks (the persona's todo list) | `Ticket.Create` / `Ticket.List` / `Ticket.Update` / `Ticket.Comment` | `assignee = <persona-slug>` |
+| Load persona (+ recent journal + KB index) | `Persona_Get` | `{persona, organization}` |
+| Create persona | `Persona_Create` | `{organization, slug, name, role, bio, tags, metadata}` |
+| Edit definition | `Persona_Update` | `{persona, organization, ...partial}`; a `metadata` object **replaces** the stored one |
+| List personas | `Persona_List` | `{organization, project?, status?, tag?}` |
+| Archive / delete | `Persona_Update {status: "archived"}` / `Persona_Delete` | prefer archive |
+| Append work-log entry | `Persona_Journal_Add` | `{persona, organization, body, category, title, actor, tags}` |
+| Read work log | `Persona_Journal_List` | `{persona, organization, category?, limit?}` |
+| Add knowledge article | `Persona_Knowledge_Add` | `{persona, organization, slug, title, body, source, tags}` |
+| Read / search knowledge | `Persona_Knowledge_Get` / `Persona_Knowledge_List` | by slug or tag |
+| Update / remove knowledge | `Persona_Knowledge_Update` / `Persona_Knowledge_Delete` | |
+| Tasks (the persona's todo list) | `Ticket_Create` / `Ticket_List` / `Ticket_Update` / `Ticket_Comment` | `assignee = <persona-slug>` |
 
 ## Journal categories
 
@@ -51,7 +51,7 @@ Pick the category that matches the turn so later reads can filter:
 | `reflection` | self-assessment, voice notes, growth, end-of-session summaries |
 
 ```
-ToolCall(tool: "Persona.Journal.Add", arguments: {
+ToolCall(tool: "Persona_Journal_Add", arguments: {
   "persona": "sarah-architect", "organization": "noizu-labs",
   "category": "decision",
   "title": "Auth layer: session tokens over JWT",
@@ -67,20 +67,20 @@ There is no persona-specific task store. A persona's todo list is **the set of t
 
 ```
 # this persona's open tasks (load at adoption)
-ToolCall(tool: "Ticket.List", arguments: {
+ToolCall(tool: "Ticket_List", arguments: {
   "organization": "noizu-labs", "assignee": "sarah-architect", "status": "open"
 })
 
 # create a task that surfaced this turn
-ToolCall(tool: "Ticket.Create", arguments: {
+ToolCall(tool: "Ticket_Create", arguments: {
   "organization": "noizu-labs", "project": "noizu-infra",
   "title": "Spike opaque-token revocation latency", "ticket_type": "task",
   "priority": "high", "assignee": "sarah-architect", "reporter": "sarah-architect"
 })
 
 # progress / complete
-ToolCall(tool: "Ticket.Update", arguments: {"ticket": "<uuid>", "status": "in_progress"})
-ToolCall(tool: "Ticket.Comment", arguments: {"ticket": "<uuid>", "body": "Spike done — p99 < 3ms with Redis."})
+ToolCall(tool: "Ticket_Update", arguments: {"ticket": "<uuid>", "status": "in_progress"})
+ToolCall(tool: "Ticket_Comment", arguments: {"ticket": "<uuid>", "body": "Spike done — p99 < 3ms with Redis."})
 ```
 
 ## The persist-as-you-work loop
@@ -90,23 +90,23 @@ After each substantive turn, classify what changed and write only what's warrant
 ```
 turn produced…                    → write
 ─────────────────────────────────   ──────────────────────────────────────────
-concrete work / analysis            Persona.Journal.Add   (category: work_log)
-a decision + rationale              Persona.Journal.Add   (category: decision)
-a new work item                     Ticket.Create         (assignee = slug)
-progress on an existing item        Ticket.Update / Ticket.Comment
-a durable, reusable learning        Persona.Knowledge.Add (slug + title + body)
-voice / relationship evolution      Persona.Update        (merge into metadata)
+concrete work / analysis            Persona_Journal_Add   (category: work_log)
+a decision + rationale              Persona_Journal_Add   (category: decision)
+a new work item                     Ticket_Create         (assignee = slug)
+progress on an existing item        Ticket_Update / Ticket_Comment
+a durable, reusable learning        Persona_Knowledge_Add (slug + title + body)
+voice / relationship evolution      Persona_Update        (merge into metadata)
 nothing substantive                 — (no write; no ⟢ state line)
 ```
 
 ### Updating `metadata` safely
 
-`Persona.Update` with a `metadata` object **replaces** the stored object wholesale. To evolve one field (e.g. add a relationship), **read current state with `Persona.Get`, merge your change into the existing metadata, then write the whole object back**. Never send a partial metadata object — you will silently drop voice/personality/expertise.
+`Persona_Update` with a `metadata` object **replaces** the stored object wholesale. To evolve one field (e.g. add a relationship), **read current state with `Persona_Get`, merge your change into the existing metadata, then write the whole object back**. Never send a partial metadata object — you will silently drop voice/personality/expertise.
 
 ```
-1. cur = Persona.Get {persona, organization}      # cur.metadata = {voice, personality, expertise, relationships}
+1. cur = Persona_Get {persona, organization}      # cur.metadata = {voice, personality, expertise, relationships}
 2. merged = {...cur.metadata, relationships: [...cur.metadata.relationships, newRel]}
-3. Persona.Update {persona, organization, metadata: merged}
+3. Persona_Update {persona, organization, metadata: merged}
 ```
 
 ## Knowledge base
@@ -114,7 +114,7 @@ nothing substantive                 — (no write; no ⟢ state line)
 Capture learnings that are worth recalling in a *future* session — not transient turn detail (that's the journal). Good knowledge articles are reusable: a pattern, a gotcha, a decision the persona will defend again.
 
 ```
-ToolCall(tool: "Persona.Knowledge.Add", arguments: {
+ToolCall(tool: "Persona_Knowledge_Add", arguments: {
   "persona": "sarah-architect", "organization": "noizu-labs",
   "slug": "revocation-over-statelessness",
   "title": "Prefer revocable session tokens on admin planes",

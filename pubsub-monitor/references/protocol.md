@@ -44,49 +44,49 @@ Both bundled scripts do this automatically (`mcp_session_init`).
 
 ## 2. Tool-call shapes (JSON-RPC bodies)
 
-### PubSub.Follow — subscribe a persona to a channel (idempotent)
+### PubSub_Follow — subscribe a persona to a channel (idempotent)
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call",
- "params":{"name":"PubSub.Follow",
+ "params":{"name":"PubSub_Follow",
    "arguments":{"organization":"noizu-labs","persona":"dev-1","channel":"ci-alerts"}}}
 ```
 
 Re-following an already-followed channel is a no-op — run Follow at every
 startup without checking first.
 
-### PubSub.FetchAll — drain every followed channel
+### PubSub_FetchAll — drain every followed channel
 
 ```json
 {"jsonrpc":"2.0","id":2,"method":"tools/call",
- "params":{"name":"PubSub.FetchAll",
+ "params":{"name":"PubSub_FetchAll",
    "arguments":{"organization":"noizu-labs","persona":"dev-1","limit":20}}}
 ```
 
 Returns per-channel message lists with sequence numbers. Channel watching
 polls this directly (30-60s interval) — it is **unthrottled**.
 
-### PubSub.FetchChannel — drain one channel
+### PubSub_FetchChannel — drain one channel
 
 ```json
 {"jsonrpc":"2.0","id":3,"method":"tools/call",
- "params":{"name":"PubSub.FetchChannel",
+ "params":{"name":"PubSub_FetchChannel",
    "arguments":{"organization":"noizu-labs","persona":"dev-1","channel":"ci-alerts","limit":20}}}
 ```
 
-### PubSub.Ack — advance a channel's last_acked_seq to head
+### PubSub_Ack — advance a channel's last_acked_seq to head
 
 ```json
 {"jsonrpc":"2.0","id":4,"method":"tools/call",
- "params":{"name":"PubSub.Ack",
+ "params":{"name":"PubSub_Ack",
    "arguments":{"organization":"noizu-labs","persona":"dev-1","channel":"ci-alerts"}}}
 ```
 
-### PubSub.Overview — channel inventory / subscriber state
+### PubSub_Overview — channel inventory / subscriber state
 
 ```json
 {"jsonrpc":"2.0","id":5,"method":"tools/call",
- "params":{"name":"PubSub.Overview",
+ "params":{"name":"PubSub_Overview",
    "arguments":{"organization":"noizu-labs"}}}
 ```
 
@@ -112,11 +112,11 @@ Pong (the reply a pinged agent owes, same tool round):
 `body` is capped at 128 characters. Exactly one of `recipient` /
 `recipients` / `group` / `groups`.
 
-### Notifications.Get — cursor pull of the notification inbox
+### Notifications_Get — cursor pull of the notification inbox
 
 ```json
 {"jsonrpc":"2.0","id":8,"method":"tools/call",
- "params":{"name":"Notifications.Get",
+ "params":{"name":"Notifications_Get",
    "arguments":{"organization":"noizu-labs","recipient":"dev-1",
                 "kinds":["ping","dm","mention"],"cursor":0,"max":50}}}
 ```
@@ -125,18 +125,18 @@ Returns `next_cursor` — pass it verbatim on the next call to receive only
 newer items. `include_future: true` also returns scheduled/digest items;
 `auto_read: true` marks returned items read.
 
-### Notifications.Poll — blocking wait variant
+### Notifications_Poll — blocking wait variant
 
-Same arguments as `Notifications.Get` plus `wait_ms` (max 290000). Returns
+Same arguments as `Notifications_Get` plus `wait_ms` (max 290000). Returns
 instantly when a deliverable notification arrives; otherwise holds until
 `wait_ms` elapses. Arm via Bash `run_in_background`; a throttled poll holds
 until the throttle window elapses instead of returning empty.
 
-### Memory.AgentRegister — register the member identity
+### Memory_AgentRegister — register the member identity
 
 ```json
 {"jsonrpc":"2.0","id":9,"method":"tools/call",
- "params":{"name":"Memory.AgentRegister",
+ "params":{"name":"Memory_AgentRegister",
    "arguments":{"organization":"noizu-labs","kind":"team_member",
                 "call_sign":"dev-1","display_name":"dev member 1"}}}
 ```
@@ -149,17 +149,17 @@ when the org requires registered identities.
 | Operation | Throttled | Note |
 |---|---|---|
 | Non-empty notification **deliveries** per recipient | **Yes** | Max one batch per 5 min per recipient; throttled polls return empty + `throttled: true` + `retry_after_ms` |
-| `PubSub.FetchAll` / `FetchChannel` | No | Poll 30-60s freely — channel watching never touches the delivery throttle |
+| `PubSub_FetchAll` / `FetchChannel` | No | Poll 30-60s freely — channel watching never touches the delivery throttle |
 | `Notify` sends (incl. pings/pongs) | No | Sending is never throttled; only delivery of queued notifications is |
-| `Notifications.Poll` | No | Designed to hold up to ~290s |
-| `Notifications.Get` | No | But it returns empty while the 5-min delivery window is open — prefer `Poll` |
+| `Notifications_Poll` | No | Designed to hold up to ~290s |
+| `Notifications_Get` | No | But it returns empty while the 5-min delivery window is open — prefer `Poll` |
 
 Practical rule: the throttle delays *delivery*, never drains or sends. Do
 not tight-loop `Get` to compensate; arm `Poll`.
 
 ## 4. Ack semantics: at-least-once
 
-- `PubSub.Ack` advances the channel's `last_acked_seq` to the current head.
+- `PubSub_Ack` advances the channel's `last_acked_seq` to the current head.
 - Delivery is **at-least-once**: between your last Ack and the next, the
   server may re-deliver messages you already saw. Duplicates are expected;
   their absence is never assumed.
@@ -167,7 +167,7 @@ not tight-loop `Get` to compensate; arm `Poll`.
   you have acted on). Skip every message with `seq <=` high-water. Act only
   on `seq >` high-water.
 - **State of record for the high-water:** a ticket comment or a
-  `Memory.Remember` entry — so a fresh spawn re-derives it instead of
+  `Memory_Remember` entry — so a fresh spawn re-derives it instead of
   reprocessing history. On first contact with a channel with no known
   high-water: drain, act on nothing, Ack, and record the current head as
   the baseline.
@@ -188,7 +188,7 @@ Publishers writing to a channel MUST write **idempotent messages**:
 ## 6. Roster format
 
 The foreman maintains the roster as an MCP instruction record named
-`team-roster-<project>` (rendered via `Instruction.Render`). Format seed:
+`team-roster-<project>` (rendered via `Instruction_Render`). Format seed:
 `pubsub-monitor/assets/roster-template.yaml`:
 
 ```yaml

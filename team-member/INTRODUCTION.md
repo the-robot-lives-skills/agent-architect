@@ -25,7 +25,7 @@ skill (dev, qa, triage, or docs), which does the actual work.
 inputs:
   arguments:
     - name: role_prompt
-      type: composed prompt (from foreman assets or Instruction.Render)
+      type: composed prompt (from foreman assets or Instruction_Render)
       required: true
       description: >-
         The foreman's composed prompt naming: my persona slug, organization
@@ -57,11 +57,11 @@ outputs:
   artifacts:
     - claimed tickets progressed along the status ladder
       (open → in_progress → review, QA owns review → done | open)
-    - evidence Ticket.Comment per finished ticket (tests run + outcomes,
+    - evidence Ticket_Comment per finished ticket (tests run + outcomes,
       files touched, how to verify)
     - chat messages using the tag vocabulary: [done], [blocked], [idle]
       (plus [filed] from triage members, [qa-approved] from QA members)
-    - best-effort Memory.Remember entries (procedural | episodic) capturing
+    - best-effort Memory_Remember entries (procedural | episodic) capturing
       reusable lessons
   side_effects:
     - ticket status transitions and comments in the foreman's project

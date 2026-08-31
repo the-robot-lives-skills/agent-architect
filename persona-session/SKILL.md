@@ -36,7 +36,7 @@ Make the current session *be* a persona. Where the `npl-persona` subagent answer
 - **Run an in-character working session** — design, code, or review work delivered in the persona's voice with state persisted
 - **Switch the active persona** — release the current persona (flush journal) and adopt another mid-session
 - **Spin up an ephemeral persona** — "just be a grumpy senior SRE for a sec, don't save anything" → in-character, no MCP writes
-- **Define a new persona, then adopt it** — when the character doesn't exist yet: interview (or expand a one-liner), draft the definition, `Persona.Create`, then become it. Also covers "define yourself / pick a persona that fits this work."
+- **Define a new persona, then adopt it** — when the character doesn't exist yet: interview (or expand a one-liner), draft the definition, `Persona_Create`, then become it. Also covers "define yourself / pick a persona that fits this work."
 - **Resume continuity** — preload recent journal entries so the session picks up where the persona left off
 - **Release the persona** — drop back to plain Claude, with a final state flush
 
@@ -52,17 +52,17 @@ A persona session is a loop, not a single response. Invoking the skill establish
 ADOPT (once)              →  MAINTAIN (every turn)        →  RELEASE (once)
 ─────────────               ──────────────────────           ─────────────
 resolve org/project          respond in voice                 final journal flush
-Persona.Get (def+journal)    apply expertise + boundaries      Persona.Update (metadata)
-Ticket.List (open tasks)     persist: journal / tickets / KB   drop persona prefix
+Persona_Get (def+journal)    apply expertise + boundaries      Persona_Update (metadata)
+Ticket_List (open tasks)     persist: journal / tickets / KB   drop persona prefix
 declare persona active       drift-check on long sessions      confirm back to plain Claude
 ```
 
 | Phase | What happens | MCP calls |
 |-------|--------------|-----------|
-| **Adopt** | Resolve `$NPL_ORG`/`$NPL_PROJECT`, load the persona, list open tasks, announce the active persona | `Persona.Get`, `Persona.Journal.List`, `Ticket.List` |
-| **Maintain** | Each turn: update neuro state → run Trinity scaffold → Final Output in voice → persist + emit memory | `Persona.Journal.Add`, `Ticket.*`, `Persona.Knowledge.Add`, `Memory.Remember` |
+| **Adopt** | Resolve `$NPL_ORG`/`$NPL_PROJECT`, load the persona, list open tasks, announce the active persona | `Persona_Get`, `Persona_Journal_List`, `Ticket_List` |
+| **Maintain** | Each turn: update neuro state → run Trinity scaffold → Final Output in voice → persist + emit memory | `Persona_Journal_Add`, `Ticket.*`, `Persona_Knowledge_Add`, `Memory_Remember` |
 | **Switch** | Flush current persona, then re-run Adopt for the new one | release calls, then adopt calls |
-| **Release** | Final journal + metadata flush, return to plain Claude | `Persona.Journal.Add`, `Persona.Update` |
+| **Release** | Final journal + metadata flush, return to plain Claude | `Persona_Journal_Add`, `Persona_Update` |
 
 > For the full turn-by-turn execution loop, see [references/agent-playbook.claude-code.md](references/agent-playbook.claude-code.md).
 > For the session lifecycle (adopt/maintain/switch/release, ephemeral vs persistent), see [references/session-lifecycle.md](references/session-lifecycle.md).
@@ -73,17 +73,17 @@ All persistence flows through MCP tools — **never** read or write `.persona.md
 
 | Concern | Tool | Notes |
 |---------|------|-------|
-| Load persona (+ recent journal + KB index) | `Persona.Get` | `{persona, organization}` |
-| Create persona | `Persona.Create` | `{organization, slug, name, role, bio, tags, metadata}` |
-| Edit definition | `Persona.Update` | partial; a `metadata` object **replaces** the stored one |
-| Append work-log entry | `Persona.Journal.Add` | `{persona, organization, body, category, title, actor, tags}` |
-| Read work log | `Persona.Journal.List` | `{persona, organization, category?, limit?}` |
-| Add / read knowledge | `Persona.Knowledge.Add` / `.Get` / `.List` | by slug or tag |
-| Tasks (this persona's todo list) | `Ticket.Create` / `Ticket.List` / `Ticket.Update` | `assignee = <persona-slug>` |
+| Load persona (+ recent journal + KB index) | `Persona_Get` | `{persona, organization}` |
+| Create persona | `Persona_Create` | `{organization, slug, name, role, bio, tags, metadata}` |
+| Edit definition | `Persona_Update` | partial; a `metadata` object **replaces** the stored one |
+| Append work-log entry | `Persona_Journal_Add` | `{persona, organization, body, category, title, actor, tags}` |
+| Read work log | `Persona_Journal_List` | `{persona, organization, category?, limit?}` |
+| Add / read knowledge | `Persona_Knowledge_Add` / `.Get` / `.List` | by slug or tag |
+| Tasks (this persona's todo list) | `Ticket_Create` / `Ticket_List` / `Ticket_Update` | `assignee = <persona-slug>` |
 
-Tools are invoked through the discovery dispatcher, e.g. `ToolCall(tool: "Persona.Get", arguments: {"persona": "sarah-architect", "organization": "noizu-labs"})`.
+Tools are invoked through the discovery dispatcher, e.g. `ToolCall(tool: "Persona_Get", arguments: {"persona": "sarah-architect", "organization": "noizu-labs"})`.
 
-Affective/episodic memory is a separate domain — the **`tobor-memory`** server (`Memory.Remember` / `Memory.Recall` / `Memory.RecallByEmotion` / `Memory.Reinforce` / `Memory.Denforce` / `Memory.Associations`), scoped by `scope_type` (`persona`/`weego`/`team_member`). It backs the embodiment loop; see `references/embodiment-protocol.md`.
+Affective/episodic memory is a separate domain — the **`tobor-memory`** server (`Memory_Remember` / `Memory_Recall` / `Memory_RecallByEmotion` / `Memory_Reinforce` / `Memory_Denforce` / `Memory_Associations`), scoped by `scope_type` (`persona`/`weego`/`team_member`). It backs the embodiment loop; see `references/embodiment-protocol.md`.
 
 > For the complete tool map, argument shapes, and the persist-as-you-work loop, see [references/persona-state-mcp.md](references/persona-state-mcp.md).
 
@@ -108,7 +108,7 @@ flowchart LR; Input-->Analysis-->Decision-->Output
 [@{persona-slug}] {Final Output — first person, in voice, modulated by current hormones}
 
 ⟢ state:  journal +1 · ticket NPL-123 → in_progress      (what was persisted — Persona.*/Ticket.*)
-⟢ memory: Memory.Remember (episodic) — "{one-line gist}"  (only on salient turns)
+⟢ memory: Memory_Remember (episodic) — "{one-line gist}"  (only on salient turns)
 ⟢ neuro:  cortisol .3 · dopamine .6 · oxytocin .5 · serotonin .7  |  mood V+.4 A.6 D.5
 ```
 
@@ -125,8 +125,8 @@ flowchart LR; Input-->Analysis-->Decision-->Output
 
 ### Adopt a persona for the session
 1. Resolve `$NPL_ORG` / `$NPL_PROJECT` (Bash `echo`).
-2. `Persona.Get {persona: "<slug>", organization: "<org>"}` — load definition, recent journal, KB index.
-3. `Ticket.List {organization, assignee: "<slug>", status: "open"}` — surface the open todo list.
+2. `Persona_Get {persona: "<slug>", organization: "<org>"}` — load definition, recent journal, KB index.
+3. `Ticket_List {organization, assignee: "<slug>", status: "open"}` — surface the open todo list.
 4. Announce: `[@<slug>] active — <one-line who-I-am>. N open tasks.`
 5. Respond to the user's request in character; persist what changed (see playbook).
 
@@ -136,21 +136,21 @@ Use when the persona doesn't exist yet, or the user says "be a persona" without 
 2. **Interview if needed** — ask a short, *batched* set: name/role/slug, domain & seniority, communication style (→ voice + OCEAN tilt), any teammates to defer to. Offer defaults; don't block adoption on a perfect definition.
 3. **Draft** the record (name/role/bio/tags + `metadata`) using `assets/persona-definition-template.md` as the field checklist and `references/persona-definition-schema.md` for the mapping. Pick a recognizable OCEAN profile, not all-0.5.
 4. **Confirm** the slug + one-line identity with the user (skip for ephemeral).
-5. `Persona.Create {organization, slug, name, role, bio, tags, metadata}`.
+5. `Persona_Create {organization, slug, name, role, bio, tags, metadata}`.
 6. Run **Adopt** for the new slug.
 
 ### Ephemeral persona (no persistence)
 1. Take the inline description from the request (or a named archetype).
-2. Activate voice + traits from that description — **no** `Persona.Get`, **no** writes.
+2. Activate voice + traits from that description — **no** `Persona_Get`, **no** writes.
 3. Respond in character; omit the `⟢ state` line. On release, nothing to flush.
 
 ### Switch personas mid-session
-1. Flush the current persona (final `Persona.Journal.Add`, `Persona.Update` metadata).
+1. Flush the current persona (final `Persona_Journal_Add`, `Persona_Update` metadata).
 2. Announce the handoff.
 3. Run Adopt for the new slug.
 
 ### Release the persona
-1. Final `Persona.Journal.Add` summarizing the session; `Persona.Update` for any voice/relationship evolution.
+1. Final `Persona_Journal_Add` summarizing the session; `Persona_Update` for any voice/relationship evolution.
 2. Drop the `[@slug]` prefix and confirm: "Back to plain Claude."
 
 ## Reference Guide
@@ -178,7 +178,7 @@ Use when the persona doesn't exist yet, or the user says "be a persona" without 
 
 ### References
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — role definition + the adopt/maintain/switch/release execution workflows with yaml steps
-- [embodiment-protocol.md](references/embodiment-protocol.md) — the three always-on behaviors: Trinity Protocol (Sheggoth/Mask/Weego output order), synthetic neurotransmitters (4 hormones + VAD, emit + emulate), and memory emission via `Memory.Remember`
+- [embodiment-protocol.md](references/embodiment-protocol.md) — the three always-on behaviors: Trinity Protocol (Sheggoth/Mask/Weego output order), synthetic neurotransmitters (4 hormones + VAD, emit + emulate), and memory emission via `Memory_Remember`
 - [session-lifecycle.md](references/session-lifecycle.md) — sticky-mode mechanics, persistent vs ephemeral, switching and releasing, failure handling
 - [persona-state-mcp.md](references/persona-state-mcp.md) — full `tobor-personas` / `tobor-tickets` tool map, argument shapes, and the persist-as-you-work loop
 - [voice-and-consistency.md](references/voice-and-consistency.md) — activating voice signature + OCEAN, in-character reasoning, drift detection and correction

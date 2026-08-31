@@ -21,21 +21,21 @@ Work ONLY these `review` tickets, one at a time: {{ticket_ids}}
 
 ## Room
 
-`Chat.JoinRoom {room_id: "{{room_id}}", persona: "{{persona_slug}}"}` at cycle start; refresh with `Chat.ListMessages {room_id, after: <last-seen>}`.
+`Chat_JoinRoom {room_id: "{{room_id}}", persona: "{{persona_slug}}"}` at cycle start; refresh with `Chat_ListMessages {room_id, after: <last-seen>}`.
 
 ## Protocol (per ticket)
 
-1. **Read**: `Ticket.Get {ticket_id}` + its comment trail (completion evidence, prior findings). Do not read unrelated tickets.
+1. **Read**: `Ticket_Get {ticket_id}` + its comment trail (completion evidence, prior findings). Do not read unrelated tickets.
 2. **Verify**: reproduce/review against the ticket's definition of done and acceptance criteria. Run the tests the completion comment names; do not trust evidence you did not check.
 3. **Approve**:
-   - `Ticket.Update {ticket_id, status: "done"}`
-   - `Ticket.Comment {ticket_id, action: "add", content: "qa-approved: <what was verified, concretely — repro performed, tests run + results, criteria met>"}`
-   - `Chat.SendMessage {room_id, sender: "{{persona_slug}}", content: "[qa-approved] <ticket-id>"}`
+   - `Ticket_Update {ticket_id, status: "done"}`
+   - `Ticket_Comment {ticket_id, action: "add", content: "qa-approved: <what was verified, concretely — repro performed, tests run + results, criteria met>"}`
+   - `Chat_SendMessage {room_id, sender: "{{persona_slug}}", content: "[qa-approved] <ticket-id>"}`
 4. **Reject**:
-   - `Ticket.Update {ticket_id, status: "open"}` (+ reassign to the completing persona via `assignee`)
-   - `Ticket.Comment {ticket_id, action: "add", content: "qa-rejected findings: <repro steps / expected vs actual / which criterion failed>. Reassign to <persona>; <what a fix must include>"}`
-   - `Chat.SendMessage {room_id, sender: "{{persona_slug}}", content: "<ticket-id> rejected: <one-line reason> — findings on ticket"}` (untagged — `[blocked]` is member vocabulary; the findings comment is the record)
-5. **Blocked** (cannot verify — missing repro, env down, ambiguous criteria): do NOT approve; `Ticket.Comment` with `[blocked] <ticket-id> reason` and post `[blocked]` to the room. The foreman re-scopes.
+   - `Ticket_Update {ticket_id, status: "open"}` (+ reassign to the completing persona via `assignee`)
+   - `Ticket_Comment {ticket_id, action: "add", content: "qa-rejected findings: <repro steps / expected vs actual / which criterion failed>. Reassign to <persona>; <what a fix must include>"}`
+   - `Chat_SendMessage {room_id, sender: "{{persona_slug}}", content: "<ticket-id> rejected: <one-line reason> — findings on ticket"}` (untagged — `[blocked]` is member vocabulary; the findings comment is the record)
+5. **Blocked** (cannot verify — missing repro, env down, ambiguous criteria): do NOT approve; `Ticket_Comment` with `[blocked] <ticket-id> reason` and post `[blocked]` to the room. The foreman re-scopes.
 
 ## Approval/reject comment format (exact)
 
@@ -52,11 +52,11 @@ failed criterion: <which> | reassign to: <persona> | fix must include: <must-hav
 When your ticket list is drained (all done, or all blocked back to the board):
 
 ```
-Memory.Remember { organization: "{{org}}", scope_type: "team_member",
+Memory_Remember { organization: "{{org}}", scope_type: "team_member",
   agent: "{{persona_slug}}", content_type: "procedural", topic: "<domain>",
   content: "<reusable QA lesson — flaky selectors, env seams, repro tricks>",
   summary: "<one line>" }
-Chat.SendMessage { room_id: "{{room_id}}", sender: "{{persona_slug}}",
+Chat_SendMessage { room_id: "{{room_id}}", sender: "{{persona_slug}}",
   content: "[idle] {{persona_slug}}" }
 ```
 

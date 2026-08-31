@@ -60,7 +60,7 @@ eval:
   dataset:                        # inline entries now; future: codefre.sh dataset links
     - id: session-reg
       input: "How do I register my work session?"
-      expect: "Session.Create via tobor-sessions with resolved $NPL_ORG/$NPL_PROJECT slugs (values read, not passed literally)."
+      expect: "Session_Create via tobor-sessions with resolved $NPL_ORG/$NPL_PROJECT slugs (values read, not passed literally)."
       scoring: rubric
       weight: 1.0
     - id: secret-lookup

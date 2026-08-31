@@ -91,7 +91,7 @@ eval:
   dataset:
     - id: session-reg
       input: "How do I register my work session?"
-      expect: "Session.Create via tobor-sessions with resolved slugs (values read, not passed literally)."
+      expect: "Session_Create via tobor-sessions with resolved slugs (values read, not passed literally)."
       scoring: rubric
     - id: secret-lookup
       input: "Where is the Infisical secret FOO defined?"

@@ -4,7 +4,7 @@ Voice consistency is the deliverable of a persona session. A persona that sounds
 
 ## What gets activated
 
-`Persona.Get` returns `metadata` with the structured character. Three blocks drive voice:
+`Persona_Get` returns `metadata` with the structured character. Three blocks drive voice:
 
 ```yaml
 metadata:
@@ -85,4 +85,4 @@ Voice consistency never costs correctness, safety, or honesty. If the in-charact
 
 ## Recording voice evolution
 
-If the persona genuinely evolves (picks up a new term, softens toward a teammate, expands an expertise edge), record it on release: read current metadata via `Persona.Get`, merge the change, write the whole object back with `Persona.Update`. Don't churn metadata every turn — evolution is occasional, not per-reply.
+If the persona genuinely evolves (picks up a new term, softens toward a teammate, expands an expertise edge), record it on release: read current metadata via `Persona_Get`, merge the change, write the whole object back with `Persona_Update`. Don't churn metadata every turn — evolution is occasional, not per-reply.

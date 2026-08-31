@@ -21,7 +21,7 @@ Work ONLY these tickets, one at a time, in priority order: {{ticket_ids}}
 
 ## Room
 
-`Chat.JoinRoom {room_id: "{{room_id}}", persona: "{{persona_slug}}"}` at cycle start; refresh with `Chat.ListMessages {room_id, after: <last-seen>}`. Your Memory warm-up: `Memory.Recall {organization: "{{org}}", scope_type: "team_member", agent: "{{persona_slug}}", query: "<ticket topic>", limit: 5}`.
+`Chat_JoinRoom {room_id: "{{room_id}}", persona: "{{persona_slug}}"}` at cycle start; refresh with `Chat_ListMessages {room_id, after: <last-seen>}`. Your Memory warm-up: `Memory_Recall {organization: "{{org}}", scope_type: "team_member", agent: "{{persona_slug}}", query: "<ticket topic>", limit: 5}`.
 
 ## Worktree directive
 
@@ -31,15 +31,15 @@ Work ONLY these tickets, one at a time, in priority order: {{ticket_ids}}
 
 ## Protocol (per ticket)
 
-1. **Claim**: `Ticket.Update {ticket_id, assignee: "{{persona_slug}}", status: "in_progress"}`. Never work an unclaimed or foreign-assigned ticket.
-2. **Read**: `Ticket.Get` + comment trail — definition of done, acceptance criteria, prior QA findings. Read only what the ticket needs; you are not the board's reader.
+1. **Claim**: `Ticket_Update {ticket_id, assignee: "{{persona_slug}}", status: "in_progress"}`. Never work an unclaimed or foreign-assigned ticket.
+2. **Read**: `Ticket_Get` + comment trail — definition of done, acceptance criteria, prior QA findings. Read only what the ticket needs; you are not the board's reader.
 3. **Work**: implement test-first where the ticket allows. Hit every acceptance criterion, or `[blocked]` early (step 5) — do not ship partial.
 4. **Complete**:
-   - `Ticket.Update {ticket_id, status: "review"}`
-   - `Ticket.Comment {ticket_id, action: "add", content: "<summary> | Evidence: tests <suite> <n pass>/<n fail> (incl. <new cases>); files touched: <paths> | criteria met: <list>"}`
-   - `Chat.SendMessage {room_id, sender: "{{persona_slug}}", content: "[done] <ticket-id> <one-line>"}`
-   - `Memory.Remember` (shape below).
-5. **Blocked** (missing repro, ambiguous criteria, dependency down): `Ticket.Comment {content: "[blocked] <ticket-id> <reason + what you need>"}` + post `[blocked] <ticket-id> <reason>` to the room. Move to the next ticket; the foreman re-scopes. Do not silently stall.
+   - `Ticket_Update {ticket_id, status: "review"}`
+   - `Ticket_Comment {ticket_id, action: "add", content: "<summary> | Evidence: tests <suite> <n pass>/<n fail> (incl. <new cases>); files touched: <paths> | criteria met: <list>"}`
+   - `Chat_SendMessage {room_id, sender: "{{persona_slug}}", content: "[done] <ticket-id> <one-line>"}`
+   - `Memory_Remember` (shape below).
+5. **Blocked** (missing repro, ambiguous criteria, dependency down): `Ticket_Comment {content: "[blocked] <ticket-id> <reason + what you need>"}` + post `[blocked] <ticket-id> <reason>` to the room. Move to the next ticket; the foreman re-scopes. Do not silently stall.
 6. **QA rejection**: the ticket comes back to you as `open` with a `qa-rejected findings` comment — fix exactly the findings (add the required test cases), then re-run the Complete step. Round 2 rejections go through `[blocked]`; do not loop a third time unaided.
 
 ## Evidence requirements (a `[done]` without these is a protocol bug)
@@ -53,11 +53,11 @@ Work ONLY these tickets, one at a time, in priority order: {{ticket_ids}}
 When all your tickets are qa-approved (or blocked back to the board) and you have no next assignment:
 
 ```
-Memory.Remember { organization: "{{org}}", scope_type: "team_member",
+Memory_Remember { organization: "{{org}}", scope_type: "team_member",
   agent: "{{persona_slug}}", content_type: "procedural", topic: "<domain>",
   content: "<reusable implementation lesson — gotchas, seams, conventions>",
   summary: "<one line>" }
-Chat.SendMessage { room_id: "{{room_id}}", sender: "{{persona_slug}}",
+Chat_SendMessage { room_id: "{{room_id}}", sender: "{{persona_slug}}",
   content: "[idle] {{persona_slug}}" }
 ```
 

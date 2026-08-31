@@ -31,7 +31,7 @@ The foreman is the topmost team-lead skill for an autonomous multi-agent softwar
 
 ## Conventions
 
-- **State authority is the MCP.** The foreman re-derives board state from `Ticket.List` + room refresh every cycle. No conversational memory is assumed to survive a cycle.
+- **State authority is the MCP.** The foreman re-derives board state from `Ticket_List` + room refresh every cycle. No conversational memory is assumed to survive a cycle.
 - **Foreman never approves, never codes, never reads source.** Inspection and implementation are delegated to members.
 - **Members are disposable.** `[idle]` after qa-approval → terminate; fresh spawn next cycle.
 - **Message tags are exact:** `[done] <ticket-id> one-line`, `[qa-approved] <ticket-id>`, `[blocked] <ticket-id> reason`, `[idle] <persona>`, `[filed] <ticket-id> one-line (<priority>)` (triage). QA rejection broadcasts are untagged messages naming the ticket.

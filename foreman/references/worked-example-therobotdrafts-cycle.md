@@ -17,13 +17,13 @@ End-to-end realistic cycle: foreman bootstraps a team for a portfolio web app, s
 ## 1. Bootstrap
 
 ```
-Session.Create
+Session_Create
   { organization: "noizu-labs", project: "therobotdrafts",
     title: "foreman therobotdrafts",
     description: "foreman coordination session", status: "active" }
 → session: "0f8a2c1e-..."
 
-Chat.CreateRoom
+Chat_CreateRoom
   { organization: "noizu-labs", name: "foreman-therobotdrafts",
     project: "therobotdrafts", session_id: "0f8a2c1e-..." }
 → room_id: "rm-77aa..."
@@ -32,13 +32,13 @@ Chat.CreateRoom
 Epic + seed tickets (the 3 from sdlc-engineer plus the epic):
 
 ```
-Ticket.Create { organization: "noizu-labs", project: "therobotdrafts",
+Ticket_Create { organization: "noizu-labs", project: "therobotdrafts",
   ticket_type: "epic", priority: "high",
   title: "Cycle 1: SSO fix + invoice export + landing tweak",
   description: "Parent epic for sdlc-engineer cycle-1 handoff." }
 → epic: "tk-epic-01"
 
-Ticket.Create { organization: "noizu-labs", project: "therobotdrafts",
+Ticket_Create { organization: "noizu-labs", project: "therobotdrafts",
   parent_id: "tk-epic-01", ticket_type: "bug", priority: "high",
   title: "SSO login 500 for newly created accounts",
   description: "New Authentik accounts hit a 500 at the OIDC callback.
@@ -47,14 +47,14 @@ Ticket.Create { organization: "noizu-labs", project: "therobotdrafts",
   + regression test." }
 → "tk-bug-01"
 
-Ticket.Create { organization: "noizu-labs", project: "therobotdrafts",
+Ticket_Create { organization: "noizu-labs", project: "therobotdrafts",
   parent_id: "tk-epic-01", ticket_type: "task", priority: "medium",
   title: "Landing page: tighten hero copy + swap screenshot",
   description: "Per sdlc-engineer signal: hero CTA underperforms. Swap
   screenshot for current wizard UI, tighten copy to one line." }
 → "tk-task-01"
 
-Ticket.Create { organization: "noizu-labs", project: "therobotdrafts",
+Ticket_Create { organization: "noizu-labs", project: "therobotdrafts",
   parent_id: "tk-epic-01", ticket_type: "user_story", priority: "medium",
   title: "As a subscriber I can export my invoices as CSV",
   description: "Billing page gains an Export CSV button; downloads the
@@ -80,23 +80,23 @@ worktree_directive: one worktree per ticket, from the submodule's own .git
 Spawned as persona `dev-1`. dev-1 joins and claims:
 
 ```
-Chat.JoinRoom   { room_id: "rm-77aa...", persona: "dev-1", minutes: 5 }
-Memory.Recall   { organization: "noizu-labs", scope_type: "team_member",
+Chat_JoinRoom   { room_id: "rm-77aa...", persona: "dev-1", minutes: 5 }
+Memory_Recall   { organization: "noizu-labs", scope_type: "team_member",
                   agent: "dev-1", query: "OIDC callback entity ref unwrap", limit: 5 }
-Ticket.Update   { ticket_id: "tk-bug-01", assignee: "dev-1", status: "in_progress" }
+Ticket_Update   { ticket_id: "tk-bug-01", assignee: "dev-1", status: "in_progress" }
 ```
 
 ## 3. dev-1 completes tk-bug-01
 
 ```
-Ticket.Update   { ticket_id: "tk-bug-01", status: "review" }
-Ticket.Comment  { ticket_id: "tk-bug-01", action: "add",
+Ticket_Update   { ticket_id: "tk-bug-01", status: "review" }
+Ticket_Comment  { ticket_id: "tk-bug-01", action: "add",
   content: "Fixed: OIDC callback unwrapped Entity.Ref before match; added
   normalize step + regression test. Evidence: tests 118 pass / 0 fail
   (mix test), files touched: lib/auth/oidc.ex, test/auth/oidc_test.ex." }
-Chat.SendMessage { room_id: "rm-77aa...", sender: "dev-1",
+Chat_SendMessage { room_id: "rm-77aa...", sender: "dev-1",
   content: "[done] tk-bug-01 OIDC unwrap fix + regression test, 118 pass" }
-Memory.Remember { organization: "noizu-labs", scope_type: "team_member",
+Memory_Remember { organization: "noizu-labs", scope_type: "team_member",
   agent: "dev-1", content_type: "procedural", topic: "auth",
   content: "OIDC callback path: Entity.Ref must be normalized before match/1;
   raw ok-tuple refs break newly created accounts.", summary: "normalize Entity.Ref in OIDC callback" }
@@ -104,7 +104,7 @@ Memory.Remember { organization: "noizu-labs", scope_type: "team_member",
 
 ## 4. Foreman spawns qa-1 (audit sees a review ticket with no QA actor)
 
-Same-cycle: `Ticket.List` shows `tk-bug-01` at `review`; room delta shows `[done] tk-bug-01` and no qa persona has acted. Foreman composes `qa-review.md`:
+Same-cycle: `Ticket_List` shows `tk-bug-01` at `review`; room delta shows `[done] tk-bug-01` and no qa persona has acted. Foreman composes `qa-review.md`:
 
 ```
 ...template body... apply skill qa-engineer
@@ -122,13 +122,13 @@ Spawned as persona `qa-1`.
 qa-1 reproduces on a fresh account; fix covers the unwrap but the regression test didn't exercise the *new-account* seeding path.
 
 ```
-Ticket.Update   { ticket_id: "tk-bug-01", status: "open" }
-Ticket.Comment  { ticket_id: "tk-bug-01", action: "add", author: "qa-1",
+Ticket_Update   { ticket_id: "tk-bug-01", status: "open" }
+Ticket_Comment  { ticket_id: "tk-bug-01", action: "add", author: "qa-1",
   content: "qa-rejected findings: fix works for pre-existing accounts but a
   newly created account still 500s — repro: sign up fresh → OIDC callback →
   500; logs point at account-seed race, not the unwrap. Expected: login
   completes. Reassign to dev-1; add a seeded-account test case." }
-Chat.SendMessage { room_id: "rm-77aa...", sender: "qa-1",
+Chat_SendMessage { room_id: "rm-77aa...", sender: "qa-1",
   content: "tk-bug-01 rejected: new-account seed race still 500s — findings on ticket" }
 ```
 
@@ -137,25 +137,25 @@ Chat.SendMessage { room_id: "rm-77aa...", sender: "qa-1",
 dev-1 (still live, has `tk-task-01`, `tk-story-01` queued) re-claims and fixes the seed race:
 
 ```
-Ticket.Update   { ticket_id: "tk-bug-01", assignee: "dev-1", status: "in_progress" }
+Ticket_Update   { ticket_id: "tk-bug-01", assignee: "dev-1", status: "in_progress" }
 # ... fix + seeded-account test ...
-Ticket.Update   { ticket_id: "tk-bug-01", status: "review" }
-Ticket.Comment  { ticket_id: "tk-bug-01", action: "add",
+Ticket_Update   { ticket_id: "tk-bug-01", status: "review" }
+Ticket_Comment  { ticket_id: "tk-bug-01", action: "add",
   content: "Round 2: added account-seed await in callback path + seeded-account
   regression case. Evidence: tests 121 pass / 0 fail incl. new case
   'login as freshly seeded account'; files: lib/auth/oidc.ex, lib/accounts.ex." }
-Chat.SendMessage { room_id: "rm-77aa...", sender: "dev-1",
+Chat_SendMessage { room_id: "rm-77aa...", sender: "dev-1",
   content: "[done] tk-bug-01 seed-race fix, 121 pass incl. seeded-account case" }
 ```
 
 qa-1 verifies (fresh signup repro + test suite) and approves:
 
 ```
-Ticket.Update   { ticket_id: "tk-bug-01", status: "done" }
-Ticket.Comment  { ticket_id: "tk-bug-01", action: "add", author: "qa-1",
+Ticket_Update   { ticket_id: "tk-bug-01", status: "done" }
+Ticket_Comment  { ticket_id: "tk-bug-01", action: "add", author: "qa-1",
   content: "qa-approved: verified fresh-account signup → OIDC login completes
   end-to-end; 121/121 tests green; seeded-account regression case present." }
-Chat.SendMessage { room_id: "rm-77aa...", sender: "qa-1",
+Chat_SendMessage { room_id: "rm-77aa...", sender: "qa-1",
   content: "[qa-approved] tk-bug-01" }
 ```
 
@@ -183,4 +183,4 @@ next: epic closure next cycle; sdlc-engineer handoff for cycle 2 backlog
 - **QA gate held**: bug reached `done` only via qa-1's approval comment, after a rejection the foreman never had to adjudicate — the ticket protocol handled the loop.
 - **Foreman budget**: ~10 tool calls total (session, room, 4 creates, 1 list, 1 delta, 2 spawns); it never saw a line of code, a diff, or a test log — only comments and tags.
 - **Teardown**: both members terminated at `[idle]`; cycle 2 gets fresh `dev-2` / `qa-2` (or fresh `dev-1` in a later cycle) with zero accumulated context.
-- **Reconstruction**: a foreman with no memory of this cycle could re-derive all of it from `Ticket.List` + the comment trails + room tags.
+- **Reconstruction**: a foreman with no memory of this cycle could re-derive all of it from `Ticket_List` + the comment trails + room tags.

@@ -1,5 +1,5 @@
 # Team roster seed — the foreman writes/maintains this as the MCP instruction
-# record `team-roster-<project>` (Instruction.Render renders it; watchdog.sh
+# record `team-roster-<project>` (Instruction_Render renders it; watchdog.sh
 # parses member slugs from it; members receive `channels` as their
 # `pubsub channels: [...]` spawn literal).
 #

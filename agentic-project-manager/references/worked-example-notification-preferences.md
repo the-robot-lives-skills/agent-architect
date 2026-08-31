@@ -9,7 +9,7 @@
 **Transport note (read once).** As of the 2026-08-31 tobor surface, chat rooms, tickets,
 artifacts, and personas are **native tools** (`Chat_*`, `Ticket_*`, `Artifact_*`,
 `Persona_*` — verified in the live catalog); only stories/epics are not yet callable.
-So this example registers the umbrella object with a **real** `Session.Create`
+So this example registers the umbrella object with a **real** `Session_Create`
 `ToolCall` (org slug resolved from `$NPL_ORG` first, because the MCP layer does not
 expand env vars), and runs the room/ticket protocol over repo files **as the offline
 fallback demonstration** — use native `Chat_*`/`Ticket_*` calls whenever the MCP is
@@ -191,7 +191,7 @@ echo $NPL_PROJECT  # → npl
 
 **Step 2 — create the session** (real `ToolCall`, resolved slugs substituted):
 ```jsonc
-ToolCall(tool: "Session.Create", arguments: {
+ToolCall(tool: "Session_Create", arguments: {
   "organization": "noizu-labs",
   "project":      "npl",
   "title":        "Notif-prefs fan-out",
@@ -324,7 +324,7 @@ No gate failed twice, so no gate was demoted to an investigation unit.
 
 **Close the session** (real `ToolCall`):
 ```jsonc
-ToolCall(tool: "Session.Update", arguments: {
+ToolCall(tool: "Session_Update", arguments: {
   "session": "9f3b2a7e-1c4d-4a58-b0e2-6d7c8e5f1a90",
   "status":  "completed"
 })

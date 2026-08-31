@@ -48,14 +48,14 @@ steps:
   - id: read-ticket
     action: mcp-call
     description: >
-      Ticket.Get(ticket_id): acceptance criteria, submitter's evidence
+      Ticket_Get(ticket_id): acceptance criteria, submitter's evidence
       comment, prior findings. Restate criteria as concrete checks.
     output: check list
 
   - id: recall
     action: mcp-call
     description: >
-      Memory.Recall(organization, scope_type: team_member, query: <area +
+      Memory_Recall(organization, scope_type: team_member, query: <area +
       "qa findings">, agent: <persona>, limit: 5). Best-effort; skip on
       failure.
     output: prior-findings hints (optional)
@@ -72,11 +72,11 @@ steps:
   - id: verdict
     action: branch
     description: >
-      All criteria verified → APPROVE: Ticket.Update(status: done) +
-      Ticket.Comment (approval format: verified independently + criteria
-      checked) + Chat.SendMessage("[qa-approved] <ticket-id>").
-      Any criterion failed → REJECT: Ticket.Update(status: open, assignee:
-      <submitter persona>) + Ticket.Comment (findings format: repro steps,
+      All criteria verified → APPROVE: Ticket_Update(status: done) +
+      Ticket_Comment (approval format: verified independently + criteria
+      checked) + Chat_SendMessage("[qa-approved] <ticket-id>").
+      Any criterion failed → REJECT: Ticket_Update(status: open, assignee:
+      <submitter persona>) + Ticket_Comment (findings format: repro steps,
       expected vs. actual, scope note). No room tag required on reject;
       the submitter watches ticket state.
     output: verdict recorded
@@ -84,7 +84,7 @@ steps:
   - id: next-or-idle
     action: branch
     description: >
-      Ticket.List(organization, status: review) for more gates. None →
+      Ticket_List(organization, status: review) for more gates. None →
       post "[idle] <persona>" and terminate per team-member teardown.
     output: next gate or idle
 

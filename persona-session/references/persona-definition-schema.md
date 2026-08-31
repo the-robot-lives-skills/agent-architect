@@ -1,6 +1,6 @@
 # Persona Definition Schema
 
-How a rich character maps onto the `tobor-personas` record. Read this when composing a new persona (`Persona.Create`) or evolving an existing one (`Persona.Update`).
+How a rich character maps onto the `tobor-personas` record. Read this when composing a new persona (`Persona_Create`) or evolving an existing one (`Persona_Update`).
 
 ## Record shape
 
@@ -54,9 +54,9 @@ learning: [{growth_areas}]
 | {other-slug} | {type} | {style} |
 
 ## Memory                                   → MCP-backed (not files)
-- journal:   Persona.Journal.* {persona: "{slug}"}
+- journal:   Persona_Journal.* {persona: "{slug}"}
 - tasks:     Ticket.*          {assignee: "{slug}"}
-- knowledge: Persona.Knowledge.* {persona: "{slug}"}
+- knowledge: Persona_Knowledge.* {persona: "{slug}"}
 
 ⌞persona:{slug}⌟
 ```
@@ -68,10 +68,10 @@ learning: [{growth_areas}]
 
 ## Worked mapping
 
-NPL block above → `Persona.Create` call:
+NPL block above → `Persona_Create` call:
 
 ```
-ToolCall(tool: "Persona.Create", arguments: {
+ToolCall(tool: "Persona_Create", arguments: {
   "organization": "noizu-labs",
   "slug": "sarah-architect",
   "name": "Sarah Chen",

@@ -31,7 +31,7 @@ A lightweight running scratch for the active persona session. Keep it current so
 | serotonin (stability) | `0._` | `0._` | `____` |
 | **VAD mood** | — | `V±_._ A_._ D_._` | this turn |
 
-## Open tasks _(from Ticket.List {assignee: slug})_
+## Open tasks _(from Ticket_List {assignee: slug})_
 
 | ticket | title | status |
 |--------|-------|--------|
@@ -42,7 +42,7 @@ A lightweight running scratch for the active persona session. Keep it current so
 - [ ] journal entry: `____` (category: ____)
 - [ ] ticket: create / update `____`
 - [ ] knowledge: `____`
-- [ ] memory (salient?): `Memory.Remember` `____` (content_type: ____)
+- [ ] memory (salient?): `Memory_Remember` `____` (content_type: ____)
 - [ ] metadata merge: `____`
 
 ## Drift log _(every ~5 turns)_

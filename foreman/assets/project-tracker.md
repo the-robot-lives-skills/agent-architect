@@ -13,10 +13,10 @@ Team roster + ticket-board tracking template. Copy this file next to your work (
 
 - org: <org-slug>            # literal, not $NPL_ORG
 - project: <project-slug>
-- session: <session-uuid>    # Session.Create result (reuse via Session.Get)
+- session: <session-uuid>    # Session_Create result (reuse via Session_Get)
 - room: <room-id>            # foreman-<project-slug>
 - cycle: <n>
-- last_seen: <ISO timestamp> # cursor for Chat.ListMessages after:
+- last_seen: <ISO timestamp> # cursor for Chat_ListMessages after:
 - updated: <ISO timestamp>
 
 ## Roster
@@ -40,7 +40,7 @@ Never message a retired/lost persona.
 | tk-task-01 | task | medium | review | dev-1 | awaiting QA |
 | tk-story-01 | user_story | medium | open | — | unclaimed |
 
-(Snapshot only — re-derive with Ticket.List each cycle.)
+(Snapshot only — re-derive with Ticket_List each cycle.)
 
 ## Escalations / blocked
 
