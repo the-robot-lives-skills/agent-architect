@@ -38,14 +38,14 @@ Scaling rule: add a role when the foreman itself starts doing that role's triage
 
 - **Persona slug = assignee id.** `qa-1`, `dev-1`, `dev-2`, `triage-1`, `docs-1`.
 - Numbered per role; **never reuse a slug mid-cycle** for a different agent. A retired `dev-1`'s successor is `dev-2` (or `dev-1` again only in a later cycle after tracker shows retired — prefer incrementing).
-- `Ticket.Update assignee` uses the persona slug, so board state and room identity always agree.
-- Memory call-signs (`Memory.Remember agent:`) use the same slug so lessons attribute to the member instance that learned them.
+- `Ticket_Update assignee` uses the persona slug, so board state and room identity always agree.
+- Memory call-signs (`Memory_Remember agent:`) use the same slug so lessons attribute to the member instance that learned them.
 
 ## Spawn-prompt composition formula
 
 ```
 spawn_prompt =
-  role_template            # Instruction.Render (if registered) OR read local
+  role_template            # Instruction_Render (if registered) OR read local
                            # assets/instructions/<role>.md  ← guaranteed path
 + "apply skill <X>"        # named skill pointer per routing table
 + ticket_ids               # explicit ids to claim/work
@@ -63,13 +63,13 @@ Role templates bundled with this skill:
 | `assets/instructions/triage-report.md` | triage | `{{org}} {{project}} {{room_id}} {{signal_source}}` |
 | `assets/instructions/sdlc-handoff.md` | sdlc-engineer | `{{project}} {{org}} {{cycle_goal}} {{signal_summary}}` |
 
-Registration into the instruction store (`Instruction.List` / `Instruction.Render`) is an optional optimization; local file read is the guaranteed path. The foreman must never inline-invent a role prompt when a template exists.
+Registration into the instruction store (`Instruction_List` / `Instruction_Render`) is an optional optimization; local file read is the guaranteed path. The foreman must never inline-invent a role prompt when a template exists.
 
 ## Member context lifecycle
 
 ```
 spawn (fresh agent, composed prompt, zero history)
-  → work (claim: Ticket.Update assignee+self, status=in_progress)
+  → work (claim: Ticket_Update assignee+self, status=in_progress)
   → [done] (status=review + evidence comment + room tag)
   → qa-approved (QA flips to done + approval comment)
   → [idle] (member posts tag, no next assignment)
@@ -81,8 +81,8 @@ Rules:
 
 1. **Idle is self-declared and terminal.** The foreman never messages a member after `[idle]` — stopped agents must not be resurrected; messaging one resurrects it with stale context.
 2. **Working members persist across cycles.** A member mid-ticket at cycle end keeps running; only `[idle]` members are replaced. Refresh nothing that is still working.
-3. **Knowledge outlives the member** via three channels only: the ticket, the comment trail, `Memory.Remember`. Anything said only in a DM or remembered only in the member's context is lost — treat that as a bug when you see it.
-4. **Orphan cleanup is the foreman's job.** If a member died with `in_progress` tickets: `Ticket.Update {status: open, assignee: ""}` + `[orphaned]` comment; next spawn claims fresh.
+3. **Knowledge outlives the member** via three channels only: the ticket, the comment trail, `Memory_Remember`. Anything said only in a DM or remembered only in the member's context is lost — treat that as a bug when you see it.
+4. **Orphan cleanup is the foreman's job.** If a member died with `in_progress` tickets: `Ticket_Update {status: open, assignee: ""}` + `[orphaned]` comment; next spawn claims fresh.
 
 ## Scaling rules
 

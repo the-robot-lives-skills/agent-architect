@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pubsub-monitor member watcher: poll PubSub.FetchAll on an interval and emit
+# pubsub-monitor member watcher: poll PubSub_FetchAll on an interval and emit
 # one JSON event line per non-empty channel. Harness-agnostic — run it in a
 # Monitor tool loop, or `--once` for a single iteration (smoke tests).
 #
@@ -59,7 +59,7 @@ mcp_session_init() {
 
 fetch_all() {
   local body resp http_code payload
-  body=$(printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"PubSub.FetchAll","arguments":{"organization":"%s","persona":"%s","limit":20}}}' \
+  body=$(printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"PubSub_FetchAll","arguments":{"organization":"%s","persona":"%s","limit":20}}}' \
     "$TOBOR_ORG" "$PUBSUB_PERSONA")
   local sid_args=()
   [ -n "$MCP_SESSION_ID" ] && sid_args=(-H "Mcp-Session-Id: $MCP_SESSION_ID")
@@ -102,13 +102,13 @@ if not isinstance(outer, dict):
 if "error" in outer:
     err = outer.get("error")
     msg = err.get("message") if isinstance(err, dict) else err
-    print(f"watch.sh: JSON-RPC error from PubSub.FetchAll: {msg}", file=sys.stderr)
+    print(f"watch.sh: JSON-RPC error from PubSub_FetchAll: {msg}", file=sys.stderr)
     sys.exit(0)
 result = outer.get("result") or {}
 if result.get("isError"):
     msg = "".join(c.get("text", "") for c in result.get("content") or []
                   if isinstance(c, dict)).strip()
-    print(f"watch.sh: tool error from PubSub.FetchAll: {msg}", file=sys.stderr)
+    print(f"watch.sh: tool error from PubSub_FetchAll: {msg}", file=sys.stderr)
     sys.exit(0)
 content = result.get("content") or []
 text = "".join(c.get("text", "") for c in content if isinstance(c, dict))

@@ -42,8 +42,8 @@ Working members are exempt: a member still holding `in_progress` tickets at cycl
 
 ## How members self-limit
 
-- **Read own tickets only**: `Ticket.Get` on assigned ids; `Ticket.List` filtered by assignee=self. Never broad-lists the board (that's the foreman's one read).
-- **Scoped Recall**: `Memory.Recall {limit: 5, query: <current ticket topic>}` — never "recall everything about this project."
+- **Read own tickets only**: `Ticket_Get` on assigned ids; `Ticket_List` filtered by assignee=self. Never broad-lists the board (that's the foreman's one read).
+- **Scoped Recall**: `Memory_Recall {limit: 5, query: <current ticket topic>}` — never "recall everything about this project."
 - **Evidence, not transcripts**: `[done]` comment carries the summary + what was verified, not the session log.
 - **Block loudly, die cleanly**: stuck → `[blocked] <ticket-id> reason` and keep the ticket honest; finished → `[idle]` and terminate. A silent member is an orphan-generator.
 
@@ -53,10 +53,10 @@ When any agent's context grows, the framework's move is **not** to summarize his
 
 ```
 reconstructed_state =
-    Ticket.List(org, project)                 # the board
-  + Ticket.Comment list per ambiguous ticket  # the trails
-  + Chat.ListMessages(room_id, after: last_seen)  # the deltas
-  + Memory.Recall(team_member, topic, limit 5)    # WIP lessons
+    Ticket_List(org, project)                 # the board
+  + Ticket_Comment list per ambiguous ticket  # the trails
+  + Chat_ListMessages(room_id, after: last_seen)  # the deltas
+  + Memory_Recall(team_member, topic, limit 5)    # WIP lessons
 ```
 
 Rules of reconstruction:

@@ -111,7 +111,7 @@ sweep() {
   local roster_body pings members member cursor state_exists pong_body
 
   # 1. Render the roster. A failed/unparseable roster ends this sweep quietly.
-  roster_body=$(mcp_call "Instruction.Render" \
+  roster_body=$(mcp_call "Instruction_Render" \
     "{\"instruction\":\"$WATCHDOG_ROSTER_SLUG\",\"organization\":\"$TOBOR_ORG\"}") || return 0
   members=$(roster_members "$roster_body")
   if [ -z "$members" ]; then
@@ -133,7 +133,7 @@ except Exception:
 ' "$STATE_FILE")
   fi
 
-  pong_body=$(mcp_call "Notifications.Get" \
+  pong_body=$(mcp_call "Notifications_Get" \
     "{\"organization\":\"$TOBOR_ORG\",\"recipient\":\"$WATCHDOG_LEAD\",\"kinds\":[\"pong\"],\"cursor\":$cursor,\"max\":50}") || pong_body=""
   local next_cursor
   next_cursor=$(printf '%s' "$pong_body" | python3 -c '

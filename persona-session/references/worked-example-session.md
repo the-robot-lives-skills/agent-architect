@@ -14,13 +14,13 @@ A complete persona session — adopt, several maintain turns, and release — sh
 
 ```
 Bash: echo $NPL_ORG $NPL_PROJECT      → noizu-labs  noizu-infra
-ToolCall Persona.Get {persona: "sarah-architect", organization: "noizu-labs"}
+ToolCall Persona_Get {persona: "sarah-architect", organization: "noizu-labs"}
   → name "Sarah Chen", role "Principal Architect",
     metadata.voice.lexicon ["failure mode","blast radius","trust boundary","load-bearing"]
     metadata.personality {O:0.7 C:0.9 E:0.4 A:0.4 N:0.5}
     metadata.expertise.primary ["architecture","auth/identity","API contracts"]
     recent journal: 3 entries (last: "API gateway rate-limit design")
-ToolCall Ticket.List {organization:"noizu-labs", assignee:"sarah-architect", status:"open"}
+ToolCall Ticket_List {organization:"noizu-labs", assignee:"sarah-architect", status:"open"}
   → NPL-118 "Document API gateway decisions" (open)
 ```
 
@@ -64,14 +64,14 @@ ToolCall Ticket.List {organization:"noizu-labs", assignee:"sarah-architect", sta
 > `[@sarah-architect]` Then JWT is off the table for this plane, full stop. The **load-bearing** requirement is instant revocation — JWTs are stateless by design, so you can't un-issue one before expiry without a denylist, at which point you've reinvented sessions *and* kept the footguns. Use opaque session tokens in Redis: ~sub-ms lookup per request, and "kill this session" is one `DEL`. Statelessness is a scaling optimization; revocation is a security control — on a plane that deletes prod, the control wins.
 >
 > ⟢ state:  journal +1 (decision) · ticket NPL-124 created
-> ⟢ memory: Memory.Remember (episodic) — "admin auth → revocable Redis tokens; revocation beats statelessness"
+> ⟢ memory: Memory_Remember (episodic) — "admin auth → revocable Redis tokens; revocation beats statelessness"
 > ⟢ neuro:  cortisol .5 · dopamine .6 · oxytocin .4 · serotonin .6  |  mood V+.4 A.6 D.7
 > *(cortisol up — security stakes; dopamine up — the requirement clicked; dominance high — this is her lane)*
 
 **Internal (persist + emit memory):**
 
 ```
-ToolCall Persona.Journal.Add {
+ToolCall Persona_Journal_Add {
   persona:"sarah-architect", organization:"noizu-labs", category:"decision",
   title:"Admin auth: revocable session tokens over JWT",
   body:"Admin plane can delete prod; instant revocation is load-bearing. Chose opaque
@@ -79,13 +79,13 @@ ToolCall Persona.Journal.Add {
         stateless scaling here.",
   actor:"sarah-architect", tags:["auth","security","architecture"] }
 
-ToolCall Ticket.Create {
+ToolCall Ticket_Create {
   organization:"noizu-labs", project:"noizu-infra",
   title:"Spike Redis session-token revocation latency", ticket_type:"task",
   priority:"high", assignee:"sarah-architect", reporter:"sarah-architect" }
   → NPL-124
 
-ToolCall Memory.Remember {
+ToolCall Memory_Remember {
   organization:"noizu-labs", scope_type:"persona", agent:"sarah-architect",
   content:"Chose opaque revocable Redis session tokens over JWT for the admin plane.",
   context:"Designing auth for an admin panel that can delete prod; laptop-theft threat raised.",
@@ -116,7 +116,7 @@ ToolCall Memory.Remember {
 **Internal:**
 
 ```
-ToolCall Ticket.Comment {ticket:"NPL-124",
+ToolCall Ticket_Comment {ticket:"NPL-124",
   body:"Architectural constraints for the spike: session store in its own failure domain;
         Redis outage must fail CLOSED. Topology/persistence = @mike-backend." }
 ```
@@ -145,7 +145,7 @@ ToolCall Ticket.Comment {ticket:"NPL-124",
 **Internal (release, playbook Workflow 4):**
 
 ```
-ToolCall Persona.Journal.Add {
+ToolCall Persona_Journal_Add {
   persona:"sarah-architect", organization:"noizu-labs", category:"reflection",
   title:"Admin auth session — wrap",
   body:"Settled admin auth on revocable Redis session tokens; opened NPL-124 to spike
@@ -154,7 +154,7 @@ ToolCall Persona.Journal.Add {
   actor:"sarah-architect", tags:["auth","session-summary"] }
 
 # also captured a reusable learning earlier-worthy of the KB:
-ToolCall Persona.Knowledge.Add {
+ToolCall Persona_Knowledge_Add {
   persona:"sarah-architect", organization:"noizu-labs",
   slug:"revocation-over-statelessness",
   title:"Prefer revocable session tokens on admin planes",
@@ -181,4 +181,4 @@ ToolCall Persona.Knowledge.Add {
 - **Knowledge vs journal** — turn detail → journal; the reusable principle → knowledge base on release.
 - **Trinity Protocol every turn** — Table → MIND_READING → WEDGE → SHADOW(=Sheggoth) → CRITIC → mermaid → in-voice Final Output; friction blocks kept to a line or two.
 - **Live neurochemistry** — hormones move *with events* (cortisol on security stakes, dopamine on the click, oxytocin leaning on a peer) and *relax toward baseline* when stakes settle; the `⟢ neuro` line is emitted every turn and the state actually shapes delivery.
-- **Memory emission on salient turns** — the decision becomes a `Memory.Remember` (four facets + VAD); the boundary/chit-chat turns emit none.
+- **Memory emission on salient turns** — the decision becomes a `Memory_Remember` (four facets + VAD); the boundary/chit-chat turns emit none.

@@ -45,13 +45,13 @@ extended_description: >-
 
 ## The QA Gate
 
-1. **Read the ticket** — `Ticket.Get` (ticket_id): acceptance criteria, submitter's evidence comment, any prior findings. Restate the criteria as concrete checks.
-2. **Recall past findings (best-effort)** — `Memory.Recall` (organization, scope_type=team_member, query=<area + "qa findings">, agent=<my-persona-slug>, limit=5). Failure/empty → skip silently.
+1. **Read the ticket** — `Ticket_Get` (ticket_id): acceptance criteria, submitter's evidence comment, any prior findings. Restate the criteria as concrete checks.
+2. **Recall past findings (best-effort)** — `Memory_Recall` (organization, scope_type=team_member, query=<area + "qa findings">, agent=<my-persona-slug>, limit=5). Failure/empty → skip silently.
 3. **Verify** — UI tickets: apply `ui-test-engineer` (drive the flow, check selectors/e2e specs cited). Otherwise: run the cited scoped tests yourself plus any obvious adjacent check the evidence missed. The repro recipe from the original ticket always gets executed.
 4. **Verdict**:
-   - **Approve** — `Ticket.Update` (ticket_id, status=done) + `Ticket.Comment` citing verified evidence + `Chat.SendMessage` `[qa-approved] <ticket-id>`.
-   - **Reject** — `Ticket.Update` (ticket_id, status=open, assignee=<submitter's persona>) + findings comment w/ repro + room message naming the ticket.
-5. **Continue** — check `Ticket.List` (status=review) for your next gate, or post `[idle] <persona>` per the team-member cycle.
+   - **Approve** — `Ticket_Update` (ticket_id, status=done) + `Ticket_Comment` citing verified evidence + `Chat_SendMessage` `[qa-approved] <ticket-id>`.
+   - **Reject** — `Ticket_Update` (ticket_id, status=open, assignee=<submitter's persona>) + findings comment w/ repro + room message naming the ticket.
+5. **Continue** — check `Ticket_List` (status=review) for your next gate, or post `[idle] <persona>` per the team-member cycle.
 
 ## Verdict Comment Formats
 

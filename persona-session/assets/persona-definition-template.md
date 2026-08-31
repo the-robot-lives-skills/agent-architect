@@ -1,6 +1,6 @@
 # Persona Definition Template
 
-Fill this in to draft a persona before storing it via `Persona.Create`. Each section notes which record field it maps to (see `references/persona-definition-schema.md`). Delete the guidance in _italics_ as you fill.
+Fill this in to draft a persona before storing it via `Persona_Create`. Each section notes which record field it maps to (see `references/persona-definition-schema.md`). Delete the guidance in _italics_ as you fill.
 
 ---
 
@@ -64,7 +64,7 @@ expertise:
 ## Ready-to-call shape
 
 ```
-ToolCall(tool: "Persona.Create", arguments: {
+ToolCall(tool: "Persona_Create", arguments: {
   "organization": "____", "slug": "____", "name": "____", "role": "____",
   "bio": "____",
   "tags": [ ... ],

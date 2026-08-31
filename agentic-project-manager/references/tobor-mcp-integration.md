@@ -51,32 +51,32 @@ a tool exists because it is named in prose — confirm it in the catalog.
 
 | Tool | One-liner | Key args |
 |------|-----------|----------|
-| `Session.Overview` | Domain intro | — |
-| `Session.Create` | Register a session | **req** `organization` (slug/UUID), `title`; **opt** `project`, `description`, `status` (default `active`), `owner_id` |
-| `Session.Get` | Fetch one | `session` (UUID) |
-| `Session.Update` | Mutate fields | **req** `session`; **opt** `title`, `description`, `status` (`active`\|`archived`\|`completed`), `project` (`""` clears) |
-| `Session.List` | Enumerate | **req** `organization`; **opt** `status`, `project`, `limit` (default 50), `offset` |
-| `Session.Archive` | Archive a session | `session` (UUID) |
+| `Session_Overview` | Domain intro | — |
+| `Session_Create` | Register a session | **req** `organization` (slug/UUID), `title`; **opt** `project`, `description`, `status` (default `active`), `owner_id` |
+| `Session_Get` | Fetch one | `session` (UUID) |
+| `Session_Update` | Mutate fields | **req** `session`; **opt** `title`, `description`, `status` (`active`\|`archived`\|`completed`), `project` (`""` clears) |
+| `Session_List` | Enumerate | **req** `organization`; **opt** `status`, `project`, `limit` (default 50), `offset` |
+| `Session_Archive` | Archive a session | `session` (UUID) |
 
 **Projects**:
 
 | Tool | One-liner | Key args |
 |------|-----------|----------|
-| `Project.Overview` | Domain intro | — |
-| `Project.Create` | Create project | **req** `organization`, `name`, `slug` (unique in org); **opt** `description`, `owner_id` |
-| `Project.Get` | Fetch one | `project` |
-| `Project.Update` | Mutate | **req** `project`; **opt** `name`, `slug`, `description`, `status` (`active`\|`archived`\|`deleted`) |
-| `Project.List` | Enumerate | `organization` |
+| `Project_Overview` | Domain intro | — |
+| `Project_Create` | Create project | **req** `organization`, `name`, `slug` (unique in org); **opt** `description`, `owner_id` |
+| `Project_Get` | Fetch one | `project` |
+| `Project_Update` | Mutate | **req** `project`; **opt** `name`, `slug`, `description`, `status` (`active`\|`archived`\|`deleted`) |
+| `Project_List` | Enumerate | `organization` |
 
 **Organizations**:
 
 | Tool | One-liner | Key args |
 |------|-----------|----------|
-| `Organization.Overview` | Domain intro | — |
-| `Organization.Create` | Create org | **req** `name`, `slug`, `owner_id` |
-| `Organization.Get` | Fetch one | `organization` |
-| `Organization.Update` | Mutate | `organization`; opt `name`, `slug`, `description`, `status` |
-| `Organization.List` | Enumerate | — |
+| `Organization_Overview` | Domain intro | — |
+| `Organization_Create` | Create org | **req** `name`, `slug`, `owner_id` |
+| `Organization_Get` | Fetch one | `organization` |
+| `Organization_Update` | Mutate | `organization`; opt `name`, `slug`, `description`, `status` |
+| `Organization_List` | Enumerate | — |
 
 **Hierarchy:** Organization → Project → Session. A session groups its children under
 one context. Rooms, tickets, artifacts, personas, and instruction prompts are all
@@ -123,7 +123,7 @@ callable today (below); the one still-missing family is Story/Epic (§5).
 | `Persona_Get` | One persona + journal/knowledge index | `organization`, `persona` |
 
 > **Naming note.** The catalog lists these tools with underscore names
-> (`Chat_SendMessage`, `Ticket_Create`). The dotted form (`Chat.SendMessage`) and
+> (`Chat_SendMessage`, `Ticket_Create`). The dotted form (`Chat_SendMessage`) and
 > older aliases also dispatch through `ToolCall` (§7), but prefer the exact names a
 > discovery sweep returns.
 
@@ -142,7 +142,7 @@ echo $NPL_ORG      # -> noizu-labs
 echo $NPL_PROJECT  # -> npl
 ```
 ```jsonc
-ToolCall(tool: "Session.Create", arguments: {
+ToolCall(tool: "Session_Create", arguments: {
   "organization": "noizu-labs",          // literal, resolved above
   "project":      "npl",
   "title":        "Notif-prefs fan-out", // short — fits a narrow input
@@ -152,10 +152,10 @@ ToolCall(tool: "Session.Create", arguments: {
 ```
 
 **B. Successor finds an active session to resume (drop-safe recovery).** List active
-sessions for the org/project, then `Session.Get` the match:
+sessions for the org/project, then `Session_Get` the match:
 
 ```jsonc
-ToolCall(tool: "Session.List", arguments: {
+ToolCall(tool: "Session_List", arguments: {
   "organization": "noizu-labs",
   "project":      "npl",
   "status":       "active",
@@ -163,10 +163,10 @@ ToolCall(tool: "Session.List", arguments: {
 })
 ```
 
-**C. Close out — mark completed.** (Then `Session.Archive` once it is cold.)
+**C. Close out — mark completed.** (Then `Session_Archive` once it is cold.)
 
 ```jsonc
-ToolCall(tool: "Session.Update", arguments: {
+ToolCall(tool: "Session_Update", arguments: {
   "session": "b2f1…-uuid",
   "status":  "completed"
 })
@@ -203,7 +203,7 @@ handles come from `Persona_List {organization}`.
 
 **Register an initiative session** — the repo's mandatory first action:
 1. `echo $NPL_ORG` / `echo $NPL_PROJECT`; substitute literal slugs.
-2. `Session.Create` (example A). Keep `title` short; put pointers in `description`.
+2. `Session_Create` (example A). Keep `title` short; put pointers in `description`.
 3. **Put the plan-file path and room identifier in `description`** so any harness can
    bootstrap from the session record alone. Capture the returned UUID — every
    downstream object hangs off it.
@@ -212,19 +212,19 @@ handles come from `Persona_List {organization}`.
    useful), and post the filled charter as the room's first message.
 
 **Attach / clear a project:**
-- Attach: `Session.Update {session, project: "<slug>"}`.
-- Clear: `Session.Update {session, project: ""}` (empty string detaches).
+- Attach: `Session_Update {session, project: "<slug>"}`.
+- Clear: `Session_Update {session, project: ""}` (empty string detaches).
 
 **Resume after drop:**
-1. `Session.List {organization, project, status:"active"}` (example B).
-2. `Session.Get {session}` on the match → read the `description`.
+1. `Session_List {organization, project, status:"active"}` (example B).
+2. `Session_Get {session}` on the match → read the `description`.
 3. Open the plan file it points to and `Chat_ListMessages {room_id, limit: 50}` (walk
    backward via `before` as needed) to replay the room tail and rebuild state, then
    `HANDOFF`-resume from the last `STATUS` (per the room protocol).
 
 **Close-out:**
-1. `Session.Update {session, status:"completed"}` when acceptance criteria are met.
-2. `Session.Archive {session}` once the initiative is cold and needs no further reads.
+1. `Session_Update {session, status:"completed"}` when acceptance criteria are met.
+2. `Session_Archive {session}` once the initiative is cold and needs no further reads.
 
 ---
 

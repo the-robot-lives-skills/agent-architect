@@ -40,7 +40,7 @@ inputs:
 outputs:
   - Tickets progressed to status=review with evidence comments
   - Tagged room messages ([done], [blocked], [idle])
-  - Best-effort Memory.Remember entries
+  - Best-effort Memory_Remember entries
 ```
 
 ---
@@ -73,7 +73,7 @@ steps:
   - id: recall
     action: mcp-call
     description: >
-      Memory.Recall(organization, scope_type: team_member, query: <role +
+      Memory_Recall(organization, scope_type: team_member, query: <role +
       project area>, agent: <persona>, limit: 5). Best-effort: empty or
       error → continue silently.
     output: 0-5 memory hints (context only, never authority)
@@ -81,8 +81,8 @@ steps:
   - id: join-room
     action: mcp-call
     description: >
-      Chat.JoinRoom(room_id, persona: <persona>, minutes: 5), then
-      Chat.ListMessages(room_id, after: <last-seen ISO> if any). Note
+      Chat_JoinRoom(room_id, persona: <persona>, minutes: 5), then
+      Chat_ListMessages(room_id, after: <last-seen ISO> if any). Note
       current room state; take the newest message timestamp as cursor.
       Do not respond to old messages unless ticket work requires it.
     output: room context + message cursor
@@ -90,20 +90,20 @@ steps:
   - id: check-pubsub
     action: mcp-call
     description: >
-      If my spawn prompt names `pubsub channels: [...]`: PubSub.Follow each
+      If my spawn prompt names `pubsub channels: [...]`: PubSub_Follow each
       channel (idempotent), arm pubsub-monitor/scripts/watch.sh in a Monitor
-      loop (30-60s), and arm a background Notifications.Poll long-poll
+      loop (30-60s), and arm a background Notifications_Poll long-poll
       (wait_ms ~290000, kinds ping/dm/mention) via Bash run_in_background.
-      Then run the Check-PubSub drain: PubSub.FetchAll -> act only on
+      Then run the Check-PubSub drain: PubSub_FetchAll -> act only on
       seq > per-channel high-water -> record findings to ticket/room ->
-      PubSub.Ack drained channels -> checkpoint high-water seqs. Full
+      PubSub_Ack drained channels -> checkpoint high-water seqs. Full
       contract: pubsub-monitor skill.
     output: watchers armed; channels drained (skipped when no channels named)
 
   - id: list-tickets
     action: mcp-call
     description: >
-      Ticket.List(organization, status: open, assignee: <persona>).
+      Ticket_List(organization, status: open, assignee: <persona>).
       Empty list → go to workflow: idle-teardown. Do not hunt for
       unassigned work.
     output: ordered queue (lowest id first unless prompt overrides)
@@ -133,7 +133,7 @@ Claim, execute, and submit one ticket. Repeat per ticket until the queue is empt
 ### Trigger
 
 ```
-Non-empty Ticket.List result | "work my next ticket"
+Non-empty Ticket_List result | "work my next ticket"
 ```
 
 ### Steps
@@ -146,14 +146,14 @@ steps:
   - id: claim
     action: mcp-call
     description: >
-      Ticket.Update(ticket_id: <lowest-id>, status: in_progress).
+      Ticket_Update(ticket_id: <lowest-id>, status: in_progress).
       One ticket in flight; never parallel claims.
     output: claimed ticket
 
   - id: read-acceptance
     action: mcp-call
     description: >
-      Ticket.Get(ticket_id) — full description, acceptance criteria, prior
+      Ticket_Get(ticket_id) — full description, acceptance criteria, prior
       comments (a prior rejection's findings are the specification).
       Ticket types bug|task|subtask|documentation are directly executable;
       user_story/research go through the role skill's own intake.
@@ -172,24 +172,24 @@ steps:
     action: branch
     description: >
       If blocked (missing access, broken dependency, ambiguity no comment
-      resolves): Ticket.Update(status: open) + Ticket.Comment(findings:
-      what blocks, what was tried) + Chat.SendMessage("[blocked] <ticket-id>
+      resolves): Ticket_Update(status: open) + Ticket_Comment(findings:
+      what blocks, what was tried) + Chat_SendMessage("[blocked] <ticket-id>
       <reason>"). Then return to claim with the NEXT ticket.
     output: blockage recorded, queue continues
 
   - id: finish
     action: mcp-call
     description: >
-      Ticket.Update(ticket_id, status: review) then Ticket.Comment(ticket_id,
+      Ticket_Update(ticket_id, status: review) then Ticket_Comment(ticket_id,
       content: evidence comment — tests run + outcomes, files touched,
-      how to verify). Then Chat.SendMessage(room_id, "[done] <ticket-id>
+      how to verify). Then Chat_SendMessage(room_id, "[done] <ticket-id>
       <one-line>", sender: <persona>).
     output: ticket awaiting QA
 
   - id: await-verdict
     action: poll
     description: >
-      Chat.ListMessages(room_id, after: <cursor>) on each loop turn. Watch
+      Chat_ListMessages(room_id, after: <cursor>) on each loop turn. Watch
       for "[qa-approved] <ticket-id>" or a QA rejection on my ticket.
       Approved → nothing further on that ticket. Rejected → workflow:
       qa-rejection-recovery. Meanwhile, claim the next ticket.
@@ -220,7 +220,7 @@ steps:
   - id: read-findings
     action: mcp-call
     description: >
-      Ticket.Get(ticket_id) — read the QA findings in full: repro steps,
+      Ticket_Get(ticket_id) — read the QA findings in full: repro steps,
       expected vs. actual. The findings are the specification now.
     output: defect list
 
@@ -228,7 +228,7 @@ steps:
     action: branch
     description: >
       If a finding is factually wrong (repro does not reproduce, broken
-      test environment): do NOT re-approve silently. Ticket.Comment
+      test environment): do NOT re-approve silently. Ticket_Comment
       (reply_to_id: <findings comment>) with rebuttal evidence; leave
       status: open for QA to re-judge. Otherwise continue.
     output: rebuttal posted OR proceed
@@ -243,15 +243,15 @@ steps:
   - id: resubmit
     action: mcp-call
     description: >
-      Ticket.Update(ticket_id, status: review) + Ticket.Comment(content:
+      Ticket_Update(ticket_id, status: review) + Ticket_Comment(content:
       evidence comment naming what changed since the rejection) +
-      Chat.SendMessage("[done] <ticket-id> fixed per QA findings").
+      Chat_SendMessage("[done] <ticket-id> fixed per QA findings").
     output: ticket back at review
 
   - id: capture-lesson
     action: mcp-call
     description: >
-      If the finding revealed a recurring mistake, Memory.Remember one
+      If the finding revealed a recurring mistake, Memory_Remember one
       procedural entry (organization, scope_type: team_member, agent:
       <persona>, topic, summary). Best-effort; skip silently on failure.
     output: memory entry (optional)
@@ -268,7 +268,7 @@ Clean exit when the queue is empty.
 ### Trigger
 
 ```
-Empty Ticket.List after finishing | "[qa-approved] last ticket" | "going idle"
+Empty Ticket_List after finishing | "[qa-approved] last ticket" | "going idle"
 ```
 
 ### Steps
@@ -281,7 +281,7 @@ steps:
   - id: verify-queue
     action: mcp-call
     description: >
-      Ticket.List(organization, status: open, assignee: <persona>) —
+      Ticket_List(organization, status: open, assignee: <persona>) —
       confirm empty, including any tickets I returned to open while
       blocked. Confirm no ticket of mine is still in_progress.
     output: clean-queue confirmation
@@ -289,14 +289,14 @@ steps:
   - id: signal-idle
     action: mcp-call
     description: >
-      Chat.SendMessage(room_id, "[idle] <persona>", sender: <persona>).
+      Chat_SendMessage(room_id, "[idle] <persona>", sender: <persona>).
       No farewell thread; no waiting for a reply.
     output: idle signal posted
 
   - id: remember
     action: mcp-call
     description: >
-      Optional single Memory.Remember (procedural or episodic) if the
+      Optional single Memory_Remember (procedural or episodic) if the
       engagement taught something a future member needs. Best-effort.
     output: memory entry (optional)
 

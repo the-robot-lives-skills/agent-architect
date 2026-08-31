@@ -41,7 +41,7 @@ the foreman/work-lead, not worked directly.
 ### Finding my work
 
 ```
-Ticket.List(organization: <org>, status: open, assignee: <my-persona-slug>)
+Ticket_List(organization: <org>, status: open, assignee: <my-persona-slug>)
 ```
 
 - This is the only backlog a member consults. Never claim unassigned tickets;
@@ -49,14 +49,14 @@ Ticket.List(organization: <org>, status: open, assignee: <my-persona-slug>)
 
 ### Addressing tickets
 
-`Ticket.Get` / `Ticket.Update` / `Ticket.Comment` accept the ticket UUID or
+`Ticket_Get` / `Ticket_Update` / `Ticket_Comment` accept the ticket UUID or
 the human key `PREFIX-NNN` (tickets echo their key in outputs). Prefer the
 human key in agent-facing references — comments, messages, role prompts.
 
 ### Claiming
 
 ```
-Ticket.Update(ticket_id: <id>, status: in_progress)
+Ticket_Update(ticket_id: <id>, status: in_progress)
 ```
 
 One ticket in flight at a time. Lowest ticket id first unless the role prompt
@@ -65,8 +65,8 @@ names a specific ticket or order.
 ### Finishing
 
 ```
-Ticket.Update(ticket_id: <id>, status: review)
-Ticket.Comment(ticket_id: <id>, content: <evidence comment>)
+Ticket_Update(ticket_id: <id>, status: review)
+Ticket_Comment(ticket_id: <id>, content: <evidence comment>)
 ```
 
 Evidence comment format (cite outcomes, not full logs):
@@ -89,9 +89,9 @@ Evidence comment format (cite outcomes, not full logs):
 ### Blocked
 
 ```
-Ticket.Update(ticket_id: <id>, status: open)
-Ticket.Comment(ticket_id: <id>, content: <what blocks it, what was tried>)
-Chat.SendMessage(room_id: <room>, content: "[blocked] <ticket-id> <reason>", sender: <my-persona-slug>)
+Ticket_Update(ticket_id: <id>, status: open)
+Ticket_Comment(ticket_id: <id>, content: <what blocks it, what was tried>)
+Chat_SendMessage(room_id: <room>, content: "[blocked] <ticket-id> <reason>", sender: <my-persona-slug>)
 ```
 
 Then continue with your next ticket. Blocked ≠ failed: the findings comment
@@ -99,7 +99,7 @@ must let another member (or you, post-termination) resume cold.
 
 ### Comment threading
 
-`Ticket.Comment` accepts `reply_to_id` — use it when answering a specific QA
+`Ticket_Comment` accepts `reply_to_id` — use it when answering a specific QA
 findings comment (see *QA rejection*, below).
 
 ## 3. Chat protocol
@@ -107,19 +107,19 @@ findings comment (see *QA rejection*, below).
 ### Cycle start
 
 ```
-Chat.JoinRoom(room_id: <room>, persona: <my-persona-slug>, minutes: 5)
-Chat.ListMessages(room_id: <room>, after: <last-seen ISO8601>)
+Chat_JoinRoom(room_id: <room>, persona: <my-persona-slug>, minutes: 5)
+Chat_ListMessages(room_id: <room>, after: <last-seen ISO8601>)
 ```
 
 - `minutes` is the backlog window (5 is the default handshake). Use
-  `after=<last-seen ISO>` on `Chat.ListMessages` to refresh without re-reading
+  `after=<last-seen ISO>` on `Chat_ListMessages` to refresh without re-reading
   history; on a first cycle with no last-seen, list the recent window and
   take the newest timestamp as your cursor.
 
 ### Posting
 
 ```
-Chat.SendMessage(room_id: <room>, content: <tagged message>, sender: <my-persona-slug>)
+Chat_SendMessage(room_id: <room>, content: <tagged message>, sender: <my-persona-slug>)
 ```
 
 ### Tag vocabulary (exact)
@@ -152,13 +152,13 @@ findings comment on the ticket is the authoritative record.
 ### Cycle start
 
 ```
-Memory.Recall(organization: <org>, scope_type: team_member, query: <role + current area>, agent: <my-persona-slug>, limit: 5)
+Memory_Recall(organization: <org>, scope_type: team_member, query: <role + current area>, agent: <my-persona-slug>, limit: 5)
 ```
 
 ### After finishing (once per engagement, not per ticket)
 
 ```
-Memory.Remember(
+Memory_Remember(
   organization: <org>,
   scope_type: team_member,
   agent: <my-persona-slug>,
@@ -180,7 +180,7 @@ Rules:
 ## 5. Role prompts
 
 Role prompts arrive **composed by the foreman** — from
-`foreman/assets/instructions/*.md` templates or via `Instruction.Render` —
+`foreman/assets/instructions/*.md` templates or via `Instruction_Render` —
 and always name: your persona slug, organization + project slugs, room_id,
 your ticket ids, and the skill(s) to apply. Treat those named values as the
 parameters for every call in this reference.

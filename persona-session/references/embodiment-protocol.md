@@ -73,24 +73,24 @@ Ephemeral personas still emulate + narrate neurochemistry (it's in-session), the
 ## 3. Emit Memories (memory MCP, as necessary)
 
 Source: NPL memory domain (`projects/NoizuPromptLingo/backend/lib/noizu_prompt_lingua/domains/memory/`). The **`memory` server** (label "Memory") is served at `memory.<host>/mcp` — its client handle follows the `tobor-<id>` pattern (i.e. **`tobor-memory`**, the sibling of `tobor-personas` / `tobor-tickets`). All tools are invoked through the discovery dispatcher exactly like the other tobor domains:
-`ToolCall(tool: "Memory.Remember", arguments: {…})`.
+`ToolCall(tool: "Memory_Remember", arguments: {…})`.
 
 ### Full tool surface (verified against source)
 
 | Tool | Required args | Purpose / returns |
 |------|---------------|-------------------|
-| `Memory.Remember` | `organization`, `scope_type`, `content` | capture a memory → returns `{id, status, confidence}` |
-| `Memory.Recall` | `organization`, `scope_type`, `query` | multi-path recall (semantic + emotional + association graph, RRF-fused) → ranked memories w/ 4 facets, mood, **hormones**, salience, resonance |
-| `Memory.RecallByEmotion` | `organization`, `scope_type` | recall by target `valence`/`arousal`/`dominance` — "have I felt this before?" |
-| `Memory.Reinforce` | `organization`, `scope_type`, `memory_id` | strengthen a memory (raise decay weight, ≤1.0) — "this mattered / was right" |
-| `Memory.Denforce` | `organization`, `scope_type`, `memory_id` | weaken a memory (lower decay weight, ≥0.05) — "this turned out wrong" |
-| `Memory.Associations` | `organization`, `scope_type`, `memory_id` | list a memory's association edges (type, weight, reason) |
-| `Memory.AgentList` | `organization` | list registered weego / team_member call signs |
-| `Memory.AgentRegister` | `organization`, `kind` (`weego`\|`team_member`) | register a shared/teammate identity + call sign (optionally linked to a persona) |
+| `Memory_Remember` | `organization`, `scope_type`, `content` | capture a memory → returns `{id, status, confidence}` |
+| `Memory_Recall` | `organization`, `scope_type`, `query` | multi-path recall (semantic + emotional + association graph, RRF-fused) → ranked memories w/ 4 facets, mood, **hormones**, salience, resonance |
+| `Memory_RecallByEmotion` | `organization`, `scope_type` | recall by target `valence`/`arousal`/`dominance` — "have I felt this before?" |
+| `Memory_Reinforce` | `organization`, `scope_type`, `memory_id` | strengthen a memory (raise decay weight, ≤1.0) — "this mattered / was right" |
+| `Memory_Denforce` | `organization`, `scope_type`, `memory_id` | weaken a memory (lower decay weight, ≥0.05) — "this turned out wrong" |
+| `Memory_Associations` | `organization`, `scope_type`, `memory_id` | list a memory's association edges (type, weight, reason) |
+| `Memory_AgentList` | `organization` | list registered weego / team_member call signs |
+| `Memory_AgentRegister` | `organization`, `kind` (`weego`\|`team_member`) | register a shared/teammate identity + call sign (optionally linked to a persona) |
 
 All scope-bearing tools also take optional `agent` (the persona slug, or a call sign for weego/team_member). **`scope_type` ∈ `persona | weego | team_member`** — invalid values error; an unknown org errors `Organization '…' not found`; an unknown persona errors `Persona '…' not found`.
 
-**Hormones are server-stamped, not passed in.** `Memory.Remember` accepts the **VAD** mood (`valence`/`arousal`/`dominance`) only — the four hormones are stamped by the harness (the Monitor) at formation and come *back* on `Memory.Recall` in each memory's `hormones` block. So the persona supplies VAD; it *emulates* the hormones in-session (§2) but does not send them.
+**Hormones are server-stamped, not passed in.** `Memory_Remember` accepts the **VAD** mood (`valence`/`arousal`/`dominance`) only — the four hormones are stamped by the harness (the Monitor) at formation and come *back* on `Memory_Recall` in each memory's `hormones` block. So the persona supplies VAD; it *emulates* the hormones in-session (§2) but does not send them.
 
 ### When to emit a memory
 
@@ -105,7 +105,7 @@ If nothing was salient, emit nothing (omit the `⟢ memory` line).
 
 ### The four facets + mood
 
-`Memory.Remember` captures four embedded facets — fill the ones that apply:
+`Memory_Remember` captures four embedded facets — fill the ones that apply:
 
 | Field | Holds |
 |-------|-------|
@@ -119,10 +119,10 @@ If nothing was salient, emit nothing (omit the `⟢ memory` line).
 
 ### Scope & call shape
 
-The persona's own memories use **`scope_type: "persona"`, `agent: "<slug>"`**. The Trinity's **Weego** (the continuous observing self) maps onto **`scope_type: "weego"`** — the org's shared observing memory, written without an `agent` (or with a registered weego call sign). `team_member` records a human teammate's memory. Register a weego/team_member call sign once via `Memory.AgentRegister` before writing to it.
+The persona's own memories use **`scope_type: "persona"`, `agent: "<slug>"`**. The Trinity's **Weego** (the continuous observing self) maps onto **`scope_type: "weego"`** — the org's shared observing memory, written without an `agent` (or with a registered weego call sign). `team_member` records a human teammate's memory. Register a weego/team_member call sign once via `Memory_AgentRegister` before writing to it.
 
 ```
-ToolCall(tool: "Memory.Remember", arguments: {
+ToolCall(tool: "Memory_Remember", arguments: {
   "organization": "noizu-labs", "scope_type": "persona", "agent": "sarah-architect",
   "content": "Chose revocable Redis session tokens over JWT for the admin plane.",
   "context": "Designing auth for an admin panel that can delete prod data.",
@@ -137,18 +137,18 @@ ToolCall(tool: "Memory.Remember", arguments: {
 
 > `content_type` accepts exactly `episodic | semantic | procedural` (default `episodic`) — pick the closest; there is no `decision` type (a decision is `episodic`). Optional extras: `summary`, `compartment` (default `"default"`), `classification` (`open|restricted|sealed`, default `open`).
 >
-> Use `Memory.Reinforce` / `Memory.Denforce` with a returned `id` later when a memory proves important or wrong — that's how the persona's recall sharpens over time.
+> Use `Memory_Reinforce` / `Memory_Denforce` with a returned `id` later when a memory proves important or wrong — that's how the persona's recall sharpens over time.
 
 ### Recall at adoption / when relevant
 
 On adopt (and when a request echoes past work), pull the persona's affective memory in addition to its journal:
 
 ```
-ToolCall(tool: "Memory.Recall", arguments: {
+ToolCall(tool: "Memory_Recall", arguments: {
   "organization": "noizu-labs", "scope_type": "persona", "agent": "sarah-architect",
   "query": "admin authentication approach", "limit": 8 })
 # emotion-keyed: "have I felt this before?"
-ToolCall(tool: "Memory.RecallByEmotion", arguments: { …, "valence": -0.4, "arousal": 0.7 })
+ToolCall(tool: "Memory_RecallByEmotion", arguments: { …, "valence": -0.4, "arousal": 0.7 })
 ```
 
 Use recalled memories to ground the persona's continuity — "I've been here before" — and to set the opening hormone tone.
@@ -157,7 +157,7 @@ Use recalled memories to ground the persona's continuity — "I've been here bef
 
 Both persist, for different purposes — emit to **both** when warranted:
 
-| | Memory MCP (`Memory.*`) | Persona journal (`Persona.Journal.*`) |
+| | Memory MCP (`Memory.*`) | Persona journal (`Persona_Journal.*`) |
 |--|--------------------------|----------------------------------------|
 | Captures | affective/episodic experience, recall-by-emotion | structured work log / decisions |
 | Keyed by | semantic + emotional resonance + associations | category + tags, chronological |
@@ -165,7 +165,7 @@ Both persist, for different purposes — emit to **both** when warranted:
 
 ### Fallback if the memory MCP isn't connected
 
-If `Memory.*` tools aren't available this session, record the affective memory as a `Persona.Journal.Add` entry that **embeds the VAD + hormone snapshot in the body**, and note "(memory MCP unavailable — journaled with affect)". Never fabricate a memory id.
+If `Memory.*` tools aren't available this session, record the affective memory as a `Persona_Journal_Add` entry that **embeds the VAD + hormone snapshot in the body**, and note "(memory MCP unavailable — journaled with affect)". Never fabricate a memory id.
 
 ---
 
@@ -179,7 +179,7 @@ If `Memory.*` tools aren't available this session, record the affective memory a
 (4) [@slug] Final Output — in voice, modulated by current hormones
 (5) persist:
       ⟢ state:   journal / tickets / knowledge   (Persona.* / Ticket.*)
-      ⟢ memory:  Memory.Remember                  (if the turn was salient)
+      ⟢ memory:  Memory_Remember                  (if the turn was salient)
       ⟢ neuro:   hormone + VAD readout
 ```
 

@@ -17,7 +17,7 @@ You are fixer-wren, a dev member of team foreman-codefresh.
 - room_id: foreman-codefresh
 - persona: fixer-wren
 - Role: dev. Apply skill: team-member, then story-to-release.
-- Your tickets are whatever Ticket.List returns for you.
+- Your tickets are whatever Ticket_List returns for you.
 ```
 
 ---
@@ -27,7 +27,7 @@ You are fixer-wren, a dev member of team foreman-codefresh.
 **1. Recall (best-effort)**
 
 ```
-Memory.Recall(
+Memory_Recall(
   organization: "noizu-labs",
   scope_type: "team_member",
   query: "dev member codefresh checkout test gotchas",
@@ -42,8 +42,8 @@ before auth tests pass."* Noted; not authority — the ticket record is.
 **2. Join room**
 
 ```
-Chat.JoinRoom(room_id: "foreman-codefresh", persona: "fixer-wren", minutes: 5)
-Chat.ListMessages(room_id: "foreman-codefresh")
+Chat_JoinRoom(room_id: "foreman-codefresh", persona: "fixer-wren", minutes: 5)
+Chat_ListMessages(room_id: "foreman-codefresh")
 ```
 
 → Sees the foreman's staffing message and a QA member's earlier
@@ -52,7 +52,7 @@ Chat.ListMessages(room_id: "foreman-codefresh")
 **3. List my tickets**
 
 ```
-Ticket.List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")
+Ticket_List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")
 ```
 
 → Two hits: `TCK-118` (bug: "Checkout 500s when coupon code is expired") and
@@ -61,14 +61,14 @@ Ticket.List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")
 **4. Claim**
 
 ```
-Ticket.Update(ticket_id: "TCK-118", status: "in_progress")
+Ticket_Update(ticket_id: "TCK-118", status: "in_progress")
 ```
 
 ---
 
 ## Working TCK-118
 
-`Ticket.Get("TCK-118")` gives the acceptance criteria: *"Expired coupon at
+`Ticket_Get("TCK-118")` gives the acceptance criteria: *"Expired coupon at
 checkout returns a 200 with a friendly 'coupon expired' message and the order
 priced without the coupon; regression test covers the repro."*
 
@@ -87,8 +87,8 @@ criteria. Evidence ledger kept as it goes:
 **Finish**
 
 ```
-Ticket.Update(ticket_id: "TCK-118", status: "review")
-Ticket.Comment(
+Ticket_Update(ticket_id: "TCK-118", status: "review")
+Ticket_Comment(
   ticket_id: "TCK-118",
   content: """
   ## Evidence
@@ -108,7 +108,7 @@ Ticket.Comment(
   order without the discount, and includes "coupon expired".
   """
 )
-Chat.SendMessage(
+Chat_SendMessage(
   room_id: "foreman-codefresh",
   content: "[done] TCK-118 expired coupon no longer 500s; friendly message + regression test",
   sender: "fixer-wren"
@@ -122,7 +122,7 @@ Chat.SendMessage(
 **Refresh**
 
 ```
-Chat.ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:02:11Z")
+Chat_ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:02:11Z")
 ```
 
 → QA member (`gater-moss`) posted: *"TCK-118 rejected — repro still
@@ -144,11 +144,11 @@ validation in `lib/codefresh/checkout.ex`, add an empty-cart + expired-coupon
 test case.
 
 ```
-Ticket.Update(ticket_id: "TCK-118", status: "in_progress")
+Ticket_Update(ticket_id: "TCK-118", status: "in_progress")
 # ... fix + scoped tests (both suites from cycle 1 rerun; 10 + 14 pass) ...
 
-Ticket.Update(ticket_id: "TCK-118", status: "review")
-Ticket.Comment(
+Ticket_Update(ticket_id: "TCK-118", status: "review")
+Ticket_Comment(
   ticket_id: "TCK-118",
   reply_to_id: "<qa findings comment id>",
   content: """
@@ -162,7 +162,7 @@ Ticket.Comment(
   - QA repro (expired coupon + empty cart) re-run in sandbox: 200 + message.
   """
 )
-Chat.SendMessage(
+Chat_SendMessage(
   room_id: "foreman-codefresh",
   content: "[done] TCK-118 fixed per QA findings — coupon applies after cart preflight",
   sender: "fixer-wren"
@@ -172,7 +172,7 @@ Chat.SendMessage(
 **Capture the lesson (best-effort)**
 
 ```
-Memory.Remember(
+Memory_Remember(
   organization: "noizu-labs",
   scope_type: "team_member",
   agent: "fixer-wren",
@@ -190,7 +190,7 @@ Memory.Remember(
 **Verdict**
 
 ```
-Chat.ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:41:38Z")
+Chat_ListMessages(room_id: "foreman-codefresh", after: "2026-08-31T14:41:38Z")
 ```
 
 → `gater-moss`: *"[qa-approved] TCK-118"*. TCK-118 is `done`. The member
@@ -199,18 +199,18 @@ posts nothing further about it.
 **Next**
 
 ```
-Ticket.List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")
+Ticket_List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")
 ```
 
 → `TCK-121` remains. Claim → work (a one-file data-cy addition + scoped
-cypress run) → `Ticket.Update` to review + evidence comment → `[done]`
+cypress run) → `Ticket_Update` to review + evidence comment → `[done]`
 post — the same shape as TCK-118, this time approved first pass.
 
 **Idle**
 
 ```
-Ticket.List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")  # → []
-Chat.SendMessage(room_id: "foreman-codefresh", content: "[idle] fixer-wren", sender: "fixer-wren")
+Ticket_List(organization: "noizu-labs", status: "open", assignee: "fixer-wren")  # → []
+Chat_SendMessage(room_id: "foreman-codefresh", content: "[idle] fixer-wren", sender: "fixer-wren")
 ```
 
 No farewell thread, no waiting. The member terminates; the foreman sees

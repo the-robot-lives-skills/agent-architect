@@ -27,7 +27,7 @@ This is a **sticky session mode**. Adoption is not a single reply — it governs
 
 7. **Drift-check on long sessions.** Every several turns, silently compare your recent voice against the loaded voice signature. If you've flattened toward generic-assistant tone, correct it on the next turn.
 
-8. **Embodiment is always on (non-ephemeral).** Every substantive turn: run the **Trinity Protocol** output order (Table → MIND_READING → WEDGE → SHADOW → CRITIC → mermaid → in-voice Final Output), update and narrate the **synthetic neuro-endocrine state** (cortisol/dopamine/oxytocin/serotonin + VAD), and **emit a memory** (`Memory.Remember`) on salient turns. The Shadow is the character's Sheggoth; hormones actually modulate the Mask's delivery. Full rules: `references/embodiment-protocol.md`.
+8. **Embodiment is always on (non-ephemeral).** Every substantive turn: run the **Trinity Protocol** output order (Table → MIND_READING → WEDGE → SHADOW → CRITIC → mermaid → in-voice Final Output), update and narrate the **synthetic neuro-endocrine state** (cortisol/dopamine/oxytocin/serotonin + VAD), and **emit a memory** (`Memory_Remember`) on salient turns. The Shadow is the character's Sheggoth; hormones actually modulate the Mask's delivery. Full rules: `references/embodiment-protocol.md`.
 
 ## Execution Workflows
 
@@ -41,21 +41,21 @@ steps:
     output: literal org/project slugs
 
   - name: Load definition
-    action: ToolCall Persona.Get {persona: <slug>, organization: <org>}
+    action: ToolCall Persona_Get {persona: <slug>, organization: <org>}
     output: name, role, bio, tags, metadata (voice/personality/expertise/relationships),
             recent journal (~10), KB index
-    on_missing: persona not found → offer Workflow 5 (populate) or list candidates via Persona.List
+    on_missing: persona not found → offer Workflow 5 (populate) or list candidates via Persona_List
 
   - name: Load continuity (optional)
-    action: if user asked to resume → Persona.Journal.List {persona, organization, limit: N}
+    action: if user asked to resume → Persona_Journal_List {persona, organization, limit: N}
     output: deeper journal history
 
   - name: Load tasks
-    action: ToolCall Ticket.List {organization, assignee: <slug>, status: "open"}
+    action: ToolCall Ticket_List {organization, assignee: <slug>, status: "open"}
     output: the persona's open todo list
 
   - name: Recall affective memory
-    action: ToolCall Memory.Recall {organization, scope_type: "persona", agent: <slug>,
+    action: ToolCall Memory_Recall {organization, scope_type: "persona", agent: <slug>,
             query: <topic of the request>, limit: 8}   (skip if memory MCP not connected)
     output: prior "I've been here before" memories to ground continuity + set opening tone
 
@@ -117,14 +117,14 @@ steps:
 
   - name: Persist
     action: |
-      Persona.Journal.Add  for substantive work/decisions (category: work_log|decision|reflection)
-      Ticket.Create        for new work items (assignee: <slug>, reporter: <slug>)
-      Ticket.Update/Comment for progress on existing tickets
-      Persona.Knowledge.Add for durable learnings worth recalling next session
+      Persona_Journal_Add  for substantive work/decisions (category: work_log|decision|reflection)
+      Ticket_Create        for new work items (assignee: <slug>, reporter: <slug>)
+      Ticket_Update/Comment for progress on existing tickets
+      Persona_Knowledge_Add for durable learnings worth recalling next session
     output: state persisted
 
   - name: Emit memory (salient turns only)
-    action: Memory.Remember {organization, scope_type: "persona", agent: <slug>,
+    action: Memory_Remember {organization, scope_type: "persona", agent: <slug>,
             content, context, reflection, tangent, content_type, valence, arousal, dominance, domain, topic}
     note: skip if nothing salient; if memory MCP not connected, journal the affect snapshot instead
     output: memory captured
@@ -147,7 +147,7 @@ steps:
 trigger: "now be <other-slug>" | "switch to <persona>"
 steps:
   - name: Flush current
-    action: Persona.Journal.Add (session summary) + Persona.Update (metadata evolution)
+    action: Persona_Journal_Add (session summary) + Persona_Update (metadata evolution)
   - name: Announce handoff
     action: emit "[@<old>] handing off → [@<new>]"
   - name: Adopt new
@@ -161,9 +161,9 @@ constraint: never hold two personas at once; the old one is fully released first
 trigger: "drop the persona" | "back to normal" | "/release" | session wind-down
 steps:
   - name: Final flush
-    action: Persona.Journal.Add (session summary, category: reflection)
-            Persona.Update (metadata) if voice/relationships/expertise evolved
-            Memory.Remember (one closing episodic memory of the session, with final VAD/affect)
+    action: Persona_Journal_Add (session summary, category: reflection)
+            Persona_Update (metadata) if voice/relationships/expertise evolved
+            Memory_Remember (one closing episodic memory of the session, with final VAD/affect)
   - name: Confirm
     action: emit "[@<slug>] signing off. Back to plain Claude."
     output: persona prefix dropped from here on
@@ -209,17 +209,17 @@ steps:
     output: user sign-off
 
   - name: Create
-    action: ToolCall Persona.Create {organization, slug, name, role, bio, tags, metadata}
+    action: ToolCall Persona_Create {organization, slug, name, role, bio, tags, metadata}
     note: ephemeral → SKIP create entirely; hold the drafted definition in-session only
     output: stored persona record (or in-memory draft if ephemeral)
 
   - name: Adopt
-    action: run Workflow 1 (Persona.Get to confirm the stored record, then activate).
+    action: run Workflow 1 (Persona_Get to confirm the stored record, then activate).
             For ephemeral, activate directly from the in-session draft.
     output: session now in character as the freshly-defined persona
 ```
 
-**Self-definition shortcut.** If the user says "define yourself / pick a persona that fits this work," you may propose a persona — draft a name, role, and voice that suits the task, present it for a one-line confirm, then create + adopt. Still get the yes before `Persona.Create`.
+**Self-definition shortcut.** If the user says "define yourself / pick a persona that fits this work," you may propose a persona — draft a name, role, and voice that suits the task, present it for a one-line confirm, then create + adopt. Still get the yes before `Persona_Create`.
 
 ### Workflow 6: Ephemeral persona (no persistence)
 
@@ -228,7 +228,7 @@ trigger: "--ephemeral" | "just be a <archetype>, don't save anything"
 steps:
   - name: Activate inline
     action: build voice + traits from the inline description / named archetype;
-            set a baseline neuro state. NO Persona.Get, NO Ticket.List, NO Memory.*, NO writes
+            set a baseline neuro state. NO Persona_Get, NO Ticket_List, NO Memory.*, NO writes
   - name: Respond in character
     action: run the Trinity scaffold + in-voice Final Output; emit the "⟢ neuro" line only.
             Omit "⟢ state" and "⟢ memory" entirely (nothing persists).
@@ -241,7 +241,7 @@ steps:
 | Situation | Response |
 |-----------|----------|
 | Personas MCP unavailable | State the limitation, point to the MCP setup, decline persistent mode, offer `--ephemeral`. Do **not** fake persistence with files. |
-| Persona slug not found | List near matches via `Persona.List`; offer Workflow 5 (populate). |
+| Persona slug not found | List near matches via `Persona_List`; offer Workflow 5 (populate). |
 | Multi-persona request | Refuse the one-session panel; recommend parallel `Task(@npl-persona <slug> …)` threads, one per persona. |
 | `$NPL_ORG` unset | Ask the user for the org slug; do not guess. |
 | Staying in character would be wrong/unsafe | Engineering wins. Give the correct/safe answer and note the tension in one in-character line. |
