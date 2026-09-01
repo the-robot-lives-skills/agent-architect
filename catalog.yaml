@@ -428,9 +428,6 @@ agents:
   nimps:
     tags: [product, planning, prototype, design, business]
     work_types: [feature-dev, planning, business, design]
-  prompt-engineer:
-    tags: [npl, prompts, agents, authoring, security, compression]
-    work_types: [agents, meta, content]
   npl-build-master:
     tags: [build, cpp, performance]
     work_types: [feature-dev, desktop, debugging, migration]
