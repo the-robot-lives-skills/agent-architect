@@ -41,6 +41,15 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `persona-session` | In-session persona adoption |
 | `prompt-engineer` | Full-lifecycle prompt engineering — author (NPL + plain), compress/restyle with measured loss |
 
+## Agent team operations (foreman fleet)
+
+| Package | Notes |
+|---------|--------|
+| `foreman` | Topmost team-lead — orchestrates autonomous multi-agent SDLC team over ticket boards |
+| `team-member` | Foreman-spawned fleet member — member cycle (recall, join room, claim tickets, submit) |
+| `qa-engineer` | Verifies ticket completions vs acceptance criteria; approve / request-changes gate |
+| `pubsub-monitor` | Inbound pubsub watcher for agents on the tobor npl-mcp platform |
+
 ## Mobile & desktop
 
 | Package | Notes |
@@ -65,6 +74,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `theme-designer` | Styleguide-engine themes |
 | `ui-test-engineer` | Cypress / data-cy tests |
 | `web-perf` | Core Web Vitals / DevTools audits |
+| `web-accessibility` | WCAG 2.2 / WAI-ARIA a11y audits and fixes |
 
 ## Cloudflare platform
 
@@ -81,6 +91,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |---------|--------|
 | `kubernetes-engineer` | K8s / Helm |
 | `terraform-engineer` | TF modules + asset template |
+| `devops-engineer` | CI/CD pipeline speed — parallel builds, layer caching, test scoping |
 | `dba-db-designer-and-tuning` | Schema / Postgres |
 | `threat-modeler` | STRIDE / PASTA / OWASP |
 | `media-solution-architect` | CDN / streaming |
@@ -88,8 +99,15 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `signoz-terraform-provider` | SigNoz TF provider |
 | `api-designer` | REST/GraphQL/gRPC contracts |
 | `story-to-release` | Story → ship pipeline |
+| `sdlc-engineer` | Full-SDLC continuous improvement loop orchestrator |
 | `refactoring-engineer` | Interface-first parallel refactors / strangler |
 | `app-hydrator` | Scaffold hydrate + Authentik OIDC |
+
+## Media & creative
+
+| Package | Notes |
+|---------|--------|
+| `media-generator` | Authors `.media.prompt` files + runs `generate-media-prompt` (image/music/voice/video) |
 
 ## Elixir frameworks
 
@@ -115,9 +133,13 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |------|--------|
 | `shared/` | Schemas only — not invocable |
 | `evals/` | Harnesses keyed by the same skill slug as the package dir |
+| `skills/` | Empty placeholder directory (no contents) |
+| `merge-notes.md` | Scratch working notes — not a package |
 
 ## Evals coverage
 
 `evals/` currently covers a **subset** of packages.
-Newer skills (e.g. hologram, zellij, theme-designer, ui-test, prompt-engineer,
-app-hydrator, marketing, story-to-release) may lack eval trees until added.
+The foreman-fleet suite (foreman, team-member, qa-engineer, pubsub-monitor) and
+other newer skills (hologram, zellij, theme-designer, ui-test, prompt-engineer,
+app-hydrator, marketing, story-to-release, devops-engineer, sdlc-engineer,
+web-accessibility, media-generator) have no eval trees yet.
