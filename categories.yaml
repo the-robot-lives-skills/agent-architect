@@ -113,9 +113,10 @@ categories:
       - app-hydrator
 
   elixir:
-    title: Elixir Framework Reference
-    description: Noizu library ecosystem
+    title: Elixir Engineering
+    description: General Elixir/OTP engineering and the Noizu library ecosystem
     skills:
+      - elixir-engineer
       - noizu-frameworks
 
   docs-meta:

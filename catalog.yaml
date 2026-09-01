@@ -348,6 +348,13 @@ skills:
     category: infrastructure
 
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
+  elixir-engineer:
+    tags: [elixir, backend, beam, qa, review]
+    work_types: [feature-dev, elixir, debugging, review]
+    providers: [claude, codex, grok]
+    notes: "Production Elixir/OTP: GenServer, Ecto, releases, metaprogramming, debugging, house-style chain"
+    category: elixir
+
   noizu-frameworks:
     tags: [elixir, noizu, genai, beam]
     work_types: [elixir, feature-dev, research]
