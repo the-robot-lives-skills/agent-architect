@@ -8,7 +8,7 @@ Layout companion: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) · inventory:
 [`layout/skill-packages.md`](layout/skill-packages.md) · human catalog:
 [`../README.md`](../README.md). Quick ref: [`PROJ-ARCH.summary.md`](PROJ-ARCH.summary.md).
 
-**Status (tree-backed):** ~50+ invocable packages with `SKILL.md`; root YAML
+**Status (tree-backed):** ~60 invocable packages with `SKILL.md`; root YAML
 catalog for `llm-toolkit skill`; eval harness subset under `evals/`; installs are
 usually **symlinks** into provider skill dirs, not copies.
 
@@ -19,7 +19,7 @@ usually **symlinks** into provider skill dirs, not copies.
 Each skill is a **self-contained prompt program**: YAML frontmatter (trigger API)
 + lean `SKILL.md` body + on-demand `references/` (or `kb/`) + fillable `assets/`.
 Skills **may cross-reference** each other but must run alone. Meta-skills
-(`skill-engineer`, `skill-evaluator`, `prompt-optimizer`) author,
+(`skill-engineer`, `skill-evaluator`, `prompt-engineer`) author,
 score, and tailor the rest.
 
 Distribution is declarative:
@@ -65,7 +65,8 @@ flowchart LR
 | Eval trees | `evals/<slug>/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
 | Meta: author | `skill-engineer/` | Discovery → archetype → scaffold → quality gate |
 | Meta: test | `skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
-| Meta: prompts | `prompt-optimizer/` | Per-file variant convention |
+| Meta: prompts | `prompt-engineer/` | Per-file variant convention |
+| Agent-team suite | `foreman/` `team-member/` `qa-engineer/` `pubsub-monitor/` | Coordinated multi-agent SDLC ops on the tobor npl-mcp platform |
 
 ---
 
@@ -167,6 +168,7 @@ Orchestration is **convention + catalog category flows**, not a runtime bus:
 | MCP | mcp-engineer (architect → forge playbooks) |
 | Skills meta | skill-engineer (build) → skill-evaluator (test) → skill-engineer (patch) |
 | Delivery | story-to-release constrained by UX/persona skills |
+| Agent teams | foreman (orchestrate) → team-member (member cycle) → qa-engineer (approve/request-changes); pubsub-monitor carries inbound coordination |
 
 Category definitions and flows: `categories.yaml` + README tables.
 
@@ -201,12 +203,12 @@ flowchart TD
   Scaffold --> Cat[Register catalog.yaml + categories]
   Scaffold --> EV[skill-evaluator / evals/]
   EV -->|issues + patches| SE
-  PO[prompt-optimizer] -.->|optional variant groups| Scaffold
+  PO[prompt-engineer] -.->|optional variant groups| Scaffold
 ```
 
 - **skill-engineer** — archetypes, trigger language, scaffold spec, quality rubric (ship ≥ ~7.0/10)  
 - **skill-evaluator** — scenario flows, exams, regression, model compare  
-- **prompt-optimizer** — file-mode variants (`.prompt` + variants dir); flag-gated tailoring modes documented under skill-engineer (`DYNAMIC_SKILLSET_TAILOR`, `NPL_MCP_ENABLED_SKILLS`)  
+- **prompt-engineer** — full-lifecycle prompt engineering: authors NPL-syntax and plain prompts, file-mode variants (`.prompt` + variants dir), compression, eval scoring, and security hardening; flag-gated tailoring modes documented under skill-engineer (`DYNAMIC_SKILLSET_TAILOR`, `NPL_MCP_ENABLED_SKILLS`)  
 
 ---
 
@@ -218,6 +220,7 @@ flowchart TD
 |------|-----|
 | `asset-manifest-schema.md` | `assets.yaml` index for multi-asset media batches |
 | `asset-prompt-payload-schema.md` | Per-file `.prompt` payload for media generation tools |
+| `mockup-direction-workflow.md` | Mockup-direction handoff contract for UX/design skills |
 
 Used by design/product skills that emit image/video asset graphs.
 
@@ -229,6 +232,8 @@ Used by design/product skills that emit image/video asset graphs.
 |------|--------|
 | `shared/` | Cross-skill schemas — not invocable |
 | `evals/` | Offline eval seeds keyed by package slug |
+| `skills/` | Empty placeholder directory |
+| `merge-notes.md` | Scratch working notes |
 
 ---
 
@@ -258,8 +263,9 @@ Used by design/product skills that emit image/video asset graphs.
 
 ## Caveats
 
-- README “49 skills” is stale vs tree + catalog.  
+- README “49 skills” is stale vs tree + catalog (~60 packages).  
 - Catalog `agents`/`commands` refer to **sibling** llm-toolkit artifacts (NPL), not dirs under this submodule.  
+- `prompt-engineer:` key is duplicated in `catalog.yaml` — dedupe before keying tooling off catalog uniqueness.  
 - `scripts/` directories are structural placeholders — almost no executable automation checked in.  
 - Largest packages (content-generator, UX engineer) dominate token/disk; prefer selective reference loading.  
 - INTRODUCTION.md required by skill-engineer canon is **not** yet universal across older packages.  

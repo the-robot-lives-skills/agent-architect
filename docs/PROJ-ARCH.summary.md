@@ -21,8 +21,9 @@ Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
 | Package | `<name>/SKILL.md` + `references/` + `assets/` (+ optional `INTRODUCTION.md`, `kb/`, `scripts/`) |
 | Metadata | `catalog.yaml` · `categories.yaml` · `tags.yaml` |
 | Evals | `evals/<skill-slug>/{eval.yaml,scenarios,exams}` |
-| Shared | `shared/*-schema.md` (media asset manifests — not invocable) |
-| Meta | engineer / evaluator / prompt-optimizer |
+| Shared | `shared/*-schema.md` (media asset manifests + mockup workflow — not invocable) |
+| Meta | engineer / evaluator / prompt-engineer |
+| Agent teams | foreman → team-member → qa-engineer (+ pubsub-monitor) on tobor npl-mcp |
 
 ## Install
 
@@ -36,6 +37,7 @@ bundles (those live outside this tree).
 - KB: research → curriculum → digest  
 - MCP: builder → architect → forge  
 - Meta: engineer → evaluator → patch  
+- Teams: foreman → member cycle → QA gate (pubsub transport)  
 
 ## Caveats
 
