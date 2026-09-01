@@ -93,7 +93,7 @@ Aggregate: 0.89 (threshold 0.8) · required_pass: all clear · token_cost: 980
 - coreference probe (3 resolved pronouns): behavior intact ✅
 ```
 
-Full template: [../assets/variant-meta-template.md](../assets/variant-meta-template.md).
+Full template: [../assets/variant-meta-template.md](../../assets/variant-meta-template.md).
 
 ---
 

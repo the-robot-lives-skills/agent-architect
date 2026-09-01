@@ -22,7 +22,7 @@ Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
 | Metadata | `catalog.yaml` · `categories.yaml` · `tags.yaml` |
 | Evals | `evals/<skill-slug>/{eval.yaml,scenarios,exams}` |
 | Shared | `shared/*-schema.md` (media asset manifests — not invocable) |
-| Meta | engineer / evaluator / prompt-optimizer |
+| Meta | engineer / evaluator / prompt-engineer |
 
 ## Install
 

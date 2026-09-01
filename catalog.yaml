@@ -400,18 +400,11 @@ skills:
     category: docs-meta
 
   # ── Additional packages ──────────────────────────────────────────────
-  prompt-optimizer:
-    tags: [prompts, compression, evals, variants]
-    work_types: [agents, meta, content]
+  prompt-engineer:
+    tags: [prompts, compression, evals, variants, npl, prompt-engineering, llm, syntax, security]
+    work_types: [agents, meta, content, prompt-dev, feature-dev]
     providers: [claude, codex, grok]
-    notes: "Compress/restyle prompts with measured loss; not skill-engineer or MCP implementation"
-    category: agents
-
-  npl-prompt-author:
-    tags: [npl, prompts, prompt-engineering, llm, syntax]
-    work_types: [prompt-dev, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Author NPL-syntax prompts; fetch minimal syntax preambles via NPLLoad/NPLSpec"
+    notes: "Full-lifecycle prompt engineering — author NPL-syntax prompts (NPLLoad/NPLSpec preambles), compress/restyle with measured loss, per-file variant convention, eval scoring, model tuning, security hardening; not skill-engineer or MCP implementation"
     category: agents
 
   media-generator:
@@ -435,8 +428,8 @@ agents:
   nimps:
     tags: [product, planning, prototype, design, business]
     work_types: [feature-dev, planning, business, design]
-  npl-author:
-    tags: [npl, prompts, agents, authoring]
+  prompt-engineer:
+    tags: [npl, prompts, agents, authoring, security, compression]
     work_types: [agents, meta, content]
   npl-build-master:
     tags: [build, cpp, performance]
@@ -671,7 +664,7 @@ work_types:
       - theme-designer
       - ui-test-engineer
       - web-perf
-      - prompt-optimizer
+      - prompt-engineer
       - media-generator
       - web-accessibility
     agents: [npl-fim]
@@ -744,7 +737,7 @@ work_types:
       - agents-sdk
       - cloudflare
     agents:
-      - npl-author
+      - prompt-engineer
       - npl-grader
       - npl-persona
       - npl-persona-manager
@@ -770,7 +763,7 @@ work_types:
     description: MCP server design and implementation
     skills:
       - mcp-engineer
-    agents: [npl-author, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
+    agents: [prompt-engineer, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
     commands: [reflect]
     editor_profiles: [vscode-agents]
 
@@ -891,7 +884,7 @@ work_types:
       - content-publishing
       - seo-guru
       - marketing
-    agents: [nb, npl-author, npl-marketing-writer, npl-technical-writer]
+    agents: [nb, prompt-engineer, npl-marketing-writer, npl-technical-writer]
     commands: [annotate, npl-update-faq-docs, npl-update-howto-docs]
     editor_profiles: [vscode-docs]
 
@@ -1010,8 +1003,8 @@ work_types:
       - skill-engineer
       - skill-evaluator
       - agent-architect
-      - prompt-optimizer
-    agents: [npl-author, npl-grader, npl-templater]
+      - prompt-engineer
+    agents: [prompt-engineer, npl-grader, npl-templater]
     commands:
       - extended-manners
       - guest

@@ -134,7 +134,7 @@ The `compactness` axis is leveled 0–5. Each level names a **known sacrifice**;
 
 The jump that matters is **3 → 4**: at level 3 you have squeezed style as far as inline prose allows; further size wins come from *moving* reference material out (level 4), not deleting it (level 5). In the worked example, level 5 (3.9KB) landed slightly larger than level 4 (3.8KB) while dropping ~4.2KB of facts — a strictly worse trade. Reach for level 4 first; only go to level 5 when the caller explicitly accepts loss in a `lossy_ok` area.
 
-Full per-level sacrifice statements: [../assets/compactness-scale.md](../assets/compactness-scale.md).
+Full per-level sacrifice statements: [../assets/compactness-scale.md](../../assets/compactness-scale.md).
 
 ---
 
@@ -154,7 +154,7 @@ Discipline rules:
 - **Level 5 drops are recoverable only from the baseline.** That is why the baseline variant is retained forever (see [file-mode-convention.md](file-mode-convention.md)).
 - **Coreference and omission risks get flagged**, not just counted — note any pronoun chains resolved and any fact that was borderline.
 
-The ledger is written into each variant's `{slug}.meta.md` (see [../assets/variant-meta-template.md](../assets/variant-meta-template.md)) and feeds the eval step: a variant whose ledger shows a dropped fact that an eval case needs will fail that case, which is exactly the signal we want.
+The ledger is written into each variant's `{slug}.meta.md` (see [../assets/variant-meta-template.md](../../assets/variant-meta-template.md)) and feeds the eval step: a variant whose ledger shows a dropped fact that an eval case needs will fail that case, which is exactly the signal we want.
 
 ### Sizing caveat: bytes are a proxy, not a measurement
 

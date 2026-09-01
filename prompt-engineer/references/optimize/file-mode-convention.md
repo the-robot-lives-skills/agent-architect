@@ -2,7 +2,7 @@
 
 The working, on-disk form of prompt lifecycle management: a spec file, a hidden variants directory, and a best-version symlink. This is the fallback that works today (the MCP store in [mcp-prompt-entries.md](mcp-prompt-entries.md) is still SPEC), and it is designed to be driven by the media tool as an output type — so `generate-media-prompt` can produce and refresh prompt variants like any other asset.
 
-It aligns with the media-tool `.media.prompt` convention (schema v0.4, `skills/shared/asset-prompt-payload-schema.md`) and extends it with the pieces prompts specifically need: named requirements, an eval dataset, compactness/style axes, and a retained multi-variant history.
+It aligns with the media-tool `.media.prompt` convention (schema v0.4, `skills/shared/asset-prompt-payload-schema.md`) and extends it with the pieces prompts specifically need: named requirements, an eval dataset, compactness/style axes, and a retained multi-variant history. The **prompt-engineer** skill owns the `.prompt` file-mode convention — this document is its definition.
 
 ---
 
@@ -91,7 +91,7 @@ pin: null                         # null = auto-select best eval; else a variant
 
 Hidden (dot-prefixed), sibling to the prompt file. Contains, per variant:
 - `{slug}.md` — the variant body. The slug is kebab-case and encodes the axes: `pointer-index-c4`, `shorthand-c2`, `yaml-meta-c3`, `baseline`.
-- `{slug}.meta.md` — the notes for that variant: how it was consolidated/compressed, why, alterations made to raise eval scores, the eval scores from the spec's dataset, any adhoc evals, and the loss ledger. Template: [../assets/variant-meta-template.md](../assets/variant-meta-template.md).
+- `{slug}.meta.md` — the notes for that variant: how it was consolidated/compressed, why, alterations made to raise eval scores, the eval scores from the spec's dataset, any adhoc evals, and the loss ledger. Template: [../assets/variant-meta-template.md](../../assets/variant-meta-template.md).
 
 **Why a directory and not the media tool's flat `name.2.md` naming?** Media assets keep at most a handful of numbered outputs and no per-output sidecar. Prompts need **N concurrently-retained versions, each with its own eval history and loss ledger** — the meta sidecar is the whole point (it's what pinning and promotion read). A flat `name.2.md` scheme can't carry per-variant meta/eval, so file mode extends the convention with the variants dir. This is one of two deliberate divergences from the media-tool convention, both because prompts are versioned-and-scored artifacts, not single-shot renders: (1) the variants dir + per-variant meta sidecars replace flat `name.2.ext` output naming; (2) the spec file is `{name}.md.prompt` (the prompt file's real name plus `.prompt`) rather than the media tool's single `.media.prompt` extension, so a prompt's spec sits visibly beside the file it optimizes and the target filename is unambiguous.
 
@@ -114,7 +114,7 @@ CLAUDE.md -> .CLAUDE.md/pointer-index-c4.md
 Given a plain `{name}.md` with no spec:
 
 1. **Snapshot the baseline.** `mkdir .{name}.md/`; copy the current file to `.{name}.md/baseline.md`. This copy is permanent and never compressed.
-2. **Write the spec.** Create `{name}.md.prompt` from [../assets/prompt-spec-template.md.prompt](../assets/prompt-spec-template.md.prompt). Put the current content's intent into `key_requirements`, mark `protect` items, and seed `eval.dataset` with 3–5 cases that capture what the prompt must do.
+2. **Write the spec.** Create `{name}.md.prompt` from [../assets/prompt-spec-template.md.prompt](../../assets/prompt-spec-template.md.prompt). Put the current content's intent into `key_requirements`, mark `protect` items, and seed `eval.dataset` with 3–5 cases that capture what the prompt must do.
 3. **Replace the file with a symlink.** Move the original aside (it's already copied as `baseline.md`), then `ln -s .{name}.md/baseline.md {name}.md`. At this point behavior is unchanged — the symlink points at the byte-identical baseline.
 4. **Generate variants.** Produce compressed/restyled variants into `.{name}.md/`, each with a meta + loss ledger.
 5. **Score and promote.** Run the dataset against each variant; repoint the symlink to the best (or set `pin`).
@@ -135,7 +135,7 @@ File mode is deliberately shaped so the media tool (`media-generator` skill; sou
 4. **Provider candidate match** (`src/providers/mod.rs`, ~line 84) — route `Prompt` through the chat candidate list (same tier as `document`).
 5. **Chat-output path** (`src/pipeline.rs`) — the chat-completion branch keys off `prompt.meta.asset_type.is_chat_type()` (see `pipeline.rs:604` and `pipeline.rs:1001`); once `Prompt` is a chat type it already flows down that path. Add the prompt-specific write there: emit the generated variant to `.{name}.md/{slug}.md` and its meta to `{slug}.meta.md` rather than the flat `name.2.ext` scheme. Note that `src/renderers/` holds only *diagram* renderers (mermaid, plantuml, graphviz, puppeteer) — text/chat output is written by the pipeline, not a renderer, so the variants-dir divergence lives in `pipeline.rs`, not `renderers/`.
 
-With that in place, `generate-media-prompt some-prompt.md.prompt` would resolve the spec, generate a variant at the requested compactness/style, score it against the embedded `eval` block (v0.4's grading path already exists), and drop it into the variants dir — closing the loop so prompt optimization runs on the same machinery as image/video/document generation. Until that code lands, run the workflow manually per [agent-playbook.claude-code.md](agent-playbook.claude-code.md).
+With that in place, `generate-media-prompt some-prompt.md.prompt` would resolve the spec, generate a variant at the requested compactness/style, score it against the embedded `eval` block (v0.4's grading path already exists), and drop it into the variants dir — closing the loop so prompt optimization runs on the same machinery as image/video/document generation. Until that code lands, run the workflow manually per [agent-playbook.claude-code.md](../agent-playbook.claude-code.md).
 
 ---
 

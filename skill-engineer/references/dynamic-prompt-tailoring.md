@@ -4,9 +4,9 @@
 
 Skill-level application of the prompt variant-group convention: every instructional markdown file in a skill becomes a tailorable prompt (spec + variants dir + live symlink), and checked-in **use-case overlays** re-pin those symlinks per usage profile without touching the skill's defaults.
 
-The **per-file** convention (spec format, variants dir, meta sidecars, symlink/pin selection) is owned by **prompt-optimizer** — see `skills/prompt-optimizer/references/file-mode-convention.md`. This document covers what skill-engineer adds: applying that convention across a whole skill at scaffold time, the `.USE-CASE/` overlay system, and the use-case-aware enable/disable flow.
+The **per-file** convention (spec format, variants dir, meta sidecars, symlink/pin selection) is owned by **prompt-engineer** — see `skills/prompt-engineer/references/optimize/file-mode-convention.md`. This document covers what skill-engineer adds: applying that convention across a whole skill at scaffold time, the `.USE-CASE/` overlay system, and the use-case-aware enable/disable flow.
 
-> For generating and scoring the variants themselves (compression methods, style transforms, eval corpora), hand off to **prompt-optimizer**.
+> For generating and scoring the variants themselves (compression methods, style transforms, eval corpora), hand off to **prompt-engineer**.
 > For the underlying media-tool payload schema, see `skills/shared/asset-prompt-payload-schema.md` (v0.4).
 
 ---
@@ -49,7 +49,7 @@ For each participating file `{FILE}.md`, the scaffold generates the three parts 
 mkdir .{FILE}.md
 # write the authored content as the permanent level-0 variant
 mv {FILE}.md .{FILE}.md/baseline.md
-# write the spec (template: prompt-optimizer/assets/prompt-spec-template.md.prompt)
+# write the spec (template: prompt-engineer/assets/prompt-spec-template.md.prompt)
 $EDITOR {FILE}.md.prompt
 # live file becomes the selection symlink
 ln -s .{FILE}.md/baseline.md {FILE}.md
@@ -82,7 +82,7 @@ Naming notes, aligned with file-mode-convention.md (these override looser phrasi
 - Variant meta sidecars are **`{slug}.meta.md`** (how it was compressed, why, alterations to raise eval scores, eval scores from the spec's dataset plus any adhoc evals, loss ledger).
 - Variant slugs encode axes (`pointer-index-c4`, `ultra-compact-zh-c5`) and MAY carry an in-place iteration suffix: `{slug}.v{major.minor}.md` (e.g. `npl-mandarin-farsi-mix.v2.4.md`). Overrides reference the exact filename stem.
 
-As prompt-optimizer generates additional variants, they accumulate in the variants dirs; promoting one is a single symlink repoint. Nothing in this layout requires the optimizer to have run — a baseline-only tailored skill behaves byte-identically to a plain one.
+As prompt-engineer generates additional variants, they accumulate in the variants dirs; promoting one is a single symlink repoint. Nothing in this layout requires prompt-engineer to have run — a baseline-only tailored skill behaves byte-identically to a plain one.
 
 ---
 
@@ -184,7 +184,7 @@ Enable flow with `--intent`:
 1. **Resolve.** `--use-case` given → load its meta; else derive a candidate slug from the intent text.
 2. **Match.** For each participating file, score existing variants' eval meta against the rubric points most relevant to the stated intent (the `rubric_emphasis` axes, or intent-derived weights). A variant is a **satisfactory near-match** when it meets the spec's `pass_threshold` on those weighted axes.
 3. **Compose.** Satisfactory matches → build/refresh the overlay with those selections (named overlay if `--use-case` given, else ephemeral under the session scratchpad) and mount it as the install-root symlink.
-4. **Optimize (opt-in).** Files with **no** satisfactory near-match: only if `--optimize` (or the user asks), hand off to **prompt-optimizer** to synthesize a new variant at the use case's `axes`, score it against the spec's dataset, write its `{slug}.meta.md`, then add the override. Without `--optimize`, mount the root default for those files and report the gap.
+4. **Optimize (opt-in).** Files with **no** satisfactory near-match: only if `--optimize` (or the user asks), hand off to **prompt-engineer** to synthesize a new variant at the use case's `axes`, score it against the spec's dataset, write its `{slug}.meta.md`, then add the override. Without `--optimize`, mount the root default for those files and report the gap.
 5. **Report.** Always disclose per-file: served variant, its relevant eval scores, and any known-lossy tradeoff — never silently serve a lossier variant.
 
 Disable is untouched: removing the install-root symlink unmounts the overlay; the checked-in `.USE-CASE/` data persists.

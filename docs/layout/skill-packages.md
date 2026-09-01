@@ -39,7 +39,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `rapid-prototype` | Single-session feasibility |
 | `research-and-development` | Structured R&D |
 | `persona-session` | In-session persona adoption |
-| `prompt-optimizer` | Compress / restyle prompts with measured loss |
+| `prompt-engineer` | Full-lifecycle prompt engineering — author (NPL + plain), compress/restyle with measured loss |
 
 ## Mobile & desktop
 
@@ -119,5 +119,5 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 ## Evals coverage
 
 `evals/` currently covers a **subset** of packages.
-Newer skills (e.g. hologram, zellij, theme-designer, ui-test, prompt-optimizer,
+Newer skills (e.g. hologram, zellij, theme-designer, ui-test, prompt-engineer,
 app-hydrator, marketing, story-to-release) may lack eval trees until added.

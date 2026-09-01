@@ -19,7 +19,7 @@ usually **symlinks** into provider skill dirs, not copies.
 Each skill is a **self-contained prompt program**: YAML frontmatter (trigger API)
 + lean `SKILL.md` body + on-demand `references/` (or `kb/`) + fillable `assets/`.
 Skills **may cross-reference** each other but must run alone. Meta-skills
-(`skill-engineer`, `skill-evaluator`, `prompt-optimizer`) author,
+(`skill-engineer`, `skill-evaluator`, `prompt-engineer`) author,
 score, and tailor the rest.
 
 Distribution is declarative:
@@ -65,7 +65,7 @@ flowchart LR
 | Eval trees | `evals/<slug>/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
 | Meta: author | `skill-engineer/` | Discovery → archetype → scaffold → quality gate |
 | Meta: test | `skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
-| Meta: prompts | `prompt-optimizer/` | Per-file variant convention |
+| Meta: prompts | `prompt-engineer/` | Per-file variant convention |
 
 ---
 
@@ -201,12 +201,12 @@ flowchart TD
   Scaffold --> Cat[Register catalog.yaml + categories]
   Scaffold --> EV[skill-evaluator / evals/]
   EV -->|issues + patches| SE
-  PO[prompt-optimizer] -.->|optional variant groups| Scaffold
+  PO[prompt-engineer] -.->|optional variant groups| Scaffold
 ```
 
 - **skill-engineer** — archetypes, trigger language, scaffold spec, quality rubric (ship ≥ ~7.0/10)  
 - **skill-evaluator** — scenario flows, exams, regression, model compare  
-- **prompt-optimizer** — file-mode variants (`.prompt` + variants dir); flag-gated tailoring modes documented under skill-engineer (`DYNAMIC_SKILLSET_TAILOR`, `NPL_MCP_ENABLED_SKILLS`)  
+- **prompt-engineer** — full-lifecycle prompt engineering: authors NPL-syntax and plain prompts, file-mode variants (`.prompt` + variants dir), compression, eval scoring, and security hardening; flag-gated tailoring modes documented under skill-engineer (`DYNAMIC_SKILLSET_TAILOR`, `NPL_MCP_ENABLED_SKILLS`)  
 
 ---
 

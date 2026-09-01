@@ -15,7 +15,7 @@ extended_description: >
   instruction design, skill scaffolding, MCP tool selection,
   DYNAMIC_SKILLSET_TAILOR, or NPL_MCP_ENABLED_SKILLS. For testing or
   scoring a finished skill across scenarios, hand off to skill-evaluator;
-  for generating/scoring the prompt variants themselves, prompt-optimizer.
+  for generating/scoring the prompt variants themselves, prompt-engineer.
 ch-description: >
   設計、建構、整合並稽核 AI 代理技能、操作手冊、MCP/CLI 工具、提示詞變體與覆寫層。
   適用於 Claude 技能工程、觸發語設計、DYNAMIC_SKILLSET_TAILOR 或
@@ -59,7 +59,7 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 - **Scaffolding quickly** — Provide a detailed brief and skip straight to generation
 - **Tailoring a skill to a use case** — Build variant-group layouts, `.USE-CASE/` overlays, or npl-mcp fetch stubs (flag-gated; see Prompt Tailoring Modes)
 
-> For generating and eval-scoring the prompt variants a tailored skill consumes, see **prompt-optimizer** (`references/file-mode-convention.md`).
+> For generating and eval-scoring the prompt variants a tailored skill consumes, see **prompt-engineer** (`references/optimize/file-mode-convention.md`).
 > For niche validation before building a skill-based product, see **market-intelligence** (`references/niche-discovery.md`).
 > For landing pages and product pages for a published skill, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
 > For SEO optimization of skill documentation, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
@@ -276,7 +276,7 @@ Two **opt-in, flag-gated** scaffold modes let a skill's instructional files be t
 | **Dynamic tailoring** | `DYNAMIC_SKILLSET_TAILOR=enabled` | Each instructional/KB `{FILE}.md` becomes a variant group — `{FILE}.md.prompt` spec (eval rules + dataset), `.{FILE}.md/` variants dir seeded with `baseline`, live file as a selection symlink — plus checked-in `.USE-CASE/{slug}` overlays: sparse override declarations, a mirrored symlink tree mountable as the skill root, and a `meta.lock` drift ledger with a mirror → drift-check → re-evaluate → override → lock refresh cycle |
 | **MCP fetch stubs** | `NPL_MCP_ENABLED_SKILLS=true` | Instructional files emitted as npl-mcp `Prompt.Get` stubs (`name@variant@version` addressing, mandatory local fallback) instead of full bodies; composable with dynamic tailoring as an `mcp-stub` variant |
 
-The per-file convention (spec format, variants, symlink/pin selection) is owned by **prompt-optimizer**; this skill applies it skill-wide and adds the overlay + enable/disable layer. A use-case-aware `llm-toolkit skill enable --use-case/--intent [--optimize]` flow is specced (not yet implemented) that matches existing variants against the stated usage and hands off to prompt-optimizer only when nothing satisfies.
+The per-file convention (spec format, variants, symlink/pin selection) is owned by **prompt-engineer**; this skill applies it skill-wide and adds the overlay + enable/disable layer. A use-case-aware `llm-toolkit skill enable --use-case/--intent [--optimize]` flow is specced (not yet implemented) that matches existing variants against the stated usage and hands off to prompt-engineer only when nothing satisfies.
 
 > For the full mechanics, see [references/dynamic-prompt-tailoring.md](references/dynamic-prompt-tailoring.md) and [references/npl-mcp-prompt-stubs.md](references/npl-mcp-prompt-stubs.md).
 
@@ -366,7 +366,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **agentic-harness-engineer** — Designs the runtime harness (loops, tool sandboxing, guardrails, red-teaming) an agent runs inside.
 - **mcp-engineer** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
 - **plugin-architect** — Designs Claude Code plugins (bundled commands/hooks/agents), a layer above individual skills.
-- **prompt-optimizer** — Compresses/restyles individual prompts and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
+- **prompt-engineer** — Full-lifecycle prompt engineering: authors NPL-syntax and plain prompts, compresses/restyles individual prompts, and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
 
 **Portfolio / downstream skills:**
 - **user-experience-engineer** — Design landing pages, product pages, and brand identity for published skills
