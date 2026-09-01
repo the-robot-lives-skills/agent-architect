@@ -1,7 +1,13 @@
 # llm-toolkit skill catalog for monorepo skills/
 # Point llm-toolkit skill config at this file:
 #   catalog: /path/to/Noizu/skills/catalog.yaml
-# Keys match skill directory names.
+# Keys match skill directory names. Each skill lives at
+# skills/<category-dir>/<name>/ (knowledge-base stays at repo root);
+# `category` maps to categories.yaml. This file carries metadata only —
+# it holds no paths, so the layout change needs no per-entry edits.
+# NOTE: skill-manage/llm-toolkit source scans are one level deep; point
+# skill source roots at skills/<category-dir>/ per category until the
+# scanners recurse (see categories.yaml header).
 version: 1
 
 skills:

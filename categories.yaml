@@ -1,6 +1,10 @@
 # Skill category index for monorepo skills/
-# Mirrors skills/README.md groupings. Directory names are canonical.
+# Mirrors skills/README.md groupings. Names are canonical; each skill lives at
+# skills/<category-dir>/<skill-name>/ (knowledge-base stays at repo root).
 # catalog.yaml references these via each skill's `category` field.
+# NOTE: llm-toolkit's one-level source scans (packages/api listSkillDirs,
+# skill-manage scan_skills) do NOT descend into category dirs — point source
+# roots at skills/<category-dir>/ per category (or add recursion) until then.
 version: 1
 
 categories:
@@ -112,6 +116,7 @@ categories:
       - refactoring-engineer
       - devops-engineer
       - app-hydrator
+      - principal-engineer
 
   elixir:
     title: Elixir Framework Reference
