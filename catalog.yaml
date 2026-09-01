@@ -347,6 +347,13 @@ skills:
     notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
     category: infrastructure
 
+  principal-engineer:
+    tags: [architecture, performance, scale, reliability, observability, security, code-review, readiness]
+    work_types: [planning, audit, debugging, feature-dev, security]
+    providers: [claude, codex, grok]
+    notes: "Judgment layer above single-domain skills — perf diagnosis, scale design, readiness reviews, telemetry/SLOs, delivery architecture, review bars; routes mechanics to devops/kubernetes/threat-modeler/refactoring-engineer"
+    category: infrastructure
+
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
   noizu-frameworks:
     tags: [elixir, noizu, genai, beam]
