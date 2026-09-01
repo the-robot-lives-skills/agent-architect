@@ -347,6 +347,13 @@ skills:
     notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
     category: infrastructure
 
+  code-auditor:
+    tags: [code-review, security, performance, code-smells, style-guide, audit, tech-debt]
+    work_types: [audit, debugging, security]
+    providers: [claude, codex, grok]
+    notes: "Staff-level PR/codebase review: severity-ranked evidence-backed findings (correctness, security, perf, types, smells, style-guide conformance, footguns) with ship/no-ship verdicts; hands refactors to refactoring-engineer, threat models to threat-modeler"
+    category: infrastructure
+
   principal-engineer:
     tags: [architecture, performance, scale, reliability, observability, security, code-review, readiness]
     work_types: [planning, audit, debugging, feature-dev, security]
