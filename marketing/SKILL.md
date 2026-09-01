@@ -58,6 +58,7 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Landing-page messaging** — Headline/subhead/CTA copy hierarchy (copy only — not page design)
 - **Post-launch analysis** — Activation funnel review, UTM attribution, launch retro
 - **Planning landing-page experiments** — A/B or multi-armed-bandit tests of price schemes, copy, or layout, with sticky cookie/IP assignment (consent-gated), per-source funnel tracking, and share-stable variant URLs
+- **Running a name/domain focus group** — synthetic-persona gut-feel testing of domain/product names before committing branding, placeholder content, or registrations
 
 > For search-engine and AI-answer-engine optimization of your launch content, see **seo-guru** (`SKILL.md`).
 > For newsletters, tutorials, and long-term audience building, see **content-publishing** (`SKILL.md`).
@@ -65,6 +66,7 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 > For landing-page visual design, wireframes, and component implementation, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
 > For pricing models and monetization stream selection, see **monetization-strategy** (`SKILL.md`). It proposes the price schemes; designing the experiment that tests them is in scope here (`references/landing-experimentation.md`).
 > For rigorous fixed-sample experiment methodology beyond landing-page conversion, see **research-and-development** (`SKILL.md`).
+> **skill-evaluator** tests *skills* against evals; focus-group simulation (`references/focus-group-simulation.md`) tests *names/brands* against synthetic personas.
 
 ## Launch-Type Selection
 
@@ -162,6 +164,13 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 3. Hand the spec to **user-experience-engineer**: variant URLs, consent-gated sticky assignment, event schema
 4. Wire campaign/social links to variant URLs with source UTMs; run per the stopping rule; close out into the retro and `positioning.md`
 
+### Path 5: "Run a name/domain focus group" (~1 session)
+1. Build the persona roster (8–12, one axis per perception driver) and the stimulus list from `references/focus-group-simulation.md`; copy the templates in `assets/focus-group-form.md`
+2. Spawn one persona agent per persona, each with its bio and its own shuffled stimulus order
+3. Run randomized batches of ~5 stimuli per sitting until every stimulus has a form from every persona (track coverage)
+4. Have a separate aggregator agent convert the forms into per-name means, metaphor profiles, polarization flags, and branding notes
+5. Feed the winning names' branding notes into `assets/messaging-worksheet.md` positioning
+
 ## Reference Guide
 
 ### When to Read Each Reference
@@ -175,6 +184,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **Build press kit; pitch newsletters/advocates** | `press-and-outreach.md` |
 | **Set up funnels, UTMs; run the retro** | `launch-metrics.md` |
 | **Plan A/B or bandit landing-page experiments** | `landing-experimentation.md` |
+| **Test domain/name gut-feel with synthetic personas** | `focus-group-simulation.md` |
 | **See it all end-to-end** | `worked-example-devtool-launch.md` |
 | **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
 | **Plan campaign/key-visual art direction** | `../shared/mockup-direction-workflow.md` (shared doc, outside `references/`) |
@@ -203,6 +213,7 @@ All reference paths are relative to `references/`.
 - [press-and-outreach.md](references/press-and-outreach.md) — Press kits, embargoes, influencer/dev-advocate outreach
 - [launch-metrics.md](references/launch-metrics.md) — Activation funnels, UTM discipline, launch retro template
 - [landing-experimentation.md](references/landing-experimentation.md) — A/B and multi-armed-bandit landing-page experiment design: variants, consent-gated sticky assignment, per-source funnels, share-stable URLs
+- [focus-group-simulation.md](references/focus-group-simulation.md) — Synthetic-persona focus groups for domain/product names: persona construction, standardized impression forms, randomized batching, aggregation, limitations
 - [worked-example-devtool-launch.md](references/worked-example-devtool-launch.md) — End-to-end launch of a fictional CLI product
 - [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
 
@@ -211,3 +222,4 @@ All reference paths are relative to `references/`.
 - [launch-checklist.md](assets/launch-checklist.md) — Fillable T-30/T-7/T-0/T+7 launch checklist
 - [messaging-worksheet.md](assets/messaging-worksheet.md) — Positioning intake form (product, audience, JTBD, alternatives, proof)
 - [experiment-worksheet.md](assets/experiment-worksheet.md) — Fillable landing-page experiment plan (variants, assignment, URLs, sources, close-out)
+- [focus-group-form.md](assets/focus-group-form.md) — Persona bio template + per-stimulus impression form for name/domain focus groups
