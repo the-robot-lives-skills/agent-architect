@@ -60,7 +60,7 @@ Traditional project management plans **when** work happens (timelines, sprints).
 > For designing the agents themselves (personas, prompts, memory), see **agent-architect**.
 > For the runtime harness an agent executes inside (loops, sandboxing, guardrails), see **agentic-harness-engineer**.
 > For implementing one story end-to-end as a single worker, see **story-to-release**.
-> For the data-cy selector schema that test tracks key against, see **ui-test-engineer**.
+> For the data-cy selector schema that test tracks key against, see **sdet-engineer**.
 > For designing the API contracts frozen in Phase 0, see **api-designer**.
 
 ## The Planning Model
@@ -202,7 +202,7 @@ All reference paths are relative to `references/`.
 - **agent-architect** — Designs the agents and personas this skill assigns; hand off when a needed specialist doesn't exist yet
 - **agentic-harness-engineer** — Builds/hardens the harnesses agents run in; this skill only selects among existing harnesses
 - **story-to-release** — Executes one story as a single worker; this skill is the layer above, splitting stories across many workers
-- **ui-test-engineer** — Owns the Cypress selector-schema discipline (`data-cy` extended attributes) that the e2e test track keys against
+- **sdet-engineer** — Owns the Cypress selector-schema discipline (`data-cy` extended attributes) that the e2e test track keys against, plus test strategy and depth across the rest of the suite
 - **api-designer** — Designs the API contracts frozen in Phase 0
 - **user-experience-engineer** — Produces the UX specs, screen inventories, and personas consumed at intake
 

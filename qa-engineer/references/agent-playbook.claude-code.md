@@ -63,10 +63,10 @@ steps:
   - id: verify
     action: branch
     description: >
-      UI ticket → apply ui-test-engineer: drive the cited flow/selector/e2e
-      spec. Otherwise → run the submitter's cited scoped tests myself plus
-      one obvious adjacent check. Always execute the original ticket's
-      repro recipe. Record outcomes per criterion.
+      Apply sdet-engineer for verification depth. UI ticket → drive the
+      cited flow/selector/e2e spec. Otherwise → run the submitter's cited
+      scoped tests myself plus one obvious adjacent check. Always execute
+      the original ticket's repro recipe. Record outcomes per criterion.
     output: verification ledger
 
   - id: verdict

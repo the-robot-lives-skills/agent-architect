@@ -269,6 +269,6 @@ spawn_prompt =
 |---|---|
 | foreman→sdlc-engineer | sdlc-engineer |
 | dev | story-to-release, refactoring-engineer (npl-tdd-coder / npl-tdd-tester as executors) |
-| qa | qa-engineer, ui-test-engineer |
+| qa | qa-engineer, sdet-engineer |
 | triage | site-walkthrough |
 | docs | technical-writer |

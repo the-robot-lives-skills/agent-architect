@@ -170,7 +170,7 @@ Run the bootstrap (style chain + mix.exs fingerprint) → read `style-guide` (or
 - **hologram-engineer** — Hologram isomorphic Elixir UIs; hand off for `~HOLO` templates/components, keep general Elixir here
 - **noizu-frameworks** — authoritative deep source for Noizu libraries; this skill's `noizu-frameworks-integration` is the in-flight distillation
 - **dba-db-designer-and-tuning** — database-level schema/query/server tuning; Ecto-side usage stays here
-- **ui-test-engineer** — Cypress E2E; complements this skill's unit/integration testing coverage
+- **sdet-engineer** — test strategy, ExUnit patterns, and Cypress/Playwright E2E; complements this skill's Elixir authoring with deeper test-design coverage
 - **threat-modeler** — security threat modeling; this skill covers Elixir-specific security footguns
 - **kubernetes-engineer** — cluster operations for the artifacts this skill produces
 - **devops-engineer** — CI/CD pipeline design around the release engineering done here

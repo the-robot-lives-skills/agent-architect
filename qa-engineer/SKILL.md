@@ -14,15 +14,15 @@ description: >-
 extended_description: >-
   Minimal viable QA gate for the foreman framework. Loads after the
   team-member base contract. The gate reads the ticket and its acceptance
-  criteria, recalls prior findings on the area, applies ui-test-engineer for
-  UI tickets or scoped test runs otherwise, and issues a verdict — approve
+  criteria, recalls prior findings on the area, applies sdet-engineer for
+  verification depth generally — UI tickets included — and issues a verdict — approve
   with a comment citing verified evidence, or reject with a findings comment
   carrying a repro, moving the ticket back to open for reassignment.
 ---
 
 # QA Engineer
 
-> **STUB (v0.9)** — minimal viable QA gate for the foreman framework; full skill (test-strategy depth, flake forensics, risk-based suites) pending.
+> **STUB (v0.9)** — minimal viable QA gate for the foreman framework; full skill (test-strategy depth, flake forensics, risk-based suites) pending — that depth now lives in `sdet-engineer`, applied per-ticket rather than owned here.
 
 ## Overview
 
@@ -47,7 +47,7 @@ extended_description: >-
 
 1. **Read the ticket** — `Ticket_Get` (ticket_id): acceptance criteria, submitter's evidence comment, any prior findings. Restate the criteria as concrete checks.
 2. **Recall past findings (best-effort)** — `Memory_Recall` (organization, scope_type=team_member, query=<area + "qa findings">, agent=<my-persona-slug>, limit=5). Failure/empty → skip silently.
-3. **Verify** — UI tickets: apply `ui-test-engineer` (drive the flow, check selectors/e2e specs cited). Otherwise: run the cited scoped tests yourself plus any obvious adjacent check the evidence missed. The repro recipe from the original ticket always gets executed.
+3. **Verify** — apply `sdet-engineer` for verification depth: UI tickets — drive the flow, check selectors/e2e specs cited; otherwise — run the cited scoped tests yourself plus any obvious adjacent check the evidence missed. The repro recipe from the original ticket always gets executed.
 4. **Verdict**:
    - **Approve** — `Ticket_Update` (ticket_id, status=done) + `Ticket_Comment` citing verified evidence + `Chat_SendMessage` `[qa-approved] <ticket-id>`.
    - **Reject** — `Ticket_Update` (ticket_id, status=open, assignee=<submitter's persona>) + findings comment w/ repro + room message naming the ticket.
@@ -88,7 +88,7 @@ extended_description: >-
 |---|---|
 | `team-member` | Base contract — load first; supplies cycle, tags, ticket protocol |
 | `foreman` | Assigns QA tickets and owns team lifecycle; QA never re-staffs |
-| `ui-test-engineer` | Verification method for UI tickets (Cypress, data-cy, anti-flake) |
+| `sdet-engineer` | Verification method for test-depth tickets generally, UI included (Cypress/Playwright, data-cy, anti-flake, plus strategy, flake forensics, risk-based suites) |
 | `story-to-release` | The dev-side definition-of-done this gate judges against |
 
 ## Bundled Resources

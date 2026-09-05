@@ -17,7 +17,7 @@ a channel nobody owns).
 | 1 | Discover | Know who you build for and what they need | Persona files, user stories, market notes | **user-experience-engineer** (personas), **market-intelligence** (market), **site-walkthrough** (behavioral evidence) | Personas exist and are cited by stories; top pain ranked |
 | 2 | Plan | Turn demand into a prioritized, loop-ready backlog | Scored backlog, PRDs, tickets w/ telemetry + rollout + kill criteria | **agentic-project-manager**, **story-to-release** (readiness) | Ticket has acceptance criteria AND telemetry plan AND kill criteria |
 | 3 | Build | Implement the ticket | Branch, PR, passing CI | **story-to-release** (impl + DoD) | CI green, acceptance checks pass, code review done |
-| 4 | Verify | Prove it works for the user, not just the machine | E2E suite results, a11y/perf checks, staging smoke | **ui-test-engineer** (E2E), **site-walkthrough** (journey), **user-experience-engineer** (usability) | Smoke + targeted E2E pass on the release candidate |
+| 4 | Verify | Prove it works for the user, not just the machine | E2E suite results, a11y/perf checks, staging smoke | **sdet-engineer** (E2E), **site-walkthrough** (journey), **user-experience-engineer** (usability) | Smoke + targeted E2E pass on the release candidate |
 | 5 | Release | Ship safely behind flags with a rollback path | Release notes, feature flag state, deployment record | **story-to-release** (rollout), **devops-engineer** (pipeline), **kubernetes-engineer** (runtime) | Deployed + flag available + kill switch verified |
 | 6 | Operate | Keep it healthy in production | Dashboards, alerts, incident notes | **signoz-terraform-provider** (dashboards/alerts), **kubernetes-engineer** | SLO dashboard live for the new surface; alert routed |
 | 7 | Learn | Convert telemetry + feedback into decisions | Feedback items, metric reviews, experiment readouts | **feedback-systems** (this skill's references), **research-and-development** (method) | Every signal triaged: ticket, hypothesis, or archived-with-reason |
@@ -203,7 +203,7 @@ loop_maturity:
 ## Cross-References
 
 - Stage mechanics by stage: **discovery-personas-and-backlog** (1-2), **feedback-systems** (7), **experimentation** (7→2 bridge)
-- Build/verify/release depth: **story-to-release**, **ui-test-engineer**, **devops-engineer**, **kubernetes-engineer**
+- Build/verify/release depth: **story-to-release**, **sdet-engineer**, **devops-engineer**, **kubernetes-engineer**
 - Observability IaC: **signoz-terraform-provider**
 - Growth-side loops: **marketing**, **seo-guru**, **conversion-engineer**, **content-publishing**
 - Multi-agent delivery planning: **agentic-project-manager**

@@ -252,6 +252,7 @@ Detection, quarantine policy, and flake budgets in `flaky-tests-and-determinism.
 | **Parsers, decoders, untrusted input** | `fuzz-testing.md` |
 | **Service boundaries** | `contract-and-integration-testing.md` |
 | **Web UI automation** | `ui/index.md`, then the specific layer file |
+| **Running a UI workflow as an agent** | `ui/agent-playbook-ui.claude-code.md` |
 | **macOS / Windows / Linux desktop UI** | `ui/desktop-app-ui-testing.md` |
 | **Screenshot and visual diffing** | `ui/visual-regression-testing.md` |
 | **Usability and accessibility evaluation** | `ux-and-usability-testing.md` |
@@ -278,6 +279,9 @@ All reference paths are relative to `references/`.
 - **dba-db-designer-and-tuning** — Schema and query design; relevant when test-database setup is the bottleneck
 - **principal-engineer** — Production-readiness reviews that consume this skill's adequacy evidence
 - **sdlc-engineer** — The SDLC improvement loop this skill's findings feed into as tickets
+- **story-to-release** — Turns specs into acceptance criteria; this skill turns those criteria into executable regression evidence
+- **site-walkthrough** — Human-driven usability walkthroughs of a live site; complements the automated evaluation here
+- **react-engineer** — Implements the React-side changes this skill's identifier-coverage audits request
 - **skill-evaluator** — Evaluates AI-agent skills; the same adequacy thinking applied to prompts rather than code
 
 ## Bundled Resources
@@ -324,6 +328,7 @@ All reference paths are relative to `references/`.
 - [ci-test-orchestration.md](references/ci-test-orchestration.md) — Test tiering, sharding and parallelism, pipeline topology and gate placement, merge queues, post-deploy verification, ordering, reporting, gating policy
 
 **UI Automation** (`references/ui/`):
+- [agent-playbook-ui.claude-code.md](references/ui/agent-playbook-ui.claude-code.md) — UI-specific agent workflows: bootstrap-test-architecture, audit-identifier-coverage, author-flow-spec, and the UI flake-triage overlay on the general triage workflow
 - [index.md](references/ui/index.md) — Web UI test architecture: the three-layer rule, core stances, Cypress vs Playwright selection, decision router into the layer files
 - [selector-schema.md](references/ui/selector-schema.md) — The `data-cy*` attribute contract, `cyAttrs` utility, migration from class/text selectors, portal cross-linking
 - [command-layer.md](references/ui/command-layer.md) — Retrying query commands vs action commands, full command implementations, design rules, selector-soup before/after
@@ -358,6 +363,7 @@ All reference paths are relative to `references/`.
 - [fixture-inventory-template.md](assets/fixture-inventory-template.md) — Catalog of fixtures with strategy, cost, sharing, and contamination risk
 - [flake-triage-log.md](assets/flake-triage-log.md) — Running log of flaky tests: classification, root cause, fix, quarantine status
 - [usability-test-script.md](assets/usability-test-script.md) — Moderated usability session script with tasks, probes, and scoring sheet
+- [ui/ui-test-tracker.md](assets/ui/ui-test-tracker.md) — UI test-architecture tracker: migration stage, identifier coverage, flow inventory, per-platform desktop harness status, visual-baseline health, CI budget
 - [ui/cy-attrs-util.md](assets/ui/cy-attrs-util.md) — Drop-in selector-attribute utility with usage examples and the hydration-flag component
 - [ui/cypress-commands-starter.md](assets/ui/cypress-commands-starter.md) — Full starter kit: commands, type declarations, support files, dual component+e2e config
 - [ui/eslint-selector-rules.md](assets/ui/eslint-selector-rules.md) — Flat-config lint rules banning fragile selectors in specs, with a rollout plan

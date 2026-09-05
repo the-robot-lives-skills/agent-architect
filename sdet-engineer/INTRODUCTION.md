@@ -132,6 +132,15 @@ outputs:
     - skill: sdlc-engineer
       artifact: "Escape analyses and prioritized findings"
       description: "Converted into tickets and fed into the improvement loop."
+    - skill: story-to-release
+      artifact: "Acceptance-criteria regression tests"
+      description: "Story acceptance criteria come in; executable regression evidence goes back."
+    - skill: site-walkthrough
+      artifact: "Usability findings from a live site"
+      description: "Human walkthrough findings feed the automated UX evaluation here."
+    - skill: react-engineer
+      artifact: "Selector and identifier gap PRs"
+      description: "Identifier-coverage audits produce the change list implemented there."
 ```
 
 ## Conventions

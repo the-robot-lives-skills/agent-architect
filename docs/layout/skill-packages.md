@@ -72,7 +72,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `zellij-engineer` | Zellij plugins / layouts |
 | `hologram-engineer` | Hologram (Elixir UI) |
 | `theme-designer` | Styleguide-engine themes |
-| `ui-test-engineer` | Cypress / data-cy tests |
+| `sdet-engineer` | Full test surface — strategy, xUnit patterns, doubles, fixtures, mutation/property/model-based testing, fuzzing, contract testing, CI orchestration, and UI (Cypress/Playwright, desktop, visual regression) |
 | `web-perf` | Core Web Vitals / DevTools audits |
 | `web-accessibility` | WCAG 2.2 / WAI-ARIA a11y audits and fixes |
 

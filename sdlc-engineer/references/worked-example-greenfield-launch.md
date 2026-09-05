@@ -142,7 +142,7 @@ Telemetry hooks land with the feature, not after — the `telemetry_plan` events
 are emitted from the same functions the UI calls, so the events and the behavior
 cannot drift. The feature flag `taskflow-smart-priorities` ships default **off**;
 only dogfood accounts get `10%` via the flag service. Verify adds three Cypress
-specs (`ui-test-engineer`): sheet opens from each source view, notification
+specs (`sdet-engineer`): sheet opens from each source view, notification
 fires within 30s (asserted against the notification queue fixture), and the
 history timeline renders the block duration. All green against the sha- image
 on staging before ArgoCD syncs prod.
