@@ -5,16 +5,15 @@ compatible_with: [claude-code, claude-teams]
 last_updated: 2026-08-31
 ---
 
-# Introduction — QA Engineer (stub)
+# Introduction — QA Engineer
 
 ## Summary
 
-Minimal viable QA gate for foreman-coordinated teams. Verifies ticket
-completions against acceptance criteria by independently re-running the
-submitter's cited evidence (ui-test-engineer method for UI tickets, scoped
-test runs otherwise), then approves (review → done) or rejects
-(review → open with a reproducible findings comment). Full skill —
-test-strategy depth, flake forensics, risk-based suites — pending.
+The QA gate for foreman-coordinated teams. Verifies ticket completions
+against acceptance criteria by independently re-running the submitter's
+cited evidence (sdet-engineer method for verification depth generally, UI
+tickets included), then approves (review → done) or rejects (review → open
+with a reproducible findings comment).
 
 ## Input Contract
 
@@ -24,7 +23,7 @@ inputs:
     - name: role_prompt
       type: composed prompt (from foreman)
       required: true
-      description: names persona slug, org + project slugs, room_id, tickets to gate, role skills (qa-engineer + ui-test-engineer)
+      description: names persona slug, org + project slugs, room_id, tickets to gate, role skills (qa-engineer + sdet-engineer)
   context_expectations:
     - tobor npl-mcp connected; team-member base contract loaded first
     - tickets at status=review assigned to my persona

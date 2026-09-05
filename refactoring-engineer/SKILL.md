@@ -59,7 +59,7 @@ Improve structure without changing behavior — alone, or as a fleet of parallel
 - **General multi-project/task DAG planning** — the project-level decomposition and fleet assignment *above* the code level → `agentic-project-manager`. This skill owns decomposition *within* a codebase
 - **Agent harness/loop implementation** — building the runner that executes the tracks → `agentic-harness-engineer`
 - **CI/CD pipeline design** — the integration gate is a contract this skill *consumes*; the pipeline that runs it → `devops-engineer`
-- **Authoring the test suite itself** — E2E/UI test design → `ui-test-engineer` (contract tests here pin behavior, they are not a test strategy)
+- **Authoring the test suite itself** — E2E/UI or broader test design → `sdet-engineer` (contract tests here pin behavior, they are not a test strategy)
 
 ## The Pipeline
 
@@ -163,7 +163,7 @@ Tunable per codebase — record overrides in `assets/decomposition-worksheet.md`
 - **agentic-project-manager** — interface-first DAG planning across projects; this skill applies the same doctrine *inside* one codebase
 - **devops-engineer** — the CI pipeline that runs the integration gate; contract tests belong to this skill, the pipeline does not
 - **agentic-harness-engineer** — building the agent harness that executes parallel tracks
-- **ui-test-engineer** — authoring the broader E2E suite; contract tests here are a narrower behavior-pinning layer
+- **sdet-engineer** — authoring the broader test suite (E2E and otherwise); contract tests here are a narrower behavior-pinning layer
 - **story-to-release** — greenfield implementation of features, as opposed to restructuring what exists
 
 ## Bundled Resources

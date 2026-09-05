@@ -98,7 +98,7 @@ flowchart TD
 |---|---|---|---|
 | foreman (this skill) | — | Ticket_List, room deltas | assignments, spawns, escalations, ≤15-line status |
 | sdlc-engineer | sdlc-engineer | foreman cycle goals | scoped tickets (bug/task/user_story), improvement-loop signal |
-| qa-engineer member | qa-engineer, ui-test-engineer | `review` tickets | approval/reject comments, status flips, Memory entries |
+| qa-engineer member | qa-engineer, sdet-engineer | `review` tickets | approval/reject comments, status flips, Memory entries |
 | dev member | story-to-release, refactoring-engineer | claimed tickets (npl-tdd-coder / npl-tdd-tester as executors) | code + tests, `[done]` comment w/ evidence, Memory entries |
 | triage member | site-walkthrough | user reports / signal source | new bug / user_story tickets w/ repro + severity |
 | technical-writer | technical-writer | documentation tickets | docs, `[done]` comment |
@@ -142,7 +142,7 @@ flowchart TD
 
 1. Write a role prompt template: `assets/instructions/<role>.md` with `{{param}}` placeholders (claim → work → `[done]` protocol, evidence requirements, Memory calls — copy the shape from `dev-implement.md`).
 2. Register it via `Instruction_List` / `Instruction_Render` if you use the instruction store; local file read is the guaranteed path either way.
-3. Add the role to the topology table + skill routing (foreman→sdlc-engineer; dev→story-to-release, refactoring-engineer; qa→qa-engineer, ui-test-engineer; triage→site-walkthrough; docs→technical-writer).
+3. Add the role to the topology table + skill routing (foreman→sdlc-engineer; dev→story-to-release, refactoring-engineer; qa→qa-engineer, sdet-engineer; triage→site-walkthrough; docs→technical-writer).
 4. Update `references/team-framework.md` if the role changes topology patterns (e.g. adding a security-review member to the full pattern).
 5. Persona/call-sign convention: persona slug = assignee id, e.g. `qa-1`, `dev-1`, `triage-1` — one slug per member instance, never reused mid-cycle.
 

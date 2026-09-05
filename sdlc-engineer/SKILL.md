@@ -163,7 +163,7 @@ All reference paths are relative to `references/`.
 - **story-to-release** — single-story execution through grooming → implementation → rollout (the loop's Plan→Release path for one item)
 - **agentic-project-manager** — multi-track DAG planning when a cycle decomposes into parallel work
 - **devops-engineer** — CI/CD pipeline mechanics, container caching, deploy gates for Build/Release
-- **ui-test-engineer** — E2E/test-tier design for Verify
+- **sdet-engineer** — E2E/test-tier design for Verify
 - **kubernetes-engineer** — runtime infra the product ships onto
 - **signoz-terraform-provider** — dashboards/alerts as Terraform code for Operate
 - **research-and-development** — formal hypothesis methodology underpinning Experiment

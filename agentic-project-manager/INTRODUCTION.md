@@ -82,7 +82,7 @@ outputs:
     - skill: story-to-release
       artifact: "Individual tickets"
       description: "Each track's work units execute as story-to-release runs"
-    - skill: ui-test-engineer
+    - skill: sdet-engineer
       artifact: "Selector-schema contract (C-series)"
       description: "Owns data-cy schema discipline for the e2e track"
     - skill: agent-architect

@@ -53,7 +53,7 @@ extended_description: >-
 
 - **Kubernetes runtime operations** — manifests, charts themselves, in-cluster debugging → `kubernetes-engineer`
 - **Terraform/OpenTofu provisioning** — infra modules, state, cloud resources → `terraform-engineer`
-- **App-level test authoring** — writing the tests themselves → `ui-test-engineer` (E2E), project test suites
+- **App-level test authoring** — writing the tests themselves → `sdet-engineer` (E2E and the rest of the test suite)
 - **MCP server CI specifics** — hardened MCP build/test/deploy pipelines → `mcp-engineer` (`references/forge/`)
 - **ArgoCD/GitOps runtime ops** — ArgoCD Application manifests, sync policies, app-of-apps wiring, in-cluster sync debugging → `kubernetes-engineer`. This skill owns the release flow only up to the bot's chart-tag bump commit and *assumes* ArgoCD auto-sync is already configured (boundary arbitrated with kubernetes-engineer).
 - **Infra repo (monorepo) TF stacks** — Terragrunt orchestration lives in the platform repo docs, not here
@@ -125,7 +125,7 @@ Key properties:
 
 - **kubernetes-engineer** — the cluster side ArgoCD deploys into: charts, manifests, GitOps runtime
 - **terraform-engineer** — provisioning and IaC CI/CD patterns (infra repos, not product repos)
-- **ui-test-engineer** — authoring the E2E layer that feeds the smoke/acceptance tiers
+- **sdet-engineer** — authors the E2E layer and the rest of the test suite that feeds the smoke/acceptance tiers
 - **mcp-engineer** — CI specifics for MCP server repos (`references/forge/`)
 - **app-hydrator** — scaffolds new product repos whose CI this skill then tunes
 

@@ -133,7 +133,7 @@ Members whose spawn prompt names `pubsub channels: [...]` run a push-side watche
 | `qa-engineer` | The QA gate: reviews tickets at status=review, approves (→ done) or rejects (→ open) with evidence. Members never approve their own work. |
 | `story-to-release` | Role skill for dev members shipping a user story end to end |
 | `refactoring-engineer` | Role skill for dev members on refactor/parallel-decomposition tickets |
-| `ui-test-engineer` | Role skill adjunct for QA members and for dev members proving UI fixes |
+| `sdet-engineer` | Role skill adjunct for QA members and for dev members proving fixes — UI and the broader test suite |
 | `site-walkthrough` | Role skill for triage members producing walkthrough findings |
 | `technical-writer` | Role skill for docs members |
 | `sdlc-engineer` | The improvement-loop work lead that produces the backlog foremen staff from |
