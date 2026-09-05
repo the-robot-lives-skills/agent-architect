@@ -15,7 +15,7 @@ user / autonomous-loop
    └── foreman            (top lead — minimal context, no code reads, no approvals)
         └── sdlc-engineer (work lead — runs the 8-stage improvement loop,
                            hands foreman a stream of scoped tickets)
-             ├── qa-engineer member      (approves/rejects `review` tickets)
+             ├── QA member               (skill: sdet-engineer; approves/rejects `review` tickets)
              ├── dev members             (npl-tdd-coder / npl-tdd-tester executors;
              │                            story-to-release, refactoring-engineer skills)
              ├── triage member           (user reports → site-walkthrough → tickets)

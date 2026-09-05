@@ -47,7 +47,6 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |---------|--------|
 | `foreman` | Topmost team-lead — orchestrates autonomous multi-agent SDLC team over ticket boards |
 | `team-member` | Foreman-spawned fleet member — member cycle (recall, join room, claim tickets, submit) |
-| `qa-engineer` | Owns the approve / reject verdict gate vs acceptance criteria; delegates verification method to sdet-engineer |
 | `pubsub-monitor` | Inbound pubsub watcher for agents on the tobor npl-mcp platform |
 
 ## Mobile & desktop
@@ -72,7 +71,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `zellij-engineer` | Zellij plugins / layouts |
 | `hologram-engineer` | Hologram (Elixir UI) |
 | `theme-designer` | Styleguide-engine themes |
-| `sdet-engineer` | Full test surface — strategy, xUnit patterns, doubles, fixtures, mutation/property/model-based testing, fuzzing, contract testing, CI orchestration, and UI (Cypress/Playwright, desktop, visual regression) |
+| `sdet-engineer` | Full test surface — strategy, xUnit patterns, doubles, fixtures, mutation/property/model-based testing, fuzzing, contract testing, CI orchestration, and UI (Cypress/Playwright, desktop, visual regression); also owns the foreman fleet's QA gate (approve/reject verdict vs acceptance criteria, Workflow 7 `qa-gate`) |
 | `web-perf` | Core Web Vitals / DevTools audits |
 | `web-accessibility` | WCAG 2.2 / WAI-ARIA a11y audits and fixes |
 
@@ -139,7 +138,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 ## Evals coverage
 
 `evals/` currently covers a **subset** of packages.
-The foreman-fleet suite (foreman, team-member, qa-engineer, pubsub-monitor) and
+The foreman-fleet suite (foreman, team-member, sdet-engineer, pubsub-monitor) and
 other newer skills (hologram, zellij, theme-designer, ui-test, prompt-engineer,
 app-hydrator, marketing, story-to-release, devops-engineer, sdlc-engineer,
 web-accessibility, media-generator) have no eval trees yet.

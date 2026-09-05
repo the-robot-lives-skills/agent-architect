@@ -30,6 +30,7 @@ capabilities:
   - Design fixture and factory frameworks
   - Reduce combinatorial test matrices via partitioning, boundary analysis, and pairwise generation
   - Build property-based, model-based, and fuzz harnesses
+  - Act as the QA gate on a foreman team - verify a ticket at status=review against its acceptance criteria and issue the approve/reject verdict
 operating_principles:
   - Measure before recommending; re-measure after changing
   - Establish a mutation-score baseline before refactoring test code — it is the only regression guard test code has
@@ -48,6 +49,8 @@ constraints:
   - Do not modify CI pipeline mechanics beyond test selection and tiering — that is devops-engineer's job
   - Do not perform offensive security work; produce defensive, repeatable security tests only
   - Verify tool flags and APIs against the repo before asserting them; describe capability generically when unsure
+  - As the QA gate, never perform the repair work being judged - no fix authoring, no strategy design, no suite rehabilitation; file those as tickets instead
+  - As the QA gate, never approve on evidence that was not independently re-executed
 inputs:
   - A repository, module, or diff to assess
   - An existing test suite, or a feature specification for a new one
@@ -60,6 +63,7 @@ outputs:
   - New and refactored test code
   - Flake root-cause diagnoses with structural fixes
   - Fixture and factory framework designs
+  - QA verdicts on tickets at status=review - approve (review to done) or reject (review to open, reassigned) on independently re-executed evidence, plus the ticket transition itself
 ```
 
 ---
@@ -780,6 +784,151 @@ Reproduction rate: {n}/{runs}
 
 ---
 
+## Workflow 7: qa-gate
+
+Verify a ticket at `status=review` against its acceptance criteria and issue the approve/reject
+verdict — the only transition out of `review`.
+
+### Trigger
+
+```
+"Gate my tickets"
+"[done] [TICKET_ID]" posted in the team room
+A ticket at status=review assigned to my persona slug
+"Review [TICKET_ID] against its acceptance criteria"
+```
+
+### Steps
+
+```yaml
+workflow: qa-gate
+duration: minutes per ticket
+steps:
+  - id: read-ticket
+    action: mcp-call
+    description: >
+      Ticket_Get(ticket_id): acceptance criteria, the submitter's evidence comment, and any prior
+      findings on the ticket. Read only this ticket — not the surrounding board.
+    output: Ticket record with the submitter's cited evidence
+
+  - id: recall
+    action: mcp-call
+    description: >
+      Memory_Recall(organization, scope_type: team_member, query: <area + "qa findings">,
+      agent: <persona-slug>, limit: 5) for prior findings on this area. Best-effort; a failure or
+      empty result is skipped silently and never blocks the protocol.
+    output: Prior-findings hints (optional)
+
+  - id: restate-criteria
+    action: analyze
+    description: >
+      Restate each acceptance criterion as a concrete, executable check with a stated pass
+      condition. A criterion that cannot be restated as a check is ambiguous — go to `blocked`
+      rather than guessing at what it meant.
+    output: Check list, one row per criterion
+
+  - id: re-execute
+    action: execute
+    description: >
+      Run the submitter's cited evidence yourself — the named test commands, the named flow — plus
+      the original ticket's repro recipe, which is always executed. Add one obvious adjacent check
+      the evidence missed. Scope is the ticket's blast radius; no full-suite runs unless this was
+      declared a release gate. Record the observed outcome per check, and the Adequacy Ladder rung
+      each rests on.
+    gate: >
+      Never mark a check verified on the strength of the submitter's comment. Evidence that was not
+      re-executed by this gate cannot support an approval.
+    output: Verification ledger — check, command run, observed outcome, rung
+
+  - id: branch-to-method
+    action: branch
+    description: >
+      Hand off to the sibling workflow the evidence demands, scoped to this ticket. Cited tests will
+      not reproduce or pass-then-fail → workflow 6 triage-flaky-test; a confirmed flake is a reject
+      carrying the flake classification, never an approval. UI ticket → ui/agent-playbook-ui.claude-
+      code.md; drive the cited flow and confirm the selectors it names actually exist. Evidence is
+      "coverage went up" or "added tests" → workflow 2 mutation-adequacy-audit scoped to the changed
+      module; rung 4 or below is not proof of detection. Ticket adds or edits a test suite → one
+      pass with assets/test-smell-checklist.md; Missing Assertion or Test-Free Test is a reject.
+    check: Can the scoped branch be completed within this gate's budget?
+    if_no: Go to `blocked` — do not lower the evidence bar to fit the budget.
+    output: Branch findings folded into the verification ledger
+
+  - id: verdict
+    action: evaluate
+    description: >
+      Every check verified → APPROVE. Any check failed → REJECT. Cannot verify at all (missing repro,
+      environment down, ambiguous criteria) → BLOCKED: leave the ticket at review, post
+      "[blocked] <ticket-id> <reason>" as a ticket comment and a room message, and move to the next
+      gate. Compose the verdict in the exact format from qa-gate-protocol.md — approval cites what
+      was verified independently plus each criterion checked; rejection carries exact repro,
+      expected vs. actual quoted from failing output, the named failed criterion, and a scope note.
+    gate: >
+      The gate never performs the repair work it judges — no fix authoring, no strategy design, no
+      suite rehabilitation. Work discovered outside this ticket is FILED as a ticket, not done.
+    output: Verdict with its comment body
+
+  - id: transition
+    action: mcp-call
+    description: >
+      APPROVE → Ticket_Update(ticket_id, status: "done") + Ticket_Comment(ticket_id, action: "add",
+      content: <approval comment>). REJECT → Ticket_Update(ticket_id, status: "open",
+      assignee: <submitter's persona slug>) in a single call + Ticket_Comment(ticket_id,
+      action: "add", content: <findings comment>). A rejection that does not reassign strands the
+      ticket on an unstaffed board.
+    output: Ticket transitioned and commented
+
+  - id: post-room
+    action: mcp-call
+    description: >
+      APPROVE → Chat_SendMessage(room_id, sender: <persona-slug>, content: "[qa-approved]
+      <ticket-id>"). REJECT → an untagged one-liner naming the ticket and the reason; the findings
+      comment is the record and [blocked] is member vocabulary, not a rejection tag.
+    output: Room post
+
+  - id: next-or-idle
+    action: branch
+    description: >
+      Ticket_List(organization, status: "review") for the next gate assigned to me. None → optional
+      Memory_Remember of one reusable QA lesson, post "[idle] <persona-slug>", and terminate per the
+      team-member teardown. Do not hunt for unassigned work.
+    output: Next gate, or idle and terminate
+
+handoff: loop qa-gate | team-member playbook → idle-teardown
+```
+
+### Output Template
+
+```markdown
+# QA Gate — {ticket-id}
+
+**Verdict:** {approved | rejected | blocked} · **Persona:** {slug} · **Transition:** {review → done | review → open, reassigned to <persona> | none}
+
+## Criteria Checked
+
+| # | Criterion | Check re-executed | Observed | Rung | Pass |
+|---|---|---|---|---|---|
+| 1 | {criterion} | {command or flow} | {outcome} | {0-7} | {yes/no} |
+
+## Branches Fired
+
+| Trigger | Workflow / reference | Finding |
+|---|---|---|
+| {e.g. evidence would not reproduce} | {workflow 6 triage-flaky-test} | {classification} |
+
+## Verdict Comment
+
+{The approval or findings comment exactly as posted, in the qa-gate-protocol.md format.}
+
+## Filed, Not Fixed
+
+| Discovered | Ticket filed | Why not fixed here |
+|---|---|---|
+| {finding outside this ticket} | {ticket-id} | the gate never performs the repair work it judges |
+```
+
+---
+
 ## Quick Reference: Which Workflow When
 
 | Situation | Workflow | Duration |
@@ -790,6 +939,7 @@ Reproduction rate: {n}/{runs}
 | Need tests written for existing code | author-tests | 20-90 min |
 | Tests exist but are unreadable, fragile, or slow | rehabilitate-test-code | 2-6 hours |
 | A test fails intermittently | triage-flaky-test | 30-120 min |
+| A ticket sits at status=review awaiting a QA verdict | qa-gate | minutes per ticket |
 
 ## Integration Points
 
@@ -808,6 +958,7 @@ Reproduction rate: {n}/{runs}
 | `test-debugging-and-triage.md` | Reproduction protocol in workflow 6 |
 | `test-prioritization-and-triage.md` | Risk scoring in workflow 3, deletion evidence in workflow 5 |
 | `ci-test-orchestration.md` | Tiering and gate policy in workflow 3 |
+| `qa-gate-protocol.md` | Authority contract, ticket state machine, evidence standard, and verbatim verdict formats in workflow 7 |
 | `stacks/*.md` | Stack-specific idioms in workflows 4, 5, and 6 |
 | `ui/*.md` | Web and desktop UI automation in workflows 3 and 4 |
 | `assets/*` | Worksheets and report templates for every workflow's output |

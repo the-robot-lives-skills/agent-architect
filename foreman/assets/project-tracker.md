@@ -24,7 +24,7 @@ Team roster + ticket-board tracking template. Copy this file next to your work (
 | persona | role | skills applied | status | spawned (cycle) | retired (cycle) |
 |---|---|---|---|---|---|
 | dev-1 | dev | story-to-release | retired [idle] | 1 | 1 |
-| qa-1 | qa | qa-engineer | active | 2 | — |
+| qa-1 | qa | sdet-engineer | active | 2 | — |
 | triage-1 | triage | site-walkthrough | retired [idle] | 3 | 3 |
 
 Rules: status ∈ active | retired [idle] | lost (orphaned). Never reuse a

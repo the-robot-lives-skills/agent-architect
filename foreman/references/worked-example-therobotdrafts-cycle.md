@@ -107,7 +107,7 @@ Memory_Remember { organization: "noizu-labs", scope_type: "team_member",
 Same-cycle: `Ticket_List` shows `tk-bug-01` at `review`; room delta shows `[done] tk-bug-01` and no qa persona has acted. Foreman composes `qa-review.md`:
 
 ```
-...template body... apply skill qa-engineer
+...template body... apply skill sdet-engineer (Workflow 7 qa-gate)
 org: noizu-labs
 project: therobotdrafts
 room_id: rm-77aa...

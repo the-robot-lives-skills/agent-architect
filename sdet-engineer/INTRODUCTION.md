@@ -32,13 +32,18 @@ inputs:
     - name: intent
       type: freeform
       required: false
-      description: "What you want done. Maps to one of the six agent workflows; inferred when unstated."
+      description: "What you want done. Maps to one of the seven agent workflows; inferred when unstated."
       example: "audit the tests and tell me if they'd catch a real bug"
     - name: stack
       type: choice
       required: false
       description: "elixir | js-ts | python | c-cpp | web-ui | desktop-ui. Detected from the repository when unstated."
       example: "elixir"
+    - name: ticket_id
+      type: identifier
+      required: false
+      description: "A tobor npl-mcp ticket to gate. Supplied when this skill acts as the QA gate on a foreman team; the ticket's acceptance criteria become the specification."
+      example: "e0919b19"
   file_conventions:
     - pattern: "test/**/*_test.exs | **/*.test.ts | tests/test_*.py | test/test_*.c"
       format: custom
@@ -74,6 +79,7 @@ inputs:
     - "Ability to run the project's test command, when measurement rather than review is requested."
     - "For mutation or coverage runs: the stack's tooling installed, or acceptance of the hand-seeded fallback."
     - "For UI work: an app that can be launched, or its source, so stable selectors or accessibility identifiers can be added."
+    - "For gate operation: a connected tobor npl-mcp session (Ticket_Get / Ticket_Update / Ticket_Comment / Chat_SendMessage / Memory_Recall), a ticket at status=review assigned to the acting persona, and the team-member base contract loaded first."
 ```
 
 ## Output Contract
@@ -111,11 +117,24 @@ outputs:
       path: "conversation, plus assets/flake-triage-log.md"
       format: markdown
       description: "Classification, root cause at file:line, deterministic reproduction command, structural fix, and a proof record including the revert check."
+    - name: QA verdict
+      path: "a Ticket_Comment on the gated ticket, plus a team-room post on approval"
+      format: markdown
+      description: "Approve or reject on a ticket at status=review, in the fixed formats from references/qa-gate-protocol.md. Approval cites what was independently re-executed plus each acceptance criterion checked; rejection carries an exact reproduction, expected vs. actual quoted from failing output, the named failed criterion, and a scope note."
+      example: |
+        ## QA approved
+
+        **Verified independently**
+        - mix test test/billing/invoice_test.exs — 14 tests, 0 failures
+        - Repro from ticket re-run: cancelled line items no longer counted in total
+
+        **Criteria** — totals exclude cancelled items ✓ · regression test present ✓
   side_effects:
     - "Runs the project's test suite, coverage tooling, and — when requested — mutation tooling. Mutation runs are long."
     - "Writes and modifies files under test directories."
     - "May add stable selector or accessibility-identifier attributes to production UI source, which ship to production by design."
     - "Does not modify non-test production logic except where a testability seam is explicitly agreed."
+    - "MUTATES TICKET STATE when acting as the QA gate: Ticket_Update moves a gated ticket review → done (approve) or review → open with assignee reset to the submitter (reject), and Ticket_Comment / Chat_SendMessage write the verdict and the [qa-approved] room post. These are durable writes to the tobor npl-mcp board, visible to the whole team, and they occur only against a ticket explicitly handed to this skill to gate."
   handoff:
     - skill: code-auditor
       artifact: "Production-code defects noticed while reading the SUT"
@@ -141,6 +160,9 @@ outputs:
     - skill: react-engineer
       artifact: "Selector and identifier gap PRs"
       description: "Identifier-coverage audits produce the change list implemented there."
+    - skill: foreman
+      artifact: "Gated ticket transitions, [qa-approved] room posts, and tickets filed for repair work the gate must not perform"
+      description: "The foreman spawns the QA members that run this gate and audits it per cycle; work the gate discovers but is excluded from doing comes back as tickets for the foreman to staff."
 ```
 
 ## Conventions
@@ -166,6 +188,9 @@ conventions:
     - "Reporting a test as complete without having observed it fail for the right reason."
     - "Deleting tests to raise a metric, rather than on stated evidence that they detect nothing."
     - "Writing a property-based test whose property restates the implementation."
+    - "Approving a gated ticket on evidence that was not independently re-executed — the submitter's completion comment is a hypothesis, not a result."
+    - "Performing the repair work the gate is judging (authoring the fix, designing the strategy, rehabilitating the suite) instead of filing it as a ticket — a gate that repairs what it judges has approved its own work."
+    - "Rejecting a ticket without a reproduction, or without resetting the assignee to the submitter."
   prerequisites:
     - "The suite must be deterministically green before mutation or seeded-defect measurement; otherwise triage flakes first."
     - "Tool flags and APIs are verified against the repository before being asserted."
@@ -177,7 +202,7 @@ conventions:
 |----------|------|-------------|
 | 1 (always) | `INTRODUCTION.md` | Before any interaction |
 | 2 (before executing) | `SKILL.md` | Philosophy, the Adequacy Ladder, technique selection, smell and fixture indexes |
-| 3 (during execution) | `references/agent-playbook.claude-code.md` | Running any of the six workflows |
+| 3 (during execution) | `references/agent-playbook.claude-code.md` | Running any of the seven workflows |
 | 4 (as needed) | `references/test-strategy-and-architecture.md` | Deciding what to test and where |
 | 4 (as needed) | `references/xunit-test-patterns.md`, `references/test-smells-and-refactorings.md` | Naming and fixing what is wrong with existing tests |
 | 4 (as needed) | `references/defect-seeding-and-mutation-testing.md` | Measuring whether the suite detects defects |

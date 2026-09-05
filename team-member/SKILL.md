@@ -27,7 +27,7 @@ extended_description: >-
 
 ## Overview
 
-- **The base contract, loaded first** — any foreman-spawned fleet member loads this before its role skill (dev → `story-to-release`/`refactoring-engineer`, qa → `qa-engineer`, triage → `site-walkthrough`, docs → `technical-writer`)
+- **The base contract, loaded first** — any foreman-spawned fleet member loads this before its role skill (dev → `story-to-release`/`refactoring-engineer`, qa → `sdet-engineer`, triage → `site-walkthrough`, docs → `technical-writer`)
 - **Stateless by design** — you get no conversational memory across cycles; npl-mcp tickets, rooms, and memory ARE your state
 - **Ticket-driven** — you do exactly the tickets assigned to your persona slug and nothing else
 - **Evidence-gated** — work is not "done" until the ticket carries a comment citing what was run, what was touched, and what was observed
@@ -130,10 +130,9 @@ Members whose spawn prompt names `pubsub channels: [...]` run a push-side watche
 |---|---|
 | `pubsub-monitor` | The member-side pubsub watcher layered on this contract (channels, pings/pongs, seq dedupe). Foreman arms the watchdog; members never watchdog each other. |
 | `foreman` | Owns team creation, ticket assignment, room lifecycle, member spawn/teardown. A member never performs foreman actions even if tooling would allow it. |
-| `qa-engineer` | The QA gate: reviews tickets at status=review, approves (→ done) or rejects (→ open) with evidence. Members never approve their own work. |
 | `story-to-release` | Role skill for dev members shipping a user story end to end |
 | `refactoring-engineer` | Role skill for dev members on refactor/parallel-decomposition tickets |
-| `sdet-engineer` | Role skill adjunct for QA members and for dev members proving fixes — UI and the broader test suite |
+| `sdet-engineer` | Role skill for QA members (the QA gate: reviews tickets at status=review, approves → done or rejects → open with evidence — members never approve their own work) and an adjunct for dev members proving fixes — UI and the broader test suite |
 | `site-walkthrough` | Role skill for triage members producing walkthrough findings |
 | `technical-writer` | Role skill for docs members |
 | `sdlc-engineer` | The improvement-loop work lead that produces the backlog foremen staff from |

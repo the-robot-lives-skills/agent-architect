@@ -36,7 +36,7 @@ inputs:
       required: true
       description: >-
         The skill that executes the work (story-to-release,
-        refactoring-engineer, qa-engineer + sdet-engineer,
+        refactoring-engineer, sdet-engineer,
         site-walkthrough, technical-writer). Loaded after this contract.
   file_conventions:
     - no project files are owned by this skill; it operates through the
