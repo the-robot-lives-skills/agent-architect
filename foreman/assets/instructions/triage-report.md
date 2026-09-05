@@ -59,4 +59,4 @@ Then TERMINATE. A fresh triage member is spawned next time signal accumulates.
 
 ## Framework contract
 
-TOPOLOGY: user/autonomous-loop → foreman (top lead, minimal context) → sdlc-engineer (work lead) → role members (qa-engineer; dev agents; triage; docs). Durable state lives ONLY in tobor npl-mcp (tickets, chat room, memory) + local skill files. Assume no conversational memory survives a cycle; re-derive from the MCP. Ticket ladder: open → in_progress → review → done. You file tickets; you do not implement or approve. Memory calls are best-effort — failure = skip silently, never block.
+TOPOLOGY: user/autonomous-loop → foreman (top lead, minimal context) → sdlc-engineer (work lead) → role members (QA; dev agents; triage; docs). Durable state lives ONLY in tobor npl-mcp (tickets, chat room, memory) + local skill files. Assume no conversational memory survives a cycle; re-derive from the MCP. Ticket ladder: open → in_progress → review → done. You file tickets; you do not implement or approve. Memory calls are best-effort — failure = skip silently, never block.

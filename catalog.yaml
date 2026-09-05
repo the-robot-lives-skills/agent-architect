@@ -128,11 +128,11 @@ skills:
     notes: "Per-member pubsub watcher for tobor teams: Follow/FetchAll/Ack channel loop, ping/pong duty, foreman watchdog sweep"
     category: agents
 
-  qa-engineer:
-    tags: [qa, quality, review, agents, multi-agent, tobor]
-    work_types: [qa, feature-dev]
+  sdet-engineer:
+    tags: [qa, testing, quality, review, agents, multi-agent, tobor]
+    work_types: [qa, feature-dev, testing]
     providers: [claude, codex, grok]
-    notes: "QA gate for foreman teams: owns approve/reject verdict authority against acceptance criteria; delegates verification method (flake triage, adequacy, test smells) to sdet-engineer"
+    notes: "Test strategy, authoring, and audit across xUnit patterns, test doubles, fixtures, mutation testing, coverage adequacy, pairwise/PBT/MBT, fuzzing, contract tests, and UI automation; for foreman teams also owns the QA gate's approve/reject verdict authority against acceptance criteria (Workflow 7 qa-gate)"
     category: agents
 
   # ── Mobile & desktop ─────────────────────────────────────────────────────

@@ -66,7 +66,7 @@ flowchart LR
 | Meta: author | `skill-engineer/` | Discovery → archetype → scaffold → quality gate |
 | Meta: test | `skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
 | Meta: prompts | `prompt-engineer/` | Per-file variant convention |
-| Agent-team suite | `foreman/` `team-member/` `qa-engineer/` `pubsub-monitor/` | Coordinated multi-agent SDLC ops on the tobor npl-mcp platform |
+| Agent-team suite | `foreman/` `team-member/` `sdet-engineer/` `pubsub-monitor/` | Coordinated multi-agent SDLC ops on the tobor npl-mcp platform |
 
 ---
 
@@ -168,7 +168,7 @@ Orchestration is **convention + catalog category flows**, not a runtime bus:
 | MCP | mcp-engineer (architect → forge playbooks) |
 | Skills meta | skill-engineer (build) → skill-evaluator (test) → skill-engineer (patch) |
 | Delivery | story-to-release constrained by UX/persona skills |
-| Agent teams | foreman (orchestrate) → team-member (member cycle) → qa-engineer (approve/request-changes); pubsub-monitor carries inbound coordination |
+| Agent teams | foreman (orchestrate) → team-member (member cycle) → sdet-engineer (approve/request-changes); pubsub-monitor carries inbound coordination |
 
 Category definitions and flows: `categories.yaml` + README tables.
 

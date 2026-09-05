@@ -190,7 +190,7 @@ parameters for every call in this reference.
 | Role | Skill(s) to load after this contract |
 |---|---|
 | dev | `story-to-release` or `refactoring-engineer` |
-| qa | `qa-engineer` + `sdet-engineer` |
+| qa | `sdet-engineer` |
 | triage | `site-walkthrough` |
 | docs | `technical-writer` |
 | work lead | `sdlc-engineer` |

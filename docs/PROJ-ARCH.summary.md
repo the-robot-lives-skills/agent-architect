@@ -23,7 +23,7 @@ Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
 | Evals | `evals/<skill-slug>/{eval.yaml,scenarios,exams}` |
 | Shared | `shared/*-schema.md` (media asset manifests + mockup workflow — not invocable) |
 | Meta | engineer / evaluator / prompt-engineer |
-| Agent teams | foreman → team-member → qa-engineer (+ pubsub-monitor) on tobor npl-mcp |
+| Agent teams | foreman → team-member → sdet-engineer (+ pubsub-monitor) on tobor npl-mcp |
 
 ## Install
 

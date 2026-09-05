@@ -3,14 +3,15 @@ name: sdet-engineer
 description: >
   Design, refactor, and audit test suites: strategy, xUnit test patterns and smells, test doubles,
   fixture frameworks, mutation testing and defect seeding, coverage adequacy, pairwise/OATS,
-  property- and model-based testing, fuzzing, contract tests, web and native desktop UI automation,
+  property- and model-based testing, fuzzing, contract tests, web and desktop UI automation,
   usability, security, and performance testing — in Elixir, JS/TS, Python, and C/C++. Use when the
   user wants to write or review tests, asks whether their tests actually catch bugs, is fighting
-  flaky or slow tests, needs a fixture strategy, or is standing up a test plan — even if they never
-  say "testing." Also trigger on: test smells, mystery guest, stub vs mock, Mox, MSW, mutation
-  score, Stryker, pairwise, Hypothesis, libFuzzer, Pact, cy.session, data-cy, XCUITest, MC/DC.
-  NOT for production code review (code-auditor), CI pipeline speed (devops-engineer), or threat
-  modeling (threat-modeler).
+  flaky tests, needs a fixture strategy, is standing up a test plan, or must judge a ticket at
+  review against its acceptance criteria and issue a QA verdict — even if they never say "testing."
+  Also trigger on: test smells, mystery guest, stub vs mock, Mox, MSW, mutation score, Stryker,
+  pairwise, Hypothesis, libFuzzer, cy.session, data-cy, XCUITest, MC/DC, qa gate, acceptance
+  criteria, ticket review. NOT for production code review (code-auditor), CI pipeline speed
+  (devops-engineer), or threat modeling (threat-modeler).
 ---
 
 # SDET Engineer
@@ -60,6 +61,7 @@ Python/pytest, and C/C++ with Unity/GoogleTest.
 - **Web UI automation** — Cypress/Playwright architecture, `data-cy` selector schemas, session reuse, network interception, anti-flake rules
 - **Desktop app UI automation** — XCUITest on macOS, WinAppDriver/FlaUI/Appium on Windows, AT-SPI/dogtail on Linux, Electron and Tauri hybrids
 - **Usability, accessibility, security, or performance testing** — Protocols, tooling, and how each folds into the regular suite
+- **Acting as the QA gate on a ticket** — Verifying a ticket at `status=review` against its acceptance criteria by re-executing the submitter's evidence, then approving (→ done) or rejecting (→ open, reassigned) with a reproduction
 
 > For reviewing non-test production code, see **code-auditor** (`references/code-smell-taxonomy.md`).
 > For CI pipeline speed, caching, and deploy mechanics, see **devops-engineer** (`references/pipeline-tuning.md`).
@@ -70,7 +72,7 @@ Python/pytest, and C/C++ with Unity/GoogleTest.
 
 ## The SDET Operating Model
 
-Five activities, applied in whatever order the situation demands.
+Six activities, applied in whatever order the situation demands.
 
 | Activity | Question it answers | Primary references |
 |----------|--------------------|--------------------|
@@ -79,6 +81,7 @@ Five activities, applied in whatever order the situation demands.
 | **Build** | How do I write this test well? | `xunit-test-patterns.md`, `test-doubles-and-mocking.md`, `fixture-management.md`, `stacks/*` |
 | **Rehabilitate** | How do I fix what exists without breaking it? | `test-smells-and-refactorings.md`, `fixture-framework-design.md`, `flaky-tests-and-determinism.md` |
 | **Operate** | Why is this failing, and what do we do? | `test-debugging-and-triage.md`, `test-prioritization-and-triage.md`, `flaky-tests-and-determinism.md`, `ci-test-orchestration.md` |
+| **Judge** | Does this claimed-done ticket actually meet its acceptance criteria? | `qa-gate-protocol.md`, `agent-playbook.claude-code.md` (workflow 7) |
 
 ```
   ASSESS ─────────────► DESIGN ─────────────► BUILD
@@ -263,6 +266,7 @@ Detection, quarantine policy, and flake budgets in `flaky-tests-and-determinism.
 | **Which tests to run, and what to fix first** | `test-prioritization-and-triage.md` |
 | **Linters, type checkers, complexity gates** | `static-analysis-and-quality-gates.md` |
 | **Suite runtime, sharding, selection** | `ci-test-orchestration.md` |
+| **Gating a ticket at review — verdict authority, state machine, comment formats** | `qa-gate-protocol.md` |
 | **Stack-specific idioms** | `stacks/elixir-exunit.md`, `stacks/js-ts.md`, `stacks/python-pytest.md`, `stacks/c-cpp-unity.md` |
 | **Full walkthroughs** | `worked-example-legacy-suite-rehab.md`, `worked-example-greenfield-test-design.md` |
 
@@ -278,6 +282,8 @@ All reference paths are relative to `references/`.
 - **elixir-engineer** — Elixir and OTP depth beyond testing
 - **dba-db-designer-and-tuning** — Schema and query design; relevant when test-database setup is the bottleneck
 - **principal-engineer** — Production-readiness reviews that consume this skill's adequacy evidence
+- **foreman** — Orchestrates the agent team and spawns the QA members that run this skill's gate; assigns their tickets and audits the gate per cycle, but never approves work itself
+- **team-member** — The base fleet-member contract (cycle, tag vocabulary, ticket protocol) loaded *before* this skill when a foreman spawns a QA member
 - **sdlc-engineer** — The SDLC improvement loop this skill's findings feed into as tickets
 - **story-to-release** — Turns specs into acceptance criteria; this skill turns those criteria into executable regression evidence
 - **site-walkthrough** — Human-driven usability walkthroughs of a live site; complements the automated evaluation here
@@ -293,7 +299,7 @@ All reference paths are relative to `references/`.
 ### References
 
 **Foundation** (read first for any test work):
-- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and the five core execution workflows
+- [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and the seven execution workflows, including the QA verdict gate
 - [test-strategy-and-architecture.md](references/test-strategy-and-architecture.md) — Layer allocation, pyramid vs trophy vs honeycomb, risk-based selection, test sizing, the full technique decision matrix
 - [xunit-test-patterns.md](references/xunit-test-patterns.md) — Meszaros's pattern vocabulary condensed: four-phase test, naming, verification styles, creation and teardown patterns, approval tests
 - [test-smells-and-refactorings.md](references/test-smells-and-refactorings.md) — Full smell catalog with symptoms, root causes, and the named refactoring that removes each
@@ -326,6 +332,7 @@ All reference paths are relative to `references/`.
 - [test-debugging-and-triage.md](references/test-debugging-and-triage.md) — Failure triage taxonomy, reproduction protocol, git bisect, delta debugging and input minimization, heisenbugs, observability inside tests
 - [test-prioritization-and-triage.md](references/test-prioritization-and-triage.md) — Test minimization, selection and prioritization (and the safety limits of selection), APFD, risk-based allocation with detectability, severity vs priority, defect intake and clustering, escape analysis, metrics worth tracking
 - [ci-test-orchestration.md](references/ci-test-orchestration.md) — Test tiering, sharding and parallelism, pipeline topology and gate placement, merge queues, post-deploy verification, ordering, reporting, gating policy
+- [qa-gate-protocol.md](references/qa-gate-protocol.md) — The QA gate contract for foreman teams: verdict authority, the `open → in_progress → review → done` state machine, the re-execute-don't-trust evidence standard, exact approval and findings comment formats, rejection discipline, room-post conventions, and the gate's context budget
 
 **UI Automation** (`references/ui/`):
 - [agent-playbook-ui.claude-code.md](references/ui/agent-playbook-ui.claude-code.md) — UI-specific agent workflows: bootstrap-test-architecture, audit-identifier-coverage, author-flow-spec, and the UI flake-triage overlay on the general triage workflow

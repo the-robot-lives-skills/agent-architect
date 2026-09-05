@@ -34,7 +34,7 @@ skills/   (Portfolio/skills)
 │       └── skill-packages.md     #   Full package inventory by category
 │
 ├── <skill-name>/                 # Canonical skill packages
-├── foreman/ team-member/ qa-engineer/ pubsub-monitor/  # Foreman-fleet suite
+├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # Foreman-fleet suite
 ├── app-hydrator/                 # Portfolio app hydration
 ├── knowledge-base/               # Knowledge pack (research/curriculum/digest playbooks)
 ├── mcp-engineer/                 # MCP pack (architect/forge playbooks)
@@ -106,7 +106,7 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
   `terraform-engineer` ships a mini `module-template/` under assets.
 - **`catalog.yaml` duplicate key**: `prompt-engineer:` is registered twice
   (two entries) — dedupe before keying tooling off it.
-- **Foreman fleet**: `foreman` + `team-member` + `qa-engineer` +
+- **Foreman fleet**: `foreman` + `team-member` + `sdet-engineer` +
   `pubsub-monitor` form a coordinated suite (tobor npl-mcp SDLC teams).
 
 ## Key files requiring setup

@@ -112,7 +112,7 @@ steps:
     action: load-skill
     description: >
       Load the named role skill (dev → story-to-release | refactoring-engineer;
-      qa → qa-engineer + sdet-engineer; triage → site-walkthrough;
+      qa → sdet-engineer; triage → site-walkthrough;
       docs → technical-writer). It governs the work step only.
     output: role skill active
 
