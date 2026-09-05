@@ -1,4 +1,4 @@
-# QA Engineer — Claude Code Agent Playbook (stub)
+# QA Engineer — Claude Code Agent Playbook
 
 > Single workflow: the QA gate. Assumes the team-member base contract is
 > loaded (ticket/chat/memory protocols, tag vocabulary).
@@ -63,10 +63,19 @@ steps:
   - id: verify
     action: branch
     description: >
-      Apply sdet-engineer for verification depth. UI ticket → drive the
-      cited flow/selector/e2e spec. Otherwise → run the submitter's cited
-      scoped tests myself plus one obvious adjacent check. Always execute
-      the original ticket's repro recipe. Record outcomes per criterion.
+      Run the submitter's cited scoped tests myself plus one obvious
+      adjacent check; always execute the original ticket's repro recipe.
+      Record outcomes per criterion. Hand off to sdet-engineer for method:
+      cited tests won't reproduce or pass-then-fail → workflow 6
+      triage-flaky-test (a confirmed flake is a reject carrying the flake
+      classification, never an approval); UI ticket → references/ui/
+      agent-playbook-ui.claude-code.md, drive the cited flow and confirm
+      the named selectors exist; evidence is just "coverage went up" or
+      "added tests" → workflow 2 mutation-adequacy-audit scoped to the
+      changed module (Adequacy Ladder rung 4 or below is not proof of
+      detection); ticket adds/edits a test suite → one pass with
+      assets/test-smell-checklist.md (Missing Assertion or Test-Free Test
+      is a reject).
     output: verification ledger
 
   - id: verdict

@@ -12,17 +12,22 @@ description: >-
   team lifecycle (foreman), and not for ad-hoc solo review work outside a
   foreman team.
 extended_description: >-
-  Minimal viable QA gate for the foreman framework. Loads after the
-  team-member base contract. The gate reads the ticket and its acceptance
-  criteria, recalls prior findings on the area, applies sdet-engineer for
-  verification depth generally — UI tickets included — and issues a verdict — approve
-  with a comment citing verified evidence, or reject with a findings comment
-  carrying a repro, moving the ticket back to open for reassignment.
+  The QA gate for the foreman framework, deliberately scoped to verdict
+  authority. Loads after the team-member base contract. The gate reads the
+  ticket and its acceptance criteria, recalls prior findings on the area,
+  applies sdet-engineer for verification depth generally — UI tickets
+  included — and issues a verdict — approve with a comment citing verified
+  evidence, or reject with a findings comment carrying a repro, moving the
+  ticket back to open for reassignment.
 ---
 
 # QA Engineer
 
-> **STUB (v0.9)** — minimal viable QA gate for the foreman framework; full skill (test-strategy depth, flake forensics, risk-based suites) pending — that depth now lives in `sdet-engineer`, applied per-ticket rather than owned here.
+> **Scope: the gate, not the craft.** This skill owns *authority* — the `review → done` /
+> `review → open` transition and the evidence standard behind it. It does not own testing
+> *method*: strategy, adequacy measurement, flake forensics, and risk-based selection live in
+> **sdet-engineer**, which this skill invokes per ticket and never reimplements. A thin gate is
+> deliberate — QA members are spawned fresh every cycle and must load fast.
 
 ## Overview
 
@@ -47,7 +52,12 @@ extended_description: >-
 
 1. **Read the ticket** — `Ticket_Get` (ticket_id): acceptance criteria, submitter's evidence comment, any prior findings. Restate the criteria as concrete checks.
 2. **Recall past findings (best-effort)** — `Memory_Recall` (organization, scope_type=team_member, query=<area + "qa findings">, agent=<my-persona-slug>, limit=5). Failure/empty → skip silently.
-3. **Verify** — apply `sdet-engineer` for verification depth: UI tickets — drive the flow, check selectors/e2e specs cited; otherwise — run the cited scoped tests yourself plus any obvious adjacent check the evidence missed. The repro recipe from the original ticket always gets executed.
+3. **Verify** — run the cited scoped tests yourself plus any obvious adjacent check the evidence missed; the repro recipe from the original ticket always gets executed. Hand off to `sdet-engineer` for method:
+   - Cited tests will not reproduce, or pass then fail → **sdet-engineer** workflow 6 `triage-flaky-test`. A confirmed flake is a **reject carrying the flake classification**, never an approval.
+   - UI ticket → **sdet-engineer** `references/ui/agent-playbook-ui.claude-code.md`; drive the cited flow and confirm the selectors it names actually exist.
+   - Evidence amounts to "coverage went up" or "added tests" → **sdet-engineer** workflow 2 `mutation-adequacy-audit`, scoped to the changed module, before accepting the claim. Adequacy Ladder rung 4 or below is not proof of detection.
+   - Ticket adds or edits a test suite → one pass with **sdet-engineer** `assets/test-smell-checklist.md`. Missing Assertion or Test-Free Test is a reject.
+   - Out of scope for the gate: authoring the fix, designing the strategy, rehabilitating the suite (`author-tests`, `design-test-strategy`, `rehabilitate-test-code`). QA *files* those as tickets and never performs them.
 4. **Verdict**:
    - **Approve** — `Ticket_Update` (ticket_id, status=done) + `Ticket_Comment` citing verified evidence + `Chat_SendMessage` `[qa-approved] <ticket-id>`.
    - **Reject** — `Ticket_Update` (ticket_id, status=open, assignee=<submitter's persona>) + findings comment w/ repro + room message naming the ticket.
@@ -93,7 +103,7 @@ extended_description: >-
 
 ## Bundled Resources
 
-- `SKILL.md` — this stub
+- `SKILL.md` — this file
 - `INTRODUCTION.md` — consumer contract
 - `references/agent-playbook.claude-code.md` — qa-gate workflow
 - `scripts/` — reserved (no scripts yet)

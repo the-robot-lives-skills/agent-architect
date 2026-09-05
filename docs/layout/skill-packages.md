@@ -47,7 +47,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |---------|--------|
 | `foreman` | Topmost team-lead — orchestrates autonomous multi-agent SDLC team over ticket boards |
 | `team-member` | Foreman-spawned fleet member — member cycle (recall, join room, claim tickets, submit) |
-| `qa-engineer` | Verifies ticket completions vs acceptance criteria; approve / request-changes gate |
+| `qa-engineer` | Owns the approve / reject verdict gate vs acceptance criteria; delegates verification method to sdet-engineer |
 | `pubsub-monitor` | Inbound pubsub watcher for agents on the tobor npl-mcp platform |
 
 ## Mobile & desktop

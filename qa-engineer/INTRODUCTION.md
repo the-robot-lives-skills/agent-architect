@@ -5,17 +5,15 @@ compatible_with: [claude-code, claude-teams]
 last_updated: 2026-08-31
 ---
 
-# Introduction — QA Engineer (stub)
+# Introduction — QA Engineer
 
 ## Summary
 
-Minimal viable QA gate for foreman-coordinated teams. Verifies ticket
-completions against acceptance criteria by independently re-running the
-submitter's cited evidence (sdet-engineer method for verification depth
-generally, UI tickets included), then approves (review → done) or rejects
-(review → open with a reproducible findings comment). Full skill —
-test-strategy depth, flake forensics, risk-based suites — pending here;
-that depth lives in sdet-engineer, applied per-ticket.
+The QA gate for foreman-coordinated teams. Verifies ticket completions
+against acceptance criteria by independently re-running the submitter's
+cited evidence (sdet-engineer method for verification depth generally, UI
+tickets included), then approves (review → done) or rejects (review → open
+with a reproducible findings comment).
 
 ## Input Contract
 
