@@ -51,6 +51,16 @@ Most of this skill's other references optimize for *persuasion* — landing page
 | [onboarding-and-settings.md](./onboarding-and-settings.md) | Activation flows, teach-in-place, checklists; settings scopes and IA, dangerous zones, API keys | First-run and configuration surfaces |
 | [keyboard-and-power-users.md](./keyboard-and-power-users.md) | Shortcut model, command palette, selection models, focus management | Any tool with daily users |
 | [component-api-design.md](./component-api-design.md) | Layers, prop contracts, composition, variants, headless primitives, component checklist | Building the component layer |
+| [search-and-findability.md](./search-and-findability.md) | Global search, faceted search, ranking, zero-results | Users must find things they can't navigate to |
+| [notifications.md](./notifications.md) | Channel matrix, inbox, badges, grouping, preferences, transactional email | Anything that has to reach the user |
+| [collaboration.md](./collaboration.md) | Presence, comments, mentions, activity feeds, sharing & permissions | Multiplayer or team surfaces |
+| [ai-surfaces.md](./ai-surfaces.md) | When not to use chat, streaming, citations, correction & undo, refusal states | Any AI feature inside the product |
+| [data-import-export.md](./data-import-export.md) | Import wizard, column mapping, validation preview, partial failure, exports | Bulk data in or out |
+| [billing-and-usage.md](./billing-and-usage.md) | Meters, quota progression, upgrade/downgrade, dunning, cancellation | Metered or paid products |
+| [i18n-rtl-and-reflow.md](./i18n-rtl-and-reflow.md) | String growth, RTL mirroring, logical properties, 400% zoom reflow | Before shipping — dense UI breaks under all three |
+| [print-and-reports.md](./print-and-reports.md) | Print CSS vs PDF, pagination, page furniture, report parameters | Invoices, statements, printable records |
+| [render-and-critique.md](./render-and-critique.md) | The feedback loop: render → lint → look → stress → drive | **Before declaring any design done** |
+| [cheatsheet.md](./cheatsheet.md) | One page: the rules that prevent 80% of bad app UI | When you need the rules, not the reasoning |
 | [resources.md](./resources.md) | Pattern libraries, design systems, headless libraries, books, a11y and color tooling | Looking for prior art or a reference implementation |
 | [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) | Weighted application UI scoring + 10-minute triage | Evaluating an app UI, before and after changes |
 
@@ -67,7 +77,7 @@ flowchart TD
     E --> F[Layout at real density with real data]
     F --> G[Tokens + component layer]
     G --> H[Keyboard & a11y pass]
-    H --> I[Diagnostic pass + rubric score]
+    H --> I[Render + lint + visual pass + rubric score]
     I -->|< 7.0| E
     I -->|>= 7.0| J[Implementation handoff]
 ```
@@ -81,7 +91,7 @@ flowchart TD
 | 5. Layout with real data | Wireframe at production density, longest/emptiest/ugliest data | [../wireframes.md](../wireframes.md), [./data-display.md](./data-display.md) |
 | 6. Tokens + components | Spacing rhythm, neutral ramp, type scale, component contracts | [../design-tokens.md](../design-tokens.md), [./component-api-design.md](./component-api-design.md) |
 | 7. Keyboard & a11y | Shortcut map, focus plan, WCAG 2.2 AA pass | [./keyboard-and-power-users.md](./keyboard-and-power-users.md), [../patterns/accessibility.md](../patterns/accessibility.md) |
-| 8. Evaluate | Diagnostic pass, rubric score ≥ 7.0 | [./elegance-playbook.md §13](./elegance-playbook.md#13-the-diagnostic-pass), [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) |
+| 8. Evaluate | Render → lint → look → stress → drive, then score ≥ 7.0 | [./render-and-critique.md](./render-and-critique.md), [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) |
 
 **Do:** design the state matrix before the layout. It changes the layout.
 **Don't:** start from a component library and assemble upward — that produces a screen that is an inventory of components rather than an answer to a task.
@@ -121,6 +131,10 @@ Ship gates for any application UI. Each is checkable in under a minute.
 - [ ] Tested with 0 rows, 1 row, 10,000 rows, and 200-character strings
 - [ ] Chrome consumes <25% of the viewport at 1440×900
 - [ ] `prefers-reduced-motion` honored; no animation over 180ms on a frequent action
+- [ ] Rendered and **looked at** in both themes at 1440/768/375 ([./render-and-critique.md](./render-and-critique.md))
+- [ ] `node scripts/design-lint-cli.mjs <url>` reports 0 failures
+- [ ] Stressed with hostile fixtures (`assets/hostile-fixtures/`) at 0/1/250 rows
+- [ ] Survives 400% zoom and +40% string growth ([./i18n-rtl-and-reflow.md](./i18n-rtl-and-reflow.md))
 - [ ] Rubric score ≥ 7.0 ([../eval/app-ui-rubric.md](../eval/app-ui-rubric.md))
 
 ---
@@ -139,8 +153,11 @@ Ship gates for any application UI. Each is checkable in under a minute.
 **"Design a form/wizard"**
 → [./forms.md](./forms.md) → [./states.md](./states.md) §saving → [./overlays.md](./overlays.md) if it lives in a modal or drawer.
 
+**"Add AI to this product"**
+→ [./ai-surfaces.md §1](./ai-surfaces.md) first — the decision table for when *not* to use chat — then the surface archetypes.
+
 **"Review an existing app UI"**
-→ [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) 10-minute triage → [./elegance-playbook.md §13](./elegance-playbook.md#13-the-diagnostic-pass) → [../eval/accessibility-audit.md](../eval/accessibility-audit.md).
+→ `node scripts/design-lint-cli.mjs <url>` → [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) 10-minute triage → [./render-and-critique.md](./render-and-critique.md) visual pass → [../eval/accessibility-audit.md](../eval/accessibility-audit.md).
 
 **"Build the component library"**
 → [./component-api-design.md](./component-api-design.md) → [../design-tokens.md](../design-tokens.md) → [../outputs/engine-styleguide.md](../outputs/engine-styleguide.md).
@@ -149,7 +166,12 @@ Ship gates for any application UI. Each is checkable in under a minute.
 
 ## References
 
+- [./cheatsheet.md](./cheatsheet.md) — One-page condensation of this whole series
+- [./render-and-critique.md](./render-and-critique.md) — The render → lint → look → stress → drive loop
 - [../worked-example-ops-console.md](../worked-example-ops-console.md) — End-to-end application design walkthrough
+- [../../scripts/README.md](../../scripts/README.md) — The design linter and how to run it
+- [../../assets/app-starter/](../../assets/app-starter/) — Token layer and six components implementing these rules
+- [../../assets/hostile-fixtures/](../../assets/hostile-fixtures/) — Data designed to break layouts
 - [../core-philosophy.md](../core-philosophy.md) — Design philosophy and decision framework
 - [../design-tokens.md](../design-tokens.md) — Token layering and naming
 - [../visual-design-principles.md](../visual-design-principles.md) — Perceptual theory

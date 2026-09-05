@@ -218,7 +218,7 @@ Marketing typography wants drama. Product typography wants to disappear.
 | Section title | 16px | 600 | 1.35 | |
 | Body / default | 14px (13-15) | 400 | 1.5 | The workhorse |
 | Secondary / meta | 12-13px | 400 | 1.45 | Muted color |
-| Label / overline | 11-12px | 500-600 | 1.3 | Uppercase optional, +0.04em tracking if so |
+| Label / overline | 12px | 500-600 | 1.3 | Uppercase optional, +0.04em tracking if so. 12px is the floor |
 | Data / numeric | 13-14px | 400-500 | 1.4 | `font-variant-numeric: tabular-nums` |
 
 Five to seven steps total. A 48px hero heading has no place inside an app shell.

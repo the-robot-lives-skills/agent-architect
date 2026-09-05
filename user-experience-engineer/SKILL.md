@@ -191,11 +191,29 @@ Application interfaces are a different discipline from marketing pages: the user
 | Activation flows, settings scopes and IA | `app/onboarding-and-settings.md` |
 | Shortcuts, command palette, selection, focus management | `app/keyboard-and-power-users.md` |
 | Component contracts, composition, headless primitives | `app/component-api-design.md` |
+| Global search, faceted search, zero-results | `app/search-and-findability.md` |
+| Notification architecture: inbox, badges, channels, email | `app/notifications.md` |
+| Presence, comments, mentions, sharing & permissions | `app/collaboration.md` |
+| **AI features in-product** — when *not* to use chat, streaming, citations, undo | `app/ai-surfaces.md` |
+| Bulk import/export, column mapping, partial failure | `app/data-import-export.md` |
+| Usage meters, quota states, upgrade/dunning/cancellation | `app/billing-and-usage.md` |
+| String growth, RTL, 400% zoom reflow | `app/i18n-rtl-and-reflow.md` |
+| Print CSS, PDF reports, pagination | `app/print-and-reports.md` |
+| **The feedback loop** — render → lint → look → stress → drive | `app/render-and-critique.md` |
+| One-page rule summary | `app/cheatsheet.md` |
 | Pattern libraries, design systems, books, tooling | `app/resources.md` |
 
 **Design order that produces elegant app UI:** object & permission model → screen inventory & IA → shell archetype → **state matrix before layout** → layout at real density with real data → tokens & components → keyboard/a11y pass → diagnostic pass + rubric.
 
+**A design is not reviewed until it has been rendered and looked at.** Source review catches logic errors and nothing about appearance. Run `scripts/design-lint.js` for the mechanical rules (spacing regularity, contrast, type scale, chrome ratio, motion, target size, accessible names) and the visual pass for everything above that line.
+
+```bash
+node scripts/design-lint-cli.mjs http://localhost:3000/screen --themes light,dark --shot .design-out/
+```
+
+> Start here for rules without reasoning: [references/app/cheatsheet.md](references/app/cheatsheet.md) (one page).
 > Entry point and full sequence: [references/app/index.md](references/app/index.md).
+> The feedback loop: [references/app/render-and-critique.md](references/app/render-and-critique.md).
 > End-to-end walkthrough (deployment console, including what the first draft got wrong): [references/worked-example-ops-console.md](references/worked-example-ops-console.md).
 
 ## Quality Baselines
@@ -311,7 +329,7 @@ Tokens + component contracts → Keyboard & a11y pass → Diagnostic pass + rubr
 | Layout | Wireframes at production density with ugly real data | `app/data-display.md`, `wireframes.md` |
 | System | Spacing rhythm, tinted neutral ramp, type scale, component contracts | `app/elegance-playbook.md`, `app/component-api-design.md` |
 | Keyboard | Shortcut map, focus plan, WCAG 2.2 AA | `app/keyboard-and-power-users.md` |
-| Gate | Diagnostic pass + rubric ≥ 7.0 | `app/elegance-playbook.md` §13, `eval/app-ui-rubric.md` |
+| Gate | Render → lint → visual pass → stress → keyboard drive → rubric ≥ 7.0 | `app/render-and-critique.md`, `eval/app-ui-rubric.md` |
 
 ### 2. Product Management Artifacts (2-4 hours)
 
@@ -429,7 +447,9 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 5. Design each screen with its archetype file (data-display / forms / dashboards / onboarding-and-settings)
 6. Apply [app/elegance-playbook.md](references/app/elegance-playbook.md) §3-§8 (spacing, color, type, hierarchy, density)
 7. Keyboard + a11y pass ([app/keyboard-and-power-users.md](references/app/keyboard-and-power-users.md))
-8. Run the §13 diagnostic pass and score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md) — iterate to 7.0+
+8. Copy the token layer and components from [assets/app-starter/](assets/app-starter/) rather than re-deriving them
+9. Render it, lint it, look at it ([app/render-and-critique.md](references/app/render-and-critique.md)); stress with [assets/hostile-fixtures/](assets/hostile-fixtures/)
+10. Score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md) — iterate to 7.0+
 
 ### Fixing a UI That Looks Generic
 1. Run the twenty tells: [app/elegance-playbook.md](references/app/elegance-playbook.md) §2 — each row is a checkable defect
@@ -437,7 +457,8 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 3. Fix color ratios (§4) — 90/7/3 neutral/muted/accent, tint the neutral ramp
 4. Fix hierarchy (§7) — one primary action, chrome under 25% of viewport
 5. Fill in the missing states ([app/states.md](references/app/states.md)) — usually the largest gap
-6. Re-score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md)
+6. Re-render and re-lint (`node scripts/design-lint-cli.mjs <url>`), then look at it again
+7. Re-score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md)
 
 ### Validating a Product Idea
 1. Read [marketing-validation.md](references/marketing-validation.md)
@@ -542,6 +563,9 @@ All reference paths are relative to `references/`.
 
 ## Bundled Resources
 
+### Root
+- [INTRODUCTION.md](INTRODUCTION.md) — Consumer I/O contract: inputs, outputs, conventions, reading order (read before this file)
+
 ### References
 
 **Foundation** (read first for any project):
@@ -590,6 +614,16 @@ All reference paths are relative to `references/`.
 - [onboarding-and-settings.md](references/app/onboarding-and-settings.md) — Activation flows, teach-in-place, checklists; settings scopes, dangerous zones, API keys
 - [keyboard-and-power-users.md](references/app/keyboard-and-power-users.md) — Shortcut model, command palette, selection models, focus management
 - [component-api-design.md](references/app/component-api-design.md) — Layers, prop contracts, composition, variants, headless primitives, component checklist
+- [search-and-findability.md](references/app/search-and-findability.md) — Global search, faceted search, ranking, zero-results design
+- [notifications.md](references/app/notifications.md) — Channel matrix, inbox, badge counts, grouping, preferences, transactional email
+- [collaboration.md](references/app/collaboration.md) — Presence, comments, mentions, activity feeds, sharing and permission UI
+- [ai-surfaces.md](references/app/ai-surfaces.md) — When not to use chat, surface archetypes, streaming, citations, correction and undo, refusal states
+- [data-import-export.md](references/app/data-import-export.md) — Import pipeline, column mapping, validation preview, partial failure, export design
+- [billing-and-usage.md](references/app/billing-and-usage.md) — Usage meters, quota progression, upgrade/downgrade, dunning, cancellation
+- [i18n-rtl-and-reflow.md](references/app/i18n-rtl-and-reflow.md) — String growth, ICU plurals, RTL mirroring, logical properties, WCAG zoom and reflow
+- [print-and-reports.md](references/app/print-and-reports.md) — Print CSS vs PDF, pagination control, page furniture, report parameters
+- [render-and-critique.md](references/app/render-and-critique.md) — The feedback loop: render, lint, look, stress, drive; reading a screenshot well
+- [cheatsheet.md](references/app/cheatsheet.md) — One-page condensation of the whole application track
 - [resources.md](references/app/resources.md) — Pattern libraries, design systems, headless libraries, books, a11y and color tooling
 
 **Styles** (`references/styles/`):
@@ -624,3 +658,10 @@ All reference paths are relative to `references/`.
 - [design-brief-worksheet.md](assets/design-brief-worksheet.md) — Fillable worksheet for capturing design requirements, constraints, and success criteria
 - [project-tracker.md](assets/project-tracker.md) — Project tracking template for monitoring design progress, deliverables, and quality scores
 - [theme-treatise-template.md](assets/theme-treatise-template.md) — Fillable 10-section skeleton for authoring a theme treatise
+- [app-starter/](assets/app-starter/) — Copy-in application baseline: `tokens.css` (tinted neutral ramp, 4-tier spacing, density modes, z-index and motion scales, light+dark) plus `PageHeader`, `DataTable`, `FilterBar`, `EmptyState`, `ConfirmDialog`, `StatusDot`, `AppShell` — the required-prop contracts make an undesigned empty state or a bare "Are you sure?" impossible to ship
+- [hostile-fixtures/](assets/hostile-fixtures/) — Data designed to break layouts: 200-character names, CJK, RTL, nulls, empty strings, 12-digit numbers, unbroken tokens, at 0/1/3/250 rows
+
+### Scripts
+- [design-lint.js](scripts/design-lint.js) — Browser-context linter for the mechanical rules in the elegance playbook; runs in DevTools, via Chrome MCP, or headless. No dependencies
+- [design-lint-cli.mjs](scripts/design-lint-cli.mjs) — Headless runner across viewports and themes with optional screenshots; exit code = failing checks, so it gates CI
+- [README.md](scripts/README.md) — Usage, options, thresholds, and what the linter cannot check
