@@ -437,6 +437,184 @@ steps:
 
 ---
 
+## Workflow 4: model-itinerary-graph
+
+Replace a suite's repeated click-through prologue with a declared state graph, so every spec
+fast-forwards its way to the state it is actually about and walks only the part under test. Run this
+only once several specs re-walk the same prologue — see [itinerary-layer.md](itinerary-layer.md).
+A graph declared for one spec is a graph that costs more than the duplication it removes.
+
+The governing rule is **fast-forward the prologue, never the subject**. Mode resolves per edge on the
+lattice `fast < ui` with a hard floor: every edge inside the declared subject interval runs `ui`, and
+every override only ever raises. That is why no override needs a guard, and why the workflow spends
+most of its effort on getting the subject boundary and the arrival invariants right rather than on
+the routing.
+
+This workflow has a hard prerequisite. `fast()` edges reach the app through the gated seed/create
+seam in [fixture-seams.md](fixture-seams.md); if that seam does not exist yet in this repo, no
+`fast()` implementation can exist either, and the workflow stops at a declared graph whose edges are
+all `ui()`. Build the seam first.
+
+### Trigger
+
+```
+"Every spec spends 40 seconds logging in and filling a cart"
+"Model the states our e2e suite walks through"
+"Can we skip the setup clicks without losing coverage?"
+"Turn our beforeEach preamble into something reusable"
+```
+
+### Steps
+
+```yaml
+workflow: model-itinerary-graph
+duration: ~2-3 hours for a suite of 10-25 specs, excluding seam construction
+steps:
+  - id: inventory
+    action: analyze
+    description: >
+      List the flows the suite actually runs, one line each, from the spec files rather than from
+      the tracker — the tracker records what was budgeted, the specs record what exists. For each,
+      record the entry route, the profile it logs in as, and the seed scenario it requests.
+    output: Flow inventory with entry route, profile, and scenario per spec
+
+  - id: prologue
+    action: analyze
+    description: >
+      Find the repeated prologue. Diff the beforeEach blocks and the leading run of steps in each
+      spec body, and measure how long that common prefix takes on the current runner. This number
+      is the entire justification for the layer; if the shared prefix is one deep link and a
+      cy.session restore, there is nothing here worth a graph.
+    check: Do three or more specs re-walk the same multi-hop prefix?
+    if_no: Stop and say so. Recommend the cheaper fix instead — a shared seed scenario, a profile, or a deep link per jump-to-sut.md — and do not declare a graph.
+    output: The common prefix, the specs sharing it, and its measured cost
+
+  - id: seam-gate
+    action: verify
+    description: >
+      Confirm the fixture seam exists and is gated per fixture-seams.md — a seed/create endpoint
+      reachable only in test environments, namespaced, and owned by the seed rather than by
+      teardown. Confirm what it can actually produce: a seam that mints accounts but cannot fill a
+      cart bounds which edges can ever be fast.
+    gate: If no seam exists, stop declaring fast() edges. Build the seam as a separate backend change first; a graph whose fast() edges are stubs is worse than no graph, because it reports savings it did not make.
+    output: Seam capability list, or a blocking note naming the seam to build
+
+  - id: states
+    action: write
+    description: >
+      Declare the states the inventory revealed, one per distinguishable world the suite enters —
+      not one per route. Give each an entry route where the app deep-links to it, and an assert()
+      arrival invariant. Names are business states (cart.filled, checkout.payment), never UI nouns.
+    output: state() declarations with entry routes
+
+  - id: invariants
+    action: write
+    description: >
+      Write each assert() as a retrying assertion against the app's own read surface — a rendered
+      data-cy-value or an aliased API response — never against the fixture payload the seam
+      returned. Asserting the fixture proves the seeder ran, not that the app agrees it ran, which
+      is the one failure a fast arrival is uniquely able to hide.
+    check: Does each assert() touch at least one value the subject reads?
+    if_no: Widen it until it does. An invariant that checks a value no subsequent step consumes lets the fast path diverge from the ui path exactly where it matters.
+    gate: Reject any assert() using .then + expect, a conditional, or a one-shot read — the invariant must retry or it becomes the suite's newest race.
+    output: assert() per state, each naming the read surface it observes
+
+  - id: edges
+    action: write
+    description: >
+      Declare edges between states and classify each one: a fast() seam exists today, a fast() seam
+      is buildable against the backend, or the edge is irreducible — no ui() implementation is
+      possible because no sequence of clicks produces the state ("an account with three years of
+      billing history"). Every edge needs at least one of ui() or fast(); the graph refuses one
+      with neither.
+    output: edge() declarations plus the three-way classification per edge
+
+  - id: irreducible-report
+    action: analyze
+    description: >
+      Collect the irreducible edges into an explicit report. Full mode cannot walk them, and a run
+      that silently skips a hop it cannot walk is not a full run — the runtime logs them, and the
+      graph review must acknowledge them so nobody reads "full" as "everything was exercised".
+    output: Irreducible-edge list with the reason each cannot be walked
+
+  - id: subjects
+    action: analyze
+    description: >
+      Decide per spec whether it needs an explicit .subject(from, to). The common case does not:
+      the itinerary reaches the state and the spec body performs the subject, so the whole
+      itinerary is prologue. An explicit subject is needed only when the thing under test is
+      itself a graph edge — a spec about the payment hop, reached through a graph that also
+      contains that hop.
+    check: Would omitting .subject() let the itinerary fast-forward the behavior this spec exists to test?
+    if_no: Leave it off. An unnecessary .subject() pins a route that would otherwise stay free to change.
+    output: Per-spec subject decision, with the interval where one is needed
+
+  - id: migration-order
+    action: write
+    description: >
+      Order the migration by prologue length: the spec paying the most for the deepest prefix goes
+      first, because it is the one whose green run proves the graph works. Convert one spec, run it
+      three times consecutively in both fast and full mode, and only then convert the rest.
+    check: 3/3 green in both modes on the pilot spec?
+    if_no: The graph is wrong, not the spec. A fast-mode-only failure means an assert() is not observing what the ui path produces; a full-mode-only failure means a ui() edge was never really exercised before.
+    output: Ordered migration plan plus pilot-spec evidence
+
+  - id: record
+    action: write
+    description: >
+      Record the graph and the per-run saving in ../../assets/ui/ui-test-tracker.md, and emit the
+      graph document from ../../assets/ui/itinerary-graph-template.md.
+    output: Graph document and updated tracker
+```
+
+### Output Template
+
+```markdown
+# Itinerary Graph — {suite}
+
+**Specs modelled:** {n} · **Shared prologue:** {states} ({measured cost} per spec)
+**Seam:** {seed/create endpoint} — {gated how} · **Default mode:** fast
+
+## States
+
+| State | Entry route | Arrival invariant asserts | Read surface |
+|---|---|---|---|
+| {state} | {route or —} | {what it checks} | {data-cy-value / aliased response} |
+
+## Edges
+
+| Edge | From → To | ui() | fast() | Irreducible |
+|---|---|---|---|---|
+| {edge} | {from} → {to} | yes | yes | no |
+
+## Irreducible Edges
+
+| Edge | Why no ui() exists | Consequence |
+|---|---|---|
+| {edge} | {state unreachable by clicking} | full mode reports it and runs fast |
+
+## Subjects
+
+| Spec | Explicit .subject() | Why |
+|---|---|---|
+| {spec} | {none — body performs subject \| from..to} | {reason} |
+
+## Estimated Saving
+
+| | Per spec | Suite ({n} specs) |
+|---|---|---|
+| Before | {t} | {t} |
+| After (fast) | {t} | {t} |
+| Saving | {t} | {t} per run |
+
+## Migration Order
+
+1. {spec} — {prologue length} — pilot, {3/3 fast, 3/3 full}
+2. {spec} — {prologue length}
+```
+
+---
+
 ## UI Flake Triage
 
 There is no separate UI flake workflow. Run **workflow 6, `triage-flaky-test`**, in
@@ -475,6 +653,7 @@ wrong layer, and will reappear in the next spec that uses the same step.
 | No UI test setup, or one worth discarding | bootstrap-test-architecture | 1-2 hours |
 | Specs need text or CSS selectors to find anything | audit-identifier-coverage | 30-60 min per group |
 | A journey needs regression coverage | author-flow-spec | 1-2 hours per flow |
+| Several specs re-walk the same multi-hop setup before reaching what they test | model-itinerary-graph | 2-3 hours per suite |
 | A UI spec fails intermittently | `triage-flaky-test` in [../agent-playbook.claude-code.md](../agent-playbook.claude-code.md), with the UI classification above | 30-120 min |
 | An existing rough suite needs sequencing onto this architecture | Follow [migration-guide.md](migration-guide.md), then bootstrap the missing stages | Weeks, staged |
 | Deciding what the UI suite should contain at all | `design-test-strategy` in [../agent-playbook.claude-code.md](../agent-playbook.claude-code.md) | 60-120 min |
@@ -487,7 +666,9 @@ wrong layer, and will reappear in the next spec that uses the same step.
 | [selector-schema.md](selector-schema.md) | The compliance rules workflow 2 audits against |
 | [command-layer.md](command-layer.md) | Query-vs-action discipline in the bootstrap command layer |
 | [step-libraries.md](step-libraries.md) | Step and region shape in workflow 3 |
-| [fixture-seams.md](fixture-seams.md) | Seam design in bootstrap; seeded preconditions in workflows 2 and 3 |
+| [fixture-seams.md](fixture-seams.md) | Seam design in bootstrap; seeded preconditions in workflows 2 and 3; the hard prerequisite gating every `fast()` edge in workflow 4 |
+| [itinerary-layer.md](itinerary-layer.md) | The state/edge model, the mode lattice, and the subject floor workflow 4 declares against |
+| [bdd-cucumber-layer.md](bdd-cucumber-layer.md) | The Gherkin overlay — declarative vs imperative Given, edge tags — when the suite reads its itineraries from `.feature` files |
 | [jump-to-sut.md](jump-to-sut.md) | Session helper, validation, deep-link entry, OAuth stance |
 | [network-and-antiflake.md](network-and-antiflake.md) | Interception ordering, hydration signal, flake classification |
 | [desktop-app-ui-testing.md](desktop-app-ui-testing.md) | Identifier conventions, adapter design, and failure artifacts for the native lane |
@@ -499,6 +680,9 @@ wrong layer, and will reappear in the next spec that uses the same step.
 | [../../assets/ui/ui-test-tracker.md](../../assets/ui/ui-test-tracker.md) | Where every workflow's state is recorded |
 | [../../assets/ui/agent-audit-prompts.md](../../assets/ui/agent-audit-prompts.md) | Prompt templates for workflow 2 |
 | [../../assets/ui/cypress-commands-starter.md](../../assets/ui/cypress-commands-starter.md), [../../assets/ui/cy-attrs-util.md](../../assets/ui/cy-attrs-util.md), [../../assets/ui/eslint-selector-rules.md](../../assets/ui/eslint-selector-rules.md) | Bootstrap starter artifacts |
+| [../../assets/ui/itinerary-runtime/](../../assets/ui/itinerary-runtime/) | The runtime workflow 4's declarations compile against — graph, planner, executor, Cucumber overlay |
+| [../../assets/ui/itinerary-graph-template.md](../../assets/ui/itinerary-graph-template.md) | The graph document workflow 4 emits |
+| [../../assets/ui/cypress-cucumber-starter.md](../../assets/ui/cypress-cucumber-starter.md) | Preprocessor config and step-definition wiring when workflow 4's graph is driven from `.feature` files |
 
 ---
 *Version: 0.1.0*

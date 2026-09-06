@@ -44,6 +44,11 @@ inputs:
       required: false
       description: "A tobor npl-mcp ticket to gate. Supplied when this skill acts as the QA gate on a foreman team; the ticket's acceptance criteria become the specification."
       example: "e0919b19"
+    - name: fixture_seam
+      type: freeform
+      required: false
+      description: "For mode-switchable UI work: whether a gated fixture seam (cy.task or HTTP) already exists, and how it is reached. Absent one, no edge can carry a fast() implementation and building the seam becomes step one."
+      example: "cy.task('seed:cart') behind SEED_ENABLED, non-prod only"
   file_conventions:
     - pattern: "test/**/*_test.exs | **/*.test.ts | tests/test_*.py | test/test_*.c"
       format: custom
@@ -113,6 +118,23 @@ outputs:
       path: "the repository's existing test locations"
       format: custom
       description: "New or refactored tests following local convention, each observed failing before being reported complete."
+    - name: Itinerary graph
+      path: "the repository's test support directory, or assets/ui/itinerary-graph-template.md filled in"
+      format: custom
+      description: "State and edge declarations for a mode-switchable UI suite: each edge carrying both a ui() and a fast() implementation, each state an assert() arrival invariant read from the app's own surface, plus the declared subject interval per spec."
+      example: |
+        edge("cart:filled -> checkout:review", {
+          ui:   () => steps.openCheckout(),
+          fast: () => seed.checkoutSession({ cart: "filled" }),
+        })
+    - name: Irreducible-edge report
+      path: "conversation, or alongside the itinerary graph"
+      format: markdown
+      description: "Edges that cannot honestly carry a fast() implementation, each with the reason (no fixture seam, side effect only the UI produces, third-party redirect) and what it would take to make one — the cost ledger for the suite's remaining prologue time."
+      example: |
+        | Edge | Why no fast() | To reduce |
+        |---|---|---|
+        | signup:start → signup:verified | verification token only issued by the mailer | expose a gated token-read seam
     - name: Flake diagnosis
       path: "conversation, plus assets/flake-triage-log.md"
       format: markdown
@@ -191,6 +213,10 @@ conventions:
     - "Approving a gated ticket on evidence that was not independently re-executed — the submitter's completion comment is a hypothesis, not a result."
     - "Performing the repair work the gate is judging (authoring the fix, designing the strategy, rehabilitating the suite) instead of filing it as a ticket — a gate that repairs what it judges has approved its own work."
     - "Rejecting a ticket without a reproduction, or without resetting the assignee to the submitter."
+    - "Fast-forwarding any part of the system under test — only the prologue ahead of the declared subject interval may take a cheap route."
+    - "An arrival assert() that observes the fixture data it was seeded with rather than the app's own read surface — it cannot fail when the fast path is wrong."
+    - "A fast() that writes straight to the database or to internal state instead of going through the gated fixture seam."
+    - "Calling the itinerary layer a 'journey' — in this skill a journey is a budgeted end-to-end flow, and the two must not be conflated."
   prerequisites:
     - "The suite must be deterministically green before mutation or seeded-defect measurement; otherwise triage flakes first."
     - "Tool flags and APIs are verified against the repository before being asserted."
@@ -208,6 +234,7 @@ conventions:
 | 4 (as needed) | `references/defect-seeding-and-mutation-testing.md` | Measuring whether the suite detects defects |
 | 4 (as needed) | `references/stacks/{stack}.md` | Writing code in a specific stack |
 | 4 (as needed) | `references/ui/index.md` | Any web or desktop UI automation |
+| 4 (as needed) | `references/ui/index.md` → `references/ui/itinerary-layer.md` → `references/ui/bdd-cucumber-layer.md` | Mode-switchable or BDD suite work, in that order |
 | 5 (reference) | `assets/*.md` | Filling in a worksheet or report |
 
 ## Quick Examples

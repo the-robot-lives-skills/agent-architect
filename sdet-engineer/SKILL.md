@@ -6,11 +6,14 @@ description: >
   property- and model-based testing, fuzzing, contract tests, web and desktop UI automation,
   usability, security, and performance testing — in Elixir, JS/TS, Python, and C/C++. Use when the
   user wants to write or review tests, asks whether their tests actually catch bugs, is fighting
-  flaky tests, needs a fixture strategy, is standing up a test plan, or must judge a ticket at
-  review against its acceptance criteria and issue a QA verdict — even if they never say "testing."
-  Also trigger on: test smells, mystery guest, stub vs mock, Mox, MSW, mutation score, Stryker,
-  pairwise, Hypothesis, libFuzzer, cy.session, data-cy, XCUITest, MC/DC, qa gate, acceptance
-  criteria, ticket review. NOT for production code review (code-auditor), CI pipeline speed
+  flaky tests, needs a fixture strategy, is standing up a test plan, wants an E2E suite to stop
+  spending its runtime clicking through setup to reach the part under test, or must judge a ticket
+  at review against its acceptance criteria and issue a QA verdict — even if they never say
+  "testing." Also trigger on: test smells, mystery guest, stub vs mock, Mox, MSW, mutation score,
+  Stryker, pairwise, Hypothesis, libFuzzer, cy.session, data-cy, XCUITest, MC/DC, qa gate,
+  acceptance criteria, ticket review, BDD, cucumber, gherkin, feature file, step definitions,
+  itinerary, fast mode, test prologue, deep link, e2e setup time, "skip the setup and jump to the
+  part under test". NOT for production code review (code-auditor), CI pipeline speed
   (devops-engineer), or threat modeling (threat-modeler).
 ---
 
@@ -44,6 +47,7 @@ Python/pytest, and C/C++ with Unity/GoogleTest.
 3. **Test code is production code with a different customer.** It is read far more than written, and its reader is a tired engineer staring at a failure at 2am. Obscure tests become outages.
 4. **Reduce the input space deliberately, not accidentally.** Exhaustive is impossible, random is wasteful. Partition, bound, pair, generate, model — each is a principled answer to "which inputs, and why those."
 5. **Determinism is built, not hoped for.** Time, randomness, concurrency, ordering, and external I/O are the five sources of flake. Each has a structural fix. "Retry three times" is not one of them.
+6. **Fast-forward the prologue, never the subject.** Setup that merely gets you to the behavior under test may be reached by any cheap route; the interval the test actually claims to cover must be walked through the real interface, every time. See `ui/itinerary-layer.md`.
 
 ## When to Use This Skill
 
@@ -126,6 +130,7 @@ Match the shape of the problem to the technique. Full decision matrix in `test-s
 | Two services that must agree on a wire format | Consumer-driven contract tests | `contract-and-integration-testing.md` |
 | Complex output tedious to assert field-by-field | Approval / golden tests, with discipline | `xunit-test-patterns.md` |
 | A user journey across the real web stack | E2E, sparingly, at the top of the pyramid | `ui/index.md` |
+| The same long UI prologue repeated ahead of many specs | Itinerary graph with per-edge `ui`/`fast` mode | `ui/itinerary-layer.md` |
 | A user journey through a native desktop app | Accessibility-tree-driven UI automation | `ui/desktop-app-ui-testing.md` |
 | "Can a real person accomplish the task?" | Moderated / unmoderated usability testing | `ux-and-usability-testing.md` |
 | "Can an attacker do something they shouldn't?" | Abuse cases + authz matrix + DAST in CI | `security-testing.md` |
@@ -238,6 +243,17 @@ Detection, quarantine policy, and flake budgets in `flaky-tests-and-determinism.
 3. Apply the structural fix, not a retry
 4. Log it in `assets/flake-triage-log.md` and enforce the flake budget
 
+### Stand Up a Mode-Switchable Suite
+1. Build the fixture seam first — `ui/fixture-seams.md`. Without a gated `cy.task`/HTTP seam there is no `fast()` to fast-forward *to*, and the rest of this guide has nothing to stand on
+2. Declare the states and edges in `assets/ui/itinerary-graph-template.md`; every edge gets **both** a `ui()` and a `fast()` implementation, and any edge that cannot honestly get a `fast()` goes in the irreducible-edge report (`ui/itinerary-layer.md`)
+3. Give every state an `assert()` arrival invariant read from the app's own surface, not from the fixture data that seeded it — an unasserted arrival is how a broken `fast()` passes silently
+4. Wire mode resolution: declare each spec's subject interval (those edges always run `ui`), then let call site, tags, or `ITINERARY_MODE` raise other edges — overrides only ever raise
+5. *Optional* — add the Gherkin overlay (`ui/bdd-cucumber-layer.md`, `assets/ui/cypress-cucumber-starter.md`) when non-engineers read or write the specs; declarative `Given` is fast-eligible, imperative `Given` walks the UI, `When`/`Then` always do
+6. Run the whole suite in all-`ui` mode nightly — that run is what keeps the `fast()` implementations honest against the `ui()` ones
+
+Reference implementation of the runtime: `assets/ui/itinerary-runtime/` (type-checked, unit-tested,
+and not yet integrated into any product repo — the fixture seam it calls must still be built).
+
 ## Reference Guide
 
 ### When to Read Each Reference
@@ -255,6 +271,8 @@ Detection, quarantine policy, and flake budgets in `flaky-tests-and-determinism.
 | **Parsers, decoders, untrusted input** | `fuzz-testing.md` |
 | **Service boundaries** | `contract-and-integration-testing.md` |
 | **Web UI automation** | `ui/index.md`, then the specific layer file |
+| **Designing or auditing a mode-switchable suite** | `ui/itinerary-layer.md` |
+| **Gherkin/Cucumber structure and step-definition discipline** | `ui/bdd-cucumber-layer.md` |
 | **Running a UI workflow as an agent** | `ui/agent-playbook-ui.claude-code.md` |
 | **macOS / Windows / Linux desktop UI** | `ui/desktop-app-ui-testing.md` |
 | **Screenshot and visual diffing** | `ui/visual-regression-testing.md` |
@@ -335,13 +353,15 @@ All reference paths are relative to `references/`.
 - [qa-gate-protocol.md](references/qa-gate-protocol.md) — The QA gate contract for foreman teams: verdict authority, the `open → in_progress → review → done` state machine, the re-execute-don't-trust evidence standard, exact approval and findings comment formats, rejection discipline, room-post conventions, and the gate's context budget
 
 **UI Automation** (`references/ui/`):
-- [agent-playbook-ui.claude-code.md](references/ui/agent-playbook-ui.claude-code.md) — UI-specific agent workflows: bootstrap-test-architecture, audit-identifier-coverage, author-flow-spec, and the UI flake-triage overlay on the general triage workflow
+- [agent-playbook-ui.claude-code.md](references/ui/agent-playbook-ui.claude-code.md) — UI-specific agent workflows: bootstrap-test-architecture, audit-identifier-coverage, author-flow-spec, model-itinerary-graph, and the UI flake-triage overlay on the general triage workflow
 - [index.md](references/ui/index.md) — Web UI test architecture: the three-layer rule, core stances, Cypress vs Playwright selection, decision router into the layer files
 - [selector-schema.md](references/ui/selector-schema.md) — The `data-cy*` attribute contract, `cyAttrs` utility, migration from class/text selectors, portal cross-linking
 - [command-layer.md](references/ui/command-layer.md) — Retrying query commands vs action commands, full command implementations, design rules, selector-soup before/after
 - [step-libraries.md](references/ui/step-libraries.md) — Step functions vs region objects, the blast-radius principle, why builder-chain DSLs break under retry
 - [fixture-seams.md](references/ui/fixture-seams.md) — Three canonical seams (create-account, seed-entities, reset-state), the gating triple, seed-owned cleanup, backend implementation
 - [jump-to-sut.md](references/ui/jump-to-sut.md) — Session reuse semantics and the mandatory validate callback, programmatic login, deep-link entry, login-time economics, OAuth stance
+- [itinerary-layer.md](references/ui/itinerary-layer.md) — States and edges carrying both a `ui()` and a `fast()` implementation, the fluent plan builder, per-edge mode resolution on the `fast < ui` lattice with the subject-interval floor, arrival invariants, and the irreducible-edge report
+- [bdd-cucumber-layer.md](references/ui/bdd-cucumber-layer.md) — Gherkin structure and step-definition discipline, the declarative-vs-imperative `Given` grammar that selects mode, `@ui:`/`@fast:`/`@mode:` tags, and where Cucumber earns its overhead
 - [network-and-antiflake.md](references/ui/network-and-antiflake.md) — Interception discipline, retry-ability rules, the SSR hydration race and its fix, flake classification, terminal-state checkpointing
 - [agentic-exploration.md](references/ui/agentic-exploration.md) — Six-stage agent loop for exploring and annotating an app, trace artifact format, guardrails
 - [migration-guide.md](references/ui/migration-guide.md) — ROI-ordered sequencing from a rough suite to the target architecture, CI budget tiers, worked timeline
@@ -375,3 +395,6 @@ All reference paths are relative to `references/`.
 - [ui/cypress-commands-starter.md](assets/ui/cypress-commands-starter.md) — Full starter kit: commands, type declarations, support files, dual component+e2e config
 - [ui/eslint-selector-rules.md](assets/ui/eslint-selector-rules.md) — Flat-config lint rules banning fragile selectors in specs, with a rollout plan
 - [ui/agent-audit-prompts.md](assets/ui/agent-audit-prompts.md) — Fill-in-the-blank prompt templates for the agentic exploration stages
+- [ui/itinerary-runtime/](assets/ui/itinerary-runtime/) — Complete reference implementation of the itinerary runtime (types, graph, mode resolution, runner, fluent builder, Cucumber glue) with unit tests and a README; ships as a skill asset and is not yet wired into any product repo
+- [ui/itinerary-graph-template.md](assets/ui/itinerary-graph-template.md) — Blank state/edge declaration worksheet for modeling an app's itinerary graph
+- [ui/cypress-cucumber-starter.md](assets/ui/cypress-cucumber-starter.md) — Cypress + cucumber-preprocessor wiring: config, feature layout, step definitions, and tag-driven mode selection

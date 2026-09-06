@@ -39,6 +39,16 @@ incorrect: test  →  after MUST clean or the next run breaks
 | E2e error/edge paths | Live baseline + `cy.intercept` for the failing call | Seams + stubs |
 | Prod/staging smoke | Live | Real data, read-mostly — seams are never enabled here |
 
+With an itinerary layer in play, the same table gains a column for which prologue hops may be fast-forwarded:
+
+| Tier | Itinerary mode |
+|------|----------------|
+| Component tests | N/A — no prologue to travel; the mount *is* the state |
+| E2e happy paths | Prologue `fast`, subject interval `ui` — the default |
+| E2e error/edge paths | Same, plus `.forceUi()` on any hop whose *own* failure the spec is about |
+| Prod/staging smoke | `ui` throughout — seams are not enabled, so no edge has a usable `fast()` |
+| Nightly full matrix | `ITINERARY_MODE=full` — walk the prologue too, to prove the UI can still produce what the seams assert |
+
 Contract testing (Pact or schema-diff between the frontend's stub fixtures and the real API) is the disciplined way to keep component-tier stubs honest — worth adopting once the tiers above are stable; deferred here.
 
 ## Worked Example: Django `test_support` App
@@ -138,3 +148,21 @@ beforeEach(() => {
 ```
 
 The same seams serve agent exploration runs (`agentic-exploration.md`) — agents and specs share one seeding vocabulary, so what an agent explored is exactly what a spec will see.
+
+## Seams as Fast Edges
+
+The itinerary layer's `fast()` implementations go through **these seams and nothing else**. Not a direct DB write, not an ORM call from a `cy.task`, not a management command that bypasses the service layer.
+
+The reason is not purity. A `fast()` that writes rows directly is a second provisioning path for the same entities, and nobody maintains it: the product adds a required field, a derived counter, an outbox row, an audit entry — the seam gets them because it goes through the same code the app does, and the direct write silently does not. The suite then asserts against a world production could never produce, and the failure lands months later on a spec that never touched the drifted field. Everything in **Gating Rules** applies unchanged: an edge's `fast()` inherits the env flag, the shared secret, and the prod refusal, because it *is* a seam call.
+
+Two properties of the seams above are load-bearing for edges specifically:
+
+| Seam property | What the itinerary layer needs it for |
+|---------------|--------------------------------------|
+| `Idempotency-Key` on seed calls (gating rule 4) | An edge may be replayed — a retried spec re-runs the whole prologue, and a route may visit a state two specs share. Replay must return the original result, not a second cart |
+| Run-id namespacing + reset-first | Routes are searched, so two specs may reach the same state by different paths; both must land in *this* run's world, not each other's |
+| Seams return created ids (`{ user, token }`, `{ ids }`) | An edge's `fast()` hands the receipt back so the arrival invariant and the spec assert against the app's own read surface, not against the payload the test sent |
+
+**Prerequisite, and it is not small.** `cy.task` is not used anywhere in the portfolio's Cypress suites — every existing seam-shaped call is browser-side (`cy.request`). So the Node-side seam is net-new work wherever HTTP exposure is unacceptable, and *some* seam — gated HTTP or `cy.task` — is the hard prerequisite for the itinerary layer to do anything at all: without a `fast()` there is nothing to fast-forward to, and every edge resolves to `ui` by the no-`fast()`-impl rule. Build the seams first; the graph is worthless before them.
+
+> For what `fast()` and `ui()` look like on a declared edge, see [itinerary-layer.md](itinerary-layer.md).

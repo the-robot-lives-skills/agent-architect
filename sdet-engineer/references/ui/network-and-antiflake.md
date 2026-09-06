@@ -39,8 +39,36 @@ Cypress retries **queries and the assertions chained to them** — anything that
    cy.getByCy('cart-count').should('have.text', '2');
    ```
    `.then()` is for branching on a *settled* value (post-`cy.wait` response bodies), never for assertions on live DOM.
-4. **Conditional testing is banned.** `if ($el.length) {...}` means the test doesn't know what state it's in — seed the state so you do.
+4. **Conditional testing is banned.** `if ($el.length) {...}` means the test doesn't know what state it's in — seed the state so you do. This extends to routing: an itinerary's mode and route resolve **statically**, from declared edges and tags, before a single command is enqueued. An edge whose availability is decided by reading the page — "if the cart badge is empty, add an item" — is conditional testing wearing a graph costume, and is banned in exactly the same way and for exactly the same reason. If the route depends on what you find, you did not know the state you started in.
 5. **`testIsolation` stays ON.** Cross-test state reuse is what `cy.session` and fixture seams are for.
+
+## Arrival Invariants
+
+A wait proves a request finished; it does not prove you are where you think you are. When a hop is fast-forwarded through a seam, nothing observed the app at all — so the state a spec believes it is in is an assumption held only by the fixture. Every state in the graph therefore declares an **arrival invariant**: a small assertion that runs after arriving via a fast edge, and again at the terminal state.
+
+```ts
+state('cart-filled', {
+  entry: '/cart',
+  assert() {
+    cy.getByCy('cart-line').should('have.length', 2);
+    cy.getByCy('cart-subtotal').shouldHaveCyValue(2400);
+  },
+});
+```
+
+Authoring rules, all of which are this file's existing rules applied at a boundary:
+
+| Rule | Why |
+|------|-----|
+| **`.should`, never `.then` + `expect`** | Rule 3 above. The invariant runs at the least settled moment in the test — right after a hop that did no waiting of its own |
+| **Never conditional** | Rule 4. An invariant that tolerates two shapes of world asserts nothing about which one you got |
+| **Read the app's own surface, not the fixture payload** | Asserting the ids the seam returned proves the seam echoed itself. Assert a rendered `data-cy-value` or a real API response — the thing the subject will read |
+| **Touch at least one value the subject reads** | An invariant that checks a value nothing downstream uses will pass through the exact drift it exists to catch |
+| **Keep it cheap** | It runs on every fast arrival on every spec. One or two assertions against an already-loaded page, not a page tour |
+
+This generalizes `cy.session`'s `validate` (see `jump-to-sut.md`) from the auth hop to every hop. The payoff is the same: a mis-executed fast hop fails **at the boundary**, naming the state it failed to reach, instead of surfacing three commands later as an element-not-found in a region the spec was not about. Without the invariant, a seam that silently stopped populating cart lines shows up as "checkout button not visible" — and the hour you spend in the checkout code is the cost of the assertion you did not write.
+
+Fast arrivals get checked; `ui` arrivals do not need to, because a `ui()` edge asserted its own structural postconditions on the way through — that is the step layer's contract, not an extra.
 
 ## Worked Example: The SSR Hydration Race
 
@@ -106,6 +134,7 @@ assertion API — resist the temptation to reach for `page.waitForTimeout` for t
 | **Stale session** | First authenticated call 401s; fails only mid-run | Add/repair `cy.session` `validate` callback |
 | **Seed leak** | Fails only after certain other specs; wrong entities present | Seed-owned reset; namespace by run id; kill `after()`-dependence |
 | **Regression** | Fails deterministically once reproduced with same seed | It's a bug — file it; the test did its job |
+| **Fixture drift** | Passes under `ITINERARY_MODE=full`, fails fast — or the reverse; the arrival invariant for a state fails while every spec that walks there passes | An edge's `fast()` no longer produces what its `ui()` produces. Fix the seam, not the invariant; if the invariant was what drifted, it was asserting the payload instead of the app's read surface |
 
 Rule: reproduce before you patch; 3 consecutive green runs before you declare a fix.
 

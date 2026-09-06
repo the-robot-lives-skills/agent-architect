@@ -2,6 +2,8 @@
 
 Every second a spec spends *getting to* the thing under test is a second multiplied by every spec, every run. The pattern: seed → session → deep-link → test. Never re-earn state through the UI that some other spec already proved the UI can produce.
 
+That pattern is three hops, hardcoded. Each of them — seed the world, mint the session, land on the route — is a move from one named state to the next, and each has two implementations: the one a user performs and the one an API performs. Read this file as the first edges of a route graph: `cy.seed` is the `fast()` of "anon → world-seeded", `cy.loginAs` is the `fast()` of "world-seeded → authed" (the login *form* is that edge's `ui()`), and the deep-link `cy.visit` is the `fast()` of the navigation hop the nav-menu click is the `ui()` of. `itinerary-layer.md` is this file generalized past three hops — same principle, same seams, routing instead of a fixed preamble.
+
 ## cy.session Semantics
 
 | Aspect | Rule |
@@ -70,6 +72,8 @@ Form login click-through (visit `/login`, type email, type password, submit, wai
 
 That is minutes of CI per run and — more importantly — 80 chances for the login UI to flake removed from specs that aren't about login.
 
+This table is the whole argument for the itinerary layer, applied to one hop. Login is simply the hop with the best ratio — it is on every authenticated spec's prologue and it is almost never the subject. The same arithmetic runs on every other setup hop the suite walks through the UI: a hop costing *t* seconds, appearing in *n* specs' prologues, with a seam implementation costing *t′*, saves `n × (t − t′)` — and removes *n* chances to flake on a screen the spec was not about. Rank prologue hops by that product and the graph pays for itself from the top down.
+
 ## Deep-Link Entry
 
 Specs enter at the closest routable URL to the behavior under test:
@@ -104,6 +108,19 @@ describe('checkout', () => {
   it('pays with a saved card', () => { /* pure flow, zero preamble */ });
 });
 ```
+
+`withWorld` is a route with the routing removed: three hops, in a fixed order, always fast. `.run()` subsumes it — same three calls, resolved from a graph, with the mode of each hop decided per run instead of frozen at authoring time.
+
+**`withWorld` alone still suffices, and often should.** A suite whose prologue has exactly one shape does not need a graph to search a single path; a graph there is a lookup table with a Dijkstra in front of it. Stay on `withWorld` while all of the following hold, and the moment two of them break, read `itinerary-layer.md`:
+
+| Stay with `withWorld` while... | Reach for an itinerary when... |
+|-------------------------------|-------------------------------|
+| One prologue shape (seed → login → visit) covers every spec | Prologues have branched: some specs need a filled cart, some a placed order, some three years of billing history |
+| Preconditions compose by *parameter* (`profile`, `path`) | Preconditions compose by *sequence* — you have started calling one `withWorld` variant from another |
+| No spec's subject is a hop another spec fast-forwards | The same hop is the subject of one spec and pure overhead in thirty |
+| Nobody has asked to run the suite "the slow way" end to end | You want a nightly run that walks the prologue through the UI, on the same specs |
+
+> For the state graph, the per-edge `ui()`/`fast()` pair, and how a subject interval pins hops to `ui`, see [itinerary-layer.md](itinerary-layer.md).
 
 ## OAuth Stance (Google et al.)
 
