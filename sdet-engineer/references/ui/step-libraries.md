@@ -9,7 +9,7 @@ Steps are the middle layer: plain named functions that compose commands into flo
 | **Step function** | A verb: `addToCart(sku)`, `payWithSavedCard()` | The unit of flow reuse; used by ≥2 specs or ≥3 commands long |
 | **Page-region object** | A noun with query methods: `cartDrawer.line(sku)`, `cartDrawer.open()` | A region many flows touch; groups its verbs + locator shorthands |
 
-Both are **plain functions/objects of functions**. Each call enqueues Cypress commands and returns `void` (or a chainable when the caller must assert on it). They are NOT classes holding element references, and NOT builder chains.
+Both are **plain functions/objects of functions**. Each call enqueues Cypress commands and returns `void` (or a chainable when the caller must assert on it). They are NOT classes holding element references, and NOT builder chains *over the DOM* — for the one fluent form that is permitted, and the rule that keeps it honest, see [Fluent Over Plans, Not Over the DOM](#fluent-over-plans-not-over-the-dom).
 
 ## When Step vs Region vs Inline Command
 
@@ -25,7 +25,7 @@ Does it need a selector not in the vocabulary? → STOP: extend the command laye
 
 Design steps so that any single UI change forces edits in exactly **one** function. If a redesign of the cart drawer requires touching five specs, the flow knowledge was smeared across the spec layer — pull it down into a step. If it requires touching five steps, the region knowledge was smeared across the step layer — pull it into a region object.
 
-## Anti-Pattern: Builder-Chain DSLs
+## Fluent Over Plans, Not Over the DOM
 
 ```ts
 // REJECT — fights the command queue
@@ -45,6 +45,40 @@ removeCartLine('camp-stove');
 cy.getByCy('cart-count').shouldHaveCyValue(1);
 checkout();
 ```
+
+### The One Fluent Form That Is Permitted
+
+All three reasons above are about a chain that touches the **DOM**. A chain that touches only **plain data** has none of them. The discriminator is mechanical, not stylistic:
+
+| Rejected chain | Permitted plan builder |
+|----------------|------------------------|
+| Each method enqueues commands as you write it | Each method returns a description; **nothing is enqueued until a terminal call** |
+| Holds element references (`this.$cart`) | Holds strings, state names, and thunks — never a node |
+| Reads DOM or app state synchronously mid-chain | Reads nothing; the executor reads at execution time |
+| Implies ordering the command queue does not guarantee | Ordering is the queue's, unchanged — the plan is handed to it whole |
+
+```ts
+// PERMITTED — a plan builder: plain data all the way down, until .run()
+itinerary()
+  .as('returning-shopper')
+  .with('checkout-baseline')
+  .reach('cart-filled')
+  .subject('cart-filled', 'order-placed')
+  .run();
+```
+
+Only `.run()` touches Cypress. Everything above it resolves a route over declared data and can be unit-tested with no browser at all.
+
+**The builder-argument rule.** Arguments must be **literals or thunks resolved inside `.run()`**:
+
+```ts
+itinerary().as(world.userId);        // REJECT — world was filled by an earlier .then(); the read is stale
+itinerary().as(() => world.userId);  // OK — the thunk is resolved at run time
+```
+
+That is the original hazard one layer further from the eye: a synchronous read of an asynchronously-populated binding, wearing an argument's clothes instead of `this.count`'s. A plan builder earns the carve-out only by holding to this rule.
+
+> For the route graph, the per-edge mode lattice, and the subject floor these plans resolve against, see [itinerary-layer.md](itinerary-layer.md).
 
 ## Worked Example: Checkout Flow
 

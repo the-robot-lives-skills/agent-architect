@@ -4,11 +4,15 @@ The entry point for every UI-automation file in this directory. It states the th
 
 ## The Three-Layer Rule
 
-Every UI suite that survives more than a year separates three concerns that beginners fuse into one file. The layers are not optional decoration — each exists because a specific class of change would otherwise touch every spec.
+Every UI suite that survives more than a year separates three concerns that beginners fuse into one file. The layers are not optional decoration — each exists because a specific class of change would otherwise touch every spec. Two further layers are optional: an *itinerary* between the steps and the specs, and a Gherkin overlay above them.
 
 ```
   ┌──────────────────────────────────────────────────────────┐
+  │  FEATURES / STEP DEFS Given a shopper with a filled cart │  optional Gherkin overlay
+  ├──────────────────────────────────────────────────────────┤
   │  SPECS            "given a seeded cart, checkout works"  │  business assertions
+  ├──────────────────────────────────────────────────────────┤
+  │  ITINERARY        itinerary().reach('cart-filled').run() │  optional: how a spec ARRIVES
   ├──────────────────────────────────────────────────────────┤
   │  STEPS / REGIONS  addToCart(sku), payWithSavedCard()     │  flow verbs, navigation
   ├──────────────────────────────────────────────────────────┤
@@ -23,15 +27,19 @@ Every UI suite that survives more than a year separates three concerns that begi
 | **Selector schema** | Semantic attributes on production markup | Styling, layout, copy | Renaming a business concept |
 | **Command layer** | Selector strings, retrying queries, assertion helpers | Navigation, business meaning | A DOM restructure inside one region |
 | **Steps / regions** | Flow verbs, navigation, waits on aliases | Selector strings, outcome assertions | A flow gaining or losing a screen |
+| **Itinerary** *(optional)* | The route to the state a spec is about: states, edges, each edge's `ui()`/`fast()` pair, and per-edge mode resolution | Business assertions, selectors, and every hop inside the declared subject interval — those walk the real UI | A prologue gaining a hop, or a seam changing shape |
 | **Specs** | Business outcome assertions, seeded preconditions | Selectors, navigation minutiae | An actual behavior change |
+| **Features / step defs** *(optional)* | Gherkin phrasing, and the mapping from a sentence to an itinerary or a step | Any hop's implementation; any assertion | Re-wording a scenario |
 
 The payoff is **blast radius**. A DOM refactor inside the cart drawer touches one command. A checkout flow gaining a confirmation step touches one step function. Only a genuine behavior change should touch a spec. A suite where a CSS-module rename breaks forty specs has no layers — it has forty copies of the same selector.
 
-The failure mode of skipping layers is not that tests do not work; it is that they work until the first refactor, then get deleted rather than repaired. The failure mode of *over*-layering is a builder-chain DSL that fights the runner's retry model — see `step-libraries.md` for why those break.
+The failure mode of skipping layers is not that tests do not work; it is that they work until the first refactor, then get deleted rather than repaired. The failure mode of *over*-layering is a builder-chain DSL that fights the runner's retry model — see `step-libraries.md` for why those break. The carve-out is a chain over **plain data**: a plan builder that holds no element reference and enqueues nothing until a terminal `.run()` triggers none of those failures, which is exactly what makes the itinerary layer admissible where a page-object chain is not.
 
 > For the attribute contract those layers rest on, see [selector-schema.md](selector-schema.md).
 > For the retrying query implementations, see [command-layer.md](command-layer.md).
 > For step functions and region objects, see [step-libraries.md](step-libraries.md).
+> For the route graph, the per-edge mode lattice, and the subject floor, see [itinerary-layer.md](itinerary-layer.md).
+> For the Gherkin overlay over that graph, see [bdd-cucumber-layer.md](bdd-cucumber-layer.md).
 
 ### Deciding Where a Line Goes
 
@@ -44,19 +52,24 @@ Most layering arguments are settled by asking what would have to change for this
 | Waits on a network alias | Step, next to the action that triggers it | The wait and the action that causes it must stay adjacent or the ordering rule is unenforceable |
 | Asserts a business outcome ("order total is $42.00") | Spec | Would a product decision change it? |
 | Asserts a structural precondition ("the drawer is open") | Step | It is part of the verb's contract, not the test's claim |
-| Seeds data | Spec, via a seam helper | The spec declares its own preconditions; a step that seeds hides them |
-| Logs in | Spec setup, via a session helper | Same reason — it is a stated precondition, not a flow step |
+| Seeds data | Spec, via a seam helper — or an itinerary edge's `fast()` | The spec declares its own preconditions; a step that seeds *silently* hides them. An itinerary does not — see the echo rule below |
+| Logs in | Spec setup, via a session helper — or the first itinerary edge | Same reason — it is a stated precondition, not a flow step |
+| Chooses *how* a precondition is reached (walk the UI or hit the seam) | Itinerary edge, resolved per run | Would a mode tag or a `subject()` declaration change it? Then no spec line should hardcode it |
+| Names *which* interval is the system under test | Spec, via `.subject(from, to)` | It is the test's claim about what it is testing — the one thing the itinerary must never decide for you |
 
 Two rules resolve the rest:
 
 - **A spec that reads like an English sentence about the product is correctly layered.** If you have to know CSS to read it, a layer is missing.
 - **A step that takes a selector as an argument is a command wearing a step's clothes.** Steps take business values (a SKU, an amount); commands take roles and ids.
+- **Hidden setup is admissible only when it is echoed.** The rule against a step that seeds is a rule against setup you cannot see in the failure output, not against setup you did not type. An itinerary satisfies it because `.run()` emits a `Cypress.log` per hop naming the edge, the mode it resolved to, and *why* it resolved that way, plus one line for the whole route — so the reader of a red run sees the route that was actually taken, which is more than a hand-written `beforeEach` ever showed them. An itinerary that does not log its hops is the anti-pattern this rule was written about.
 
 ### Reading Order
 
 | You are... | Read in this order |
 |-----------|-------------------|
 | Standing up a suite from nothing | this file → `selector-schema.md` → `fixture-seams.md` → `command-layer.md` → `step-libraries.md` → `jump-to-sut.md` |
+| Cutting the prologue cost of a suite that already has seams | `jump-to-sut.md` → `itinerary-layer.md` → `fixture-seams.md` |
+| Writing the suite in Gherkin | `itinerary-layer.md` → `bdd-cucumber-layer.md` |
 | Fixing an existing suite | this file → `migration-guide.md` → whichever layer the audit implicated |
 | Chasing a specific flake | `network-and-antiflake.md` → `../flaky-tests-and-determinism.md` |
 | Learning by example | `worked-example-storefront-suite.md`, with this file open alongside |
@@ -72,6 +85,7 @@ These are the positions the rest of the directory assumes. Each is a stance, not
 | **Session reuse with a validate callback** | `cy.session` / `storageState`, and the validate step is mandatory | A restored-but-expired session "succeeds," then the first authenticated request 401s and surfaces as an unrelated element-not-found three commands later |
 | **Seed-owned cleanup, not teardown** | Each test seeds a namespaced world and resets *before* it runs | `after()` hooks do not run when a test crashes, the runner is killed, or CI times out. Cleanup that depends on a successful finish leaves debris that poisons the next run |
 | **Terminal-state-only visual and a11y checkpointing** | Screenshot and axe at settled flow-terminal screens, scoped to a region | Per-step checks multiply runtime and diff transient states — spinners, partial hydration — producing noise that trains people to approve baselines blind |
+| **Fast-forward the prologue, never the subject** | Setup hops may run through gated seams; every edge inside the declared subject interval walks the real UI, and an override may only ever *raise* a hop toward `ui` | A suite that fast-forwards the thing it is testing proves the seam works, not the product. A suite that walks every prologue hop pays the full UI cost on every test to re-prove what some other spec already owns |
 | **One integration test per seam** | Prove the wiring once; prove behavior below the UI | N end-to-end tests over the same seam cost N × the slowest layer and fail for N unrelated reasons |
 
 ## Cypress vs Playwright
@@ -204,6 +218,8 @@ Both Cypress and Playwright support component testing, but the ecosystems differ
 | Decide between a step function, a region object, or inline commands | [step-libraries.md](step-libraries.md) |
 | Give tests a way to create accounts, seed data, and reset state | [fixture-seams.md](fixture-seams.md) |
 | Cut the time every spec spends logging in and navigating | [jump-to-sut.md](jump-to-sut.md) |
+| Generalize that from one hop to every setup hop; declare states, edges, and modes | [itinerary-layer.md](itinerary-layer.md) |
+| Drive that graph from `.feature` sentences and tags | [bdd-cucumber-layer.md](bdd-cucumber-layer.md) |
 | Stop intermittent failures; get interception ordering right | [network-and-antiflake.md](network-and-antiflake.md) |
 | Automate a native macOS, Windows, or Linux desktop app | [desktop-app-ui-testing.md](desktop-app-ui-testing.md) |
 | Add screenshot diffing without inheriting a flaky, abandoned suite | [visual-regression-testing.md](visual-regression-testing.md) |
