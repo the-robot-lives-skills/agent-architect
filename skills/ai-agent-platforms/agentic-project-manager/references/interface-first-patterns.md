@@ -27,7 +27,7 @@ Serial time is spent **only** on contracts. Everything downstream is parallel.
 
 ### Phase 0 — Contracts (serial, small, frontier-model work)
 
-Five contracts. Each is frozen the moment a consumer could complete its track **without asking a single clarifying question** (§3). Author `C1` with **api-designer**; author `C3`'s discipline with the sibling skill **ui-test-engineer**.
+Five contracts. Each is frozen the moment a consumer could complete its track **without asking a single clarifying question** (§3). Author `C1` with **api-designer**; author `C3`'s discipline with the sibling skill **sdet-engineer**.
 
 #### `C1` — API interface spec
 - **Must contain:** every endpoint (method + path); request type per endpoint; response type per endpoint (success shape); complete error catalog (status codes + error body shape, RFC 9457 or house standard); auth model (who, which header/scheme, which endpoints are public); pagination/filtering conventions; content types.
@@ -40,7 +40,7 @@ Five contracts. Each is frozen the moment a consumer could complete its track **
 #### `C3` — Cypress selector schema
 - **Must contain:** the `data-cy` extended-attribute map — a stable `data-cy` name for **every** interactive or assertable element, defined **before any component exists**. Tests select **only** by these names; components **must** render them. Naming convention + ownership documented.
 - **Frozen when:** the e2e track can write specs that reference only `C3` names, and the frontend track knows exactly which attributes it is contractually required to render.
-- Defer the naming discipline, command layer, and anti-flake rules to the sibling skill **ui-test-engineer** — it owns this contract's craft.
+- Defer the naming discipline, command layer, and anti-flake rules to the sibling skill **sdet-engineer** — it owns this contract's craft.
 
 #### `C4` — data-model deltas / migrations
 - **Must contain:** new/changed tables, columns, types, constraints, indexes; migration up/down; backfill plan; nullability and default decisions; the mapping from `C1` response fields to storage.

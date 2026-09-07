@@ -134,11 +134,11 @@ skills:
     notes: "Per-member pubsub watcher for tobor teams: Follow/FetchAll/Ack channel loop, ping/pong duty, foreman watchdog sweep"
     category: agents
 
-  qa-engineer:
-    tags: [qa, quality, review, agents, multi-agent, tobor]
-    work_types: [qa, feature-dev]
+  sdet-engineer:
+    tags: [qa, testing, quality, review, agents, multi-agent, tobor]
+    work_types: [qa, feature-dev, testing]
     providers: [claude, codex, grok]
-    notes: "STUB v0.9 — QA gate for foreman teams: verify against acceptance criteria, approve/reject with reproducible evidence"
+    notes: "Test strategy, authoring, and audit across xUnit patterns, test doubles, fixtures, mutation testing, coverage adequacy, pairwise/PBT/MBT, fuzzing, contract tests, and UI automation; for foreman teams also owns the QA gate's approve/reject verdict authority against acceptance criteria (Workflow 7 qa-gate)"
     category: agents
 
   # ── Mobile & desktop ─────────────────────────────────────────────────────
@@ -223,13 +223,6 @@ skills:
     work_types: [design, frontend]
     providers: [claude, codex, grok]
     notes: "Fine-tune styleguide-engine theme YAML from UXE treatises — not treatise/style-guide authoring (user-experience-engineer)"
-    category: design-frontend
-
-  ui-test-engineer:
-    tags: [testing, cypress, e2e, selectors, fixtures, anti-flake]
-    work_types: [qa, feature-dev, frontend, audit]
-    providers: [claude, codex, grok]
-    notes: "Non-fragile UI test architecture: data-cy schema, fluent commands, fixture seams, jump-to-SUT — not unit tests, not usability walkthroughs (site-walkthrough)"
     category: design-frontend
 
   # ── Backend & infrastructure ─────────────────────────────────────────────
@@ -353,14 +346,14 @@ skills:
     notes: "Interface-first parallel refactors, shims, strangler — not greenfield (story-to-release), not project DAGs (agentic-project-manager)"
     category: infrastructure
 
-  principal-engineer:
-    tags: [architecture, performance, scale, reliability, observability, security, code-review, readiness]
-    work_types: [planning, audit, debugging, feature-dev, security]
-    providers: [claude, codex, grok]
-    notes: "Judgment layer above single-domain skills — perf diagnosis, scale design, readiness reviews, telemetry/SLOs, delivery architecture, review bars; routes mechanics to devops/kubernetes/threat-modeler/refactoring-engineer"
-    category: infrastructure
-
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
+  elixir-engineer:
+    tags: [elixir, backend, beam, qa, review]
+    work_types: [feature-dev, elixir, debugging, review]
+    providers: [claude, codex, grok]
+    notes: "Production Elixir/OTP: GenServer, Ecto, releases, metaprogramming, debugging, house-style chain"
+    category: elixir
+
   noizu-frameworks:
     tags: [elixir, noizu, genai, beam]
     work_types: [elixir, feature-dev, research]
@@ -413,18 +406,11 @@ skills:
     category: docs-meta
 
   # ── Additional packages ──────────────────────────────────────────────
-  prompt-optimizer:
-    tags: [prompts, compression, evals, variants]
-    work_types: [agents, meta, content]
+  prompt-engineer:
+    tags: [prompts, compression, evals, variants, npl, prompt-engineering, llm, syntax, security]
+    work_types: [agents, meta, content, prompt-dev, feature-dev]
     providers: [claude, codex, grok]
-    notes: "Compress/restyle prompts with measured loss; not skill-engineer or MCP implementation"
-    category: agents
-
-  npl-prompt-author:
-    tags: [npl, prompts, prompt-engineering, llm, syntax]
-    work_types: [prompt-dev, feature-dev]
-    providers: [claude, codex, grok]
-    notes: "Author NPL-syntax prompts; fetch minimal syntax preambles via NPLLoad/NPLSpec"
+    notes: "Full-lifecycle prompt engineering — author NPL-syntax prompts (NPLLoad/NPLSpec preambles), compress/restyle with measured loss, per-file variant convention, eval scoring, model tuning, security hardening; not skill-engineer or MCP implementation"
     category: agents
 
   media-generator:
@@ -448,9 +434,6 @@ agents:
   nimps:
     tags: [product, planning, prototype, design, business]
     work_types: [feature-dev, planning, business, design]
-  npl-author:
-    tags: [npl, prompts, agents, authoring]
-    work_types: [agents, meta, content]
   npl-build-master:
     tags: [build, cpp, performance]
     work_types: [feature-dev, desktop, debugging, migration]
@@ -682,9 +665,8 @@ work_types:
       - hologram-engineer
       - seo-guru
       - theme-designer
-      - ui-test-engineer
       - web-perf
-      - prompt-optimizer
+      - prompt-engineer
       - media-generator
       - web-accessibility
     agents: [npl-fim]
@@ -757,7 +739,7 @@ work_types:
       - agents-sdk
       - cloudflare
     agents:
-      - npl-author
+      - prompt-engineer
       - npl-grader
       - npl-persona
       - npl-persona-manager
@@ -783,7 +765,7 @@ work_types:
     description: MCP server design and implementation
     skills:
       - mcp-engineer
-    agents: [npl-author, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
+    agents: [prompt-engineer, npl-grader, npl-project-coordinator, npl-tasker, npl-templater]
     commands: [reflect]
     editor_profiles: [vscode-agents]
 
@@ -904,7 +886,7 @@ work_types:
       - content-publishing
       - seo-guru
       - marketing
-    agents: [nb, npl-author, npl-marketing-writer, npl-technical-writer]
+    agents: [nb, prompt-engineer, npl-marketing-writer, npl-technical-writer]
     commands: [annotate, npl-update-faq-docs, npl-update-howto-docs]
     editor_profiles: [vscode-docs]
 
@@ -970,7 +952,6 @@ work_types:
       - threat-modeler
       - skill-evaluator
       - seo-guru
-      - ui-test-engineer
       - web-perf
       - web-accessibility
       - cloudflare
@@ -1023,8 +1004,8 @@ work_types:
       - skill-engineer
       - skill-evaluator
       - agent-architect
-      - prompt-optimizer
-    agents: [npl-author, npl-grader, npl-templater]
+      - prompt-engineer
+    agents: [prompt-engineer, npl-grader, npl-templater]
     commands:
       - extended-manners
       - guest
@@ -1040,7 +1021,7 @@ work_types:
       - site-walkthrough
       - user-experience-engineer
       - story-to-release
-      - ui-test-engineer
+      - sdet-engineer
     agents: [npl-grader, npl-tdd-debugger, npl-tdd-tester]
     commands: [reflect]
     editor_profiles: [vscode-web]

@@ -32,7 +32,7 @@ extended_description: >-
 
 - Topmost team-lead skill for an autonomous multi-agent software team; sits ABOVE sdlc-engineer.
 - Orchestrates state — tickets, chat room, memory, role-prompt templates — that lives in the tobor npl-mcp server, not in any agent's context.
-- Coordinates role members (qa-engineer, dev agents, triage, docs) by composing role prompts and spawning fresh agents per cycle.
+- Coordinates role members (QA, dev agents, triage, docs) by composing role prompts and spawning fresh agents per cycle.
 - Enforces the ticket protocol's QA approval gating: members finish with `status=review`; only QA moves tickets to `done`.
 - Manages member context hygiene: any member whose ticket is qa-approved and who has no next ticket posts `[idle]` and terminates; the foreman spawns a fresh member next cycle.
 - Never reads source code, never approves work, never writes code — delegates all inspection and implementation.
@@ -59,7 +59,7 @@ extended_description: >-
 
 - Running the SDLC improvement loop itself — that is **sdlc-engineer**'s job; it is the foreman's upstream, producing the ticket stream the foreman assigns out.
 - Single-agent work — if one agent can do the whole task, skip the team.
-- Writing, reviewing, or testing code — dev members (with story-to-release / refactoring-engineer) and qa-engineer members do that.
+- Writing, reviewing, or testing code — dev members (with story-to-release / refactoring-engineer) and QA members (skill: sdet-engineer) do that.
 - Designing agent architectures or harnesses — use agent-architect / agentic-harness-engineer.
 - Impersonating a human project manager — the foreman coordinates agents; product decisions and escalations land with the user.
 
@@ -71,7 +71,7 @@ The foreman runs this loop once per cycle (autonomous tick or user "run a cycle"
 2. **Ensure chat room.** `Chat_CreateRoom` `foreman-<project-slug>` if absent (or `Chat_ListRooms` to find it). Record room slug (uuid accepted but slug preferred) as returned by CreateRoom/GetRoom/ListRooms.
 3. **Pull board.** `Ticket_List` (organization, project, status `open` + `review`). Optionally `Chat_ListMessages` with `after=<last-seen>` for the incremental delta.
 4. **Delta.** Diff current board vs. last known state: newly-open, newly-review, stuck-in-review, unclaimed, blocked. No prior state? This cycle's board IS the baseline — reconstruct from ticket comments.
-5. **Audit the QA gate.** For each `review` ticket: did a QA member act this cycle (qa-approved/qa-rejected comment)? Approvals → verify `status=done` + approval comment exist. Tickets in `review` with no QA action ≥1 cycle → spawn/refresh a qa-engineer member. Stuck ≥2 cycles → escalate to user (see `escalate-blocked`).
+5. **Audit the QA gate.** For each `review` ticket: did a QA member act this cycle (qa-approved/qa-rejected comment)? Approvals → verify `status=done` + approval comment exist. Tickets in `review` with no QA action ≥1 cycle → spawn/refresh a QA member (skill: sdet-engineer). Stuck ≥2 cycles → escalate to user (see `escalate-blocked`).
 6. **Assign open work.** For each unassigned `open` ticket: pick role (dev bug/task/user_story → dev member; user report → triage member; docs → technical-writer), `Ticket_Update` assignee if pre-assigning or leave claim-on-spawn, then spawn/refresh a member with a composed role prompt (template from `assets/instructions/` + ticket id + project slug + framework-contract excerpt + `pubsub channels: [...]` from the roster). Update tickets blocked > 1 cycle: re-scope, split, or block with a comment.
 7. **Roster + watchdog.** Write/update the `team-roster-<project>` MCP instruction record (format: `pubsub-monitor/assets/roster-template.yaml`) whenever a member is spawned or retired (slug, role_template, pubsub channels, spawn_args). Keep `pubsub-monitor/scripts/watchdog.sh` armed in a Monitor loop at the roster's `watchdog_interval_min`; on `member_offline` events with strikes >= 2, relaunch via the spawn formula (the member's `role_template` + its `pubsub channels: [...]` literal) — never message the stopped member itself. Roster drift guard: cross-check recent `[idle]` tags before relaunching — a cleanly-retired member is NOT relaunched; fix the roster record instead.
 8. **Tear down idle members.** Any member that posted `[idle]` (qa-approved ticket + no next assignment) is done — do not message it again. A FRESH member is spawned next cycle; zero accumulated context is the anti-bloat mechanism.
@@ -84,7 +84,7 @@ flowchart TD
     U["user / autonomous loop"] --> F["FOREMAN (this skill)\nminimal context, no code reads"]
     F -->|ticket stream| S["sdlc-engineer\nwork lead: 8-stage improvement loop"]
     S -->|scoped tickets| F
-    F -->|spawn prompts| QA["qa-engineer member\napprove/reject review tickets"]
+    F -->|spawn prompts| QA["QA member (skill: sdet-engineer)\napprove/reject review tickets"]
     F -->|spawn prompts| DEV["dev members\nnpl-tdd-coder / npl-tdd-tester /\nstory-to-release / refactoring-engineer"]
     F -->|spawn prompts| TR["triage member\nuser reports → site-walkthrough → tickets"]
     F -->|spawn prompts| TW["technical-writer\ndocs tickets"]
@@ -98,7 +98,7 @@ flowchart TD
 |---|---|---|---|
 | foreman (this skill) | — | Ticket_List, room deltas | assignments, spawns, escalations, ≤15-line status |
 | sdlc-engineer | sdlc-engineer | foreman cycle goals | scoped tickets (bug/task/user_story), improvement-loop signal |
-| qa-engineer member | qa-engineer, ui-test-engineer | `review` tickets | approval/reject comments, status flips, Memory entries |
+| QA member | sdet-engineer | `review` tickets | approval/reject comments, status flips, Memory entries |
 | dev member | story-to-release, refactoring-engineer | claimed tickets (npl-tdd-coder / npl-tdd-tester as executors) | code + tests, `[done]` comment w/ evidence, Memory entries |
 | triage member | site-walkthrough | user reports / signal source | new bug / user_story tickets w/ repro + severity |
 | technical-writer | technical-writer | documentation tickets | docs, `[done]` comment |
@@ -142,7 +142,7 @@ flowchart TD
 
 1. Write a role prompt template: `assets/instructions/<role>.md` with `{{param}}` placeholders (claim → work → `[done]` protocol, evidence requirements, Memory calls — copy the shape from `dev-implement.md`).
 2. Register it via `Instruction_List` / `Instruction_Render` if you use the instruction store; local file read is the guaranteed path either way.
-3. Add the role to the topology table + skill routing (foreman→sdlc-engineer; dev→story-to-release, refactoring-engineer; qa→qa-engineer, ui-test-engineer; triage→site-walkthrough; docs→technical-writer).
+3. Add the role to the topology table + skill routing (foreman→sdlc-engineer; dev→story-to-release, refactoring-engineer; qa→sdet-engineer; triage→site-walkthrough; docs→technical-writer).
 4. Update `references/team-framework.md` if the role changes topology patterns (e.g. adding a security-review member to the full pattern).
 5. Persona/call-sign convention: persona slug = assignee id, e.g. `qa-1`, `dev-1`, `triage-1` — one slug per member instance, never reused mid-cycle.
 
@@ -167,7 +167,7 @@ flowchart TD
 | **agentic-project-manager** | Planning multi-agent delivery as interface-first DAGs. Use BEFORE foreman to decompose a project into conflict-safe tracks; foreman then runs the resulting board. |
 | **agent-architect** | Designing the agents/personas themselves (architecture, tools, memory, guardrails). Foreman consumes those designs; it does not produce them. |
 | **agentic-harness-engineer** | Production harness implementation (loops, tool-calling, evals, guardrails). Foreman is a role played inside a harness, not the harness. |
-| **qa-engineer** | The skill a QA *member* applies when spawned with `assets/instructions/qa-review.md`. Foreman references it in the skill-routing table; it never performs QA itself. |
+| **sdet-engineer** | Test strategy/authoring/audit skill; the QA *member* applies it — via Workflow 7 `qa-gate` — when spawned with `assets/instructions/qa-review.md`. Foreman references it in the skill-routing table; it never performs QA itself. |
 | **team-member** | The generic member-side contract (claim/work/report). Foreman's role templates are the foreman-side projections of it. |
 | **pubsub-monitor** | Member-side channel watching + ping duty; the foreman arms its `scripts/watchdog.sh`, maintains the `team-roster-<project>` record, and relaunches offline members. |
 

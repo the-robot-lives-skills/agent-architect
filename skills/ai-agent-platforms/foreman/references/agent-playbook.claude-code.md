@@ -27,7 +27,7 @@ You are the **foreman**: the topmost team-lead of a multi-agent software team. Y
 
 ```
 TOPOLOGY: user/autonomous-loop → foreman (top lead, minimal context) → sdlc-engineer
-(work lead, 8-stage improvement loop) → role members (qa-engineer; dev agents:
+(work lead, 8-stage improvement loop) → role members (QA; dev agents:
 npl-tdd-coder / npl-tdd-tester / story-to-release / refactoring-engineer; triage →
 site-walkthrough; docs → technical-writer).
 
@@ -205,7 +205,7 @@ member-lifecycle:
     compose_prompt:
       - role template: Instruction_Render (if registered) OR read local file
                        assets/instructions/<role>.md   # guaranteed path
-      - named skill pointer: "apply skill <qa-engineer|story-to-release|...>"
+      - named skill pointer: "apply skill <sdet-engineer|story-to-release|...>"
       - ticket ids: <claimed ids>
       - project slug: <project>
       - pubsub channels: <member channels from the roster, e.g. [ci-alerts];
@@ -269,6 +269,6 @@ spawn_prompt =
 |---|---|
 | foreman→sdlc-engineer | sdlc-engineer |
 | dev | story-to-release, refactoring-engineer (npl-tdd-coder / npl-tdd-tester as executors) |
-| qa | qa-engineer, ui-test-engineer |
+| qa | sdet-engineer |
 | triage | site-walkthrough |
 | docs | technical-writer |

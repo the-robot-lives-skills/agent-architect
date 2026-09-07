@@ -15,10 +15,12 @@ skills/   (Portfolio/skills)
 ├── catalog.yaml                  # ★ llm-toolkit: tags, work_types, enable-sets, profiles
 ├── categories.yaml               # README-aligned category index + recommended flows
 ├── tags.yaml                     # Controlled tag vocabulary
+├── merge-notes.md                # Scratch working notes (not a package)
 │
 ├── shared/                       # Cross-skill schemas (not a skill itself)
 │   ├── asset-manifest-schema.md
-│   └── asset-prompt-payload-schema.md
+│   ├── asset-prompt-payload-schema.md
+│   └── mockup-direction-workflow.md
 │
 ├── evals/                        # Eval harnesses (same slug as package dir)
 │   └── <skill-slug>/             #   eval.yaml + exams/ + scenarios/
@@ -32,11 +34,14 @@ skills/   (Portfolio/skills)
 │       └── skill-packages.md     #   Full package inventory by category
 │
 ├── <skill-name>/                 # Canonical skill packages
+├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # Foreman-fleet suite
 ├── app-hydrator/                 # Portfolio app hydration
 ├── knowledge-base/               # Knowledge pack (research/curriculum/digest playbooks)
 ├── mcp-engineer/                 # MCP pack (architect/forge playbooks)
 ├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
-└── web-perf/                     # Core Web Vitals skill
+├── web-perf/ web-accessibility/  # Audit skills (DevTools / a11y)
+├── media-generator/              # .media.prompt authoring + generate-media-prompt
+└── skills/                       # Empty placeholder directory
 ```
 
 ## Skill package anatomy
@@ -99,6 +104,10 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
 - **Variant layouts**: `seo-guru` / `noizu-frameworks` use `kb/`;
   `print-on-demand` embeds design campaign assets under `assets/wave-1/`;
   `terraform-engineer` ships a mini `module-template/` under assets.
+- **`catalog.yaml` duplicate key**: `prompt-engineer:` is registered twice
+  (two entries) — dedupe before keying tooling off it.
+- **Foreman fleet**: `foreman` + `team-member` + `sdet-engineer` +
+  `pubsub-monitor` form a coordinated suite (tobor npl-mcp SDLC teams).
 
 ## Key files requiring setup
 

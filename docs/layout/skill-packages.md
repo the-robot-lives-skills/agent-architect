@@ -39,7 +39,15 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `rapid-prototype` | Single-session feasibility |
 | `research-and-development` | Structured R&D |
 | `persona-session` | In-session persona adoption |
-| `prompt-optimizer` | Compress / restyle prompts with measured loss |
+| `prompt-engineer` | Full-lifecycle prompt engineering — author (NPL + plain), compress/restyle with measured loss |
+
+## Agent team operations (foreman fleet)
+
+| Package | Notes |
+|---------|--------|
+| `foreman` | Topmost team-lead — orchestrates autonomous multi-agent SDLC team over ticket boards |
+| `team-member` | Foreman-spawned fleet member — member cycle (recall, join room, claim tickets, submit) |
+| `pubsub-monitor` | Inbound pubsub watcher for agents on the tobor npl-mcp platform |
 
 ## Mobile & desktop
 
@@ -63,8 +71,9 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `zellij-engineer` | Zellij plugins / layouts |
 | `hologram-engineer` | Hologram (Elixir UI) |
 | `theme-designer` | Styleguide-engine themes |
-| `ui-test-engineer` | Cypress / data-cy tests |
+| `sdet-engineer` | Full test surface — strategy, xUnit patterns, doubles, fixtures, mutation/property/model-based testing, fuzzing, contract testing, CI orchestration, and UI (Cypress/Playwright, desktop, visual regression); also owns the foreman fleet's QA gate (approve/reject verdict vs acceptance criteria, Workflow 7 `qa-gate`) |
 | `web-perf` | Core Web Vitals / DevTools audits |
+| `web-accessibility` | WCAG 2.2 / WAI-ARIA a11y audits and fixes |
 
 ## Cloudflare platform
 
@@ -81,6 +90,7 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |---------|--------|
 | `kubernetes-engineer` | K8s / Helm |
 | `terraform-engineer` | TF modules + asset template |
+| `devops-engineer` | CI/CD pipeline speed — parallel builds, layer caching, test scoping |
 | `dba-db-designer-and-tuning` | Schema / Postgres |
 | `threat-modeler` | STRIDE / PASTA / OWASP |
 | `media-solution-architect` | CDN / streaming |
@@ -88,8 +98,15 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `signoz-terraform-provider` | SigNoz TF provider |
 | `api-designer` | REST/GraphQL/gRPC contracts |
 | `story-to-release` | Story → ship pipeline |
+| `sdlc-engineer` | Full-SDLC continuous improvement loop orchestrator |
 | `refactoring-engineer` | Interface-first parallel refactors / strangler |
 | `app-hydrator` | Scaffold hydrate + Authentik OIDC |
+
+## Media & creative
+
+| Package | Notes |
+|---------|--------|
+| `media-generator` | Authors `.media.prompt` files + runs `generate-media-prompt` (image/music/voice/video) |
 
 ## Elixir frameworks
 
@@ -115,9 +132,13 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |------|--------|
 | `shared/` | Schemas only — not invocable |
 | `evals/` | Harnesses keyed by the same skill slug as the package dir |
+| `skills/` | Empty placeholder directory (no contents) |
+| `merge-notes.md` | Scratch working notes — not a package |
 
 ## Evals coverage
 
 `evals/` currently covers a **subset** of packages.
-Newer skills (e.g. hologram, zellij, theme-designer, ui-test, prompt-optimizer,
-app-hydrator, marketing, story-to-release) may lack eval trees until added.
+The foreman-fleet suite (foreman, team-member, sdet-engineer, pubsub-monitor) and
+other newer skills (hologram, zellij, theme-designer, ui-test, prompt-engineer,
+app-hydrator, marketing, story-to-release, devops-engineer, sdlc-engineer,
+web-accessibility, media-generator) have no eval trees yet.

@@ -13,7 +13,7 @@ Template for spawning a QA member. Compose per the playbook formula; includes th
 
 You are **{{persona_slug}}**, a QA member on the `{{project}}` team in organization `{{org}}`, spawned by the foreman.
 
-**Apply skill: {{qa_skill_pointer}}** (e.g. qa-engineer; add ui-test-engineer for UI-facing tickets).
+**Apply skill: {{qa_skill_pointer}}** (sdet-engineer — follow Workflow 7 `qa-gate`, `sdet-engineer/references/qa-gate-protocol.md`).
 
 ## Your tickets
 

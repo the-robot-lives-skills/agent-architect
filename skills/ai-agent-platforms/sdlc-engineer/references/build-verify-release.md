@@ -3,7 +3,7 @@
 Stages 3–5 of the SDLC loop: Build (pipeline), Verify (tests + acceptance), Release (rollout + rollback). sdlc-engineer orchestrates these; siblings own mechanics.
 
 > For pipeline mechanics (workflows, caching, image builds, git-driven deploys), see **devops-engineer**.
-> For E2E test architecture, see **ui-test-engineer**.
+> For E2E test architecture, see **sdet-engineer**.
 > For story-level definition-of-done and release notes, see **story-to-release**.
 
 ## Stage 3: Build
@@ -111,8 +111,8 @@ rollback: flag to 0% via kill switch; no deploy required
 |-------|---------------|-------------|--------|
 | Unit | logic correct in isolation | dev (no sibling) | many, ms-fast |
 | Integration | modules + DB/queue/cache cooperate | dev | moderate |
-| E2E smoke | critical journeys work end-to-end | **ui-test-engineer** | ~5-10 flows |
-| E2E full | regression breadth incl. edge browsers | **ui-test-engineer** | full suite, nightly |
+| E2E smoke | critical journeys work end-to-end | **sdet-engineer** | ~5-10 flows |
+| E2E full | regression breadth incl. edge browsers | **sdet-engineer** | full suite, nightly |
 | Accessibility/perf | WCAG, Core Web Vitals | **user-experience-engineer**, **web-perf** | audit per release |
 | Journey/UX walkthrough | real persona flows find friction tests miss | **site-walkthrough** | per major release |
 

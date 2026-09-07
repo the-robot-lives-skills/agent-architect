@@ -7,8 +7,8 @@ Package inventory: [`layout/skill-packages.md`](layout/skill-packages.md).
 ```
 skills/
 ├── README.md
-├── catalog.yaml · categories.yaml · tags.yaml
-├── shared/                     # asset-manifest + prompt-payload schemas
+├── catalog.yaml · categories.yaml · tags.yaml · merge-notes.md
+├── shared/                     # asset-manifest + prompt-payload schemas + mockup workflow
 ├── evals/                      # <skill-slug>/{eval.yaml,exams,scenarios}
 ├── docs/
 │   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
@@ -19,11 +19,14 @@ skills/
 │   ├── references/ | kb/ | examples/
 │   ├── assets/
 │   └── scripts/                # optional
+├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # foreman-fleet suite
 ├── app-hydrator/               # SKILL.md + assets/ + references/
 ├── knowledge-base/             # research / curriculum / digest playbooks
 ├── mcp-engineer/               # architect / forge playbooks
 ├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
-└── web-perf/                   # Core Web Vitals skill
+├── web-perf/ web-accessibility/  # audit skills
+├── media-generator/            # .media.prompt authoring
+└── skills/                     # empty placeholder
 ```
 
 ## Skill anatomy (one-liner)

@@ -95,7 +95,7 @@ outputs:
     - skill: skill-evaluator
       artifact: "Skill scaffold"
       description: "Run task-flow / exam-based evals against the finished skill"
-    - skill: prompt-optimizer
+    - skill: prompt-engineer
       artifact: "Tailored scaffold (flag-gated)"
       description: "Generate, compress, and eval-score variants for the seeded variant groups"
     - skill: user-experience-engineer

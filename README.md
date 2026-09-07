@@ -72,7 +72,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 | [tui-engineer](skills/product-experience/tui-engineer/) | Design and build terminal UIs across Rust, Go, C/C++, TypeScript, Java, and shell — dashboards, forms, wizards, and interactive CLI tools |
 | [zellij-engineer](skills/product-experience/zellij-engineer/) | Extend Zellij itself — WASM plugins, KDL layouts and keybinds, core Rust internals, and fork rebases |
 | [theme-designer](skills/product-experience/theme-designer/) | Fine-tune styleguide-engine theme YAML from UX treatise documents — seed extraction, facet overrides, variants, contrast verification |
-| [ui-test-engineer](skills/product-experience/ui-test-engineer/) | Non-fragile UI test architecture — data-cy selector schema, fluent Cypress commands, step libraries, fixture seams, jump-to-SUT sessions, agentic test exploration |
+| [sdet-engineer](sdet-engineer/) | Full test-engineering surface — strategy, xUnit patterns, test doubles, fixtures, mutation/property/model-based testing, fuzzing, contract testing, CI orchestration, and UI test architecture (data-cy selectors, Cypress/Playwright, desktop, visual regression) |
 | [web-perf](skills/product-experience/web-perf/) | Chrome DevTools Core Web Vitals audits — LCP/INP/CLS, render-blocking, layout shift, caching, accessibility gaps |
 
 ### Cloudflare Platform

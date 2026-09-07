@@ -53,12 +53,11 @@ categories:
       - rapid-prototype
       - research-and-development
       - persona-session
-      - prompt-optimizer
-      - npl-prompt-author
+      - prompt-engineer
       - foreman
       - team-member
       - pubsub-monitor
-      - qa-engineer
+      - sdet-engineer
 
   mobile-desktop:
     title: Mobile & Desktop Engineering
@@ -82,7 +81,6 @@ categories:
       - zellij-engineer
       - hologram-engineer
       - theme-designer
-      - ui-test-engineer
       - web-perf
       - media-generator
       - web-accessibility
@@ -119,9 +117,10 @@ categories:
       - principal-engineer
 
   elixir:
-    title: Elixir Framework Reference
-    description: Noizu library ecosystem
+    title: Elixir Engineering
+    description: General Elixir/OTP engineering and the Noizu library ecosystem
     skills:
+      - elixir-engineer
       - noizu-frameworks
 
   docs-meta:
