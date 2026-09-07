@@ -85,23 +85,28 @@ Stable, institutional sources. Verified 2026-09.
   Museum maintains Vignelli material at `nytransitmuseum.org/vignelli`.
 - **Vignelli Center for Design Studies (RIT)** — `vignelli.org` / RIT archives: the
   Vignelli design archive, *The Vignelli Canon* free PDF, and educational resources.
-- **Bauhaus open-access collections** — Bauhaus-Archiv Berlin and the Klassik Stiftung
-  Weimar hold digitized collections; Harvard Art Museums' Bauhaus special collection is
-  fully open-access online (including the Joost Schmidt 1923 exhibition poster corpus).
+- **Bauhaus open-access collections** — the Harvard Art Museums' Bauhaus special
+  collection (`harvardartmuseums.org/collections/special-collections/the-bauhaus`) is
+  fully open-access online (32,000+ object records, including the Joost Schmidt 1923
+  exhibition poster corpus); Bauhaus-Archiv Berlin and the Klassik Stiftung Weimar hold
+  additional digitized collections.
 - **Letterform Archive** (San Francisco) — `letterformarchive.org`: digitized type,
   lettering, and graphic-design collection with strong online access; growing open
   imagery program.
 - **Swiss poster archives** — the Plakatsammlung (poster collection) of the Museum für
   Gestaltung Zürich and the Bernese/Swiss National Library poster databases hold the
-  Müller-Brockmann/Basel/Zurich school corpus, largely digitized.
+  Müller-Brockmann/Basel/Zurich school corpus, largely digitized; search the joint
+  eMuseum database (`emuseum.ch` — root page preferred; filter by poster collection,
+  deep links rot).
 - **Cooper Hewitt, Smithsonian Design Museum** — `collection.cooperhewitt.org`: open
   collection database covering product, graphic, and digital design with per-object
   essays.
 - **MoMA Design Collection** — `moma.org/collection`: canonical holdings (NASA worm
   manual, Braun objects, Vignelli map, Eames) — search by designer for provenance-grade
   citations.
-- **AIGA Design Archives** — the AIGA annual competition digitized back decades; the
-  canonized US professional record.
+- **AIGA Design Archives** — `designarchives.aiga.org`: 20,000+ selections from AIGA's
+  annual juried competitions since 1924; the canonized US professional record (note the
+  site blocks automated fetchers — browse by hand).
 - **RIT Cary Graphic Arts Collection** — printing history and type-specimen holdings
   alongside the Vignelli Center at RIT; strong specimen-scan access.
 - **Type specimen archives** — Letterform Archive (above) plus the University of

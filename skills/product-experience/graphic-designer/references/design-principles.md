@@ -42,12 +42,14 @@ CRAP (Contrast, Repetition, Alignment, Proximity) plus the supporting canon: hie
 - **Three levels is the working target** (primary / secondary / tertiary); every additional level must be distinguishable from its neighbors or it merges and adds noise.
 - Hierarchy must be *consistent in kind across pages*: if the H1 is always the entry point, a page where an image out-pulls the H1 breaks the learned system.
 - Violation cost: no hierarchy = no skim. Users under time pressure skim; a page that demands full linear reading loses everyone in a hurry.
+- **Checklist question:** After a single 500ms glance, can you name what you read first, second, and third — and would a second viewer give the same order?
 
 ## Emphasis
 
 - Emphasis is hierarchy applied once: choose the single most important element and *spend contrast on it* — one accent color, one larger size, one isolation pocket.
 - Budget rule: if everything is emphasized, contrast is spent and nothing is emphasized (contrast is relative; uniform loudness = flatness).
 - Emphasis via deprivation works: surround the emphasized element with quiet (whitespace, muted neighbors). The cheapest way to highlight is to de-emphasize everything else.
+- **Checklist question:** Does exactly one element hold the composition's maximum contrast (largest size, only accent color, or only isolation pocket), and does its coverage stay a small fraction of the total area?
 
 ## Unity vs. Variety
 
@@ -59,6 +61,7 @@ CRAP (Contrast, Repetition, Alignment, Proximity) plus the supporting canon: hie
 - They are a ratio, not a choice: unity as the base state (~80%+ of decisions), variety as the signal (a few deliberate breaks). The break is only perceivable *because* the base is uniform — variety spending unity as fuel.
 - All unity → monotonous, institutional, skimmable-but-forgettable. All variety → collage, exhausting, incoherent.
 - Rule of thumb per composition: 1-3 variety moves, each mapped to something that matters (the CTA, the hero, one surprise). Variety that isn't attached to meaning reads as randomness.
+- **Checklist question:** Can you list the deliberate breaks as 1-3 named elements, each mapped to something that matters — with everything else repeating the system?
 
 ## Proportion & Scale
 
@@ -67,6 +70,7 @@ CRAP (Contrast, Repetition, Alignment, Proximity) plus the supporting canon: hie
 - Extreme scale contrast (a giant numeral, a tiny caption) is a reliable hierarchy device because it's recognizable at any squint level — but it reserves the top of the size range for exactly one element.
 - Functional scale errors: interactive targets below ~44px touch / ~24px pointer; body text below 16px on the web; secondary text below 12px (unreadable at arm's length on mobile).
 - Violation cost: proportion without a system reads as arbitrary jitter (near-miss sizes everywhere); scale violations of platform conventions read as broken (users blame the device, then leave).
+- **Checklist question:** Does every distinct size sit on the ratio ladder (no two sizes near-missing each other), and do interactive targets, body text, and secondary text each clear their floor (~44px / 16px / 12px)?
 
 ## Movement
 
@@ -78,6 +82,7 @@ CRAP (Contrast, Repetition, Alignment, Proximity) plus the supporting canon: hie
   - **Feedback** = "the system registered your action" (button press scale, ~100ms).
 - Durations: perceptible-but-instant range is roughly 100-300ms for UI transitions; past ~500ms users perceive lag. Stagger list items 20-50ms each, not more — beyond that, sequential animation becomes a waiting experience and common fate dissolves.
 - Violation cost: motion without semantic mapping (decorative loops, parallax everywhere) spends attention as pure tax and, worse, teaches users that movement means nothing — so the meaningful transitions stop being noticed.
+- **Checklist question:** For every transition or implied-motion device, can you name its semantic job (entrance / exit / transform / feedback — or the direction the eye should travel)? Any motion you can't map fails.
 
 ## Restraint
 
@@ -93,6 +98,7 @@ Practical forms restraint takes when pressure pushes the other way:
 - **Trade, don't add**: a requested decoration is allowed by removing a previous one — keeps the contrast budget constant.
 - **Concede at lower amplitude**: if a gradient must ship, one gradient on one element at low delta reads as intent; gradients on everything read as noise. Scale of concession matters more than the concession itself.
 - **Name the cost**: "adding a second accent color reduces the first accent's click-through salience" — restraint objections land when framed as measurable contrast budget, not taste.
+- **Checklist question:** Dim or delete each decoration one at a time: does only the emphasized element degrade? Anything whose removal is invisible was noise — remove it.
 
 ## When Principles Conflict
 
