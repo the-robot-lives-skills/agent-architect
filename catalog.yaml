@@ -1,7 +1,13 @@
 # llm-toolkit skill catalog for monorepo skills/
 # Point llm-toolkit skill config at this file:
 #   catalog: /path/to/Noizu/skills/catalog.yaml
-# Keys match skill directory names.
+# Keys match skill directory names. Each skill lives at
+# skills/<category-dir>/<name>/ (knowledge-base stays at repo root);
+# `category` maps to categories.yaml. This file carries metadata only —
+# it holds no paths, so the layout change needs no per-entry edits.
+# NOTE: skill-manage/llm-toolkit source scans are one level deep; point
+# skill source roots at skills/<category-dir>/ per category until the
+# scanners recurse (see categories.yaml header).
 version: 1
 
 skills:
@@ -217,13 +223,6 @@ skills:
     work_types: [design, frontend]
     providers: [claude, codex, grok]
     notes: "Fine-tune styleguide-engine theme YAML from UXE treatises — not treatise/style-guide authoring (user-experience-engineer)"
-    category: design-frontend
-
-  ui-test-engineer:
-    tags: [testing, cypress, e2e, selectors, fixtures, anti-flake]
-    work_types: [qa, feature-dev, frontend, audit]
-    providers: [claude, codex, grok]
-    notes: "Non-fragile UI test architecture: data-cy schema, fluent commands, fixture seams, jump-to-SUT — not unit tests, not usability walkthroughs (site-walkthrough)"
     category: design-frontend
 
   # ── Backend & infrastructure ─────────────────────────────────────────────
@@ -666,7 +665,6 @@ work_types:
       - hologram-engineer
       - seo-guru
       - theme-designer
-      - ui-test-engineer
       - web-perf
       - prompt-engineer
       - media-generator
@@ -954,7 +952,6 @@ work_types:
       - threat-modeler
       - skill-evaluator
       - seo-guru
-      - ui-test-engineer
       - web-perf
       - web-accessibility
       - cloudflare
@@ -1024,7 +1021,7 @@ work_types:
       - site-walkthrough
       - user-experience-engineer
       - story-to-release
-      - ui-test-engineer
+      - sdet-engineer
     agents: [npl-grader, npl-tdd-debugger, npl-tdd-tester]
     commands: [reflect]
     editor_profiles: [vscode-web]
