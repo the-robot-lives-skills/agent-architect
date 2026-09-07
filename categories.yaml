@@ -1,6 +1,10 @@
 # Skill category index for monorepo skills/
-# Mirrors skills/README.md groupings. Directory names are canonical.
+# Mirrors skills/README.md groupings. Names are canonical; each skill lives at
+# skills/<category-dir>/<skill-name>/ (knowledge-base stays at repo root).
 # catalog.yaml references these via each skill's `category` field.
+# NOTE: llm-toolkit's one-level source scans (packages/api listSkillDirs,
+# skill-manage scan_skills) do NOT descend into category dirs — point source
+# roots at skills/<category-dir>/ per category (or add recursion) until then.
 version: 1
 
 categories:
@@ -53,7 +57,7 @@ categories:
       - foreman
       - team-member
       - pubsub-monitor
-      - qa-engineer
+      - sdet-engineer
 
   mobile-desktop:
     title: Mobile & Desktop Engineering
@@ -77,7 +81,6 @@ categories:
       - zellij-engineer
       - hologram-engineer
       - theme-designer
-      - ui-test-engineer
       - web-perf
       - media-generator
       - web-accessibility
@@ -111,11 +114,13 @@ categories:
       - refactoring-engineer
       - devops-engineer
       - app-hydrator
+      - principal-engineer
 
   elixir:
-    title: Elixir Framework Reference
-    description: Noizu library ecosystem
+    title: Elixir Engineering
+    description: General Elixir/OTP engineering and the Noizu library ecosystem
     skills:
+      - elixir-engineer
       - noizu-frameworks
 
   docs-meta:

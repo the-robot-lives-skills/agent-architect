@@ -1,2 +1,6 @@
+.envrc
 .DS_Store
 .tmp/
+
+# Canonical worktree placement
+.claude/worktrees/

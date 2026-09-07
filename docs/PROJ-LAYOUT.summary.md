@@ -19,7 +19,7 @@ skills/
 │   ├── references/ | kb/ | examples/
 │   ├── assets/
 │   └── scripts/                # optional
-├── foreman/ team-member/ qa-engineer/ pubsub-monitor/  # foreman-fleet suite
+├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # foreman-fleet suite
 ├── app-hydrator/               # SKILL.md + assets/ + references/
 ├── knowledge-base/             # research / curriculum / digest playbooks
 ├── mcp-engineer/               # architect / forge playbooks
