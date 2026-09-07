@@ -98,6 +98,8 @@ A full sign-off is 45–60 minutes for a complex artifact, 15–20 for a single 
 
 ## Sign-off anti-patterns
 
+**Duplicate checks are never N-A.** Where a universal check and a per-medium check cover the same content (e.g. U13 empty/error states ↔ A3 all states defined; U16 ↔ W11), record the evidence once — in the per-medium check — and mark the universal check Pass/Fail by reference ("= A3"). N-A means *out of scope*, not *covered elsewhere*.
+
 | Anti-pattern | Why it fails | Do instead |
 |---|---|---|
 | Signing off the mockup, shipping the code | The artifact reviewed ≠ the artifact shipped; CSS drift silently breaks U6/U9 | Sign off the rendered build at a real URL/export |
