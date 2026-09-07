@@ -17,7 +17,7 @@ Check definitions live in [../references/design-signoff-checklist.md](../referen
 | Brand constraints provided? | `<yes (source: …) / no — brand checks marked N-A>` |
 | Reviewer / date / round | `<…>` / `<YYYY-MM-DD>` / `<n>` |
 
-## Universal checks (U1–U14)
+## Universal checks (U1–U16)
 
 | ID | Check (short) | Pass/Fail/N-A | Evidence |
 |---|---|---|---|
@@ -35,10 +35,12 @@ Check definitions live in [../references/design-signoff-checklist.md](../referen
 | U12 | Brand conformance (hexes, logo, type) | | |
 | U13 | Empty/error/overflow states handled | | |
 | U14 | Every element load-bearing | | |
+| U15 | Motion ≤300ms; reduced-motion respected | | |
+| U16 | Favicon/og:crops legible small | | |
 
 ## Per-medium checks (copy the block for the declared medium)
 
-### Web landing (W1–W11) / App UI (A1–A10) / Social card (M1–M8)
+### Web landing (W1–W12) / App UI (A1–A11) / Social card (M1–M8)
 
 | ID | Check (short) | Pass/Fail/N-A | Evidence |
 |---|---|---|---|
@@ -53,8 +55,9 @@ Check definitions live in [../references/design-signoff-checklist.md](../referen
 | W9 | Footer hierarchy ≤ nav | | |
 | W10 | No critical text in images | | |
 | W11 | Favicon/og:image/title on-brand | | |
+| W12 | Semantic structure (real outline, landmarks, real controls) | | |
 
-### App UI (A1–A10)
+### App UI (A1–A11)
 
 | ID | Check (short) | Pass/Fail/N-A | Evidence |
 |---|---|---|---|
@@ -68,6 +71,7 @@ Check definitions live in [../references/design-signoff-checklist.md](../referen
 | A8 | Scroll region defined; chrome doesn't cover content | | |
 | A9 | Motion ≤300ms, reduced-motion respected | | |
 | A10 | Dark-mode parity (no hardcoded hexes) | | |
+| A11 | Text-expansion tolerance (~+35%, no clipping) | | |
 
 ### Social card (M1–M8)
 
