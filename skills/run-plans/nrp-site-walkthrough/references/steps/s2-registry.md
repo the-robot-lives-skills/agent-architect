@@ -3,7 +3,7 @@
 Turn the fingerprint and the named goals into the durable YAML registry under
 `.npl/sites/{inputs.site_domain}/`. This is the site-walkthrough skill's registry
 format; when the skill is installed, load it (its `references/page-inventory-guide.md`
-and `references/goal-flow-patterns.md` carry the depth). This guide restates the
+and `goal-flow-patterns.md` carry the depth). This guide restates the
 minimal schema so the step works without it.
 
 Two rules before anything:

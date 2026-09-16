@@ -107,7 +107,7 @@ skills:
   - name: sdet-engineer
     phase: m1
     purpose: "Test strategy and UI-automation depth: gap analysis, tier architecture, selector/session policy, flake control"
-    ref: "references/test-strategy-and-architecture.md; references/ui/ (itinerary-layer, network-and-antiflake, agent-playbook-ui)"
+    ref: references/test-strategy-and-architecture.md
     fallback: "the plan's step guides restate the needed strategy inline — gap-table method in references/steps/s2-paths-coverage.md, tier+budget method in references/steps/s3-tier-design.md, selector/cy.session/antiflake rules in references/steps/s4-smoke-specs.md; apply those and note the degradation in the run log"
   - name: devops-engineer
     phase: m5

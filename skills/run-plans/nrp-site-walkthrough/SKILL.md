@@ -16,7 +16,7 @@ executable run: the skill's registry schema becomes this plan's m2 gate shapes, 
 generator workflow becomes m3, and its PASS semantics become m4's verdict rules.
 
 > For the registry schema, goal-flow patterns, and walkthrough format this plan gates
-> on, see **site-walkthrough** (`references/goal-flow-patterns.md`,
+> on, see **site-walkthrough** (`goal-flow-patterns.md`,
 > `references/page-inventory-guide.md`, assets templates).
 > For the manifest schema, see **run-planner** (`references/plan-manifest-spec.md`).
 

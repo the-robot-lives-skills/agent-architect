@@ -59,5 +59,5 @@ against the live site to a PASS / FALLBACK-USED verdict with proof.
   permanently graduate toward **nrp-test-hardening** as cypress specs.
 
 > For the registry schema and goal-flow patterns this plan gates on, see
-> **site-walkthrough** (`references/goal-flow-patterns.md`).
+> **site-walkthrough** (`goal-flow-patterns.md`).
 > For the manifest schema, see **run-planner** (`references/plan-manifest-spec.md`).

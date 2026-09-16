@@ -127,7 +127,7 @@ skills:
   - name: site-walkthrough
     phase: m2
     purpose: "Registry schema and generation engine: site/page/goal YAML formats, goal-flow patterns (branching, auth gates, fallback edges), and the walkthrough script output format this plan's m2-m3 gates check"
-    ref: "references/goal-flow-patterns.md"
+    ref: goal-flow-patterns.md
     fallback: >-
       references/steps/s2-registry.md restates the minimal YAML schema inline
       (site.yaml keys; page elements/affordances/exit_points; goal preconditions /

@@ -25,7 +25,7 @@ window), walks the milestone gates, and resumes safely after interruptions.
 
 > For the manifest schema, see **run-planner** (`references/plan-manifest-spec.md`).
 > For the domain method this plan codifies, see the **seo-guru** skill
-> (`kb/summary.md` and the numbered guides under its `kb/`).
+> (`summary.md` and the numbered guides at the skill root).
 
 ## What a run produces
 

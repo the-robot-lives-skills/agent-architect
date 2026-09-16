@@ -72,7 +72,7 @@ skills:
   - name: seo-guru
     phase: m1
     purpose: "audit-depth SEO/GEO/AEO judgment across all four modes — AUDIT checklists (crawlability, schema, content structure, freshness, authority) at m1–m3, OPTIMIZE priority order at m4, MEASURE metrics for the citation probe and delta window"
-    ref: kb/summary.md
+    ref: summary.md
     fallback: "apply the checklists reproduced inline in the references/steps/ guides — the AI-crawler roster and content rules in s2/s4, the schema matrix in s3, the citation probe method in s5, and the P0–P3 optimize priority in s6; note the degradation in the run log"
   - name: content-generator
     phase: m4
