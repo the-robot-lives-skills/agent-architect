@@ -152,6 +152,8 @@ mechanics (`checklists`, `utilities` incl. bundled).
 
 ## Related Skills
 
+Cross-references may be cyclic: load each referenced skill/plan **once per run** — never recursively reload an already-loaded reference.
+
 - **skill-engineer** — builds knowledge/skill modules generally; use it when the
   deliverable is a capability, not an executable plan; use run-planner when it must run
   to completion with gates.

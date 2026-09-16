@@ -38,7 +38,7 @@ rubric ≥ 7.0/10. A plan failing here does not run — fix the plan, not the ba
 - ☐ Every `skills[]` entry has `purpose` AND a real `fallback` (not "proceed")
 - ☐ Every `plans[]`/`handoff` ref points at a plan that exists (or is a declared,
   changelog-noted forward reference)
-- ☐ No cycles: skill↔plan and plan↔plan references are acyclic (E020 clean)
+- ☐ Cycle discipline: cyclic references intentional and documented; load-once guard noted (W006 dispositioned, no accidental loops)
 - ☐ Cross-reference blockquotes use ecosystem form; every referenced path exists
 - ☐ The plan's SKILL.md/INTRODUCTION.md follow canonical format; frontmatter `name` ==
   directory

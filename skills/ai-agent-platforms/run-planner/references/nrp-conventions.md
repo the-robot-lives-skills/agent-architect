@@ -73,11 +73,13 @@ nrp-<slug>/
 
 **Plan ↔ plan:**
 - `plans[]` with `relationship: prerequisite | handoff | related`, plus/instead the flat
-  `handoff[]` list. Prerequisite chains MUST be acyclic (E020).
+  `handoff[]` list. Cycles are permitted (W006) — the load-once guard prevents recursive
+  reloads.
 - Reference other plans exactly as skills: advisory, with purpose, no execution coupling.
 
-**DAG rule (both directions):** no A→B→A. Resolve cycles by dropping one direction or
-extracting the shared content into the neutral skill/reference both can point at.
+**Cycle rule (both directions):** cycles are permitted — the runner enforces **load-once**:
+each referenced skill/plan is loaded at most once per run, never recursively reloaded.
+Don't contort references to avoid cycles; note the chain and rely on the guard.
 
 ## 5. Versioning policy (full)
 

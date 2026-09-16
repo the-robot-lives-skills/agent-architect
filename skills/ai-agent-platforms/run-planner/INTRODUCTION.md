@@ -80,6 +80,7 @@ outputs:
 conventions:
   naming: "plans are nrp-<slug>; plan.yaml name == skill directory (E003)"
   structure: "plan skill layout per nrp-conventions §2; run artifacts under runs_dir"
+  loading: "cross-refs may be cyclic — load-once per run; never recursively reload an already-loaded skill/plan"
   versioning: "schema = format; version = content semver (PATCH/MINOR/MAJOR bump rules); fingerprint per gate"
   evidence_rule: "every criterion names observable evidence — the runner grades evidence, never intentions"
   anti_patterns:

@@ -67,11 +67,12 @@ annotated instance.
 | `plans` | list | no | Other nrp-* plans. Entry: `{name, relationship, purpose}`; `relationship` ∈ `handoff \| prerequisite \| related` (E018). Prerequisite = run/check before this plan's execution makes sense. Handoff = natural next plan after COMPLETE. |
 | `handoff` | list[str] | no | Flat list of plan names suggested on COMPLETE (advisory; duplicates info a `plans[].relationship: handoff` would carry — either form is valid, not both for the same target). |
 
-**Acyclicity:** skill↔plan and plan↔plan references MUST NOT form a cycle (A→B→A). The
-runner checks plans-references-plans chains at validation (E020); a `prerequisite` chain
-that loops is rejected. `handoff`/`related` edges do not create execution order and are
-exempt from the execution-order check but still MUST NOT make a referenced-plan loop for
-documentation sanity.
+**Cycles & the load-once rule:** cross-references (skill↔plan, plan↔plan) MAY be cyclic —
+back-references are normal, and a `handoff` edge pointing at a plan that lists this plan as
+`prerequisite` is the ordinary forward-motion chain. The runner NEVER recursively reloads an
+already-loaded skill or plan: every reference is loaded at most once per run (load-once
+guard). A cyclic `prerequisite` chain draws W006 and is permitted; execution order comes
+from the linear step chain, never from the reference graph.
 
 ## 5. Milestones & steps
 
@@ -114,7 +115,7 @@ documentation sanity.
 
 - `{inputs.<id>}` — substitutes a collected input value (paths in `artifacts[].path`, `runs_dir`, criteria text, step instructions).
 - `{plan.name}` / `{run_id}` — valid in `runs_dir`.
-- `{runs_dir}` — the resolved run directory; valid in criteria `verify` strings and step instructions (lets steps park notes beside the run log).
+- `{runs_dir}` — the resolved run directory; valid in criteria `verify` strings, step instructions, AND `artifacts[].path` (run-scoped records — go-live records, release records, run evidence — belong beside the run log).
 - `{plan_root}` — the plan skill's root directory (where `bundled/` lives); valid in any `check`/`verify` string. Commands that execute bundled utilities MUST anchor with `{plan_root}` — a bare `bundled/…` path only resolves when the working directory happens to be the plan root, which placement rules (nrp-conventions §3) do not guarantee.
 - Unknown placeholders are a validation error (E014): typos must fail at VALIDATE_MANIFEST, never mid-run.
 - Substitution is literal text insertion; quoting/escaping is the author's job in `verify:` strings.
@@ -145,7 +146,8 @@ A runner MUST enforce, at VALIDATE_MANIFEST (fresh run) or FINGERPRINT_CHECK (re
 | E017 | error | `on_fail.then` ∉ {escalate, halt} | `'<where>' on_fail.then '<x>' invalid` | use escalate/halt |
 | E018 | error | `plans[].relationship` invalid | `plan ref '<p>' relationship '<x>' invalid` | handoff/prerequisite/related |
 | E019 | error | duplicate ids (steps, milestones, artifacts, utilities, inputs) | `duplicate id '<x>' in <collection>` | rename |
-| E020 | error | plans[] prerequisite chain forms a cycle | `prerequisite cycle: <a> → <b> → <a>` | break the cycle |
+| E020 | retired | *(was: prerequisite cycle — cycles now permitted, see §4)* | — | see W006 + load-once rule |
+| W006 | warn | `prerequisite` chain forms a cycle | `prerequisite cycle: <a> → <b> → <a> — permitted; load-once enforced` | none — runner loads each plan once |
 | W002 | warn | unknown field at any level | `unknown field '<path>'; ignored` | intended field? fix spelling |
 | W004 | warn | artifact declared but never in any outputs | `artifact '<a>' is never produced` | add to step/milestone outputs |
 | W005 | warn | criteria item has neither `verify` nor self-evident artifact reference | `'<where>' criterion '<text…>' is judge-checked — runner will state evidence` | prefer adding `verify` |

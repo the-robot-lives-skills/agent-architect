@@ -234,8 +234,6 @@ utilities:
       check: "test -x {plan_root}/bundled/scorecard.sh"
       purpose: "m2/m3 gate verifier: fails unless >= 2 channel sections each carry Owner, Budget, KPI"
       required: true
-
-handoff: [nrp-landing-page]
 ```
 
 > Note `{runs_dir}` in s1's `verify` and `{plan_root}` in the bundled-utility checks and
