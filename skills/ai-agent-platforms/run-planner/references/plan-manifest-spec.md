@@ -119,6 +119,7 @@ from the linear step chain, never from the reference graph.
 - `{plan_root}` — the plan skill's root directory (where `bundled/` lives); valid in any `check`/`verify` string. Commands that execute bundled utilities MUST anchor with `{plan_root}` — a bare `bundled/…` path only resolves when the working directory happens to be the plan root, which placement rules (nrp-conventions §3) do not guarantee.
 - Unknown placeholders are a validation error (E014): typos must fail at VALIDATE_MANIFEST, never mid-run.
 - Substitution is literal text insertion; quoting/escaping is the author's job in `verify:` strings.
+- **Placeholder grammar is exact:** only the forms above are placeholders. Shell parameter expansions (`${var:=…}`), tool format tokens (curl `-w '%{http_code}'`), and arbitrary brace groups are NOT placeholders — E014 fires only on `{` + a dotted/`plan.`-shaped token that matches none of the known forms.
 
 ## 8. Validation rules & error catalog
 
