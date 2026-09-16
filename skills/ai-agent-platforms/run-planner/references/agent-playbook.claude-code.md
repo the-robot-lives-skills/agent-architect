@@ -148,7 +148,8 @@ steps:
     action: handoff
     detail: >
       Completion report per runner-protocol §6 (verdict, gate/criterion table, artifacts,
-      deviations, plan_feedback, advisory handoff targets). Append to run-log.md.
+      deviations, plan_feedback, advisory handoff targets), then the §7 Run AAR (four
+      questions → run-log; IMPROVE → plan_feedback[]). Append both to run-log.md.
 outputs:
   - COMPLETE/ABORTED/ESCALATED run; runs_dir containing run-state.yaml + run-log.md
 handoff: plans[]/handoff targets (suggestions only)

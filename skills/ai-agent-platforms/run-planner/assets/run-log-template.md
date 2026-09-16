@@ -62,6 +62,17 @@
 
 - {finding, where in the plan, suggested change}
 
+## Run AAR
+
+| Question | Answer (evidence-cited) |
+|---|---|
+| Planned | {milestones + acceptance, one line each} |
+| Actual | {gate verdicts, outcomes, evidence pointers} |
+| Why the difference | {per deviation/repair/escalation: root cause} |
+| Sustain | {keep doing} |
+| Improve | {→ copied into plan_feedback[]} |
+| Stop | {notes for plan maintainer} |
+
 ## Completion report
 
 - **Verdict:** COMPLETE | COMPLETE (degraded — waived criteria listed) | ABORTED at <state>

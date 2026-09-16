@@ -131,5 +131,30 @@ gate verdicts with evidence pointers, acceptance criteria verdicts, artifacts wi
 and `must_exist` artifact is verified; a waived acceptance is a degraded completion and is
 labeled as such in the report.
 
+## 7. Run AAR & FOCUS ORDER
+
+**AAR (every exit):** COMPLETE, ESCALATED, ABORTED, HALTED, and RUN_INVALIDATED all end
+with a four-question After Action Review appended to `run-log.md` (≤20 lines — a debrief,
+not a novel):
+
+1. **What was supposed to happen?** — the plan's milestones + acceptance criteria, one
+   line each, quoted from the manifest.
+2. **What happened?** — gate verdicts, step outcomes, evidence pointers.
+3. **Why the difference?** — every deviation, repair, and escalation with its root cause.
+   Mechanisms, not blame.
+4. **Sustain / Improve / Stop?** — SUSTAIN stays in the log. **IMPROVE items become
+   `plan_feedback[]` entries** — this is the loop that versions the plan forward (spec
+   §1 changelog). STOP items are noted for the plan's maintainer.
+
+**FOCUS ORDER (interrupted runs):** on entering RECOVER or RESUME_REBASELINE, the runner
+emits a compact refocus brief (≤15 lines) before executing anything: mission = next
+milestone + its gate · position = last checkpoint (step id, fingerprint) · next 3 steps ·
+do-not-reopen = passed gates and waived items. Long runs lose context at exactly the
+moment they resume — the FOCUS ORDER is the antidote, sourced entirely from
+`run-state.yaml`, never re-derived.
+
+> The standalone `/aar` command applies the same matrix to a whole session; this section
+> is its per-run form.
+
 > Manifest contract: `plan-manifest-spec.md` · Authoring the gates this protocol enforces:
 > `plan-authoring-guide.md` · Worked run transcript: `worked-example-nrp-marketing-plan.md`

@@ -64,7 +64,7 @@ outputs:
       format: noizu.run-state/v1 — state, step statuses, gate verdicts, fingerprints
     - name: run log               # run mode
       path: "<runs_dir>/run-log.md"
-      format: markdown — per-step evidence, gate records, re-baseline log, completion report
+      format: markdown — per-step evidence, gate records, re-baseline log, run AAR, completion report
     - name: plan artifacts        # run mode — whatever the plan's artifacts[] declare
       path: per plan.yaml         # e.g. marketing/plan.md
       format: per plan.yaml

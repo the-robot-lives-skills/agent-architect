@@ -98,6 +98,11 @@ DISCOVER → VALIDATE_MANIFEST → PREFLIGHT (utilities) → COLLECT_INPUTS → 
 Resume: FINGERPRINT_CHECK → RECOVER | RESUME_REBASELINE | RUN_INVALIDATED
 ```
 
+Every run exits through a four-question **AAR** (planned vs actual vs why vs
+sustain/improve/stop); IMPROVE findings become `plan_feedback[]` and version the plan
+forward. Interrupted runs resume through a ≤15-line **FOCUS ORDER** — mission, position,
+next 3 steps — re-anchoring context before execution continues.
+
 **Plan anatomy (author mode):** identity + versioning (`schema`, `version`, `changelog`,
 `x-*`) · run context (`inputs`, `runs_dir`) · deliverables (`artifacts`,
 `acceptance_criteria`) · references (`skills` with fallbacks, `plans`, `handoff`) ·
