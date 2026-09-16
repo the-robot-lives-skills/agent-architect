@@ -63,10 +63,10 @@ flowchart LR
 | Categories | `categories.yaml` | Category → skills + recommended multi-skill flows |
 | Tags vocab | `tags.yaml` | Allowed tag ids |
 | Eval trees | `evals/<slug>/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
-| Meta: author | `skill-engineer/` | Discovery → archetype → scaffold → quality gate |
-| Meta: test | `skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
-| Meta: prompts | `prompt-engineer/` | Per-file variant convention |
-| Agent-team suite | `foreman/` `team-member/` `sdet-engineer/` `pubsub-monitor/` | Coordinated multi-agent SDLC ops on the tobor npl-mcp platform |
+| Meta: author | `skills/ai-agent-platforms/skill-engineer/` | Discovery → archetype → scaffold → quality gate |
+| Meta: test | `skills/ai-agent-platforms/skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
+| Meta: prompts | `skills/ai-agent-platforms/prompt-engineer/` | Per-file variant convention |
+| Agent-team suite | `skills/ai-agent-platforms/` (`foreman`, `team-member`, `sdet-engineer`, `pubsub-monitor`) | Coordinated multi-agent SDLC ops on the tobor npl-mcp platform |
 
 ---
 
@@ -255,8 +255,8 @@ Used by design/product skills that emit image/video asset graphs.
 | Directory tree | [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) |
 | Tags / enable-sets / profiles | [`../catalog.yaml`](../catalog.yaml) |
 | Category index | [`../categories.yaml`](../categories.yaml) |
-| Build a skill | [`../skill-engineer/`](../skill-engineer/) |
-| Score a skill | [`../skill-evaluator/`](../skill-evaluator/) + [`../evals/`](../evals/) |
+| Build a skill | [`../skills/ai-agent-platforms/skill-engineer/`](../skills/ai-agent-platforms/skill-engineer/) |
+| Score a skill | [`../skills/ai-agent-platforms/skill-evaluator/`](../skills/ai-agent-platforms/skill-evaluator/) + [`../evals/`](../evals/) |
 | Shared media schemas | [`../shared/`](../shared/) |
 
 ---

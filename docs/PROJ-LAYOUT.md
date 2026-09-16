@@ -33,16 +33,15 @@ skills/   (Portfolio/skills)
 │   └── layout/
 │       └── skill-packages.md     #   Full package inventory by category
 │
-├── <skill-name>/                 # Canonical skill packages
-├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # Foreman-fleet suite
-├── app-hydrator/                 # Portfolio app hydration
-├── knowledge-base/               # Knowledge pack (research/curriculum/digest playbooks)
-├── mcp-engineer/                 # MCP pack (architect/forge playbooks)
-├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
-├── web-perf/ web-accessibility/  # Audit skills (DevTools / a11y)
-├── media-generator/              # .media.prompt authoring + generate-media-prompt
-└── skills/                       # Empty placeholder directory
+└── skills/                       # All skill packages, by category
+    └── <category-dir>/<skill-name>/   # e.g. skills/ai-agent-platforms/code-auditor/
 ```
+
+Categories (under `skills/`): `ai-agent-platforms` (incl. the foreman fleet,
+code-auditor, prompt-engineer, sdet-engineer, mcp-engineer), `business-growth`,
+`content-services`, `infrastructure-systems` (incl. elixir-engineer),
+`knowledge-learning` (incl. knowledge-base), `native-apps-games`,
+`product-experience`.
 
 ## Skill package anatomy
 
@@ -92,8 +91,8 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
 | What skills exist / flows | [`../README.md`](../README.md), [`layout/skill-packages.md`](layout/skill-packages.md) |
 | Tags / enable-sets | `../catalog.yaml` |
 | Category index | `../categories.yaml` |
-| Build a new skill | `../skill-engineer/` |
-| Score a skill | `../skill-evaluator/` + `../evals/` |
+| Build a new skill | `../skills/ai-agent-platforms/skill-engineer/` |
+| Score a skill | `../skills/ai-agent-platforms/skill-evaluator/` + `../evals/` |
 | Shared asset schemas | `../shared/` |
 
 ## Notes / caveats
@@ -104,8 +103,6 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
 - **Variant layouts**: `seo-guru` / `noizu-frameworks` use `kb/`;
   `print-on-demand` embeds design campaign assets under `assets/wave-1/`;
   `terraform-engineer` ships a mini `module-template/` under assets.
-- **`catalog.yaml` duplicate key**: `prompt-engineer:` is registered twice
-  (two entries) — dedupe before keying tooling off it.
 - **Foreman fleet**: `foreman` + `team-member` + `sdet-engineer` +
   `pubsub-monitor` form a coordinated suite (tobor npl-mcp SDLC teams).
 

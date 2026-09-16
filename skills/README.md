@@ -88,7 +88,7 @@ Skills are **self-contained**: each can be invoked independently via `/skill-nam
 
 | Skill | Description |
 |-------|-------------|
-| [knowledge-base](../knowledge-base/) | Build learner-calibrated reading lists, curricula, and research digests from verified sources. Use for self-study, syllabi, literature reviews, study plans, ELI5-to-thesis explainers, ISBN/bibliography lookup, or topic synthesis — even if they don't say "knowledge base." Not experimental R&D (research-and-development), publishing courses/articles (content-publishing), or software docs (technical-writer). |
+| [knowledge-base](knowledge-learning/knowledge-base/) | Build learner-calibrated reading lists, curricula, and research digests from verified sources. Use for self-study, syllabi, literature reviews, study plans, ELI5-to-thesis explainers, ISBN/bibliography lookup, or topic synthesis — even if they don't say "knowledge base." Not experimental R&D (research-and-development), publishing courses/articles (content-publishing), or software docs (technical-writer). |
 | [research-and-development](knowledge-learning/research-and-development/) | Design rigorous R&D: frame hypotheses; run controlled, A/B, or ablation tests; analyze data; publish findings. Use to validate assumptions or guide evidence-based decisions. |
 
 **Flow:** `knowledge-base` (consolidated knowledge management) → `research-and-development` (structured R&D workflows)
