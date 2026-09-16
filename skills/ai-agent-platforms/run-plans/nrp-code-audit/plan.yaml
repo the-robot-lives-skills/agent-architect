@@ -16,7 +16,7 @@ changelog:
     date: 2026-09-16
     changes:
       - "initial draft — audit dimensions and Verdict Model promoted from the code-auditor skill"
-      - "plans[] nrp-threat-model is a forward reference: authored in parallel on this same branch (skills/run-plans/nrp-threat-model) — expected present at merge"
+      - "plans[] nrp-threat-model is a forward reference: authored in parallel on this same branch (skills/ai-agent-platforms/run-plans/nrp-threat-model) — expected present at merge"
 
 x-sources: >-
   Authored from: the code-auditor skill (SKILL.md audit-dimension table, references/severity-model.md

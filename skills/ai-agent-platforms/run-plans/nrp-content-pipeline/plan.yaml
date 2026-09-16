@@ -12,7 +12,7 @@ changelog:
     date: 2026-09-16
     changes:
       - "initial draft"
-      - "plans[] handoff ref nrp-launch is a forward reference to the plan authored in the same wave (skills/run-plans/nrp-launch); re-verify at merge"
+      - "plans[] handoff ref nrp-launch is a forward reference to the plan authored in the same wave (skills/ai-agent-platforms/run-plans/nrp-launch); re-verify at merge"
 
 inputs:
   - id: site

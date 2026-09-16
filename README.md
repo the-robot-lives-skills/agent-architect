@@ -51,7 +51,7 @@ Each skill is **self-contained**: invoked independently via `/skill-name` in Cla
 | [rapid-prototype](skills/ai-agent-platforms/rapid-prototype/) | Rapid prototyping and feasibility validation — idea to working demo to go/no-go in a single session |
 | [research-and-development](skills/knowledge-learning/research-and-development/) | Structured R&D workflows: hypothesis formation, experiment design, data collection, analysis, publication |
 | [run-planner](skills/ai-agent-platforms/run-planner/) | Author nrp-* run plan skills (plan.yaml manifest, milestone gates, bundled utilities) and execute them to verified, resumable completion |
-| [run-plans family](skills/run-plans/) | 33 executable nrp-* run plans (release-promote, landing-page, seo-baseline, sdlc-cycle, …) — see catalog.yaml for the full index |
+| [run-plans family](skills/ai-agent-platforms/run-plans/) | 33 executable nrp-* run plans (release-promote, landing-page, seo-baseline, sdlc-cycle, …) — see catalog.yaml for the full index |
 
 ### Mobile & Desktop Engineering
 

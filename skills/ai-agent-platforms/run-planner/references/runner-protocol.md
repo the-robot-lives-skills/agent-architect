@@ -18,7 +18,7 @@ Given a plan name `nrp-<name>` (or an explicit path), resolve in order — **fir
 1. **Explicit path** — user supplied a path; use it directly (name must still equal the dir, E003).
 2. **`$NPL_SKILL_FOLDER/run-plans/`** — the fleet skill folder's family home: `nrp-<name>/` direct, or via the symlink index `all/nrp-<name>`. When `$NPL_SKILL_FOLDER` is set it outranks every default below.
 3. **Installed skill folders** — the harness's skill dir: `~/.claude/skills/nrp-<name>` (Claude Code; Codex/Grok equivalents likewise), whether real dir or symlink.
-4. **Skills-repo checkout** — `<skills-repo>/skills/run-plans/nrp-<name>` when a Portfolio/skills checkout is locatable (monorepo submodules included).
+4. **Skills-repo checkout** — `<skills-repo>/skills/ai-agent-platforms/run-plans/nrp-<name>` when a Portfolio/skills checkout is locatable (monorepo submodules included).
 5. **Project-local** — `<working-dir>/project-management/plans/nrp-<name>` (nrp-conventions §3).
 
 Unresolved ⇒ report every location searched and stop — never guess a path (domain-spelling corruption). Author mode uses the same order to decide placement defaults (§3 nrp-conventions).

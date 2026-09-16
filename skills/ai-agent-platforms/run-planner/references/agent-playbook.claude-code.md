@@ -96,7 +96,7 @@ steps:
       Resolve plan per runner-protocol §0, first hit wins: explicit path →
       $NPL_SKILL_FOLDER/run-plans/ (direct or all/ index) → installed skill dirs
       (~/.claude/skills/ + harness equivalents) → skills-repo checkout
-      skills/run-plans/ → project-local project-management/plans/. Verify
+      skills/ai-agent-platforms/run-plans/ → project-local project-management/plans/. Verify
       plan.yaml name == dir (E003). Check runs_dir for run-state.yaml →
       fresh (r2) or resume (r7). Unresolved: report locations searched, stop.
   - id: r2
