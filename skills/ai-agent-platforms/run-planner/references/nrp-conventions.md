@@ -44,11 +44,10 @@ nrp-<slug>/
 ## 3. Where plans live
 
 - **Repo-published plans** (meant for cross-project reuse) live in the skills repo under
-  the **existing domain category matching the plan's subject** — next to the skills they
-  reference. Examples: an `nrp-marketing-plan` → `skills/business-growth/` beside
-  `marketing`; an `nrp-landing-page` → the design/frontend category. Do NOT create a
-  `plans/` subcategory: the `nrp-` prefix already groups the family virtually, and the
-  category rule is "new subcategory only with the first real leaf".
+  the dedicated family subfolder **`skills/run-plans/nrp-<slug>/`** — one browsing surface
+  for the whole executable-plan family (fleet directive 2026-09-16, superseding the
+  earlier "no plans/ subcategory" guidance). The `nrp-` prefix plus this subfolder make
+  plans discoverable without scattering them across domain categories.
 - **Project-local plans** (one-off, single project) live inside the target project —
   e.g. `<project>/project-management/plans/nrp-<slug>/` — following the same layout.
   Project-local plans still obey naming, manifest, and quality rules; they simply skip
