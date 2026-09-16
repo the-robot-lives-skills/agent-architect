@@ -141,6 +141,13 @@ skills:
     notes: "Test strategy, authoring, and audit across xUnit patterns, test doubles, fixtures, mutation testing, coverage adequacy, pairwise/PBT/MBT, fuzzing, contract tests, and UI automation; for foreman teams also owns the QA gate's approve/reject verdict authority against acceptance criteria (Workflow 7 qa-gate)"
     category: agents
 
+  run-planner:
+    tags: [agents, planning, run-plans, meta, quality]
+    work_types: [planning, meta, agents]
+    providers: [claude, codex, grok]
+    notes: "Author nrp-* run plan skills (plan.yaml manifest, evidence-backed milestone gates, bundled utilities) and execute them: checkpointed, resumable, drift-aware runs"
+    category: agents
+
   # ── Mobile & desktop ─────────────────────────────────────────────────────
   ios-mobile-engineer:
     tags: [mobile, ios, swiftui, apple]
@@ -426,6 +433,238 @@ skills:
     providers: [claude, codex, grok]
     notes: "WCAG 2.2 audit and accessible component patterns"
     category: design-frontend
+
+  # ── Run plans ────────────────────────────────────────────────────────────
+  nrp-a11y-audit:
+    tags: [agents, planning, run-plans, accessibility]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "WCAG 2.2 accessibility audit of a live URL/dev server — axe scan, keyboard/SR passes, prioritized fix list"
+    category: plans
+
+  nrp-app-dashboard:
+    tags: [agents, planning, run-plans, frontend]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Designs and implements an app metrics dashboard — data-source gates, spec, user-approved design sign-off, PR"
+    category: plans
+
+  nrp-arch-refresh:
+    tags: [agents, planning, run-plans, docs, meta]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Refreshes PROJ-ARCH.md to code conformance — drift scan, arch/ sections, mechanical checks, gated docs PR"
+    category: plans
+
+  nrp-branch-consolidation:
+    tags: [agents, planning, run-plans]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Sweeps a repo (or monorepo fleet) for unmerged branches — classifies with evidence, deletes or lands via PR"
+    category: plans
+
+  nrp-ci-pipeline:
+    tags: [agents, planning, run-plans, cicd]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Audits and repairs slow/broken/absent CI — measured fixes, smoke-tier PR lane, house deploy-gate verification"
+    category: plans
+
+  nrp-code-audit:
+    tags: [agents, planning, run-plans, review, quality]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Staff-engineer code audit — seven evidence dimensions, file:line findings register, ship/no-ship verdict"
+    category: plans
+
+  nrp-content-pipeline:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Validated editorial content plan — sourced research corpus, demand-scored backlog, publish-ready abstracts"
+    category: plans
+
+  nrp-coverage-campaign:
+    tags: [agents, planning, run-plans, qa, elixir]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Raises Elixir test coverage to a numeric goal via partitioned waves — baseline, wave gates, user-gated land PR"
+    category: plans
+
+  nrp-go-live-hostname:
+    tags: [agents, planning, run-plans, infra, cloudflare]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Lights up a new hostname for a deployed cluster app — DNS, TLS, ArgoCD wiring, live HTTPS verification"
+    category: plans
+
+  nrp-landing-page:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Takes a repo from nothing to a shipped, verified public landing page — copy, eval-gated build, live checks"
+    category: plans
+
+  nrp-launch:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Staged product launch — T-30→T+7 checklist, UTM-tagged announcements, soft-launch loop, go/no-go gate"
+    category: plans
+
+  nrp-layout-refresh:
+    tags: [agents, planning, run-plans, docs, meta]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Refreshes PROJ-LAYOUT.md to tree conformance — drift scan, per-section updates, broken-path gates"
+    category: plans
+
+  nrp-marketing-plan:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Positioning doc + channel marketing plan — owner/budget/KPI per channel, first three dated actions"
+    category: plans
+
+  nrp-migrate-k8-config:
+    tags: [agents, planning, run-plans, infra, k8s]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Migrates legacy k8s DevOps config to unified k8-util-config.yaml + .k8-secrets.yaml — dry-run, user-gated"
+    category: plans
+
+  nrp-niche-validation:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Scored, evidence-backed niche shortlist — discovery → screening → deep-dive → validation → ranked report"
+    category: plans
+
+  nrp-perf-audit:
+    tags: [agents, planning, run-plans, performance, vitals]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Per-route Core Web Vitals performance audit — measured LCP/INP/CLS vs thresholds, bundle analysis, verdicts"
+    category: plans
+
+  nrp-ppc-campaign:
+    tags: [agents, planning, run-plans, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Budget-capped paid acquisition campaign — kill criteria, UTM-tagged variants, mechanical spend/CPA checks"
+    category: plans
+
+  nrp-proposal:
+    tags: [agents, planning, run-plans, docs, business]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Client-ready proposal/SOW/RFP response — scoped deliverables with acceptance criteria, gates to sign-off"
+    category: plans
+
+  nrp-refactor:
+    tags: [agents, planning, run-plans, architecture]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Behavior-preserving refactor — characterization baseline before any change, frozen interfaces, verified PR"
+    category: plans
+
+  nrp-release-promote:
+    tags: [agents, planning, run-plans, cicd]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Promotes a product repo develop → released deploy — release PR, CI chart-bump + ArgoCD verification, record"
+    category: plans
+
+  nrp-repo-hydrate:
+    tags: [agents, planning, run-plans, scaffold, elixir]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Hydrates a portfolio app from start-app scaffolds — tokens, DB/Valkey, .infra-config registration, OIDC lane"
+    category: plans
+
+  nrp-rnd-study:
+    tags: [agents, planning, run-plans, research, experiments]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Research question to published findings — falsifiable hypothesis, minimal experiment, EXP-log gated spine"
+    category: plans
+
+  nrp-schema-refresh:
+    tags: [agents, planning, run-plans, docs, meta]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Refreshes PROJ-SCHEMA.md to conformance — schema-source inventory, dual ERDs, synced summary, docs PR"
+    category: plans
+
+  nrp-sdlc-cycle:
+    tags: [agents, planning, run-plans, quality]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "One full sdlc-engineer loop revolution — discover, plan, build, verify, release, operate, learn"
+    category: plans
+
+  nrp-seo-audit:
+    tags: [agents, planning, run-plans, seo]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Per-site SEO audit-and-optimize run — crawlability/schema/content/AI-citation audit, fixes, delta measurement"
+    category: plans
+
+  nrp-seo-baseline:
+    tags: [agents, planning, run-plans, seo]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Applies the fleet SEO baseline to a site repo — robots, sitemap, JSON-LD, OG/Twitter, llms.txt, verification"
+    category: plans
+
+  nrp-site-walkthrough:
+    tags: [agents, planning, run-plans, walkthrough, qa]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Goal-verified site walkthroughs — fingerprint, YAML goal registry, scripted browser runs, PASS/ESCALATED verdicts"
+    category: plans
+
+  nrp-spike:
+    tags: [agents, planning, run-plans, spike, feasibility]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Feasibility question to evidence-backed GO/NO-GO — hypothesis, minimal throwaway spike, six-dimension rubric"
+    category: plans
+
+  nrp-sso-smoke:
+    tags: [agents, planning, run-plans, qa]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Verifies Authentik OIDC/SSO login end to end — dry-probed redirect chain, Cypress lane, smoke record verdict"
+    category: plans
+
+  nrp-story-to-release:
+    tags: [agents, planning, run-plans, implementation]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "One user story from intake to release — R1-R7 gate, constraint checklist, verification matrix to zero FAIL"
+    category: plans
+
+  nrp-test-hardening:
+    tags: [agents, planning, run-plans, qa]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Gives a thin-e2e app a real test lane — gap analysis, cypress suites, tiered CI wiring, PR into develop"
+    category: plans
+
+  nrp-theme:
+    tags: [agents, planning, run-plans, design]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Realizes a styleguide-engine theme from a design treatise — seed extraction, per-role contrast proofs"
+    category: plans
+
+  nrp-threat-model:
+    tags: [agents, planning, run-plans, security, threat-model]
+    work_types: [planning, agents]
+    providers: [claude, codex, grok]
+    notes: "Threat model for a repo/system/URL — trust-boundary decomposition, full STRIDE enumeration, scored register"
+    category: plans
 
 agents:
   nb:

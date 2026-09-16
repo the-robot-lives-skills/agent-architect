@@ -100,6 +100,8 @@ tags:
   # Activities
   - id: architecture
   - id: planning
+  - id: run-plans
+    description: Executable nrp-* run plan skills — gated, resumable workflow runbooks
   - id: research
   - id: validation
   - id: scaffold

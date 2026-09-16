@@ -40,6 +40,8 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 | `research-and-development` | Structured R&D |
 | `persona-session` | In-session persona adoption |
 | `prompt-engineer` | Full-lifecycle prompt engineering — author (NPL + plain), compress/restyle with measured loss |
+| `run-planner` | Author + execute nrp-* run plans — manifest-driven gates, resumable runs |
+| `skills/run-plans/` | nrp-* run-plan family (33 plans) — executable gated runbooks authored/execute via run-planner |
 
 ## Agent team operations (foreman fleet)
 
