@@ -59,7 +59,7 @@ annotated instance.
 | `artifacts` | list | yes* | Declared once, referenced by `id` from steps/milestones. Entry: `{id, path, must_exist, description}`. `path` is relative to the **working directory**, interpolated with `{inputs.*}` (E009 for dangling refs; W004 for artifacts nothing produces). *Required unless the plan produces no files (rare; then `acceptance_criteria` carries the burden). |
 | `acceptance_criteria` | list[str] | yes | PLAN-level outcome statements, judge-checked (the runner states evidence inspected). A run is not COMPLETE until every criterion passes. Distinct from milestone gates (mechanical) and `checklists.final` (operational mechanics). |
 
-## 4. Cross-skill / cross-plan references (ALL advisory, acyclic)
+## 4. Cross-skill / cross-plan references (ALL advisory, cycle-safe)
 
 | Field | Type | Req | Semantics |
 |---|---|---|---|

@@ -35,10 +35,10 @@ crash-safe resume.
 
 ## What a successful run produces
 
-- `{inputs.repo_path}/project-management/dashboard-spec.md` — metrics x visualization x
+- `project-management/dashboard-spec.md` — metrics x visualization x
   data source x refresh, KPI tile definitions, layout rows, states matrix
-- `{inputs.repo_path}/project-management/screens/dashboard-*` — wireframes/mockups
-- `{inputs.repo_path}/project-management/dashboard-impl.md` — implementation index
+- `project-management/screens/dashboard-*` — wireframes/mockups
+- `project-management/dashboard-impl.md` — implementation index
   (route, component/data-module/test paths) — the design-to-code handoff record
 - the implemented dashboard route in the app repo, with tests
 - `{runs_dir}/` records: intake, data-sources, design-signoff, impl-notes,

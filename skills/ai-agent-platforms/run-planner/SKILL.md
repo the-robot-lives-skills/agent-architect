@@ -45,7 +45,7 @@ fixes that with one skill, two modes:
 - Make plans **evolvable** — format version (`schema:`) and content version (`version:`)
   are separate axes with explicit bump rules and a changelog.
 - Make skill/plan ecosystems **composable** — plans reference skills, skills reference
-  plans, plans reference plans; all advisory, all acyclic, all with fallbacks.
+  plans, plans reference plans; all advisory, all load-once-guarded, all with fallbacks.
 - Keep authorship **cheap** — a fill-in template, a worked example with per-decision
   rationale, and an error catalog that fails fast with fixes.
 

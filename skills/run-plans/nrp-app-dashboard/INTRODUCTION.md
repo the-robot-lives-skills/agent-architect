@@ -17,9 +17,9 @@ Canonical I/O contract for this run plan.
 
 | Artifact | Path (relative to working directory) | Gate |
 |---|---|---|
-| dashboard spec | `{inputs.repo_path}/project-management/dashboard-spec.md` | m2 |
-| wireframes/mockups | `{inputs.repo_path}/project-management/screens/dashboard-*` | m2 |
-| implementation index | `{inputs.repo_path}/project-management/dashboard-impl.md` | m4 |
+| dashboard spec | `project-management/dashboard-spec.md` | m2 |
+| wireframes/mockups | `project-management/screens/dashboard-*` | m2 |
+| implementation index | `project-management/dashboard-impl.md` | m4 |
 | the dashboard itself | route + components + tests in the app repo | m4–m5 |
 | run records | `{runs_dir}/` — intake, data-sources, design-signoff, impl-notes, build-verify, release, live-verify | throughout |
 

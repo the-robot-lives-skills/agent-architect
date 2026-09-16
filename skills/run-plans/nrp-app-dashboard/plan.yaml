@@ -57,15 +57,15 @@ runs_dir: runs/{plan.name}/{run_id}
 
 artifacts:
   - id: dashboard-spec
-    path: "{inputs.repo_path}/project-management/dashboard-spec.md"
+    path: "project-management/dashboard-spec.md"
     must_exist: true
     description: "Metrics x visualization x data source x refresh spec with KPI tile definitions, layout rows, and the states matrix — authored from assets/dashboard-spec-skeleton.md"
   - id: dashboard-mockups
-    path: "{inputs.repo_path}/project-management/screens/dashboard-mockup.svg"
+    path: "project-management/screens/dashboard-mockup.svg"
     must_exist: false
     description: "Wireframes/mockups. Canonical SVG path declared here; the actual gate locates any project-management/screens/dashboard-* files (ASCII/Markdown wireframe, SVG mockup, or rendered .media.prompt direction board)"
   - id: dashboard-impl-index
-    path: "{inputs.repo_path}/project-management/dashboard-impl.md"
+    path: "project-management/dashboard-impl.md"
     must_exist: true
     description: "Implementation index: route, component/data-module file paths, test files, and stack notes — the design-to-code handoff record that makes variable per-stack code paths addressable"
 
@@ -126,11 +126,11 @@ milestones:
     title: UX Design — Spec & Wireframes
     exit_criteria:
       - text: "dashboard-spec.md exists with all five skeleton sections filled"
-        verify: "for s in 'Purpose' 'Metrics Inventory' 'Layout' 'States' 'Interactions'; do grep -q \"$s\" '{inputs.repo_path}/project-management/dashboard-spec.md' || exit 1; done"
+        verify: "for s in 'Purpose' 'Metrics Inventory' 'Layout' 'States' 'Interactions'; do grep -q \"$s\" 'project-management/dashboard-spec.md' || exit 1; done"
       - text: "every spec inventory row names a visualization and a refresh cadence — runner quotes two rows and confirms no cell reads TBD"
-        verify: "! grep -q 'TBD' '{inputs.repo_path}/project-management/dashboard-spec.md'"
+        verify: "! grep -q 'TBD' 'project-management/dashboard-spec.md'"
       - text: "at least one wireframe or mockup file exists under the app's screens convention"
-        verify: "find '{inputs.repo_path}/project-management/screens' -type f -name 'dashboard-*' 2>/dev/null | grep -q ."
+        verify: "find 'project-management/screens' -type f -name 'dashboard-*' 2>/dev/null | grep -q ."
     outputs: [dashboard-spec, dashboard-mockups]
   - id: m3
     title: Design Sign-Off (Hard Gate)
@@ -148,7 +148,7 @@ milestones:
     title: Implementation
     exit_criteria:
       - text: "implementation index exists listing route, component, data-module, and test file paths"
-        verify: "test -s '{inputs.repo_path}/project-management/dashboard-impl.md' && grep -q '^route:' '{inputs.repo_path}/project-management/dashboard-impl.md'"
+        verify: "test -s 'project-management/dashboard-impl.md' && grep -q '^route:' 'project-management/dashboard-impl.md'"
       - text: "implementation notes record the local dev URL and a render marker string"
         verify: "grep -q '^local_url:' '{runs_dir}/impl-notes.md' && grep -q '^render_marker:' '{runs_dir}/impl-notes.md'"
       - text: "the dashboard route renders locally at the recorded local_url containing the recorded render marker"
@@ -195,7 +195,7 @@ steps:
     outputs: [dashboard-spec]
     done_when:
       - text: "spec has all five skeleton sections and no TBD cells"
-        verify: "for s in 'Purpose' 'Metrics Inventory' 'Layout' 'States' 'Interactions'; do grep -q \"$s\" '{inputs.repo_path}/project-management/dashboard-spec.md' || exit 1; done && ! grep -q 'TBD' '{inputs.repo_path}/project-management/dashboard-spec.md'"
+        verify: "for s in 'Purpose' 'Metrics Inventory' 'Layout' 'States' 'Interactions'; do grep -q \"$s\" 'project-management/dashboard-spec.md' || exit 1; done && ! grep -q 'TBD' 'project-management/dashboard-spec.md'"
     idempotent: true
     depends_on: [s1]
   - id: s3
@@ -206,7 +206,7 @@ steps:
     outputs: [dashboard-mockups]
     done_when:
       - text: "at least one dashboard-* wireframe/mockup file exists"
-        verify: "find '{inputs.repo_path}/project-management/screens' -type f -name 'dashboard-*' 2>/dev/null | grep -q ."
+        verify: "find 'project-management/screens' -type f -name 'dashboard-*' 2>/dev/null | grep -q ."
     idempotent: true
     depends_on: [s2]
   - id: s4
@@ -245,7 +245,7 @@ steps:
     outputs: [dashboard-impl-index]
     done_when:
       - text: "implementation index written with route and file paths"
-        verify: "test -s '{inputs.repo_path}/project-management/dashboard-impl.md' && grep -q '^route:' '{inputs.repo_path}/project-management/dashboard-impl.md'"
+        verify: "test -s 'project-management/dashboard-impl.md' && grep -q '^route:' 'project-management/dashboard-impl.md'"
       - text: "local render verified via recorded local_url + render marker"
         verify: "curl -sf \"$(awk '/^local_url:/{print $2}' '{runs_dir}/impl-notes.md')\" | grep -qF \"$(awk '/^render_marker:/{print $2}' '{runs_dir}/impl-notes.md')\""
     idempotent: true
@@ -292,6 +292,7 @@ steps:
 
 checklists:
   preflight:
+    - "the working directory IS the target repo root ({inputs.repo_path}) — artifact and verify paths are relative to it"
     - "target repo path exists, is a git repository, and sits on the branch the work should land on (feature branch off develop per fleet policy — never main directly)"
     - "the metrics source is reachable — inline list acknowledged, or doc path readable"
     - "the app's local dev server toolchain is available (mix for Elixir/Hologram, node for react-next / lit-island)"

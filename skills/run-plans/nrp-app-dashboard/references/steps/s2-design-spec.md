@@ -1,6 +1,6 @@
 # s2 — Author the dashboard spec
 
-Author `{inputs.repo_path}/project-management/dashboard-spec.md` from the skeleton at
+Author `project-management/dashboard-spec.md` from the skeleton at
 `{plan_root}/assets/dashboard-spec-skeleton.md` — copy it, fill it, delete nothing.
 The five sections (Purpose, Metrics Inventory, Layout, States, Interactions) are the
 m2 gate; every inventory cell must be filled (a `TBD` anywhere fails the gate).

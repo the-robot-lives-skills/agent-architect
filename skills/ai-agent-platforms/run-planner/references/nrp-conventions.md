@@ -135,7 +135,8 @@ with zero extra consumers.
 
 ## 7. Registration checklist (repo-published plans)
 
-1. Skills-repo worktree off `develop`; plan skill under its domain category.
+1. Skills-repo worktree off `develop`; plan skill under `skills/run-plans/nrp-<slug>/`
+   (per §3).
 2. `catalog.yaml` entry (`category:` = matching logical key), `categories.yaml` skills
    list, `README.md` catalog row, `tags.yaml` only for genuinely new tags,
    `docs/layout/skill-packages.md` row.

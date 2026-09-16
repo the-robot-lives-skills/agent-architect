@@ -67,7 +67,7 @@ rubric ≥ 7.0/10. A plan failing here does not run — fix the plan, not the ba
 | Gate quality (B) | 30% | vibes | mixed | every gate evidence-backed, sabotage-tested |
 | Executability (C) | 25% | ambiguous steps | gaps | fresh-agent-executable from step alone |
 | Manifest validity (A) | 15% | E-class errors | warnings | clean, warnings dispositioned |
-| Interop (D) | 15% | missing fallbacks | partial | advisory+acyclic+documented |
+| Interop (D) | 15% | missing fallbacks | partial | advisory+cycle-safe+documented |
 | Depth (guides, E) | 10% | stubs | thin | genuine domain depth where steps need it |
 | Versioning/placement (F) | 5% | absent | partial | changelog current, placement correct |
 

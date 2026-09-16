@@ -1,7 +1,7 @@
 # s3 — Wireframe the layout at production density
 
 Produce the wireframe/mockup files under
-`{inputs.repo_path}/project-management/screens/`, named `dashboard-*` (e.g.
+`project-management/screens/`, named `dashboard-*` (e.g.
 `dashboard-wireframe.md`, `dashboard-mockup.svg`). At least one file is the gate; the
 sign-off step (s4) critiques what these files contain, so they must carry the real
 layout, not a mood board.
@@ -48,6 +48,6 @@ tile value/delta composition.
 ## Done when
 
 - At least one `dashboard-*` file exists under
-  `{inputs.repo_path}/project-management/screens/`.
+  `project-management/screens/`.
 - The file(s) cover the full layout from the spec (all rows), the state treatments,
   and the filter bar.
