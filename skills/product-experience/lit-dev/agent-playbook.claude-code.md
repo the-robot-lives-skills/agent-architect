@@ -213,6 +213,48 @@ steps:
       Vue: Add isCustomElement to Vite config
 ```
 
+### Workflow 6: Add or update a tobor-kit Lit family
+
+**Trigger**: User wants a new or existing component in `Portfolio/Libs/tobor-kit`
+
+```yaml
+steps:
+  - name: Read kit conventions
+    action: read
+    files:
+      - Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md
+    details: |
+      Mandatory. Family tree, configurator schema, docs/, examples/ languages,
+      Cypress stub shape. Existing layout yields to this spec.
+
+  - name: Read the family and the name freeze
+    action: read
+    files:
+      - Portfolio/Libs/tobor-kit/web/src/components/<slug>/
+      - Portfolio/Libs/tobor-kit/web/registry.yaml
+      - noizu-tobor-kit.md
+      - noizu-bdd-cypress.md
+
+  - name: Scaffold or retrofit the family tree
+    action: code
+    details: |
+      Match CONVENTIONS.md §2 exactly:
+      - configurator.ts exporting ConfiguratorSchema from web/src/configurator-schema.ts
+      - docs/configuration.md and docs/backend-requirements.md
+      - examples/{html,elixir,go,python,ts,js,rust}/ (all seven, even if backend is none)
+      - test/unit/ (move web/test/<slug>.test.ts here), test/e2e/<tag>.cy.ts,
+        test/steps.ts, test/asserts.ts, test/commands.ts
+      Do not reimplement elixir/ go/ backend/ inside examples/.
+      Do not invent data/lit-components.yaml in the kit repo.
+
+  - name: Register
+    action: code
+    details: |
+      web/registry.yaml tag entry (string attrs, data-cy, events).
+      package.json exports map. React wrapper for new tags.
+      logical-layout/<slug>/ symlink. Host catalog is a follow-up in the host repo.
+```
+
 ## Reference Loading Strategy
 
 Load references just-in-time based on the task:
@@ -226,6 +268,7 @@ Load references just-in-time based on the task:
 | Framework integration | framework-integration | — |
 | Testing | testing-publishing | — |
 | SSR | ssr | lifecycle |
+| tobor-kit family | **kit `docs/CONVENTIONS.md`**, noizu-tobor-kit, noizu-bdd-cypress | cdn-deploy |
 
 ## Key Reminders
 
@@ -237,3 +280,4 @@ Load references just-in-time based on the task:
 6. **Test in real browsers** — not jsdom
 7. **Include HTMLElementTagNameMap** declarations for type safety
 8. **Properties down, events up** — the composition law
+9. **tobor-kit work starts with `docs/CONVENTIONS.md`** — layout, configurator, examples, Cypress stubs; do not invent a kit-root catalog YAML

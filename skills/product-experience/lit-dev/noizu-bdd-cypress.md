@@ -1,7 +1,22 @@
 # Noizu Integration: BDD-Style Cypress Testing for Lit Islands
 
 How Noizu verifies lit components end-to-end. Repo layout: [noizu-tobor-kit.md](noizu-tobor-kit.md).
+**Per-family stub location and helper API: `Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` §7.**
 Deploy: [noizu-cdn-deploy.md](noizu-cdn-deploy.md).
+
+Kit families ship loadable Cypress helpers next to the element:
+
+```
+web/src/components/<slug>/test/
+  e2e/<tag>.cy.ts    # stub spec (Given/When/Then in describe/it)
+  steps.ts           # actions a host spec can import
+  asserts.ts         # mount-proof + behavior asserts
+  commands.ts        # optional Cypress.Commands.add wrappers
+```
+
+Host apps import those modules (or load `commands.ts` from `supportFile`) rather
+than rewriting mount-proof logic. Shared helpers: `web/src/lit-test/cypress.ts`.
+`web/cypress.config.ts` `specPattern` includes `src/components/**/test/e2e/**/*.cy.ts`.
 
 ## Conventions (reference: infra.noizu.com)
 

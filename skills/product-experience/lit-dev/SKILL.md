@@ -5,6 +5,7 @@ description: >-
   SSR, testing, packaging, framework integration, and Lit 2 migration. Use for
   LitElement, lit-html, decorators, directives, signals, contexts, tasks, or custom elements.
   For Noizu portfolio work, also covers the tobor-kit component toolkit (@noizu/tobor-kit),
+  docs/CONVENTIONS.md family layout (configurator, backend examples, Cypress stubs),
   CDN island deployment to cdn.derobot.is, and BDD-style Cypress verification of lit islands.
 extended_description: >
   Design and implement production-ready Lit v3 web components, from single elements
@@ -63,9 +64,10 @@ This skill transforms component requirements into production-ready Lit v3 web co
 - **Publishing components to npm** — Package.json config, build pipeline, what NOT to bundle
 - **Setting up component testing** — Web Test Runner, browser-based testing, shadow DOM queries
 - **Understanding Lit internals** — Lifecycle, update batching, Constructable Stylesheets, template parsing
-- **Noizu toolkit work (tobor-kit)** — Where shared components go, registry/catalog entries, React wrappers, npm + CDN distribution
+- **Noizu toolkit work (tobor-kit)** — Where shared components go, family layout, configurator entries, registry/catalog, React wrappers, npm + CDN distribution
+- **Laying out a tobor-kit Lit family** — `docs/CONVENTIONS.md` is mandatory reading before creating or changing a component
 - **Deploying islands to the Noizu CDN** — publish-cdn.sh runbook, vendor bundles, import maps, CORS/purge gotchas
-- **BDD/Cypress testing of lit islands** — Mount-proof assertions, error-state absence checks, CI smoke wiring
+- **BDD/Cypress testing of lit islands** — Per-family `test/` stubs, mount-proof assertions, error-state absence checks, CI smoke wiring
 
 > For landing pages showcasing a component library, see the **user-experience-engineer** skill — its `references/outputs/landing-pages.md` covers landing-page patterns.
 > For SEO optimization of component documentation sites, see the **seo-guru** skill — its `kb/01-ai-seo-complete-guide.md` covers AI-era SEO.
@@ -152,6 +154,16 @@ declare global {
 ```
 
 ## Design Workflow
+
+### Phase 0: Noizu toolkit families (mandatory when the work is in tobor-kit)
+
+Before scaffolding or editing a component under `Portfolio/Libs/tobor-kit/web/src/components/`:
+
+1. **Read** `Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` in full. That file is the source of truth for family layout. The existing tree is a starting point; the spec wins on conflict.
+2. Follow the checklist in CONVENTIONS.md §9 (configurator entry, `docs/configuration.md`, `docs/backend-requirements.md`, seven-language `examples/`, per-family `test/` Cypress stubs, registry + exports).
+3. Do **not** invent a parallel catalog YAML in the kit repo. Host catalogs (e.g. `infra.noizu.com/data/lit-components.yaml`) derive from `configurator.ts` + `web/registry.yaml`.
+
+This skill does not duplicate that tree. If CONVENTIONS.md and this skill disagree on kit layout, CONVENTIONS.md wins.
 
 ### Phase 1: Component Specification
 
@@ -265,9 +277,10 @@ Property change / requestUpdate()
 | **Framework interop** | `lit-v3-framework-integration.md` |
 | **Upgrading from Lit 2** | `lit-v3-migration.md` |
 | **Full design system example** | `worked-example-design-system.md` |
-| **Noizu toolkit: component placement, standalone pages, Elixir-backed components** | `noizu-tobor-kit.md` |
+| **Noizu toolkit: family layout, configurator, examples, e2e stubs** | **`Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` first**, then `noizu-tobor-kit.md` |
+| **Noizu toolkit: placement, standalone pages, Elixir-backed components** | `noizu-tobor-kit.md` |
 | **Noizu CDN deployment (publish-cdn.sh, vendor bundles, gotchas)** | `noizu-cdn-deploy.md` |
-| **Noizu BDD/Cypress testing of islands** | `noizu-bdd-cypress.md` |
+| **Noizu BDD/Cypress testing of islands** | `noizu-bdd-cypress.md` (stubs live in each family `test/` per CONVENTIONS.md) |
 
 ## Related Skills
 
@@ -301,9 +314,10 @@ Property change / requestUpdate()
 - [lit-v3-migration.md](references/lit-v3-migration.md) — Lit 2 → 3 breaking changes, decorator migration, upgrade strategy
 
 **Noizu Integration** (Portfolio-specific; read when working in Noizu repos):
-- [noizu-tobor-kit.md](references/noizu-tobor-kit.md) — tobor-kit toolkit repo (`Portfolio/Libs/tobor-kit`), component placement rules, standalone lit pages via import map, Elixir-backed components
-- [noizu-cdn-deploy.md](references/noizu-cdn-deploy.md) — publish-cdn.sh runbook, vendor lit bundles, CORS/Cloudflare-purge/local-port gotchas
-- [noizu-bdd-cypress.md](references/noizu-bdd-cypress.md) — BDD-style Cypress conventions for lit islands: mount-proof assertions, error-state checks, CI smoke wiring
+- **`Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md`** — **mandatory** family layout: configurator.ts, docs/, examples/{elixir,go,python,ts,js,rust,html}, test/{unit,e2e,steps,asserts}. Not bundled in this skill; always read from the kit repo.
+- [noizu-tobor-kit.md](noizu-tobor-kit.md) — placement rules, standalone lit pages via import map, Elixir-backed components (defers layout to CONVENTIONS.md)
+- [noizu-cdn-deploy.md](noizu-cdn-deploy.md) — publish-cdn.sh runbook, vendor lit bundles, CORS/Cloudflare-purge/local-port gotchas
+- [noizu-bdd-cypress.md](noizu-bdd-cypress.md) — BDD-style Cypress conventions; per-family stubs are defined in CONVENTIONS.md
 
 **Execution**:
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows
