@@ -48,6 +48,10 @@ nrp-<slug>/
   for the whole executable-plan family (fleet directive 2026-09-16, superseding the
   earlier "no plans/ subcategory" guidance). The `nrp-` prefix plus this subfolder make
   plans discoverable without scattering them across domain categories.
+- **`skills/run-plans/all/`** is the symlink index — one relative link per plan. It is the
+  reference/install surface for harnesses (Claude Code, Codex, Grok): point installers or
+  `skills[].ref` paths at `all/` once instead of registering every plan individually.
+  Regenerate links after adding/removing plans; never author inside `all/`.
 - **Project-local plans** (one-off, single project) live inside the target project —
   e.g. `<project>/project-management/plans/nrp-<slug>/` — following the same layout.
   Project-local plans still obey naming, manifest, and quality rules; they simply skip
