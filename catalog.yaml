@@ -1,8 +1,8 @@
 # llm-toolkit skill catalog for monorepo skills/
 # Point llm-toolkit skill config at this file:
 #   catalog: /path/to/Noizu/skills/catalog.yaml
-# Keys match skill directory names. Each skill lives at
-# skills/<category-dir>/<name>/ (knowledge-base stays at repo root);
+# Keys match skill directory names. Every skill lives at
+# skills/<category-dir>/<name>/;
 # `category` maps to categories.yaml. This file carries metadata only —
 # it holds no paths, so the layout change needs no per-entry edits.
 # NOTE: skill-manage/llm-toolkit source scans are one level deep; point
@@ -139,6 +139,13 @@ skills:
     work_types: [qa, feature-dev, testing]
     providers: [claude, codex, grok]
     notes: "Test strategy, authoring, and audit across xUnit patterns, test doubles, fixtures, mutation testing, coverage adequacy, pairwise/PBT/MBT, fuzzing, contract tests, and UI automation; for foreman teams also owns the QA gate's approve/reject verdict authority against acceptance criteria (Workflow 7 qa-gate)"
+    category: agents
+
+  code-auditor:
+    tags: [review, security, quality, audit]
+    work_types: [audit, qa, security]
+    providers: [claude, codex, grok]
+    notes: "Staff-engineer code review — severity-ranked findings across correctness, security, and style with file:line evidence and concrete fixes"
     category: agents
 
   run-planner:

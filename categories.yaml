@@ -1,6 +1,6 @@
 # Skill category index for monorepo skills/
-# Mirrors skills/README.md groupings. Names are canonical; each skill lives at
-# skills/<category-dir>/<skill-name>/ (knowledge-base stays at repo root).
+# Mirrors skills/README.md groupings. Names are canonical; every skill lives at
+# skills/<category-dir>/<skill-name>/.
 # catalog.yaml references these via each skill's `category` field.
 # NOTE: llm-toolkit's one-level source scans (packages/api listSkillDirs,
 # skill-manage scan_skills) do NOT descend into category dirs — point source
@@ -58,6 +58,7 @@ categories:
       - team-member
       - pubsub-monitor
       - sdet-engineer
+      - code-auditor
       - run-planner
 
   mobile-desktop:
