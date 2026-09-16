@@ -58,6 +58,7 @@ categories:
       - team-member
       - pubsub-monitor
       - sdet-engineer
+      - run-planner
 
   mobile-desktop:
     title: Mobile & Desktop Engineering
@@ -134,3 +135,41 @@ categories:
       - skill-evaluator
       - game-design
       - site-walkthrough
+
+  plans:
+    title: Run Plans
+    description: Executable nrp-* run plan skills — gated, resumable workflow runbooks
+    skills:
+      - nrp-a11y-audit
+      - nrp-app-dashboard
+      - nrp-arch-refresh
+      - nrp-branch-consolidation
+      - nrp-ci-pipeline
+      - nrp-code-audit
+      - nrp-content-pipeline
+      - nrp-coverage-campaign
+      - nrp-go-live-hostname
+      - nrp-landing-page
+      - nrp-launch
+      - nrp-layout-refresh
+      - nrp-marketing-plan
+      - nrp-migrate-k8-config
+      - nrp-niche-validation
+      - nrp-perf-audit
+      - nrp-ppc-campaign
+      - nrp-proposal
+      - nrp-refactor
+      - nrp-release-promote
+      - nrp-repo-hydrate
+      - nrp-rnd-study
+      - nrp-schema-refresh
+      - nrp-sdlc-cycle
+      - nrp-seo-audit
+      - nrp-seo-baseline
+      - nrp-site-walkthrough
+      - nrp-spike
+      - nrp-sso-smoke
+      - nrp-story-to-release
+      - nrp-test-hardening
+      - nrp-theme
+      - nrp-threat-model

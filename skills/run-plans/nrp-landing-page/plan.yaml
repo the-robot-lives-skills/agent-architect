@@ -1,0 +1,373 @@
+schema: noizu.run-plan/v1
+name: nrp-landing-page
+title: Landing Page (stub to live)
+description: >-
+  Turns a planning stub or product repo into a shipped, verified public landing page:
+  intake of the stub concept and domain, full copy authored under campaign-voice
+  conventions, eval-gated media art with a 1200x630 OG share card, a built page with the
+  SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
+  repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
+  verification record proving the served page matches the authored copy.
+version: 0.1.0
+changelog:
+  - version: 0.1.0
+    date: 2026-09-16
+    changes:
+      - "initial draft — declared handoff target of nrp-marketing-plan"
+
+inputs:
+  - id: repo
+    ask: "Path to the stub/product repo hosting the landing page (the run's working directory should be its root)?"
+    from: user
+    required: true
+    dest: run_context.repo
+  - id: domain
+    ask: "Public hostname the landing will serve on (e.g. run-claude.therobot.work)?"
+    from: user
+    required: true
+    dest: run_context.domain
+  - id: product
+    ask: "What product/concept is this landing for? One paragraph: the pitch, the audience, and the one action visitors should take."
+    from: user
+    required: true
+    dest: run_context.product
+  - id: voice
+    ask: "Tone / campaign constraints? (enter to skip)"
+    from: user
+    required: false
+    default: "clear product voice; no campaign framing; standard footer and link-back conventions"
+    dest: run_context.voice
+  - id: art_note
+    ask: "Art direction notes or constraints? (enter to skip)"
+    from: user
+    required: false
+    default: "product-appropriate; run the mockup-direction loop (3-5 directions, user gate before generation)"
+    dest: run_context.art_note
+  - id: landing_dir
+    ask: "Directory inside the repo where the landing's built files live? (enter for site/)"
+    from: default
+    required: false
+    default: "site"
+    dest: run_context.landing_dir
+
+runs_dir: runs/{plan.name}/{run_id}
+
+artifacts:
+  - id: copy-deck
+    path: "{inputs.landing_dir}/copy.md"
+    must_exist: true
+    description: "Full landing copy: Hero, Problem, Product, CTA and supporting sections, footer conventions applied"
+  - id: page
+    path: "{inputs.landing_dir}/index.html"
+    must_exist: true
+    description: "The built landing page (static single file, or the repo stack's rendered landing entry)"
+  - id: og-image
+    path: "{inputs.landing_dir}/assets/og-image.png"
+    must_exist: true
+    description: "OG share card, exactly 1200x630"
+  - id: robots
+    path: "{inputs.landing_dir}/robots.txt"
+    must_exist: true
+    description: "Crawler rules with sitemap pointer"
+  - id: sitemap
+    path: "{inputs.landing_dir}/sitemap.xml"
+    must_exist: true
+    description: "Single-URL sitemap naming the canonical domain"
+  - id: llms-txt
+    path: "{inputs.landing_dir}/llms.txt"
+    must_exist: true
+    description: "LLM-facing summary naming the product and canonical URL"
+
+acceptance_criteria:
+  - "https://{inputs.domain} returns HTTP 200 and the served HTML contains the hero headline and primary call-to-action recorded in {inputs.landing_dir}/copy.md"
+  - "the served og:image tag resolves over HTTPS to a 1200x630 image"
+  - "robots.txt, sitemap.xml, and llms.txt are live at https://{inputs.domain} and name the canonical domain"
+  - "the launch record at {runs_dir}/launch-verify.md states which checks ran, their results, and the deployed image or commit that is live"
+
+skills:
+  - name: marketing
+    phase: m2
+    purpose: "landing-copy frameworks: hook/promise/proof/CTA structure and message hierarchy"
+    fallback: "structure copy from the skeleton at assets/landing-copy-skeleton.md (hook, what it is, proof, CTA) and from prior portfolio landings; note the degradation in the run log"
+  - name: media-generator
+    phase: m3
+    purpose: "authoring schema-0.4 .media.prompt files and running generate-media-prompt for hero/section art and the OG card"
+    fallback: "author .media.prompt YAML directly using the schema keys documented in references/steps/s5-art-directions.md and run the CLI without skill coaching; note the degradation"
+  - name: graphic-designer
+    phase: m3
+    purpose: "art-direction critique pass on generated candidates before any asset ships"
+    fallback: "apply the inline critique checklist in references/steps/s6-generation-loop.md (contrast, hierarchy, negative space, text integrity) and eyeball every candidate; note the degradation"
+  - name: seo-guru
+    phase: m4
+    purpose: "baseline meta, JSON-LD, and llms.txt conventions"
+    fallback: "apply the minimal meta set in references/steps/s8-seo-meta.md verbatim (title/description/og/twitter/canonical plus Organization JSON-LD); note the degradation"
+
+plans:
+  - name: nrp-marketing-plan
+    relationship: prerequisite
+    purpose: "positioning and messaging feed the copy; when its positioning doc exists, read it at intake — otherwise milestone m2 falls back to the skeleton's inline structure"
+  - name: nrp-release-promote
+    relationship: handoff
+    purpose: "after this plan's release merge, any further promotion/fleet-rollout steps belong to nrp-release-promote"
+
+milestones:
+  - id: m1
+    title: Intake & Domain Confirmation
+    exit_criteria:
+      - text: "intake notes exist and are non-empty"
+        verify: "test -s {runs_dir}/intake-notes.md"
+      - text: "the public domain is recorded in the intake notes"
+        verify: "grep -qF '{inputs.domain}' {runs_dir}/intake-notes.md"
+      - text: "the repo checkout is on a feature/worktree branch, not main"
+        verify: "test \"$(git rev-parse --abbrev-ref HEAD)\" != main"
+    on_fail:
+      repair_attempts: 2
+      then: escalate
+
+  - id: m2
+    title: Content Authoring
+    exit_criteria:
+      - text: "copy deck exists and is non-empty"
+        verify: "test -s {inputs.landing_dir}/copy.md"
+      - text: "copy deck carries at least four top-level sections"
+        verify: "test $(grep -c '^## ' {inputs.landing_dir}/copy.md) -ge 4"
+      - text: "no placeholder text remains"
+        verify: "test $(grep -ciE 'TODO|TBD|lorem ipsum' {inputs.landing_dir}/copy.md) -eq 0"
+      - text: "voice/campaign constraints honored — runner inspects: when the recorded voice constraints invoke campaign or satire framing, page copy stays in character with exactly ONE footer disclosure line linking a plain-language about page, metadata still discloses, and all link-backs use the brand named in the intake notes"
+    outputs: [copy-deck]
+    on_fail:
+      repair_attempts: 2
+      then: escalate
+
+  - id: m3
+    title: Media Art
+    exit_criteria:
+      - text: "at least one eval-gated .media.prompt exists for the landing art"
+        verify: "test $(find media {inputs.landing_dir}/assets -name '*.media.prompt' 2>/dev/null | wc -l) -ge 1"
+      - text: "media eval results recorded (pass/fail per candidate, rejects honored)"
+        verify: "test -s {runs_dir}/media-eval.md"
+      - text: "OG share card is exactly 1200x630"
+        verify: "{plan_root}/bundled/verify-landing.sh og {inputs.landing_dir}/assets/og-image.png"
+    outputs: [og-image]
+    on_fail:
+      repair_attempts: 2
+      then: escalate
+
+  - id: m4
+    title: Build & SEO/Meta
+    exit_criteria:
+      - text: "page, robots, sitemap, and llms.txt exist with content and OG dimensions verified"
+        verify: "{plan_root}/bundled/verify-landing.sh local {inputs.landing_dir}"
+      - text: "the page embeds structured data (JSON-LD)"
+        verify: "grep -q 'application/ld+json' {inputs.landing_dir}/index.html"
+      - text: "llms.txt names the canonical URL"
+        verify: "grep -qF 'https://{inputs.domain}' {inputs.landing_dir}/llms.txt"
+    outputs: [page, robots, sitemap, llms-txt]
+    on_fail:
+      repair_attempts: 2
+      then: escalate
+
+  - id: m5
+    title: Release
+    exit_criteria:
+      - text: "release notes record a feature PR into develop"
+        verify: "grep -qE 'https://[^ ]+/(pull|pulls)/[0-9]+' {runs_dir}/release-notes.md"
+      - text: "release notes record the user-confirmed release merge"
+        verify: "grep -qi 'merged' {runs_dir}/release-notes.md"
+    on_fail:
+      repair_attempts: 1
+      then: escalate
+
+  - id: m6
+    title: Live Verify
+    exit_criteria:
+      - text: "live site serves the copy markers over HTTPS with og:image resolving and SEO files live"
+        verify: "{plan_root}/bundled/verify-landing.sh live https://{inputs.domain} {runs_dir}/markers.txt"
+      - text: "launch record written with check results and the live revision"
+        verify: "test -s {runs_dir}/launch-verify.md"
+    on_fail:
+      repair_attempts: 2
+      then: escalate
+
+steps:
+  - id: s1
+    milestone: m1
+    title: Gather stub and product context
+    instructions: "Read the planning stub and product docs in {inputs.repo}: _planning concept notes, README, design/ or product-management/ intent docs, and any positioning doc left by nrp-marketing-plan. Capture in {runs_dir}/intake-notes.md: the concept, audience, the ONE action visitors should take, the link-back brand to use, and any campaign-class constraints. Recorded pitch: {inputs.product}"
+    outputs: []
+    done_when:
+      - text: "intake notes exist and are non-empty"
+        verify: "test -s {runs_dir}/intake-notes.md"
+    idempotent: true
+
+  - id: s2
+    milestone: m1
+    title: Confirm repo, domain, and constraints
+    instructions: "Verify the working directory is the root of {inputs.repo} and the checkout sits on a feature/worktree branch off develop. Confirm {inputs.domain} is an owned zone or an owned naming parent per the repo-to-site conventions (prefer owned parents over new registrations). Append the domain, its ownership source, and the voice/art constraints ({inputs.voice}, {inputs.art_note}) to the intake notes."
+    outputs: []
+    done_when:
+      - text: "the public domain is recorded in the intake notes"
+        verify: "grep -qF '{inputs.domain}' {runs_dir}/intake-notes.md"
+    idempotent: true
+
+  - id: s3
+    milestone: m2
+    title: Draft the copy skeleton
+    guide: references/steps/s3-copy.md
+    skills: [marketing]
+    outputs: [copy-deck]
+    done_when:
+      - text: "copy deck carries at least four top-level sections"
+        verify: "test $(grep -c '^## ' {inputs.landing_dir}/copy.md) -ge 4"
+    idempotent: true
+
+  - id: s4
+    milestone: m2
+    title: Write full copy under campaign-voice conventions
+    guide: references/steps/s4-voice-conventions.md
+    skills: [marketing]
+    outputs: [copy-deck]
+    done_when:
+      - text: "hero and CTA sections carry real copy"
+        verify: "grep -q '^## Hero' {inputs.landing_dir}/copy.md && grep -q '^## CTA' {inputs.landing_dir}/copy.md"
+      - text: "no placeholder text remains"
+        verify: "test $(grep -ciE 'TODO|TBD|lorem ipsum' {inputs.landing_dir}/copy.md) -eq 0"
+    idempotent: true
+
+  - id: s5
+    milestone: m3
+    title: Author art directions and .media.prompt files
+    guide: references/steps/s5-art-directions.md
+    skills: [media-generator]
+    outputs: []
+    done_when:
+      - text: "art plan recorded with the approved direction set"
+        verify: "test -s {runs_dir}/art-plan.md"
+      - text: "at least one .media.prompt authored"
+        verify: "test $(find media {inputs.landing_dir}/assets -name '*.media.prompt' 2>/dev/null | wc -l) -ge 1"
+    idempotent: true
+
+  - id: s6
+    milestone: m3
+    title: Generate, evaluate, and select art (user-gated)
+    guide: references/steps/s6-generation-loop.md
+    skills: [media-generator, graphic-designer]
+    outputs: [og-image]
+    confirmation: user
+    done_when:
+      - text: "media eval results recorded"
+        verify: "test -s {runs_dir}/media-eval.md"
+      - text: "OG share card is exactly 1200x630"
+        verify: "{plan_root}/bundled/verify-landing.sh og {inputs.landing_dir}/assets/og-image.png"
+    idempotent: true
+
+  - id: s7
+    milestone: m4
+    title: Build the landing page
+    instructions: "Implement the page from the copy deck and selected art into {inputs.landing_dir}/index.html, matching the repo's actual stack (single static file for stub landings; the repo's Hologram/Next app page where one exists). Reference art by the exact filenames the .media.prompt outputs declare. Keep the page dependency-light and mobile-width safe."
+    outputs: [page]
+    done_when:
+      - text: "page exists and references its assets"
+        verify: "test -s {inputs.landing_dir}/index.html && grep -q 'assets/' {inputs.landing_dir}/index.html"
+    idempotent: true
+
+  - id: s8
+    milestone: m4
+    title: SEO and metadata baseline
+    guide: references/steps/s8-seo-meta.md
+    skills: [seo-guru]
+    outputs: [page, robots, sitemap, llms-txt]
+    done_when:
+      - text: "page embeds JSON-LD structured data"
+        verify: "grep -q 'application/ld+json' {inputs.landing_dir}/index.html"
+      - text: "llms.txt names the canonical URL"
+        verify: "grep -qF 'https://{inputs.domain}' {inputs.landing_dir}/llms.txt"
+    idempotent: true
+
+  - id: s9
+    milestone: m4
+    title: Local verification pass
+    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact."
+    outputs: [page]
+    done_when:
+      - text: "bundled local checker exits zero"
+        verify: "{plan_root}/bundled/verify-landing.sh local {inputs.landing_dir}"
+    idempotent: true
+
+  - id: s10
+    milestone: m5
+    title: Feature branch and PR into develop
+    instructions: "Commit the landing work on the current feature branch, push, and open a PR targeting develop. Reuse an existing branch/PR if one is already open for this work. Write the PR URL and a one-paragraph change summary into {runs_dir}/release-notes.md."
+    outputs: []
+    done_when:
+      - text: "release notes record a feature PR"
+        verify: "grep -qE 'https://[^ ]+/(pull|pulls)/[0-9]+' {runs_dir}/release-notes.md"
+    idempotent: true
+
+  - id: s11
+    milestone: m5
+    title: Release merge (user-confirmed)
+    confirmation: user
+    instructions: "Only after the user explicitly authorizes the release: merge the feature PR into develop, then execute the manual develop-into-main release merge (regular merge commit, never squash — CI builds the sha image, bumps the chart tag, and ArgoCD syncs). Record both merge SHAs and the authorized release in {runs_dir}/release-notes.md. Do not duplicate nrp-release-promote steps here; hand off instead."
+    outputs: []
+    done_when:
+      - text: "release notes record the release merge"
+        verify: "grep -qi 'merged' {runs_dir}/release-notes.md"
+    idempotent: false
+
+  - id: s12
+    milestone: m6
+    title: Live verification and launch record
+    guide: references/steps/s12-live-verify.md
+    outputs: []
+    done_when:
+      - text: "copy markers file ready (at least two lines)"
+        verify: "test $(wc -l < {runs_dir}/markers.txt) -ge 2"
+      - text: "live checker passes"
+        verify: "{plan_root}/bundled/verify-landing.sh live https://{inputs.domain} {runs_dir}/markers.txt"
+      - text: "launch record written"
+        verify: "test -s {runs_dir}/launch-verify.md"
+    idempotent: true
+
+checklists:
+  preflight:
+    - "working directory is the root of the target repo and is writable"
+    - "checkout is a worktree or feature branch off develop — never main"
+    - "target domain is an owned zone or owned naming parent per the repo-to-site conventions"
+  final:
+    - "no placeholder or lorem text remains in any shipped file"
+    - "campaign-class landings: exactly one satire/parody disclosure line, in the footer, linking the plain-language about page"
+    - "all link-backs point at the brand recorded in the intake notes"
+
+utilities:
+  cli:
+    - id: awk
+      check: "command -v awk"
+      install_hint: "brew install gawk  # or your platform's awk"
+      required: true
+    - id: curl
+      check: "command -v curl"
+      install_hint: "curl is preinstalled on macOS; brew install curl otherwise"
+      required: true
+    - id: sips
+      check: "command -v sips"
+      install_hint: "macOS built-in; the bundled checker falls back to file(1) elsewhere"
+      required: false
+    - id: gh
+      check: "command -v gh"
+      install_hint: "brew install gh"
+      required: false
+  bundled:
+    - id: verify-landing
+      path: bundled/verify-landing.sh
+      check: "test -x {plan_root}/bundled/verify-landing.sh"
+      purpose: "m4/m6 gate verifier: 'local <dir>' checks page/robots/sitemap/llms.txt non-empty plus OG 1200x630; 'live <url> <markers>' checks HTTPS 200, marker phrases present in served HTML, og:image resolving to an image, and robots/sitemap/llms.txt live"
+      required: true
+
+x-voice-rules: >-
+  Campaign-class content rules are load-bearing: satire disclosure lives in ONE footer
+  line plus a plain-language about page, never throughout the copy; metadata/og
+  description still discloses; guilt-neutral phrasing (presumed innocent, no
+  conviction puns); never synthesize a real person's likeness — faceless/nameless art
+  instead; link-backs use the brand recorded at intake (campaign sites default to
+  TheRobotsRise).
