@@ -4,6 +4,17 @@ Where shared Noizu Lit components live, how they are organized, and how standalo
 pages consume them. Deploy mechanics are in [noizu-cdn-deploy.md](noizu-cdn-deploy.md);
 testing is in [noizu-bdd-cypress.md](noizu-bdd-cypress.md).
 
+## Family layout (mandatory)
+
+**Read `Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` before creating or changing
+a kit component.** That file is the source of truth for the per-family tree
+(configurator entry, `docs/configuration.md`, `docs/backend-requirements.md`,
+`examples/{elixir,go,python,ts,js,rust,html}/`, `test/{unit,e2e,steps,asserts}`).
+The existing tree is a starting point; CONVENTIONS.md wins on conflict.
+
+This skill file covers placement, CDN islands, and host pages. It does **not**
+restate the family tree.
+
 ## The Toolkit Repo
 
 **`Portfolio/Libs/tobor-kit/`** (monorepo submodule; GitHub `the-robot-lives/tobor-kit`).
@@ -13,27 +24,31 @@ This is THE home for common/shared Lit components. npm package: `@noizu/tobor-ki
 
 | Path | Contents |
 |------|----------|
+| `docs/CONVENTIONS.md` | **Family layout spec — read first** |
 | `web/` | The npm package — Lit 3 source, `lit` as peerDependency (never bundled) |
-| `web/src/components/` | Components: guide-panel, robot-avatar, mode-toggle, voice-session, transcript-view, task-menu, tool-list, login-flow, telemetry-toggle |
-| `web/src/components/` (islands) | Portfolio islands: `noizu-waitlist`, `noizu-cookie-consent`, `noizu-cookie-settings`, `noizu-faq` |
-| `web/src/components/mode-toggle/theme.ts` | Theming contract — 14 shared `--tobor-kit-*` tokens |
-| `data/lit-components.yaml` | Component catalog: slug, tag, group, attributes, events, cssVariables, demoHtml, importPath |
-| `registry.yaml` | Component registry |
-| `elixir/`, `go/`, `swift/` | Sibling language surfaces (Guide API backends for elixir-backed components) |
+| `web/src/components/<slug>/` | One folder per family: impl + README + configurator.ts + docs/ + examples/ + test/ |
+| `web/src/configurator-schema.ts` | Shared `ConfiguratorSchema` type |
+| `web/src/components/mode-toggle/theme.ts` | Theming contract — shared `--tobor-kit-*` tokens |
+| `web/registry.yaml` | Tag directory (string attrs, slots, classes, `data-cy`, events). Name freeze. |
+| `elixir/`, `go/`, `swift/`, `backend/` | Production language surfaces — not copied into family `examples/` |
 | `compiler/` | NPL prompt compiler |
 | `schema/`, `openapi/` | Shared schemas |
 | `scripts/publish-cdn.sh` | CDN publishing (see [noizu-cdn-deploy.md](noizu-cdn-deploy.md)) |
 | `web/docs/publish.md` | Verdaccio npm publish runbook |
 
+Host catalog YAML (`infra.noizu.com/data/lit-components.yaml`) is **derived** from
+each family's `configurator.ts` + `web/registry.yaml`. Do not recreate it inside
+tobor-kit.
+
 ### Placement rule — where do new components go?
 
 | Component type | Home |
 |----------------|------|
-| Reusable across portfolio sites (islands, shared UI, design-system pieces) | **tobor-kit** `web/src/components/` + entry in `data/lit-components.yaml` |
+| Reusable across portfolio sites (islands, shared UI, design-system pieces) | **tobor-kit** `web/src/components/<slug>/` laid out per CONVENTIONS.md + `web/registry.yaml` entry |
 | App-specific components (used by exactly one app, not portfolio-facing) | The app's own repo |
 | Infra/hosting concerns (import map, CDN wiring, catalog pages) | The hosting app repo (e.g. `infra.noizu.com`) |
 
-When adding to tobor-kit: follow the per-component exports-map pattern (`import '@noizu/tobor-kit/waitlist'` style), add React wrappers under `./react.js` if the component needs framework interop, and register in `data/lit-components.yaml` so catalog pages pick it up.
+When adding to tobor-kit: follow CONVENTIONS.md §9 (configurator, docs, seven-language examples, Cypress stubs), the per-component exports-map (`import '@noizu/tobor-kit/waitlist'`), React wrappers under `./react.js`, and `web/registry.yaml`. Update the host catalog in the host repo when the kit ships.
 
 ### Build gates
 
@@ -81,7 +96,7 @@ const LIT_IMPORT_MAP = {
 ```
 
 CDN base lives in `lib/lit-components.ts`: `LIT_CDN_BASE = "https://cdn.derobot.is/tobor-kit/latest"`.
-Per-component module URL = `LIT_CDN_BASE` + `importPath` from `data/lit-components.yaml`.
+Per-component module URL = `LIT_CDN_BASE` + `importPath` from the family's `configurator.ts` (host catalogs copy this into `data/lit-components.yaml`).
 **The import map must render before any island module executes** — bare `lit` specifiers
 otherwise throw `Failed to resolve module specifier "lit"` (this error is often masked by
 a simultaneous CORS error; see the deploy gotchas file).
