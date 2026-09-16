@@ -141,6 +141,13 @@ skills:
     notes: "Test strategy, authoring, and audit across xUnit patterns, test doubles, fixtures, mutation testing, coverage adequacy, pairwise/PBT/MBT, fuzzing, contract tests, and UI automation; for foreman teams also owns the QA gate's approve/reject verdict authority against acceptance criteria (Workflow 7 qa-gate)"
     category: agents
 
+  run-planner:
+    tags: [agents, planning, run-plans, meta, quality]
+    work_types: [planning, meta, agents]
+    providers: [claude, codex, grok]
+    notes: "Author nrp-* run plan skills (plan.yaml manifest, evidence-backed milestone gates, bundled utilities) and execute them: checkpointed, resumable, drift-aware runs"
+    category: agents
+
   # ── Mobile & desktop ─────────────────────────────────────────────────────
   ios-mobile-engineer:
     tags: [mobile, ios, swiftui, apple]

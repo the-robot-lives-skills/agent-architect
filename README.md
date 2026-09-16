@@ -50,6 +50,7 @@ Each skill is **self-contained**: invoked independently via `/skill-name` in Cla
 | [agentic-harness-engineer](skills/ai-agent-platforms/agentic-harness-engineer/) | Design, implement, evaluate, and security-harden LLM agentic systems through production deployment |
 | [rapid-prototype](skills/ai-agent-platforms/rapid-prototype/) | Rapid prototyping and feasibility validation — idea to working demo to go/no-go in a single session |
 | [research-and-development](skills/knowledge-learning/research-and-development/) | Structured R&D workflows: hypothesis formation, experiment design, data collection, analysis, publication |
+| [run-planner](skills/ai-agent-platforms/run-planner/) | Author nrp-* run plan skills (plan.yaml manifest, milestone gates, bundled utilities) and execute them to verified, resumable completion |
 
 ### Mobile & Desktop Engineering
 
