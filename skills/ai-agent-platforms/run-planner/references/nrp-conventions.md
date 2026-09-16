@@ -44,11 +44,11 @@ nrp-<slug>/
 ## 3. Where plans live
 
 - **Repo-published plans** (meant for cross-project reuse) live in the skills repo under
-  the dedicated family subfolder **`skills/run-plans/nrp-<slug>/`** — one browsing surface
+  the dedicated family subfolder **`skills/ai-agent-platforms/run-plans/nrp-<slug>/`** — one browsing surface
   for the whole executable-plan family (fleet directive 2026-09-16, superseding the
   earlier "no plans/ subcategory" guidance). The `nrp-` prefix plus this subfolder make
   plans discoverable without scattering them across domain categories.
-- **`skills/run-plans/all/`** is the symlink index — one relative link per plan. It is the
+- **`skills/ai-agent-platforms/run-plans/all/`** is the symlink index — one relative link per plan. It is the
   reference/install surface for harnesses (Claude Code, Codex, Grok): point installers or
   `skills[].ref` paths at `all/` once instead of registering every plan individually.
   Regenerate links after adding/removing plans; never author inside `all/`.
@@ -135,7 +135,7 @@ with zero extra consumers.
 
 ## 7. Registration checklist (repo-published plans)
 
-1. Skills-repo worktree off `develop`; plan skill under `skills/run-plans/nrp-<slug>/`
+1. Skills-repo worktree off `develop`; plan skill under `skills/ai-agent-platforms/run-plans/nrp-<slug>/`
    (per §3).
 2. `catalog.yaml` entry (`category:` = matching logical key), `categories.yaml` skills
    list, `README.md` catalog row, `tags.yaml` only for genuinely new tags,

@@ -23,6 +23,9 @@ skill references, utilities) plus prose guides. The **runner** executes a plan e
 written — checkpointing every transition, verifying every gate against evidence, resuming
 after crashes, and escalating with a recommendation when reality disagrees with the plan.
 
+The plan library lives beside this skill at `skills/ai-agent-platforms/run-plans/`, with the
+flat `all/` symlink index as the install/reference surface.
+
 ## Overview
 
 Run plans exist because repeated workflows degrade when re-derived by hand: steps get
