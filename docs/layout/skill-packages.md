@@ -1,7 +1,8 @@
 # Skill packages inventory
 
-Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
-`README.md`. Every listed dir has a `SKILL.md` unless noted.
+Canonical packages under `Portfolio/skills/skills/<category-dir>/<name>/`.
+Grouped like `categories.yaml` / `README.md`. Every listed dir has a
+`SKILL.md` unless noted.
 
 **Enable keys** = directory names. Evals under `evals/` use the same slug.
 
@@ -134,7 +135,6 @@ Canonical packages under `Portfolio/skills/`. Grouped like `categories.yaml` /
 |------|--------|
 | `shared/` | Schemas only — not invocable |
 | `evals/` | Harnesses keyed by the same skill slug as the package dir |
-| `skills/` | Empty placeholder directory (no contents) |
 | `merge-notes.md` | Scratch working notes — not a package |
 
 ## Evals coverage

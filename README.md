@@ -34,7 +34,7 @@ Each skill is **self-contained**: invoked independently via `/skill-name` in Cla
 
 | Skill | Description |
 |-------|-------------|
-| [knowledge-base](knowledge-base/) | Umbrella — learner-calibrated reading lists, curricula, and digests (research / curriculum / digest playbooks) |
+| [knowledge-base](skills/knowledge-learning/knowledge-base/) | Umbrella — learner-calibrated reading lists, curricula, and digests (research / curriculum / digest playbooks) |
 
 ### MCP Server Development
 
@@ -74,7 +74,7 @@ Each skill is **self-contained**: invoked independently via `/skill-name` in Cla
 | [tui-engineer](skills/product-experience/tui-engineer/) | Terminal UIs across Rust, Go, C/C++, TypeScript, Java, shell — dashboards, forms, wizards |
 | [zellij-engineer](skills/product-experience/zellij-engineer/) | Extend Zellij itself — WASM plugins, KDL layouts and keybinds, core Rust internals, fork rebases |
 | [theme-designer](skills/product-experience/theme-designer/) | Fine-tune styleguide-engine theme YAML from UX treatise documents |
-| [sdet-engineer](sdet-engineer/) | Full test-engineering surface — xUnit patterns, doubles, mutation/property testing, fuzzing, contract testing, CI, UI test architecture |
+| [sdet-engineer](skills/ai-agent-platforms/sdet-engineer/) | Full test-engineering surface — xUnit patterns, doubles, mutation/property testing, fuzzing, contract testing, CI, UI test architecture |
 | [web-perf](skills/product-experience/web-perf/) | Chrome DevTools Core Web Vitals audits — LCP/INP/CLS, render-blocking, layout shift, caching |
 
 ### Cloudflare Platform

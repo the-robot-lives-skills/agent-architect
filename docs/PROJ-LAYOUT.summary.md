@@ -13,20 +13,10 @@ skills/
 ├── docs/
 │   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
 │   └── layout/skill-packages.md
-├── <skill-name>/               # Canonical skill packages
-│   ├── SKILL.md
-│   ├── INTRODUCTION.md         # optional
-│   ├── references/ | kb/ | examples/
-│   ├── assets/
-│   └── scripts/                # optional
-├── foreman/ team-member/ sdet-engineer/ pubsub-monitor/  # foreman-fleet suite
-├── app-hydrator/               # SKILL.md + assets/ + references/
-├── knowledge-base/             # research / curriculum / digest playbooks
-├── mcp-engineer/               # architect / forge playbooks
-├── cloudflare/ wrangler/ agents-sdk/ turnstile-spin/  # Cloudflare platform packs
-├── web-perf/ web-accessibility/  # audit skills
-├── media-generator/            # .media.prompt authoring
-└── skills/                     # empty placeholder
+└── skills/                     # All skill packages, by category
+    └── <category-dir>/<skill-name>/   # SKILL.md · INTRODUCTION.md ·
+                                       # references/ | kb/ | examples/ ·
+                                       # assets/ · scripts/
 ```
 
 ## Skill anatomy (one-liner)
