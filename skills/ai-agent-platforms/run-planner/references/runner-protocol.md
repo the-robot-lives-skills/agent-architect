@@ -56,7 +56,7 @@ Resume-only: FINGERPRINT_CHECK, RESUME_VALIDATED, RESUME_REBASELINE, RUN_INVALID
 | STEP_CHECK | fail, attempts < budget | REPAIR_STEP | one logged repair attempt → STEP_CHECK |
 | STEP_CHECK | fail, budget spent | ESCALATED_STEP | §4 escalation script; user: retry/fix/abort |
 | (all steps of milestone pass) | — | MILESTONE_GATE | evaluate `exit_criteria` + milestone `outputs` exist; re-record fingerprint |
-| MILESTONE_GATE | pass | (next milestone or ACCEPTANCE) | gate verdict + fingerprint to state/log |
+| MILESTONE_GATE | pass | (next milestone or ACCEPTANCE) | gate verdict + fingerprint to state/log; **milestone retro** (§7): mini-AAR + tweaks panel, approve/dismiss offered non-blocking |
 | MILESTONE_GATE | fail, attempts < budget | REPAIR_GATE | logged repair loop |
 | MILESTONE_GATE | fail, budget spent | ESCALATED_GATE | user: fix / waive+log / abort |
 | (last gate passed) | — | ACCEPTANCE | judge `acceptance_criteria` + `checklists.final` + all `must_exist` artifacts |
@@ -133,9 +133,34 @@ labeled as such in the report.
 
 ## 7. Run AAR & FOCUS ORDER
 
+**Milestone retro (between gates):** at every MILESTONE_GATE **pass**, before starting the
+next milestone, the runner emits a compact retro (≤10 lines in `run-log.md`):
+
+- mini-AAR: what the milestone intended vs delivered; friction encountered (failed
+  verifies, repairs, fallbacks used, weak judge-checks).
+- **Tweaks panel — suggestions only, nothing auto-applies.** Two lanes:
+  - *Plan tweaks* — tighter `verify` one-liners, missing steps, gate/repair-budget
+    adjustments, wording fixes. Each classified by its bump class (spec §1): PATCH/MINOR
+    apply-able at exit; MAJOR means the run's own exit report flags it for the next
+    version.
+  - *Skill tweaks* — where run-planner's own doctrine fell short (missing guidance,
+    confusing escalation wording, a checklist that would have prevented this failure
+    mode). Each becomes a backlog note for the run-planner skill itself.
+- Every suggestion carries `{what, why, evidence, proposed change, class}`. **No
+  suggestions is a valid outcome** — never invent filler. The runner presents the panel
+  and asks for approve/dismiss per item, but does NOT block on it: unattended runs
+  continue; approvals queue in the log.
+
+**Application (at run exit only):** approved PATCH/MINOR plan tweaks are applied to the
+plan's `plan.yaml` AFTER the run ends (never mid-run — prime directive 3), each with its
+version bump + changelog entry; MAJOR-class and skill tweaks are recorded in the
+completion report as recommendations for the maintainer. Editing `plan.yaml` mid-run is a
+protocol violation even when the user approved the tweak in chat — capture it, apply it
+at exit.
+
 **AAR (every exit):** COMPLETE, ESCALATED, ABORTED, HALTED, and RUN_INVALIDATED all end
 with a four-question After Action Review appended to `run-log.md` (≤20 lines — a debrief,
-not a novel):
+not a novel). The exit AAR summarizes the milestone retros rather than re-deriving them:
 
 1. **What was supposed to happen?** — the plan's milestones + acceptance criteria, one
    line each, quoted from the manifest.

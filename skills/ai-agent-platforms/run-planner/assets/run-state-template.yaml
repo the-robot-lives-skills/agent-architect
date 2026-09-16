@@ -39,7 +39,9 @@ gates:                           # one entry per milestone gate evaluation
     evidence: []
 
 deviations: []                   # out-of-scope class (a) fixes: {step, what, why}
-plan_feedback: []                # class (c) findings feeding the plan's next version
+plan_feedback: []                # class (c) findings + milestone-retro tweaks:
+                                 # {finding, suggestion, class: PATCH|MINOR|MAJOR, approved: bool}
+                                 # approved PATCH/MINOR are applied at run exit w/ version bump
 rebaselines: []                  # resume-after-drift events: {from_fp, to_fp, from_v, to_v, consented_by}
 blocked_on: null                 # current blocker summary when state is BLOCKED/AWAIT/ESCALATED
 

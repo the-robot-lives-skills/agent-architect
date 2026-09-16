@@ -100,7 +100,9 @@ Resume: FINGERPRINT_CHECK → RECOVER | RESUME_REBASELINE | RUN_INVALIDATED
 
 Every run exits through a four-question **AAR** (planned vs actual vs why vs
 sustain/improve/stop); IMPROVE findings become `plan_feedback[]` and version the plan
-forward. Interrupted runs resume through a ≤15-line **FOCUS ORDER** — mission, position,
+forward. At **every milestone gate** the runner runs a compact retro and suggests
+plan/skill tweaks for approval — approved PATCH/MINOR tweaks apply at run exit with their
+version bumps. Interrupted runs resume through a ≤15-line **FOCUS ORDER** — mission, position,
 next 3 steps — re-anchoring context before execution continues.
 
 **Plan anatomy (author mode):** identity + versioning (`schema`, `version`, `changelog`,

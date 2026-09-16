@@ -62,6 +62,16 @@
 
 - {finding, where in the plan, suggested change}
 
+## Milestone retros
+
+*(one block per passed gate — mini-AAR + tweaks panel; approvals recorded here)*
+
+### m{N} retro
+
+- Friction: {failed verifies, repairs, fallbacks}
+- Plan tweaks: {what, why, class PATCH/MINOR/MAJOR} — **approved/dismissed by user**
+- Skill tweaks: {run-planner doctrine gaps} — **approved/dismissed by user**
+
 ## Run AAR
 
 | Question | Answer (evidence-cited) |
