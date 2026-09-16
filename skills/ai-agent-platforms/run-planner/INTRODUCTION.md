@@ -37,6 +37,8 @@ inputs:
       type: description         # the repeated workflow to turn into a plan (author mode)
       required: false
   file_conventions:
+    - pattern: "plan resolution order"   # run mode name→path lookup, first hit wins
+      format: "explicit path > $NPL_SKILL_FOLDER/run-plans/{all/,}nrp-<name> > ~/.claude/skills/nrp-<name> (harness equivalents) > <skills-repo>/skills/run-plans/nrp-<name> > <working-dir>/project-management/plans/nrp-<name>"
     - pattern: "<plan-dir>/plan.yaml"
       format: noizu.run-plan/v1     # normative spec: references/plan-manifest-spec.md
     - pattern: "<runs_dir>/run-state.yaml"
