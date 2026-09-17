@@ -50,3 +50,21 @@ A `WebPage` node may be added; one valid JSON-LD block satisfies the gate.
 
 *Fallback (seo-guru absent):* the baseline above IS the fallback — apply it verbatim,
 validate the JSON-LD parses, and note the degradation in the run log.
+
+## Framework apps: check for metadata routes before shipping static files
+
+Next.js apps may define `app/robots.ts` / `app/sitemap.ts` **metadata routes** that
+generate `/robots.txt` and `/sitemap.xml` at request time. When present, these
+**shadow** static files of the same name under `public/` — the static file is never
+served. Check for these routes FIRST:
+
+```
+find app -maxdepth 2 -iname 'robots.ts' -o -iname 'sitemap.ts'
+```
+
+If found: update the route to the canonical host instead of also shipping a static
+`public/robots.txt` / `public/sitemap.xml` — shipping both is dead weight and a drift
+risk (the static file diverges from the route's output over time). Verify by curling
+the SERVED urls (`curl https://{inputs.domain}/robots.txt`), never by reading the file
+on disk — a static file passing a local `test -s` check proves nothing about what a
+Next.js app actually serves.

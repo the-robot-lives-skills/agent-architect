@@ -8,8 +8,18 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 0.1.0
+version: 0.2.0
 changelog:
+  - version: 0.2.0
+    date: 2026-09-18
+    changes:
+      - "add lit-dev skill reference (phase m4) for building interactive landing elements from the tobor-kit component toolkit"
+      - "add optional ui_kit input (default tobor-kit; none for hand-authored HTML)"
+      - "s7 build step: move build guidance to a new guide (references/steps/s7-build.md) covering tobor-kit consumption, confirmed component/tag list, theming tokens, SSR/client-boundary note, and the hand-authored fallback"
+      - "add m4 exit criterion checking interactive elements use the declared UI kit (noizu-sg-* tag prefix) or that the fallback is logged in the run log"
+      - "add final checklist line requiring tobor-kit components or a logged hand-authored fallback"
+      - "s8-seo-meta guide: note that Next.js app/robots.ts and app/sitemap.ts metadata routes shadow static public/ files and must be checked and verified against served output, not static files on disk"
+      - "s9 local verification: note that framework apps (Next.js/Hologram) are expected to fail the bundled index.html-on-disk check and must instead verify markers against served HTML from a local production server, with the deviation logged"
   - version: 0.1.0
     date: 2026-09-16
     changes:
@@ -49,6 +59,12 @@ inputs:
     required: false
     default: "site"
     dest: run_context.landing_dir
+  - id: ui_kit
+    ask: "Component toolkit for interactive elements? (enter for tobor-kit; 'none' for hand-authored HTML)"
+    from: default
+    required: false
+    default: "tobor-kit"
+    dest: run_context.ui_kit
 
 runs_dir: runs/{plan.name}/{run_id}
 
@@ -101,6 +117,10 @@ skills:
     phase: m4
     purpose: "baseline meta, JSON-LD, and llms.txt conventions"
     fallback: "apply the minimal meta set in references/steps/s8-seo-meta.md verbatim (title/description/og/twitter/canonical plus Organization JSON-LD); note the degradation"
+  - name: lit-dev
+    phase: m4
+    purpose: "build the landing's interactive elements (buttons, inputs, forms, modals, nav, footer) from the tobor-kit component toolkit rather than hand-rolled markup"
+    fallback: "hand-author semantic HTML for the interactive elements plus the landing's scoped CSS instead of kit components; note the degradation in the run log"
 
 plans:
   - name: nrp-marketing-plan
@@ -162,6 +182,8 @@ milestones:
         verify: "grep -q 'application/ld+json' {inputs.landing_dir}/index.html"
       - text: "llms.txt names the canonical URL"
         verify: "grep -qF 'https://{inputs.domain}' {inputs.landing_dir}/llms.txt"
+      - text: "interactive elements use the declared UI kit or the fallback is logged"
+        verify: "grep -rq 'noizu-sg-' {inputs.landing_dir} 2>/dev/null || grep -qi 'ui_kit' {runs_dir}/run-log.md"
     outputs: [page, robots, sitemap, llms-txt]
     on_fail:
       repair_attempts: 2
@@ -264,7 +286,8 @@ steps:
   - id: s7
     milestone: m4
     title: Build the landing page
-    instructions: "Implement the page from the copy deck and selected art into {inputs.landing_dir}/index.html, matching the repo's actual stack (single static file for stub landings; the repo's Hologram/Next app page where one exists). Reference art by the exact filenames the .media.prompt outputs declare. Keep the page dependency-light and mobile-width safe."
+    guide: references/steps/s7-build.md
+    skills: [lit-dev]
     outputs: [page]
     done_when:
       - text: "page exists and references its assets"
@@ -287,7 +310,7 @@ steps:
   - id: s9
     milestone: m4
     title: Local verification pass
-    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact."
+    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact. Framework apps (Next.js/Hologram): the local checker's index.html-on-disk check is expected to fail — verify the copy/asset markers against the SERVED HTML from a local production server instead, and log the deviation in the run log."
     outputs: [page]
     done_when:
       - text: "bundled local checker exits zero"
@@ -338,6 +361,7 @@ checklists:
     - "no placeholder or lorem text remains in any shipped file"
     - "campaign-class landings: exactly one satire/parody disclosure line, in the footer, linking the plain-language about page"
     - "all link-backs point at the brand recorded in the intake notes"
+    - "interactive elements are tobor-kit components (or the hand-authored fallback is recorded in the run log)"
 
 utilities:
   cli:
