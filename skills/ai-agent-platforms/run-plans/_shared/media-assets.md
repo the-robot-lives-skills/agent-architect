@@ -154,6 +154,13 @@ find <asset_dir> -name '.genai.*' -o -name '*.raw.png' | wc -l
 
 Never leave scratch inside a served directory, whatever the plan's own gates check.
 
+### Concurrent generation
+
+- Never let more than one agent generate into the same served folder (e.g. `public/figures/`) while each runs its own hygiene sweep. On 2026-09-18 a broad `find … -name '.genai.*' -o -name '*.raw.*' -delete`-style sweep by one agent removed another agent's finished release asset (`demo-fishing.png`) from the shared folder.
+- Rule: ONE agent per asset directory; or generate into a per-agent scratch directory OUTSIDE the served tree (e.g. `{runs_dir}/scratch/<agent>/`) and copy only the selected final into place.
+- Hygiene deletes by EXACT path only (`rm -rf <dir>/.genai.<output>/`), never by glob or `find -delete` in a folder others write to.
+- After hygiene, `ls -la` the folder and assert every expected release asset is still present before reporting.
+
 ## 6. The eval record
 
 Every asset-producing run writes a `media-eval.md` in its `runs_dir` (or the plan's named

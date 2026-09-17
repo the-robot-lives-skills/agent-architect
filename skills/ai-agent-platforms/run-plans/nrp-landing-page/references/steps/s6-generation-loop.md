@@ -64,6 +64,10 @@ manually-kept raw pre-crop file (e.g. `og-image.raw.png`) are inside the served 
 will ship as live, world-reachable URLs if not removed.** A real run left both behind
 next to the final asset until caught in review.
 
+> See the shared media-assets reference for concurrent-generation rules (§5 → Concurrent generation).
+> When multiple agents are generating, coordinate to prevent one agent's hygiene sweep from
+> deleting another's release assets.
+
 After the passing candidate is selected and any post-processing (crop/resize) is done:
 
 1. Delete the `.genai.<name>/` directory for every generated asset under the landing

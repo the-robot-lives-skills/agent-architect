@@ -8,8 +8,12 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.2.0
+version: 1.2.1
 changelog:
+  - version: 1.2.1
+    date: 2026-09-18
+    changes:
+      - "media hygiene: concurrent-generation rule — add guidance to media-assets.md (§5 Concurrent generation) documenting the 2026-09-18 incident where one agent's broad hygiene sweep deleted another agent's finished release asset; rules: ONE agent per asset directory, or generate into per-agent scratch OUTSIDE the served tree; hygiene deletes by exact path only, never glob/find-delete in shared folders; verify assets present after hygiene before reporting"
   - version: 1.2.0
     date: 2026-09-18
     changes:
