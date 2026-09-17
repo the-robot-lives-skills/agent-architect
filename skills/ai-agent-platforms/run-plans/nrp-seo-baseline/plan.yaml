@@ -8,8 +8,12 @@ description: >-
   canonical), a factual llms.txt, a local build verification of the rendered HTML, and a
   post-deploy live verification — ending in a baseline-audit report and an ops handoff
   note covering Search Console, Bing, Cloudflare bot rules, and GA4.
-version: 0.1.0
+version: 0.1.1
 changelog:
+  - version: 0.1.1
+    date: 2026-09-18
+    changes:
+      - "s6-og-metadata.md: point the deferred 'OG artwork mint' at the shared media-tool reference (../_shared/media-assets.md) — wording only; minting artwork remains out of scope for this plan, which reuses an existing raster"
   - version: 0.1.0
     date: 2026-09-16
     changes:

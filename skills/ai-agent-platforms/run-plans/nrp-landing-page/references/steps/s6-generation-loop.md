@@ -1,5 +1,8 @@
 # s6 — Generate, evaluate, and select art (user-gated)
 
+> Cross-plan reference: [`../../../_shared/media-assets.md`](../../../_shared/media-assets.md)
+> — the shared running/eval/hygiene contract these steps specialize.
+
 This step spends generation budget and locks the visual direction — it runs only on
 explicit user approval (`confirmation: user`).
 

@@ -20,6 +20,15 @@ Fallback: apply the distilled rules below and say so in the run log.
    style directions → hard user gate → generate) — only when the visual style itself is
    unsettled. If used, the generated board(s) count as the `dashboard-*` files.
 
+**Assets: use the media tool.** Rung 3 is the only rung that generates imagery, and it goes
+through `generate-media-prompt` — see
+[`../../../_shared/media-assets.md`](../../../_shared/media-assets.md) for schema-0.4
+`.media.prompt` authoring, the eval-gate short-circuit (`-n k` may draw fewer than `k`
+candidates), mandatory `.genai.*` scratch cleanup before the milestone gate, and the fallback
+when the skill or CLI is missing. This plan's generated assets are the direction boards only:
+the ASCII wireframe and the grayscale SVG mockup stay hand-built, because the layout must
+carry real structure and real data — a generated picture of a dashboard invents its labels.
+
 ## Non-negotiable content rules (UXE app track, distilled)
 
 - **State matrix before layout styling** — every region from the spec's States section

@@ -1,5 +1,10 @@
 # s5 — Author art directions and .media.prompt files
 
+> Cross-plan reference: [`../../../_shared/media-assets.md`](../../../_shared/media-assets.md)
+> carries the general media-tool contract every asset-bearing run plan shares (schema-0.4
+> authoring, the eval gate, exact-size post-processing, scratch hygiene, fallbacks). This
+> guide is the landing-specific application of it.
+
 Landing art = hero/section images + the OG share card. This step plans and authors the
 prompts; s6 generates (user-gated). The mockup/direction loop is mandatory even for
 pages that look "just typographic" — the user reviews generated directions before a

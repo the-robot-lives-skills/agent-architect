@@ -8,8 +8,12 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.0.0
+version: 1.0.1
 changelog:
+  - version: 1.0.1
+    date: 2026-09-18
+    changes:
+      - "s5/s6 guides: link the new cross-plan shared reference ../../../_shared/media-assets.md, which generalizes this plan's media-tool guidance (authoring, eval-gate short-circuit, exact-size post-processing, scratch hygiene, fallbacks) for every asset-bearing run plan — wording only, no gate or step change"
   - version: 1.0.0
     date: 2026-09-18
     changes:

@@ -7,8 +7,16 @@ description: >-
   loop, a live announcement record, and a T+7 retro with actual-vs-target metrics.
   Operationalizes the marketing skill's Launch Workflow (Position / Prepare / Soft /
   Main / Sustain) as evidence-backed gates.
-version: 0.1.0
+version: 0.2.0
 changelog:
+  - version: 0.2.0
+    date: 2026-09-18
+    changes:
+      - "document the media tool as the asset-generation path for campaign creative: new shared reference ../_shared/media-assets.md (.media.prompt authoring, eval-gate short-circuit, exact-size post-processing, scratch hygiene, fallbacks)"
+      - "add media-generator and graphic-designer skill references (phase m2) for the s8 creative mockup gate"
+      - "add generate-media-prompt to utilities.cli (required: false — the media-generator fallback covers its absence)"
+      - "s8-creative-mockup-gate.md: link the shared media-assets reference and name the campaign assets this plan produces"
+      - "add final checklist line: no media-tool scratch (.genai.*) remains under any served/asset dir"
   - version: 0.1.0
     date: 2026-09-16
     changes: ["initial draft"]
@@ -82,6 +90,14 @@ skills:
     phase: m2
     purpose: "drafting announcement and channel copy variants"
     fallback: "draft copy directly in s5 without generation tooling; note the degradation"
+  - name: media-generator
+    phase: m2
+    purpose: "authoring schema-0.4 .media.prompt files and running generate-media-prompt for the s8 campaign creative — key visual, OG/social variants, press-kit art"
+    fallback: "author the .media.prompt YAML by hand from the schema keys in ../_shared/media-assets.md and run the CLI without skill coaching; if the CLI is absent, install via 'make install-utilities' or fall back to an inline SVG/HTML mockup; note the degradation in the run log"
+  - name: graphic-designer
+    phase: m2
+    purpose: "art-direction critique pass on generated campaign candidates before any asset ships or is presented at the s8 gate"
+    fallback: "apply the critique checklist in ../_shared/media-assets.md §7 (negative space, text integrity, thumbnail hierarchy, palette fit) to every candidate; note the degradation"
   - name: seo-guru
     phase: m2
     purpose: "pre-publish SEO/AEO pass on announcement and landing copy (titles, slugs, crawlability of the launch page)"
@@ -318,6 +334,7 @@ checklists:
   final:
     - "all marketing/*.md artifacts and {runs_dir}/launch-record.md render as clean markdown"
     - "every live link in {runs_dir}/launch-record.md carries its UTM parameters"
+    - "no media-tool scratch (.genai.*) remains under any served/asset dir — find <asset_dir> -name '.genai.*' | wc -l prints 0"
 
 utilities:
   cli:
@@ -325,6 +342,10 @@ utilities:
       check: "command -v awk"
       install_hint: "brew install gawk  # or your platform's awk"
       required: true
+    - id: generate-media-prompt
+      check: "command -v generate-media-prompt"
+      install_hint: "make install-utilities  # monorepo root -> Portfolio/Utilities/Makefile"
+      required: false
   bundled:
     - id: readiness
       path: bundled/readiness.sh

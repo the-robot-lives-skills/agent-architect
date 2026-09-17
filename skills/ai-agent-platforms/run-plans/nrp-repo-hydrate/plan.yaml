@@ -11,8 +11,12 @@ description: >-
   end (provider, dc/Infisical secrets, Helm env, ingress carve-outs) and gates on the
   live SSO killer tests, not green pods. Every live-infra mutation is user-gated; the
   run closes with a hydration record naming the release and go-live handoffs.
-version: 0.1.0
+version: 0.1.1
 changelog:
+  - version: 0.1.1
+    date: 2026-09-18
+    changes:
+      - "s1-intake.md + preflight brand-art note: point the mockup-direction workflow at the shared media-tool reference (../_shared/media-assets.md) — wording only; this plan still does not gate on brand art"
   - version: 0.1.0
     date: 2026-09-16
     changes:
@@ -423,7 +427,7 @@ checklists:
     - "determine which repo will own the app BEFORE scaffolding: if projects/{inputs.project_dir} resolves into a Portfolio submodule, all commits happen there on develop per submodule convention; only monorepo-owned paths commit to the monorepo (never branch/worktree the monorepo root)"
     - "if components/start-app changed recently, confirm start-app.tar.gz was rebuilt (build-start-app-tarball) — a stale tarball silently hydrates WITHOUT the scaffold fixes"
     - "derive slug/domain/path strings shell-side from the inputs — never hand-type domain or slug tokens into commands (spelling-corruption gotcha)"
-    - "brand art note: if the app ships a logo/hero/OG set, run the mockup-direction workflow (hard user gate on plan + prompts) before finalizing the theme — this plan does not gate on it"
+    - "brand art note: if the app ships a logo/hero/OG set, run the mockup-direction workflow (hard user gate on plan + prompts) before finalizing the theme, generating through the media tool per ../_shared/media-assets.md — this plan does not gate on it"
   final:
     - "zero __TOKEN__ and zero Starter remnants in the hydrated tree, and .base-hydration.yaml committed — future scaffold updates (app-hydrator Lane 2 / llm-merge-start-app) depend on that provenance"
     - "no live-infra mutation happened without its user gate: DB/Valkey provisioning execution, Authentik API writes, Infisical population, and any deploy push each carried confirmation: user"
