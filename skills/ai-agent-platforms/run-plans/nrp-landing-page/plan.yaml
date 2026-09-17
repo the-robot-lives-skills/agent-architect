@@ -8,8 +8,19 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 0.2.0
+version: 1.0.0
 changelog:
+  - version: 1.0.0
+    date: 2026-09-18
+    changes:
+      - "MAJOR: adds an m3 exit_criterion (media-tool scratch hygiene) — per run-planner's own bump rules any exit_criteria change is MAJOR regardless of being additive; invalidates in-flight runs at m3 or later, which must restart from m3"
+      - "s5-art-directions.md: correct the .media.prompt example to the confirmed schema 0.4 shape (quality is a low/medium/high string tier, not numeric; eval.pass_threshold is a 0-1 weighted score, not a raw weight sum) and add a spelling-verification required_pass criterion pattern for wordmark/headline text"
+      - "s5-art-directions.md: reverse the prior 'OG card must be hand-built, not generated' guidance — a real run generated the OG card through generate-media-prompt successfully; document that exact pixel dimensions are NOT guaranteed by the provider (empirically 1200x630 requested, 1376x768 returned) and require a deterministic crop+resize post-step instead"
+      - "s6-generation-loop.md: document the eval-gate short-circuit (-n k may generate fewer than k candidates once one passes) and --refine for iteration"
+      - "s6-generation-loop.md: add mandatory scratch-hygiene step — delete .genai.<name>/ scratch dirs and *.raw.png drafts before the m3 gate, since output lands directly in served roots like public/"
+      - "plan.yaml: add m3 exit criterion enforcing scratch hygiene (no .genai.* or *.raw.png under landing_dir) and a matching final checklist line"
+      - "plan.yaml: add generate-media-prompt to utilities.cli (not required — the plan's media-generator fallback covers its absence)"
+      - "lessons from runs/nrp-landing-page/20260918-therobot-is (therobotremembers)"
   - version: 0.2.0
     date: 2026-09-18
     changes:
@@ -168,6 +179,8 @@ milestones:
         verify: "test -s {runs_dir}/media-eval.md"
       - text: "OG share card is exactly 1200x630"
         verify: "{plan_root}/bundled/verify-landing.sh og {inputs.landing_dir}/assets/og-image.png"
+      - text: "no media-tool scratch remains under the landing dir (.genai.* dirs, *.raw.png drafts)"
+        verify: "test $(find {inputs.landing_dir} -name '.genai.*' -o -name '*.raw.png' 2>/dev/null | wc -l) -eq 0"
     outputs: [og-image]
     on_fail:
       repair_attempts: 2
@@ -362,6 +375,7 @@ checklists:
     - "campaign-class landings: exactly one satire/parody disclosure line, in the footer, linking the plain-language about page"
     - "all link-backs point at the brand recorded in the intake notes"
     - "interactive elements are tobor-kit components (or the hand-authored fallback is recorded in the run log)"
+    - "no media-tool scratch (.genai.*, *.raw.png) remains under the landing dir"
 
 utilities:
   cli:
@@ -380,6 +394,10 @@ utilities:
     - id: gh
       check: "command -v gh"
       install_hint: "brew install gh"
+      required: false
+    - id: generate-media-prompt
+      check: "command -v generate-media-prompt"
+      install_hint: "make install-utilities  # from the monorepo root -> Portfolio/Utilities/Makefile (builds Portfolio/Utilities/source/media-tool)"
       required: false
   bundled:
     - id: verify-landing
