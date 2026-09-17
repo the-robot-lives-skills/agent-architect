@@ -96,9 +96,32 @@ inline SVG built once and never touched again.
 - Respect `prefers-reduced-motion: reduce` — render the settled final state with no
   transitions, not a paused mid-animation frame.
 - Any loop pauses on a settled state; it never runs forever with no rest point.
+- Any shared or deterministic graph layout (force-directed, rank-fusion, or any
+  layout algorithm reused across figures) must be PROVEN spread in 2D at build
+  time, not assumed from the algorithm's intent: compute and report the x and y
+  variance of the settled node positions, and assert neither is near zero and no
+  node sits on the frame edge. A collapsed-to-a-line layout passes every markup
+  check while failing on screen — the variance assertion is what catches it before
+  s9.
+- Every timed animation must have a settled end state that is actually reachable
+  (not just coded) and screenshot-verified at s9 — an empty track, an unpopulated
+  column, or unfilled bars at rest is a build defect even when the animation logic
+  looks correct. The `prefers-reduced-motion` branch must render that same settled
+  state, not a blank or mid-animation frame.
 
 Generated raster stays reserved for the OG card (see s5 §3) and any purely
 photographic/mood art — never for a figure that claims to show the mechanism.
+
+## Lesson from the therobot.is landing run (v4, 2026-09-18)
+
+Every content probe on the served HTML passed — exact CTA count, zero forbidden
+terms, every asset 200, JSON-LD present — while the rendered page had two figures
+sharing a graph layout that had collapsed to a single line with arcs clipped by the
+frame, two figures whose animations never populated (an empty fused column, empty
+bars), and the app's cookie-consent card covering a third of every viewport on a
+teaser landing. Grep verification against served HTML is necessary and not
+sufficient for pages with live figures or app chrome — see s9's "Render and look"
+section, which this run added.
 
 ## Lesson from the therobot.is / therobotremembers landing run (2026-09-18)
 
