@@ -26,6 +26,21 @@ parked-template copy shipped and the user caught it immediately). Every claim in
 skeleton must trace to the stub, the repo's README, or the intake pitch. If a section
 has no truthful content yet, cut the section rather than pad it.
 
+## Posture
+
+`{inputs.posture}` (default `product`) sets how much the page discloses:
+
+- **`product`** — full detail, including integration specifics (tools/endpoints
+  covered) and shipping status (roadmap, what's live vs. planned).
+- **`teaser`** — technology and thesis only. Cut any tool/endpoint list, any
+  shipping/roadmap ledger, and any access-stage language (alpha, beta, seats,
+  waitlist, invite, "get access", pricing). Access-stage messaging belongs on the
+  signup page, not the landing. Every CTA is a plain link to the signup page — no
+  modal, no inline form.
+
+Record the recorded posture at the top of the copy deck header alongside the
+campaign class (see below) so s4–s8 inherit it without re-asking.
+
 ## Voice constraint
 
 Work within the recorded `voice` constraints ({inputs.voice}). When they name a

@@ -118,6 +118,37 @@ If a slot truly needs pixel-perfect typography the tool can't reliably render (d
 chrome, tiny legal text), the SVG/HTML-template fallback is still available — but it is
 no longer the default recommendation for the OG card.
 
+## 3a. Live figures (d3 / projected 3D)
+
+For technical products, prefer explanatory figures that are **live** and built from
+the product's real mechanism over generated raster — a force-directed graph, a
+rank-fusion animation, a projected-3D point cloud with a hand-rolled
+rotation/perspective projection (no three.js needed). Generated raster is fine for
+photographic/mood art and the OG card; it is the wrong tool for "how the product
+actually works."
+
+Controlled by the `figures` input (default `live`; `static` falls back to inline
+SVG). This section is the direction-planning half; s7 §Live figures covers the build.
+
+**Rules for a live figure:**
+
+- Hairline strokes (1–1.5px) for structure; weight-encoded strokes only where the
+  copy explicitly says weight (e.g. edge strength).
+- Small nodes, mono labels with a background-colour `paint-order: stroke` halo so
+  labels stay legible over lines, `shape-rendering: geometricPrecision`.
+- Fixed semantic channel colours, reused identically across every figure on the page
+  (don't re-derive a palette per figure).
+- No glow, shadow, or gradient — sharp and crisp per the product direction.
+- Loops pause on a settled state; never loop forever with no rest point.
+
+Record each planned live figure in `art-plan.md` alongside the raster directions:
+name, what mechanism it visualizes, and which section it belongs to.
+
+**Example set** (therobot.is run, 20260918) — cite as the reference bar: a
+force-graph hero, a four-column rank-fusion animation converging to one result, a
+rotating 3D facet space where a query lights up its neighbours, a Hebbian
+edge-thickening loop, and per-channel contribution bars.
+
 ## 4. CLI preflight (before s6)
 
 - `generate-media-prompt` (`~/.local/bin/`) can lag `media-tool` source — if a provider

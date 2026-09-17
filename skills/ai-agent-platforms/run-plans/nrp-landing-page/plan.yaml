@@ -8,8 +8,15 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.0.1
+version: 1.1.0
 changelog:
+  - version: 1.1.0
+    date: 2026-09-18
+    changes:
+      - "add optional `figures` input (default live): for technical products, prefer explanatory figures that are LIVE and built from the product's real mechanism (d3/projected-3D client components) over generated raster; s5-art-directions.md and s7-build.md each add a 'Live figures (d3 / projected 3D)' section with the build rules (hairline strokes, mono labels, no glow/shadow/gradient, next/dynamic ssr:false client boundary, reduced-motion settled state) and cite the therobot.is (20260918) figure set as the example"
+      - "add optional `posture` input (default product): 'teaser' pages carry technology/thesis copy only — no tool/endpoint lists, no shipping/roadmap ledger, no access-stage language, every CTA a plain link to the signup page; s3-copy.md and s4-voice-conventions.md each add a 'Posture' section"
+      - "final checklist: add a teaser-posture line (no alpha/beta/seats/waitlist/invite/'get access'/pricing language in visible copy) instead of editing the m2 exit_criteria text, keeping this a MINOR bump per nrp-conventions (a checklist line is additive; an exit_criteria wording change would have forced MAJOR) — the existing m2 'voice/campaign constraints honored' exit criterion already directs the runner to inspect recorded voice/posture constraints, so no exit_criteria text changed"
+      - "lessons from the therobot.is landing cycle (2026-09-18)"
   - version: 1.0.1
     date: 2026-09-18
     changes:
@@ -80,6 +87,18 @@ inputs:
     required: false
     default: "tobor-kit"
     dest: run_context.ui_kit
+  - id: figures
+    ask: "Explanatory figures: 'live' (d3/projected-3D client components) or 'static' (inline SVG)?"
+    from: default
+    required: false
+    default: "live"
+    dest: run_context.figures
+  - id: posture
+    ask: "Page posture: 'product' (full detail incl. integration + status) or 'teaser' (technology and thesis only — no tool/endpoint lists, no shipping/roadmap ledger, no access-stage language; access-stage messaging lives on the signup page)?"
+    from: default
+    required: false
+    default: "product"
+    dest: run_context.posture
 
 runs_dir: runs/{plan.name}/{run_id}
 
@@ -380,6 +399,7 @@ checklists:
     - "all link-backs point at the brand recorded in the intake notes"
     - "interactive elements are tobor-kit components (or the hand-authored fallback is recorded in the run log)"
     - "no media-tool scratch (.genai.*, *.raw.png) remains under the landing dir"
+    - "teaser posture (when {inputs.posture} is teaser): visible landing copy carries no alpha/beta/seats/waitlist/invite/'get access'/pricing language, no tool/endpoint lists, no shipping/roadmap ledger, and every CTA is a plain link to the signup page (no modal)"
 
 utilities:
   cli:

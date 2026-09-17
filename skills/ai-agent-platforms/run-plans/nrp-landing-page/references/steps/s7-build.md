@@ -71,6 +71,35 @@ If the landing ships its own Cypress coverage, use the kit's `data-cy` conventio
 (`sg.btn`, `sg.card`, `sg.grid`, …) rather than inventing new selectors — see
 `test/steps.ts` / `test/asserts.ts` in the styleguide family for the pattern.
 
+## Live figures (d3 / projected 3D)
+
+When `{inputs.figures}` is `live` (the default), build the explanatory figures
+planned at s5 §3a as real client components rather than raster images — each one
+driven by the product's actual mechanism (force-directed graph, rank-fusion
+animation, projected-3D point cloud with a hand-rolled rotation/perspective
+projection; three.js is not required). `{inputs.figures}: static` falls back to
+inline SVG built once and never touched again.
+
+**Build rules (mirror s5 §3a in code):**
+
+- Hairline strokes (1–1.5px) for structure; weight-encoded strokes only where the
+  copy says weight.
+- Small nodes; mono labels with a background-colour `paint-order: stroke` halo;
+  `shape-rendering: geometricPrecision` on every SVG/canvas path.
+- Fixed semantic channel colours, defined once and reused across every figure.
+- No glow, shadow, or gradient.
+- Each figure is a `"use client"` component loaded via `next/dynamic(..., { ssr:
+  false })` (or the framework's equivalent client boundary), with a same-size
+  placeholder while it loads so nothing shifts layout.
+- `role="img"` + `aria-label` describing what the figure shows, for anyone not
+  seeing the animation.
+- Respect `prefers-reduced-motion: reduce` — render the settled final state with no
+  transitions, not a paused mid-animation frame.
+- Any loop pauses on a settled state; it never runs forever with no rest point.
+
+Generated raster stays reserved for the OG card (see s5 §3) and any purely
+photographic/mood art — never for a figure that claims to show the mechanism.
+
 ## Lesson from the therobot.is / therobotremembers landing run (2026-09-18)
 
 That run's target app (`therobotremembers` → therobot.is) is a Next.js app with no
