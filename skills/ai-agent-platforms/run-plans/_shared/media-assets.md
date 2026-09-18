@@ -203,3 +203,22 @@ blocked run.
 | **media-generator** | Authoring `.media.prompt` files and driving the CLI — the runtime home |
 | **graphic-designer** | Critique and sign-off pass before any visual asset ships |
 | **user-experience-engineer** | SVG mockup/wireframe templates when the slot is structural, not generated |
+
+## 9. Lessons from overnight runs (2026-09-18)
+
+- Brief plates for dark/OLED pages with MEASURED luminance targets (e.g. mean ≤65, median
+  ≤50, p90 ≤140, <15% of pixels above mid-grey at 200px) and re-measure the render;
+  adjectives ("darker", "pale sky") do not steer the generator.
+- Eval gates miss rendered text and penalise deliberately low-fidelity registers: view
+  every plate; treat a score below gate as a prompt to look, not a reason to reject; record
+  `visual_qa` per asset in the manifest.
+- Generator floors exist (exposure, hull colour): after 3 targeted re-rolls with no
+  movement, stop; either change the scene (time of day) or apply a disclosed post-render
+  grade recorded in the manifest — never burn rolls silently.
+- Provider limits to check before designing prompts: one input image per request (qwen
+  multimodal), no JPEG output (convert after), lexical content-filter refusals ("AV cart")
+  — rename the noun before rewriting the concept.
+- Any corpus/seed loaded into a store: verify the PAIR (rows flagged synced == index object
+  count) — "jobs completed" is not evidence; run a dry-run AND a small real slice before the
+  full load; expect the first real load to find provider/config defects (rate limits, object
+  store, API status semantics).

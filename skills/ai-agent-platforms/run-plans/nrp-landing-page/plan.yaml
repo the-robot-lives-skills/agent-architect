@@ -8,8 +8,12 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.4.0
+version: 1.5.0
 changelog:
+  - version: 1.5.0
+    date: 2026-09-18
+    changes:
+      - "s6-generation-loop.md and ../../_shared/media-assets.md: add overnight-lessons checklist — brief plates with measured luminance targets (not adjectives) and re-measure the render; eval gates miss rendered text and penalise low-fidelity registers, view every plate and record visual_qa per asset; generator floors (exposure, hull colour) mean stop after 3 targeted re-rolls with no movement and either change the scene or apply a disclosed post-render grade; check provider limits before designing prompts (one input image per request, no JPEG output, lexical content-filter refusals); any corpus/seed load into a store must verify rows-synced == index object count, with a dry-run plus small real slice before the full load"
   - version: 1.4.0
     date: 2026-09-18
     changes:
