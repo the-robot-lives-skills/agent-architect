@@ -8,8 +8,15 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.3.0
+version: 1.4.0
 changelog:
+  - version: 1.4.0
+    date: 2026-09-18
+    changes:
+      - "release gate: before opening the develop→main PR, run git log origin/main..origin/develop and confirm every commit is expected with no user-gated PR merged; a release agent must never resolve a merge conflict — stop and report"
+      - "new server route on the frontend (e.g. a Next route handler) ⇒ the same PR adds its ingress path rule ahead of any broader prefix routed elsewhere, and launch-verify curls the route live and asserts the expected status body"
+      - "before declaring a production defect from a browser symptom, run a control (a static page on the same origin) to separate lag from a hard freeze; prefer a headless probe (puppeteer in the scratchpad: event-loop lag, rAF/s, longtasks, CPU profile) over the Chrome extension when the host is loaded"
+      - "capture fallback: when the Chrome MCP extension disconnects or freezes, take the review stills with puppeteer from the scratchpad at 1440x900 and 390x844; save under the run's design-review/screens/ with an INDEX"
   - version: 1.3.0
     date: 2026-09-18
     changes:
@@ -382,7 +389,7 @@ steps:
     milestone: m5
     title: Release merge (user-confirmed)
     confirmation: user
-    instructions: "Only after the user explicitly authorizes the release: merge the feature PR into develop, then execute the manual develop-into-main release merge (regular merge commit, never squash — CI builds the sha image, bumps the chart tag, and ArgoCD syncs). Record both merge SHAs and the authorized release in {runs_dir}/release-notes.md. Do not duplicate nrp-release-promote steps here; hand off instead."
+    instructions: "Release gate, BEFORE opening the develop→main PR: run git log origin/main..origin/develop and confirm every commit is expected; confirm no user-gated PR is merged. A release agent must never resolve a merge conflict — stop and report. Only after the user explicitly authorizes the release: merge the feature PR into develop, then execute the manual develop-into-main release merge (regular merge commit, never squash — CI builds the sha image, bumps the chart tag, and ArgoCD syncs). If this run added a new server route on the frontend (e.g. a Next route handler), confirm the same PR added its ingress path rule ahead of any broader prefix routed elsewhere. Record both merge SHAs and the authorized release in {runs_dir}/release-notes.md. Do not duplicate nrp-release-promote steps here; hand off instead."
     outputs: []
     done_when:
       - text: "release notes record the release merge"
@@ -420,6 +427,10 @@ checklists:
     - "every tabbed or staged figure had a non-default tab clicked and its panel content (not just the tab highlight) confirmed changed in the still"
     - "after any server restart during review, the served page-*.js chunk hash was confirmed to exist on disk"
     - "reviewer subagents given stills with photoreal faces were told the images are synthetic demo data, with an Opus fallback available"
+    - "release gate before opening the develop→main PR: git log origin/main..origin/develop reviewed and every commit is expected, no user-gated PR merged; no merge conflict was auto-resolved by the release agent"
+    - "any new server route added in this run has its ingress path rule in the same PR, ordered ahead of any broader prefix routed elsewhere, and launch-verify curled the route live asserting the expected status body"
+    - "any production-defect claim from a browser symptom was confirmed against a same-origin control page, or a headless probe (puppeteer), before being reported — not from the Chrome extension alone on a loaded host"
+    - "if the Chrome MCP extension disconnected or froze during review, the fallback stills were captured via puppeteer from the scratchpad at 1440x900 and 390x844 and saved under design-review/screens/ with an INDEX"
 
 utilities:
   cli:
