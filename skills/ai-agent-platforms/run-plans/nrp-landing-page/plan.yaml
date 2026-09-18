@@ -8,8 +8,12 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 1.2.1
+version: 1.3.0
 changelog:
+  - version: 1.3.0
+    date: 2026-09-18
+    changes:
+      - "render-and-look lessons from therobot.is v5: tabbed/staged figures require clicking a non-default tab and confirming panel content changed in the still, not just the tab highlight (v5 shipped an 8-stage demo as a 5096px stack with an inert tab strip and green greps); after any server restart, confirm the served page-*.js chunk hash exists on disk since a failed restart (EADDRINUSE) can keep serving the old build silently; when the review browser cannot shrink to the target viewport, load the page in a same-origin fixed-size iframe (1440x900, 390x844) and capture that region; commit a WIP on the feature branch before spawning any agent that must fork from it, since uncommitted worktrees fork as the previous release; reviewer subagents reading stills with photoreal faces may trip model safeguards, so state the images are synthetic demo data in the task prompt and have an Opus fallback"
   - version: 1.2.1
     date: 2026-09-18
     changes:
@@ -357,7 +361,7 @@ steps:
   - id: s9
     milestone: m4
     title: Local verification pass
-    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact. Framework apps (Next.js/Hologram): the local checker's index.html-on-disk check is expected to fail — verify the copy/asset markers against the SERVED HTML from a local production server instead, and log the deviation in the run log. Render and look: served-HTML probes only confirm markup exists, not that it renders correctly — open the local production server in a browser at desktop (1440x900) and phone (390) widths, scroll the whole page, and for EVERY live figure confirm by screenshot that: the settled state renders (no empty tracks/columns/bars), the layout occupies its frame (no collapse to a line, nothing clipped by the frame edge), labels do not overlap, and reduced-motion shows that same settled state. Also check for app chrome leaking onto the landing (cookie-consent banners, nav bars, toasts) and record what was dismissed or hidden. Record the review as {runs_dir}/visual-review.md with a blocking/polish/working-well split and a release verdict; do not proceed to m5 on a 'do not release' verdict."
+    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact. Framework apps (Next.js/Hologram): the local checker's index.html-on-disk check is expected to fail — verify the copy/asset markers against the SERVED HTML from a local production server instead, and log the deviation in the run log. Render and look: served-HTML probes only confirm markup exists, not that it renders correctly — open the local production server in a browser at desktop (1440x900) and phone (390) widths, scroll the whole page, and for EVERY live figure confirm by screenshot that: the settled state renders (no empty tracks/columns/bars), the layout occupies its frame (no collapse to a line, nothing clipped by the frame edge), labels do not overlap, and reduced-motion shows that same settled state. Also check for app chrome leaking onto the landing (cookie-consent banners, nav bars, toasts) and record what was dismissed or hidden. Record the review as {runs_dir}/visual-review.md with a blocking/polish/working-well split and a release verdict; do not proceed to m5 on a 'do not release' verdict. Every tabbed or staged figure: click a non-default tab and confirm the panel content changed in the still, not just the tab highlight. After every server restart: confirm the served /_next/static/chunks/app/page-*.js hash exists on disk — a failed restart (EADDRINUSE) keeps serving the old build silently. If the review browser window will not shrink to the target viewport (large displays), load the page in a same-origin fixed-size iframe (1440x900, 390x844) and capture that region; media queries follow the iframe width."
     outputs: [page]
     done_when:
       - text: "bundled local checker exits zero"
@@ -402,6 +406,7 @@ steps:
 checklists:
   preflight:
     - "working directory is the root of the target repo and is writable"
+    - "a WIP commit exists on the feature branch before spawning any agent that must fork from it — uncommitted worktrees fork as the previous release"
     - "checkout is a worktree or feature branch off develop — never main"
     - "target domain is an owned zone or owned naming parent per the repo-to-site conventions"
   final:
@@ -412,6 +417,9 @@ checklists:
     - "no media-tool scratch (.genai.*, *.raw.png) remains under the landing dir"
     - "teaser posture (when {inputs.posture} is teaser): visible landing copy carries no alpha/beta/seats/waitlist/invite/'get access'/pricing language, no tool/endpoint lists, no shipping/roadmap ledger, and every CTA is a plain link to the signup page (no modal)"
     - "visual review recorded ({runs_dir}/visual-review.md) with a release verdict; every live figure screenshot-verified in its settled state"
+    - "every tabbed or staged figure had a non-default tab clicked and its panel content (not just the tab highlight) confirmed changed in the still"
+    - "after any server restart during review, the served page-*.js chunk hash was confirmed to exist on disk"
+    - "reviewer subagents given stills with photoreal faces were told the images are synthetic demo data, with an Opus fallback available"
 
 utilities:
   cli:
