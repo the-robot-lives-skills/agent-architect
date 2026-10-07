@@ -276,6 +276,13 @@ skills:
     providers: [claude, codex, grok]
     category: infrastructure
 
+  claude-plugin-engineer:
+    tags: [claude-code, plugins, mods, tui, hooks]
+    work_types: [feature-dev, meta, agents]
+    providers: [claude]
+    notes: "Build, validate and publish Claude Code plugins incl. mods/TUI function hooks"
+    category: docs-meta
+
   signoz-terraform-provider:
     tags: [infra, observability, signoz, terraform]
     work_types: [infra, deploy, observability]

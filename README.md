@@ -98,6 +98,7 @@ Each skill is **self-contained**: invoked independently via `/skill-name` in Cla
 | [threat-modeler](skills/infrastructure-systems/threat-modeler/) | Defensive security analysis using STRIDE, PASTA, OWASP — threat modeling, compliance, hardening |
 | [media-solution-architect](skills/infrastructure-systems/media-solution-architect/) | Self-hosted CDN and media streaming systems from ingest to playback |
 | [plugin-architect](skills/ai-agent-platforms/plugin-architect/) | Plugin architectures for extensible software — extension points, registries, lifecycle, SDK generation |
+| [claude-plugin-engineer](skills/ai-agent-platforms/claude-plugin-engineer/) | Build, validate and publish Claude Code plugins — skills, commands, agents, hooks, MCP, marketplaces, and mods/TUI function hooks |
 | [api-designer](skills/infrastructure-systems/api-designer/) | API contract design and evolution — REST/GraphQL/gRPC modeling, OpenAPI, versioning, auth, error taxonomy |
 | [story-to-release](skills/ai-agent-platforms/story-to-release/) | Implement user stories from backlog to shipped release, constrained by style guides and persona expectations |
 | [sdlc-engineer](skills/ai-agent-platforms/sdlc-engineer/) | Orchestrate the full SDLC as a continuous improvement loop — personas, stories, build, release, monitoring, feedback |

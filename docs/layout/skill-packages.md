@@ -98,6 +98,7 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | `threat-modeler` | STRIDE / PASTA / OWASP |
 | `media-solution-architect` | CDN / streaming |
 | `plugin-architect` | Plugin systems |
+| `claude-plugin-engineer` | Claude Code plugins + mods/TUI hooks |
 | `signoz-terraform-provider` | SigNoz TF provider |
 | `api-designer` | REST/GraphQL/gRPC contracts |
 | `story-to-release` | Story → ship pipeline |
