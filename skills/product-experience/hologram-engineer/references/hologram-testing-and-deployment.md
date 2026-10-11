@@ -114,10 +114,25 @@ Slow rendering under load is the same story: it should drop the pod from the loa
 
 **Do NOT pin `HOLOGRAM_START=1` in the chart as "hardening."** The dev gate is `env in [:dev, :test] AND HOLOGRAM_START != "1"`, so forcing the flag on makes the router serve **even when the environment is misconfigured** — masking precisely the fault these probes exist to catch.
 
-**If you add a CI smoke, assert both directions — and do not gate it on `push` alone.** A useful smoke boots the real endpoint with the DB deliberately unreachable (the probe page must not touch it) and asserts the probe is **200 with Hologram live** *and* **404 with it dark**. The dark lane is the actual guard; without it you have only proved the happy path. Two traps, both observed:
+**If you add a CI smoke, assert both directions — and do not gate it on `push` alone.** A useful smoke boots the real endpoint with the DB deliberately unreachable (the probe page must not touch it) and asserts the probe is **200 with Hologram live** *and* **404 with it dark**. The dark lane is the actual guard; without it you have only proved the happy path. Four traps, all observed:
 
 - `if: github.event_name == 'push'` means the job is **skipped on PR lanes**, so the PR reports green with the job never having run. If `build-push` has `needs: [that job]`, the release merges cleanly and builds **no image** — a silent no-op deploy. Run the smoke on PRs that touch the probe/router paths.
 - Under `set -e`, `code=$(curl ... )` aborts the step on curl's exit 7 **before** any `if [ "$code" = "000" ]` diagnostic branch runs, so the failure dumps no logs. Use `|| true` on the capture, poll `%{http_code}` and break on any response rather than only a 2xx, and dump the boot log before every `exit 1`.
+- **On Linux CI the dev-mode boot needs `inotify-tools`.** A toggleable smoke has to run in **dev** (that is the only env where `HOLOGRAM_START` can turn the router off), and dev is the only env where `Hologram.LiveReload` starts. It launches a `file_system` watcher and pattern-matches on the watcher starting; stock GitHub runners have no inotify backend, so the watcher returns `:ignore` and the `MatchError` at `live_reload.ex:31` brings down `Hologram.Application` **before the endpoint ever binds**. The symptom is curl *connection refused* (exit 7), not a wrong status code — so it reads like “server slow to start” and burns the whole readiness budget. Install it in the job:
+
+  ```yaml
+  - name: inotify-tools (file_system backend for Hologram.LiveReload in dev)
+    run: sudo apt-get update && sudo apt-get install -y inotify-tools
+  ```
+
+  This **never reproduces on macOS**, where `file_system` uses the built-in `fsevents` backend — so a probe verified by hand on a developer machine can still fail every CI run for a reason that has nothing to do with the probe.
+- **Compile with `HOLOGRAM_START=1`, or the probe budget pays for the build.** The `:hologram` mix compiler is itself dev-gated on that flag (`compiler_enabled?/0` in `deps/hologram/lib/mix/tasks/compile/hologram.ex`), so a plain `MIX_ENV=dev mix compile` **silently skips hologram** — no error, no warning. The first `HOLOGRAM_START=1 mix phx.server` then pays `npm install` (hundreds of packages, cold on a fresh runner) plus client-runtime compilation *inside* the probe's readiness window, and binds the port only afterwards. On a cold cache that overruns the budget and the smoke fails with the server never having listened — indistinguishable from the crash above. Compile with the flag set:
+
+  ```yaml
+  - run: HOLOGRAM_START=1 MIX_ENV=dev mix compile   # NOT a bare `mix compile` — that skips hologram
+  ```
+
+  Both lanes then boot warm, with npm artifacts cached under `deps/`.
 
 Reference implementations: `the-robot-lives/the-robot-reviews` (`helm/watching/templates/deployment.yaml`, with the readiness contract documented in its home-page moduledoc) and `the-robot-lives/the-robot-harness`. Settled 2026-10-12 after a five-repo sweep in which `tracktimo.com` shipped `httpGet` liveness and the others shipped `tcpSocket`; `tcpSocket` is the pattern.
 
