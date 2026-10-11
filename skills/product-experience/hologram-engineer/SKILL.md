@@ -359,7 +359,7 @@ All reference paths are relative to `references/`.
 
 **Quality & operations**:
 - [hologram-transpilation-limits.md](references/hologram-transpilation-limits.md) — Supported/unsupported Elixir, stdlib coverage, no-op-during-SSR interop, documented gotchas and anti-patterns
-- [hologram-testing-and-deployment.md](references/hologram-testing-and-deployment.md) — Mirage browserless tests, feature/browser tests, deploying as a Phoenix/OTP release
+- [hologram-testing-and-deployment.md](references/hologram-testing-and-deployment.md) — Mirage browserless tests, feature/browser tests, deploying as a Phoenix/OTP release; Docker release lessons (builder needs nodejs+npm, runtime stage must pin `HOLOGRAM_ENV=prod`)
 
 **Patterns** (`references/patterns/`):
 - [patterns/ux-interaction-patterns.md](references/patterns/ux-interaction-patterns.md) — Infinite scroll, command palette, popovers/menus, optimistic UI, prefetch navigation, search-as-you-type
