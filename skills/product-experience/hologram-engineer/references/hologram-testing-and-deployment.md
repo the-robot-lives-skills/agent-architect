@@ -45,6 +45,26 @@ A Hologram app **is a Phoenix app**. Deploy it like any Phoenix / OTP release:
 
 **Build-time requirement:** Node.js **20+** must be available where you build (the JS toolchain runs during compilation). Ensure your CI/build image includes Node, even if the runtime image does not.
 
+### Docker release lessons (REQUIRED — both bite every new site)
+
+**Lesson 1 — builder stage needs node + npm.** Hologram's compiler shells out to `npm install` + esbuild during `mix compile`. The stock elixir builder image has neither; the build fails with `executable not found in PATH: npm`.
+
+- Alpine: `RUN apk add --no-cache git make gcc libc-dev nodejs npm`
+- Debian/slim: install NodeSource's `nodejs` (bundles npm)
+
+**Lesson 2 — runtime stage must pin `ENV HOLOGRAM_ENV=prod`.** `Hologram.env/0` reads `HOLOGRAM_ENV || MIX_ENV` at RUNTIME; a `mix release` sets neither, so it falls back to `:dev`, which DISABLES `Hologram.Router` — every page 404s with a bare "Not Found" body while `/robots.txt` (Plug.Static, pre-router) stays 200, so readiness probes look healthy and the deploy looks fine.
+
+Add to the release/runtime stage, near `ENV MIX_ENV=prod` or `ENV PORT`:
+
+```dockerfile
+# Hologram.env/0 reads HOLOGRAM_ENV || MIX_ENV at RUNTIME and falls back to
+# :dev when neither is set (true in a mix release) — which disables the
+# Hologram router and 404s every page. Pin the env explicitly.
+ENV HOLOGRAM_ENV=prod
+```
+
+Reference: powertoys.therobotlives.com PR #12 (2026-10-11) and promptornot's `app/backend/Dockerfile`. Both lessons already live in powertoys (reference implementation) — copy its `app/Dockerfile` shape.
+
 ### Server-side concerns tied to deployment
 
 - **Session** is stored in a secure, integrity-protected cookie. Ensure your endpoint secret/signing config is set (as with any Phoenix session).

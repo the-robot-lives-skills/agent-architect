@@ -57,7 +57,12 @@ Rules:
   an existing raster, reuse it. **Never ship SVG as `og:image`** — LinkedIn and several
   crawlers drop it (derobot.is and pos.noizu.com gotchas). If the site only has SVG,
   keep the metadata pointing at the best existing raster, and record "OG artwork mint"
-  in the m6 ops handoff (media-tool generation is out of scope for this run).
+  in the m6 ops handoff (minting artwork is out of scope for this run). When that mint
+  is picked up — here as a follow-up, or inside nrp-landing-page — the documented path is
+  the media tool: see [`../../../_shared/media-assets.md`](../../../_shared/media-assets.md)
+  for `.media.prompt` authoring, the eval gate, the deterministic crop+resize that lands the
+  card on exactly 1200x630, and the `.genai.*` scratch cleanup that keeps working files out of
+  `public/`.
 - Static-export sites **cannot** use `next/og` `ImageResponse` (no Node runtime at
   request time) — static PNG only. Standalone-output sites may add
   `src/app/opengraph-image.tsx` instead.

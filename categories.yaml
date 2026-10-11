@@ -109,6 +109,7 @@ categories:
       - threat-modeler
       - media-solution-architect
       - plugin-architect
+      - claude-plugin-engineer
       - signoz-terraform-provider
       - api-designer
       - story-to-release

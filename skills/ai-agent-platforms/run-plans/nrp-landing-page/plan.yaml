@@ -8,8 +8,66 @@ description: >-
   SEO/meta baseline (robots.txt, sitemap.xml, JSON-LD, llms.txt), release through the
   repo's own feature-PR into develop then manual release-merge flow, and a live HTTPS
   verification record proving the served page matches the authored copy.
-version: 0.1.0
+version: 1.5.0
 changelog:
+  - version: 1.5.0
+    date: 2026-09-18
+    changes:
+      - "s6-generation-loop.md and ../../_shared/media-assets.md: add overnight-lessons checklist — brief plates with measured luminance targets (not adjectives) and re-measure the render; eval gates miss rendered text and penalise low-fidelity registers, view every plate and record visual_qa per asset; generator floors (exposure, hull colour) mean stop after 3 targeted re-rolls with no movement and either change the scene or apply a disclosed post-render grade; check provider limits before designing prompts (one input image per request, no JPEG output, lexical content-filter refusals); any corpus/seed load into a store must verify rows-synced == index object count, with a dry-run plus small real slice before the full load"
+  - version: 1.4.0
+    date: 2026-09-18
+    changes:
+      - "release gate: before opening the develop→main PR, run git log origin/main..origin/develop and confirm every commit is expected with no user-gated PR merged; a release agent must never resolve a merge conflict — stop and report"
+      - "new server route on the frontend (e.g. a Next route handler) ⇒ the same PR adds its ingress path rule ahead of any broader prefix routed elsewhere, and launch-verify curls the route live and asserts the expected status body"
+      - "before declaring a production defect from a browser symptom, run a control (a static page on the same origin) to separate lag from a hard freeze; prefer a headless probe (puppeteer in the scratchpad: event-loop lag, rAF/s, longtasks, CPU profile) over the Chrome extension when the host is loaded"
+      - "capture fallback: when the Chrome MCP extension disconnects or freezes, take the review stills with puppeteer from the scratchpad at 1440x900 and 390x844; save under the run's design-review/screens/ with an INDEX"
+  - version: 1.3.0
+    date: 2026-09-18
+    changes:
+      - "render-and-look lessons from therobot.is v5: tabbed/staged figures require clicking a non-default tab and confirming panel content changed in the still, not just the tab highlight (v5 shipped an 8-stage demo as a 5096px stack with an inert tab strip and green greps); after any server restart, confirm the served page-*.js chunk hash exists on disk since a failed restart (EADDRINUSE) can keep serving the old build silently; when the review browser cannot shrink to the target viewport, load the page in a same-origin fixed-size iframe (1440x900, 390x844) and capture that region; commit a WIP on the feature branch before spawning any agent that must fork from it, since uncommitted worktrees fork as the previous release; reviewer subagents reading stills with photoreal faces may trip model safeguards, so state the images are synthetic demo data in the task prompt and have an Opus fallback"
+  - version: 1.2.1
+    date: 2026-09-18
+    changes:
+      - "media hygiene: concurrent-generation rule — add guidance to media-assets.md (§5 Concurrent generation) documenting the 2026-09-18 incident where one agent's broad hygiene sweep deleted another agent's finished release asset; rules: ONE agent per asset directory, or generate into per-agent scratch OUTSIDE the served tree; hygiene deletes by exact path only, never glob/find-delete in shared folders; verify assets present after hygiene before reporting"
+  - version: 1.2.0
+    date: 2026-09-18
+    changes:
+      - "render-and-look verification for live figures: s9 instructions add a 'Render and look' pass — open the local production server at desktop (1440x900) and phone (390) widths, screenshot every live figure to confirm its settled state renders (no empty tracks/columns/bars), the layout occupies its frame (no collapse to a line, nothing clipped), labels don't overlap, and reduced-motion shows the same settled state; also check for app chrome (cookie-consent, nav, toasts) leaking onto the landing; record {runs_dir}/visual-review.md with a blocking/polish/working-well split and a release verdict — the runner does not proceed to m5 on a 'do not release' verdict"
+      - "s7-build.md 'Live figures' section: add a build-time variance assertion for shared/deterministic graph layouts (report x/y variance of settled node positions, assert neither near zero, no node on the frame edge) and require every timed animation's settled end state to be reachable and screenshot-verified, with the reduced-motion branch rendering that same settled state"
+      - "final checklist: add a visual-review line (visual-review.md recorded with a release verdict; every live figure screenshot-verified in its settled state) — MINOR per nrp-conventions §5 ('new checklists' is additive), not PATCH: no exit_criteria text changed, so in-flight runs are unaffected beyond the usual MINOR RESUME_REBASELINE consent"
+      - "lesson from the therobot.is landing run (v4, 2026-09-18): every served-HTML content probe passed while the rendered page had two figures whose shared graph layout had collapsed to a single line with clipped arcs, two figures whose animations never populated, and a cookie-consent card covering a third of every viewport — grep verification against served HTML is necessary and not sufficient for pages with live figures or app chrome"
+  - version: 1.1.0
+    date: 2026-09-18
+    changes:
+      - "add optional `figures` input (default live): for technical products, prefer explanatory figures that are LIVE and built from the product's real mechanism (d3/projected-3D client components) over generated raster; s5-art-directions.md and s7-build.md each add a 'Live figures (d3 / projected 3D)' section with the build rules (hairline strokes, mono labels, no glow/shadow/gradient, next/dynamic ssr:false client boundary, reduced-motion settled state) and cite the therobot.is (20260918) figure set as the example"
+      - "add optional `posture` input (default product): 'teaser' pages carry technology/thesis copy only — no tool/endpoint lists, no shipping/roadmap ledger, no access-stage language, every CTA a plain link to the signup page; s3-copy.md and s4-voice-conventions.md each add a 'Posture' section"
+      - "final checklist: add a teaser-posture line (no alpha/beta/seats/waitlist/invite/'get access'/pricing language in visible copy) instead of editing the m2 exit_criteria text, keeping this a MINOR bump per nrp-conventions (a checklist line is additive; an exit_criteria wording change would have forced MAJOR) — the existing m2 'voice/campaign constraints honored' exit criterion already directs the runner to inspect recorded voice/posture constraints, so no exit_criteria text changed"
+      - "lessons from the therobot.is landing cycle (2026-09-18)"
+  - version: 1.0.1
+    date: 2026-09-18
+    changes:
+      - "s5/s6 guides: link the new cross-plan shared reference ../../../_shared/media-assets.md, which generalizes this plan's media-tool guidance (authoring, eval-gate short-circuit, exact-size post-processing, scratch hygiene, fallbacks) for every asset-bearing run plan — wording only, no gate or step change"
+  - version: 1.0.0
+    date: 2026-09-18
+    changes:
+      - "MAJOR: adds an m3 exit_criterion (media-tool scratch hygiene) — per run-planner's own bump rules any exit_criteria change is MAJOR regardless of being additive; invalidates in-flight runs at m3 or later, which must restart from m3"
+      - "s5-art-directions.md: correct the .media.prompt example to the confirmed schema 0.4 shape (quality is a low/medium/high string tier, not numeric; eval.pass_threshold is a 0-1 weighted score, not a raw weight sum) and add a spelling-verification required_pass criterion pattern for wordmark/headline text"
+      - "s5-art-directions.md: reverse the prior 'OG card must be hand-built, not generated' guidance — a real run generated the OG card through generate-media-prompt successfully; document that exact pixel dimensions are NOT guaranteed by the provider (empirically 1200x630 requested, 1376x768 returned) and require a deterministic crop+resize post-step instead"
+      - "s6-generation-loop.md: document the eval-gate short-circuit (-n k may generate fewer than k candidates once one passes) and --refine for iteration"
+      - "s6-generation-loop.md: add mandatory scratch-hygiene step — delete .genai.<name>/ scratch dirs and *.raw.png drafts before the m3 gate, since output lands directly in served roots like public/"
+      - "plan.yaml: add m3 exit criterion enforcing scratch hygiene (no .genai.* or *.raw.png under landing_dir) and a matching final checklist line"
+      - "plan.yaml: add generate-media-prompt to utilities.cli (not required — the plan's media-generator fallback covers its absence)"
+      - "lessons from runs/nrp-landing-page/20260918-therobot-is (therobotremembers)"
+  - version: 0.2.0
+    date: 2026-09-18
+    changes:
+      - "add lit-dev skill reference (phase m4) for building interactive landing elements from the tobor-kit component toolkit"
+      - "add optional ui_kit input (default tobor-kit; none for hand-authored HTML)"
+      - "s7 build step: move build guidance to a new guide (references/steps/s7-build.md) covering tobor-kit consumption, confirmed component/tag list, theming tokens, SSR/client-boundary note, and the hand-authored fallback"
+      - "add m4 exit criterion checking interactive elements use the declared UI kit (noizu-sg-* tag prefix) or that the fallback is logged in the run log"
+      - "add final checklist line requiring tobor-kit components or a logged hand-authored fallback"
+      - "s8-seo-meta guide: note that Next.js app/robots.ts and app/sitemap.ts metadata routes shadow static public/ files and must be checked and verified against served output, not static files on disk"
+      - "s9 local verification: note that framework apps (Next.js/Hologram) are expected to fail the bundled index.html-on-disk check and must instead verify markers against served HTML from a local production server, with the deviation logged"
   - version: 0.1.0
     date: 2026-09-16
     changes:
@@ -49,6 +107,24 @@ inputs:
     required: false
     default: "site"
     dest: run_context.landing_dir
+  - id: ui_kit
+    ask: "Component toolkit for interactive elements? (enter for tobor-kit; 'none' for hand-authored HTML)"
+    from: default
+    required: false
+    default: "tobor-kit"
+    dest: run_context.ui_kit
+  - id: figures
+    ask: "Explanatory figures: 'live' (d3/projected-3D client components) or 'static' (inline SVG)?"
+    from: default
+    required: false
+    default: "live"
+    dest: run_context.figures
+  - id: posture
+    ask: "Page posture: 'product' (full detail incl. integration + status) or 'teaser' (technology and thesis only — no tool/endpoint lists, no shipping/roadmap ledger, no access-stage language; access-stage messaging lives on the signup page)?"
+    from: default
+    required: false
+    default: "product"
+    dest: run_context.posture
 
 runs_dir: runs/{plan.name}/{run_id}
 
@@ -101,6 +177,10 @@ skills:
     phase: m4
     purpose: "baseline meta, JSON-LD, and llms.txt conventions"
     fallback: "apply the minimal meta set in references/steps/s8-seo-meta.md verbatim (title/description/og/twitter/canonical plus Organization JSON-LD); note the degradation"
+  - name: lit-dev
+    phase: m4
+    purpose: "build the landing's interactive elements (buttons, inputs, forms, modals, nav, footer) from the tobor-kit component toolkit rather than hand-rolled markup"
+    fallback: "hand-author semantic HTML for the interactive elements plus the landing's scoped CSS instead of kit components; note the degradation in the run log"
 
 plans:
   - name: nrp-marketing-plan
@@ -148,6 +228,8 @@ milestones:
         verify: "test -s {runs_dir}/media-eval.md"
       - text: "OG share card is exactly 1200x630"
         verify: "{plan_root}/bundled/verify-landing.sh og {inputs.landing_dir}/assets/og-image.png"
+      - text: "no media-tool scratch remains under the landing dir (.genai.* dirs, *.raw.png drafts)"
+        verify: "test $(find {inputs.landing_dir} -name '.genai.*' -o -name '*.raw.png' 2>/dev/null | wc -l) -eq 0"
     outputs: [og-image]
     on_fail:
       repair_attempts: 2
@@ -162,6 +244,8 @@ milestones:
         verify: "grep -q 'application/ld+json' {inputs.landing_dir}/index.html"
       - text: "llms.txt names the canonical URL"
         verify: "grep -qF 'https://{inputs.domain}' {inputs.landing_dir}/llms.txt"
+      - text: "interactive elements use the declared UI kit or the fallback is logged"
+        verify: "grep -rq 'noizu-sg-' {inputs.landing_dir} 2>/dev/null || grep -qi 'ui_kit' {runs_dir}/run-log.md"
     outputs: [page, robots, sitemap, llms-txt]
     on_fail:
       repair_attempts: 2
@@ -264,7 +348,8 @@ steps:
   - id: s7
     milestone: m4
     title: Build the landing page
-    instructions: "Implement the page from the copy deck and selected art into {inputs.landing_dir}/index.html, matching the repo's actual stack (single static file for stub landings; the repo's Hologram/Next app page where one exists). Reference art by the exact filenames the .media.prompt outputs declare. Keep the page dependency-light and mobile-width safe."
+    guide: references/steps/s7-build.md
+    skills: [lit-dev]
     outputs: [page]
     done_when:
       - text: "page exists and references its assets"
@@ -287,7 +372,7 @@ steps:
   - id: s9
     milestone: m4
     title: Local verification pass
-    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact."
+    instructions: "Run {plan_root}/bundled/verify-landing.sh local {inputs.landing_dir} and fix anything it flags (missing SEO files, OG dimensions, empty files). Then render/read the page once as a human would: no broken asset paths, no placeholder text, mobile layout intact. Framework apps (Next.js/Hologram): the local checker's index.html-on-disk check is expected to fail — verify the copy/asset markers against the SERVED HTML from a local production server instead, and log the deviation in the run log. Render and look: served-HTML probes only confirm markup exists, not that it renders correctly — open the local production server in a browser at desktop (1440x900) and phone (390) widths, scroll the whole page, and for EVERY live figure confirm by screenshot that: the settled state renders (no empty tracks/columns/bars), the layout occupies its frame (no collapse to a line, nothing clipped by the frame edge), labels do not overlap, and reduced-motion shows that same settled state. Also check for app chrome leaking onto the landing (cookie-consent banners, nav bars, toasts) and record what was dismissed or hidden. Record the review as {runs_dir}/visual-review.md with a blocking/polish/working-well split and a release verdict; do not proceed to m5 on a 'do not release' verdict. Every tabbed or staged figure: click a non-default tab and confirm the panel content changed in the still, not just the tab highlight. After every server restart: confirm the served /_next/static/chunks/app/page-*.js hash exists on disk — a failed restart (EADDRINUSE) keeps serving the old build silently. If the review browser window will not shrink to the target viewport (large displays), load the page in a same-origin fixed-size iframe (1440x900, 390x844) and capture that region; media queries follow the iframe width."
     outputs: [page]
     done_when:
       - text: "bundled local checker exits zero"
@@ -308,7 +393,7 @@ steps:
     milestone: m5
     title: Release merge (user-confirmed)
     confirmation: user
-    instructions: "Only after the user explicitly authorizes the release: merge the feature PR into develop, then execute the manual develop-into-main release merge (regular merge commit, never squash — CI builds the sha image, bumps the chart tag, and ArgoCD syncs). Record both merge SHAs and the authorized release in {runs_dir}/release-notes.md. Do not duplicate nrp-release-promote steps here; hand off instead."
+    instructions: "Release gate, BEFORE opening the develop→main PR: run git log origin/main..origin/develop and confirm every commit is expected; confirm no user-gated PR is merged. A release agent must never resolve a merge conflict — stop and report. Only after the user explicitly authorizes the release: merge the feature PR into develop, then execute the manual develop-into-main release merge (regular merge commit, never squash — CI builds the sha image, bumps the chart tag, and ArgoCD syncs). If this run added a new server route on the frontend (e.g. a Next route handler), confirm the same PR added its ingress path rule ahead of any broader prefix routed elsewhere. Record both merge SHAs and the authorized release in {runs_dir}/release-notes.md. Do not duplicate nrp-release-promote steps here; hand off instead."
     outputs: []
     done_when:
       - text: "release notes record the release merge"
@@ -332,12 +417,24 @@ steps:
 checklists:
   preflight:
     - "working directory is the root of the target repo and is writable"
+    - "a WIP commit exists on the feature branch before spawning any agent that must fork from it — uncommitted worktrees fork as the previous release"
     - "checkout is a worktree or feature branch off develop — never main"
     - "target domain is an owned zone or owned naming parent per the repo-to-site conventions"
   final:
     - "no placeholder or lorem text remains in any shipped file"
     - "campaign-class landings: exactly one satire/parody disclosure line, in the footer, linking the plain-language about page"
     - "all link-backs point at the brand recorded in the intake notes"
+    - "interactive elements are tobor-kit components (or the hand-authored fallback is recorded in the run log)"
+    - "no media-tool scratch (.genai.*, *.raw.png) remains under the landing dir"
+    - "teaser posture (when {inputs.posture} is teaser): visible landing copy carries no alpha/beta/seats/waitlist/invite/'get access'/pricing language, no tool/endpoint lists, no shipping/roadmap ledger, and every CTA is a plain link to the signup page (no modal)"
+    - "visual review recorded ({runs_dir}/visual-review.md) with a release verdict; every live figure screenshot-verified in its settled state"
+    - "every tabbed or staged figure had a non-default tab clicked and its panel content (not just the tab highlight) confirmed changed in the still"
+    - "after any server restart during review, the served page-*.js chunk hash was confirmed to exist on disk"
+    - "reviewer subagents given stills with photoreal faces were told the images are synthetic demo data, with an Opus fallback available"
+    - "release gate before opening the develop→main PR: git log origin/main..origin/develop reviewed and every commit is expected, no user-gated PR merged; no merge conflict was auto-resolved by the release agent"
+    - "any new server route added in this run has its ingress path rule in the same PR, ordered ahead of any broader prefix routed elsewhere, and launch-verify curled the route live asserting the expected status body"
+    - "any production-defect claim from a browser symptom was confirmed against a same-origin control page, or a headless probe (puppeteer), before being reported — not from the Chrome extension alone on a loaded host"
+    - "if the Chrome MCP extension disconnected or froze during review, the fallback stills were captured via puppeteer from the scratchpad at 1440x900 and 390x844 and saved under design-review/screens/ with an INDEX"
 
 utilities:
   cli:
@@ -356,6 +453,10 @@ utilities:
     - id: gh
       check: "command -v gh"
       install_hint: "brew install gh"
+      required: false
+    - id: generate-media-prompt
+      check: "command -v generate-media-prompt"
+      install_hint: "make install-utilities  # from the monorepo root -> Portfolio/Utilities/Makefile (builds Portfolio/Utilities/source/media-tool)"
       required: false
   bundled:
     - id: verify-landing

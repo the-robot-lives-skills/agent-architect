@@ -63,6 +63,32 @@ Rules of thumb:
   executability. Binaries need `src/` + build note in `bundled/src/`. If the check needs
   an interpreter, declare it under `utilities.cli` with `install_hint`.
 
+### 4a. Plans that produce graphical assets
+
+If a run produces or selects images, OG/share cards, icons or logos, campaign creative,
+direction boards, or audio/video, do not re-derive the generation workflow in the plan.
+Wire it to the shared reference
+[`../../run-plans/_shared/media-assets.md`](../../run-plans/_shared/media-assets.md):
+
+- **`skills[]`** — declare `media-generator` for the asset-producing phase (authoring
+  `.media.prompt` files, running `generate-media-prompt`), and `graphic-designer` when the
+  plan ships visual assets (critique before anything ships). Both need a `purpose` and a
+  `fallback` that points at the shared reference.
+- **`utilities.cli`** — declare `generate-media-prompt` with
+  `check: "command -v generate-media-prompt"`,
+  `install_hint: "make install-utilities  # monorepo root -> Portfolio/Utilities/Makefile"`,
+  and `required: false` (the media-generator fallback covers its absence).
+- **The asset step's guide** — one "Assets: use the media tool" paragraph linking the shared
+  reference and naming the concrete assets this plan produces plus their fixed sizes. The
+  depth lives in the shared doc; don't copy it.
+- **`checklists.final`** — add "no media-tool scratch (`.genai.*`) remains under any
+  served/asset dir". Generated scratch inside `public/` or `priv/static/` ships as live URLs.
+- **Consider a dimension-verified exit criterion** for fixed-size assets (e.g. the OG card
+  measures exactly 1200x630) — the provider does not guarantee `output.dimensions`, so the
+  gate must measure the final file. Note the cost: **adding or changing any `exit_criteria`
+  is a MAJOR bump** that invalidates in-flight runs (`nrp-conventions.md` §5). Adding the
+  skills, utility, guide paragraph, and checklist line alone is MINOR.
+
 ## 5. Inputs, confirmation, failure policy
 
 - Collect via `inputs[]` only what genuinely varies per run; hardcode the rest into the

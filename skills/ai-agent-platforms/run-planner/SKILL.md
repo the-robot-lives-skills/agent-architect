@@ -158,6 +158,7 @@ mechanics (`checklists`, `utilities` incl. bundled).
 | Plan quality gate before publish/run | `references/quality-checklist.md` |
 | Full plan authored + executed, with rationale | `references/worked-example-nrp-marketing-plan.md` |
 | Agent role + step-by-step workflows | `references/agent-playbook.claude-code.md` |
+| Generating graphical assets inside a plan (shared, cross-plan) | `../run-plans/_shared/media-assets.md` |
 | Fill-in manifest / run state / run log | `assets/plan-manifest-template.yaml`, `assets/run-state-template.yaml`, `assets/run-log-template.md` |
 
 ## Related Skills

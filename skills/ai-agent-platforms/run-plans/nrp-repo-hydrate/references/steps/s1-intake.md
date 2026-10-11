@@ -23,7 +23,7 @@ Then record the deployment decisions (needed before first deploy, easy to forget
 | Valkey consumer | shared `app-valkey` indices 0–15 are ALL claimed — a new index needs an explicit plan, never an assumed free one |
 | Postgres | which shared instance / new DB name |
 | SSO at launch? | `lane` input already answers this |
-| Brand art | if wanted, the mockup-direction workflow gates BEFORE theme finalization (this plan notes it; does not gate on it) |
+| Brand art | if wanted, the mockup-direction workflow gates BEFORE theme finalization (this plan notes it; does not gate on it) — generate through the media tool per [`../../../_shared/media-assets.md`](../../../_shared/media-assets.md) |
 
 ## Which repo will own the app
 

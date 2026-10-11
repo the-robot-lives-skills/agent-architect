@@ -7,6 +7,9 @@
 ## Layout
 
 - `nrp-<name>/` — the plan skills themselves (canonical homes; `plan.yaml` manifests).
+- `_shared/` — cross-plan prose references shared by several plans (not plans themselves, not
+  symlinked into `all/`). Currently: `media-assets.md`, the media-tool contract for every
+  plan that produces graphical assets.
 - `all/` — **symlink index**: one relative link per plan (`all/nrp-<name> -> ../nrp-<name>`).
   This is the reference/install surface: point an installer, harness config, or a
   `skills[].ref` path at `skills/ai-agent-platforms/run-plans/all/` once instead of registering 33 entries

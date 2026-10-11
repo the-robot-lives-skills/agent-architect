@@ -10,6 +10,18 @@ Any launch that needs key-visual / campaign art direction (OG images, social var
 hero art). If the launch needs no new creative (text-only channels, existing brand
 assets cover it), record the skip — see "Bypass" below — and move on.
 
+## Assets: use the media tool
+
+Campaign creative for this plan — the key visual, the OG/social variants derived from it, and
+the press-kit art inventory referenced in s6 — is generated through the media tool:
+a `.media.prompt` file per slot plus `generate-media-prompt`, eval-gated. Read
+[`../../../_shared/media-assets.md`](../../../_shared/media-assets.md) before generating: it
+covers schema-0.4 authoring (including the spelling criterion any wordmark needs), the
+eval-gate short-circuit that makes `-n k` draw fewer than `k` candidates, the deterministic
+crop+resize post-step for fixed-size slots (an OG card is exactly **1200x630**; each platform's
+social variant has its own fixed size), mandatory `.genai.*` scratch cleanup before anything
+ships, and the fallbacks when the skill or CLI is missing.
+
 ## The mockup-direction loop
 
 1. **Plan 3–5 style directions** — distinct visual approaches (not one direction with

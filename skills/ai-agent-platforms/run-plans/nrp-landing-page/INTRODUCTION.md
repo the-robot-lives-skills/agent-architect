@@ -12,6 +12,9 @@ Canonical I/O contract for this run plan.
 | `voice` | no | Tone / campaign constraints (default: clear product voice, standard conventions) |
 | `art_note` | no | Art direction notes (default: mockup-direction loop, 3-5 directions, user gate) |
 | `landing_dir` | no | Repo directory for built landing files (default `site/`) |
+| `ui_kit` | no | Component toolkit for interactive elements (default `tobor-kit`; `none` for hand-authored HTML) |
+| `figures` | no | Explanatory figures: `live` (d3/projected-3D client components, default) or `static` (inline SVG) |
+| `posture` | no | Page posture: `product` (full detail, default) or `teaser` (technology/thesis only, no access-stage language) |
 
 ## Artifacts a run outputs
 

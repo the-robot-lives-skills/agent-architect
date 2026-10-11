@@ -2,6 +2,19 @@
 
 Expand the skeleton into final copy in `{landing_dir}/copy.md`. Two regimes:
 
+## Posture
+
+`{inputs.posture}` governs disclosure depth independently of voice/campaign class —
+apply it within whichever regime below is active:
+
+- **`product`** (default) — write the full detail this regime already calls for.
+- **`teaser`** — every CTA is a plain link to the signup page (no modal, no inline
+  form). The words alpha, beta, seats, waitlist, invite, "get access", and pricing
+  must not appear anywhere in visible copy. No tool/endpoint list, no
+  shipping/roadmap ledger. If a claim needs an access-stage caveat to stay honest,
+  cut the claim rather than smuggle the caveat in — that caveat lives on the signup
+  page. This is checked at the final checklist, not as a separate milestone gate.
+
 ## Product-class landings (default)
 
 - Claims stay falsifiable: "searches 40k-message transcripts in <100ms" beats

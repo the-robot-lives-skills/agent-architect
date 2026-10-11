@@ -11,8 +11,16 @@ description: >-
   Lit island alternate) with loading/empty/error states; build, data-layer test, and
   accessibility verification; and a feature PR toward develop followed by a
   post-deploy live verification of the production route.
-version: 0.1.0
+version: 0.2.0
 changelog:
+  - version: 0.2.0
+    date: 2026-09-18
+    changes:
+      - "document the media tool as the asset-generation path for s3 direction boards: new shared reference ../_shared/media-assets.md (.media.prompt authoring, eval-gate short-circuit, exact-size post-processing, scratch hygiene, fallbacks)"
+      - "add media-generator skill reference (phase m2) for authoring and running the direction-board prompts"
+      - "add generate-media-prompt to utilities.cli (required: false — the media-generator fallback covers its absence)"
+      - "s3-wireframes.md: link the shared media-assets reference from the direction-board rung of the format ladder"
+      - "add final checklist line: no media-tool scratch (.genai.*) remains under any served/asset dir"
   - version: 0.1.0
     date: 2026-09-16
     changes:
@@ -83,6 +91,10 @@ skills:
     purpose: "dashboard layout/UX patterns — app/dashboards.md, state matrix before layout, production-density wireframes with ugly real data"
     ref: app/dashboards.md
     fallback: "apply the app-UI rules inline as summarized in references/steps/s3-wireframes.md (state matrix before layout, one shell archetype, states for every tile, real-data density, 90/7/3 color discipline); note the degradation in the run log"
+  - name: media-generator
+    phase: m2
+    purpose: "when s3 escalates to direction boards — authoring schema-0.4 .media.prompt files and running generate-media-prompt for the 3-5 style directions"
+    fallback: "author the .media.prompt YAML by hand from the schema keys in ../_shared/media-assets.md and run the CLI without skill coaching; if the CLI is absent, stay on the ASCII/SVG rungs of the s3 format ladder and note the degradation in the run log"
   - name: graphic-designer
     phase: m3
     purpose: "design sign-off critique — Ship/No-ship verdict with Blocking/Advisory/Nit tiers and mechanism-named findings (references/design-signoff-checklist.md)"
@@ -299,9 +311,14 @@ checklists:
   final:
     - "every milestone gate result is recorded in the run log with its verify output"
     - "all repo changes are committed on the feature branch targeting develop — nothing pushed to main directly, no chart tags touched by hand"
+    - "no media-tool scratch (.genai.*) remains under any served/asset dir — find <asset_dir> -name '.genai.*' | wc -l prints 0"
 
 utilities:
   cli:
+    - id: generate-media-prompt
+      check: "command -v generate-media-prompt"
+      install_hint: "make install-utilities  # monorepo root -> Portfolio/Utilities/Makefile"
+      required: false
     - id: curl
       check: "command -v curl"
       install_hint: "curl ships with macOS and most distros; brew install curl otherwise"
