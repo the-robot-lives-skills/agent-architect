@@ -65,6 +65,62 @@ ENV HOLOGRAM_ENV=prod
 
 Reference: powertoys.therobotlives.com PR #12 (2026-10-11) and promptornot's `app/backend/Dockerfile`. Both lessons already live in powertoys (reference implementation) — copy its `app/Dockerfile` shape.
 
+### Kubernetes probes — probe a Hologram route (REQUIRED)
+
+Lesson 2 above ends with "readiness probes look healthy." This is how to stop that being true.
+
+**The mechanism.** `Hologram.Router.call/2` returns the conn **untouched** when Hologram is disabled — no halt, no response. The router is mounted *before* the Phoenix router, so a passed-through request falls into Phoenix and matches Phoenix's own routes. Hologram page routes are **not** compiled into the Phoenix router; they resolve at request time inside the plug that just went dark.
+
+So **two** classes of probe target are blind, not one:
+
+| Probe target | Why it stays 200 with the router dark |
+|---|---|
+| `/robots.txt`, any `Plug.Static` file | Served before the router is reached |
+| `/health`, `/healthz` on a Phoenix controller | Served *after* the pass-through, by Phoenix |
+
+Only a `route "/..."` declared in a **Hologram page module** is a valid probe target.
+
+**The settled pattern — readiness and liveness answer different questions:**
+
+```yaml
+# Readiness: "should this pod receive traffic?" -> probe the Hologram router.
+readinessProbe:
+  httpGet:
+    path: /            # a route "/..." in a Hologram page module
+    port: {{ .Values.backend.port }}
+    httpHeaders:
+    - name: Host       # MUST be the canonical host (see below)
+      value: {{ .Values.domain | quote }}
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 3    # k8s defaults to 1s — tight for a rendered page
+  failureThreshold: 3
+# Liveness: "should this pod be restarted?" -> only a dead listener warrants that.
+livenessProbe:
+  tcpSocket:
+    port: {{ .Values.backend.port }}
+  initialDelaySeconds: 15
+  periodSeconds: 30
+  failureThreshold: 3
+```
+
+**Why liveness must NOT be an `httpGet` on a Hologram route.** The commonest cause of a dark router is a **misconfigured environment** (Lesson 2) — not a wedged process. Restarting does not fix it. An `httpGet` liveness probe on a Hologram route therefore converts a diagnosable `NotReady` pod into `CrashLoopBackOff`: you lose the pod, the logs churn, and the actual fault (a missing `HOLOGRAM_ENV`) gets *harder* to see. Readiness pulls the pod out of rotation and leaves it up and inspectable, which is what you want. Restart only helps when the listener is dead — and that is exactly what `tcpSocket` detects.
+
+Slow rendering under load is the same story: it should drop the pod from the load balancer, not restart the BEAM.
+
+**The `Host` header is not optional, and it has a trap.** Probes hit the **pod IP**, so `Host` would otherwise be an IP and page-internal canonical URLs render wrong. Set it explicitly. But it **must be the canonical host**: if the app has a host-redirect plug, presenting a legacy `from_hosts` domain makes the probe 308 — and kubernetes counts **3xx as healthy**, so the probe goes blind again in a new way. Verify the value is absent from the redirect plug's `from_hosts` list before shipping it.
+
+**One owner for the probe path.** If a Phoenix controller still answers the path, it keeps returning 200 while the router is dark and the fix is incomplete — *delete that route*. The same goes for a reverse-proxy stub such as `location = /healthz { return 200 "ok\n"; }`, which reports healthy with the BEAM entirely dead. Reclaiming an existing path (e.g. `/healthz`) for a Hologram page is good and cheap — chart `healthPath`, Dockerfile `HEALTHCHECK` and both probes keep their values — but only once the other owner is gone. Leave a comment on the router stating that no Phoenix fallback may own the path, or someone will silently re-create the blind probe.
+
+**Do NOT pin `HOLOGRAM_START=1` in the chart as "hardening."** The dev gate is `env in [:dev, :test] AND HOLOGRAM_START != "1"`, so forcing the flag on makes the router serve **even when the environment is misconfigured** — masking precisely the fault these probes exist to catch.
+
+**If you add a CI smoke, assert both directions — and do not gate it on `push` alone.** A useful smoke boots the real endpoint with the DB deliberately unreachable (the probe page must not touch it) and asserts the probe is **200 with Hologram live** *and* **404 with it dark**. The dark lane is the actual guard; without it you have only proved the happy path. Two traps, both observed:
+
+- `if: github.event_name == 'push'` means the job is **skipped on PR lanes**, so the PR reports green with the job never having run. If `build-push` has `needs: [that job]`, the release merges cleanly and builds **no image** — a silent no-op deploy. Run the smoke on PRs that touch the probe/router paths.
+- Under `set -e`, `code=$(curl ... )` aborts the step on curl's exit 7 **before** any `if [ "$code" = "000" ]` diagnostic branch runs, so the failure dumps no logs. Use `|| true` on the capture, poll `%{http_code}` and break on any response rather than only a 2xx, and dump the boot log before every `exit 1`.
+
+Reference implementations: `the-robot-lives/the-robot-reviews` (`helm/watching/templates/deployment.yaml`, with the readiness contract documented in its home-page moduledoc) and `the-robot-lives/the-robot-harness`. Settled 2026-10-12 after a five-repo sweep in which `tracktimo.com` shipped `httpGet` liveness and the others shipped `tcpSocket`; `tcpSocket` is the pattern.
+
 ### Server-side concerns tied to deployment
 
 - **Session** is stored in a secure, integrity-protected cookie. Ensure your endpoint secret/signing config is set (as with any Phoenix session).
@@ -77,6 +133,12 @@ Reference: powertoys.therobotlives.com PR #12 (2026-10-11) and promptornot's `ap
 - [ ] Node 20+ present in the build environment
 - [ ] Endpoint serves the `"hologram"` static path
 - [ ] `Hologram.Router` mounted before the Phoenix router
+- [ ] Readiness probes a `route "/..."` in a Hologram page module — NOT a `Plug.Static` file, NOT a Phoenix controller route
+- [ ] Liveness is `tcpSocket`, not an `httpGet` on a Hologram route
+- [ ] Probe `Host` header set to the canonical host, and verified absent from any host-redirect `from_hosts` list
+- [ ] `timeoutSeconds: 3` on the readiness probe (k8s defaults to 1s)
+- [ ] No Phoenix controller route or proxy stub still answers the probe path
+- [ ] `HOLOGRAM_START=1` NOT pinned in the chart as "hardening"
 - [ ] Session signing secret configured; cookies `secure: true`
 - [ ] Proxy/LB configured to allow SSE (no buffering, long-lived connections) if using Realtime
 - [ ] Feature tests pass for any JS-interop paths
