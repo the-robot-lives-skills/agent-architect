@@ -45,7 +45,7 @@ A Hologram app **is a Phoenix app**. Deploy it like any Phoenix / OTP release:
 
 **Build-time requirement:** Node.js **20+** must be available where you build (the JS toolchain runs during compilation). Ensure your CI/build image includes Node, even if the runtime image does not.
 
-### Docker release lessons (REQUIRED — both bite every new site)
+### Docker release lessons (REQUIRED — all three bite every new site)
 
 **Lesson 1 — builder stage needs node + npm.** Hologram's compiler shells out to `npm install` + esbuild during `mix compile`. The stock elixir builder image has neither; the build fails with `executable not found in PATH: npm`.
 
@@ -64,6 +64,17 @@ ENV HOLOGRAM_ENV=prod
 ```
 
 Reference: powertoys.therobotlives.com PR #12 (2026-10-11) and promptornot's `app/backend/Dockerfile`. Both lessons already live in powertoys (reference implementation) — copy its `app/Dockerfile` shape.
+
+**Lesson 3 — no committed secrets, salts, or source maps.** Scaffold-level leaks that every generated site inherited until hologram-start-app fixed them; never reintroduce them when scaffolding or hand-rolling config:
+
+1. **Secrets and signing salts are never literals in `config.exs`/`dev.exs`.** Plug options are evaluated at compile time, so the cookie-session signing salt cannot be read from a plain `signing_salt:` option in `endpoint.ex` — it would be baked into the bytecode (and has been, e.g. a salt equal to the app name). The settled pattern (from direnv-config `main`, generalized in hologram-start-app):
+   - `config.exs`: `config :phoenix, :plug_init_mode, :runtime`
+   - `config/runtime.exs` (all envs): `secret_key_base = System.get_env("SECRET_KEY_BASE") || (:crypto.strong_rand_bytes(48) |> Base.encode64() |> binary_part(0, 64))`, likewise a `session_signing_salt` from `SESSION_SIGNING_SALT` with a random fallback; both set on the endpoint config.
+   - A session plug (`StarterWeb.Plugs.Session`) whose `init/1` fetches the salt from app env and delegates to `Plug.Session`; the endpoint plugs it instead of `Plug.Session, @session_options`.
+   - Sessions resetting on restart when no env var is injected is intentional. Do not "fix" it by committing a literal.
+2. **Source maps leak builder paths.** Hologram's bundler hardcodes `--sourcemap --sources-content=true`, so every `.js.map` embeds builder-absolute paths (`/Users/<you>/...`, CI `/home/runner/...`). Deleting committed maps is not enough — the next build regenerates them. Belt and braces: `*.js.map` in `.gitignore` and `.dockerignore`, `find _build/$MIX_ENV/rel -name '*.js.map' -delete` in the Dockerfile after `mix release`, and a structural CI gate that fails if any `.js.map` is tracked (a content grep only catches path prefixes it knows).
+
+Reference: hologram-start-app `backend/config/runtime.exs`, `backend/lib/starter_web/plugs/session.ex`, `backend/Dockerfile`, and the "No committed source maps" step in its `.github/workflows/ci.yml` (PR fixing scaffold leaks, 2026-10-12).
 
 ### Kubernetes probes — probe a Hologram route (REQUIRED)
 
