@@ -269,6 +269,7 @@ All interpolated expressions are **auto HTML-escaped** (XSS-safe). State/props a
 | Accessibility & focus management | [patterns/accessibility-patterns.md](references/patterns/accessibility-patterns.md) |
 | Transpilation limits / debugging | [hologram-transpilation-limits.md](references/hologram-transpilation-limits.md) |
 | Testing & deployment | [hologram-testing-and-deployment.md](references/hologram-testing-and-deployment.md) |
+| Kubernetes probes (readiness vs liveness) | [hologram-testing-and-deployment.md](references/hologram-testing-and-deployment.md) |
 
 ## Visual Direction Mockups (Optional)
 
