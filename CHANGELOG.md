@@ -2,6 +2,7 @@
 
 ## 2026-10-17
 
+- docs(claude-plugin-engineer): collection builder, .mcp.json template, local-mcp stub; skill-engineer cross-refs (#36).
 - claude-plugin-engineer: all-hooks dispatcher scaffold (hookd) + references/hook-dispatcher.md (#37).
 
 ## 2026-10-12
