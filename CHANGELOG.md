@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-17
+
+- skill-engineer: move flat files into references/ + assets/ so ~65 internal links resolve (#38).
+- docs(claude-plugin-engineer): collection builder, .mcp.json template, local-mcp stub; skill-engineer cross-refs (#36).
+- claude-plugin-engineer: all-hooks dispatcher scaffold (hookd) + references/hook-dispatcher.md (#37).
+
 ## 2026-10-12
 
 - docs(hologram-engineer): deployment reference gains the scaffold secret/salt + source-map hygiene guardrail (#35), matching the hologram-start-app scaffold hardening.

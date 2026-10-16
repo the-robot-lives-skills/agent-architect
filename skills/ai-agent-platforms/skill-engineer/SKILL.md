@@ -63,6 +63,7 @@ This skill transforms domain knowledge into structured, executable AI agent skil
 > For niche validation before building a skill-based product, see **market-intelligence** (`references/niche-discovery.md`).
 > For landing pages and product pages for a published skill, see **user-experience-engineer** (`references/outputs/landing-pages.md`).
 > For SEO optimization of skill documentation, see **seo-guru** (`kb/01-ai-seo-complete-guide.md`).
+> For packaging finished skills into a Claude Code plugin or plugin collection (slash commands, agents, local MCP servers, hooks, marketplace), see **claude-plugin-engineer** (`references/collection-builder.md`).
 
 ## Skill Anatomy
 
@@ -365,7 +366,8 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **agent-architect** — Designs standalone agent/subagent definitions (`.claude/agents/*.md`). Use it when the deliverable is an *agent*, not a *skill module*.
 - **agentic-harness-engineer** — Designs the runtime harness (loops, tool sandboxing, guardrails, red-teaming) an agent runs inside.
 - **mcp-engineer** — Specify and build *MCP servers*. skill-engineer only *selects and wires existing* MCP tools into a skill (see the MCP catalog); it does not author servers.
-- **plugin-architect** — Designs Claude Code plugins (bundled commands/hooks/agents), a layer above individual skills.
+- **plugin-architect** — Designs generic extensible plugin systems (extension points, registries, lifecycle) — not Claude Code plugin packaging.
+- **claude-plugin-engineer** — Builds Claude Code plugins and plugin collections: bundling skills, commands, agents, local MCP servers, and hooks, incl. the all-hooks dispatcher scaffold — hand off here when the deliverable is a plugin rather than a single skill.
 - **prompt-engineer** — Full-lifecycle prompt engineering: authors NPL-syntax and plain prompts, compresses/restyles individual prompts, and owns the per-file variant convention (`.prompt` spec, variants dir, best-eval symlink). skill-engineer applies that convention *skill-wide* (tailored scaffolds, use-case overlays) and hands off variant generation/scoring to it.
 
 **Portfolio / downstream skills:**
@@ -376,7 +378,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **seo-guru** — Optimize skill documentation for discoverability in search and AI engines
 - **conversion-engineer** — Coordinate skill-based products into a multi-stream portfolio
 
-> **Trigger boundary:** if the user wants to *test/score/regress* a skill across scenarios or models → **skill-evaluator**. If they want to *build or audit the skill module itself* → this skill.
+> **Trigger boundary:** if the user wants to *test/score/regress* a skill across scenarios or models → **skill-evaluator**. If they want to *build or audit the skill module itself* → this skill. If they want the deliverable *packaged as a Claude Code plugin, plugin collection, marketplace entry, or hook set* → **claude-plugin-engineer**.
 
 ## Bundled Resources
 
