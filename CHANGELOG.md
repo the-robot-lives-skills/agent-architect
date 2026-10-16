@@ -2,9 +2,9 @@
 
 ## 2026-10-17
 
-- skill-engineer: move flat files into references/ + assets/ so ~65 internal links resolve (#38).
-- docs(claude-plugin-engineer): collection builder, .mcp.json template, local-mcp stub; skill-engineer cross-refs (#36).
-- claude-plugin-engineer: all-hooks dispatcher scaffold (hookd) + references/hook-dispatcher.md (#37).
+- skill-engineer: move flat files into references/ + assets/ so ~65 internal links resolve (#38) → stage → main (#39/#40).
+- docs(claude-plugin-engineer): collection builder, .mcp.json template, local-mcp stub; skill-engineer cross-refs (#36) → stage → main (#39/#40).
+- claude-plugin-engineer: all-hooks dispatcher scaffold (hookd) + references/hook-dispatcher.md (#37) → stage → main (#39/#40).
 
 ## 2026-10-12
 
