@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-17
+
+- claude-plugin-engineer: all-hooks dispatcher scaffold (hookd) + references/hook-dispatcher.md (#37).
+
 ## 2026-10-12
 
 - docs(hologram-engineer): deployment reference gains the scaffold secret/salt + source-map hygiene guardrail (#35), matching the hologram-start-app scaffold hardening.
