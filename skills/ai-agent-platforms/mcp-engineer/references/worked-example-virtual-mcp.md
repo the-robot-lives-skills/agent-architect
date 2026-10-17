@@ -2,7 +2,7 @@
 
 End-to-end walkthrough building a Virtual MCP that composes GitHub MCP, Slack MCP, and PagerDuty API into a unified incident response tool set.
 
-> For the theory behind Virtual MCPs, see [virtual-architect/ure.md](virtual-architect/ure.md). For real MCP server construction, see [worked-example-github-status.md](worked-example-github-status.md).
+> For the theory behind Virtual MCPs, see [virtual-mcp-architecture.md](virtual-mcp-architecture.md). For real MCP server construction, see [worked-example-github-status.md](worked-example-github-status.md).
 
 ---
 

@@ -348,23 +348,23 @@ struct MyItem: Transferable {
 
 | Task | Read These |
 |------|-----------|
-| **Starting any macOS project** | `foundations/macos-design-principles.md`, `architecture/app-architecture.md` |
-| **Choosing app architecture** | `architecture/app-architecture.md`, `architecture/state-management.md` |
-| **Designing navigation** | `architecture/navigation-patterns.md` |
-| **Building UI components** | `ui/swiftui-mac-components.md`, `ui/layout-system.md` |
-| **AppKit interop** | `foundations/appkit-interop.md` |
-| **Window management** | `patterns/multi-window.md` |
-| **Document-based apps** | `patterns/document-architecture.md` |
-| **Menu bar apps** | `patterns/menu-bar-apps.md` |
-| **Keyboard and menus** | `patterns/keyboard-shortcuts-menus.md` |
-| **Drag and drop** | `patterns/drag-and-drop.md` |
-| **Sandbox and entitlements** | `lifecycle/sandboxing-entitlements.md` |
-| **Mac App Store submission** | `lifecycle/app-store-submission.md` |
-| **Direct distribution** | `lifecycle/direct-distribution.md` |
-| **Performance profiling** | `lifecycle/performance-profiling.md` |
-| **Testing strategy** | `lifecycle/testing-strategy.md` |
-| **Full build walkthrough** | `worked-example-notes-app.md` |
-| **Menu bar app walkthrough** | `worked-example-menubar-utility.md` |
+| **Starting any macOS project** | `references/foundations/macos-design-principles.md`, `references/architecture/app-architecture.md` |
+| **Choosing app architecture** | `references/architecture/app-architecture.md`, `references/architecture/state-management.md` |
+| **Designing navigation** | `references/architecture/navigation-patterns.md` |
+| **Building UI components** | `references/ui/swiftui-mac-components.md`, `references/ui/layout-system.md` |
+| **AppKit interop** | `references/foundations/appkit-interop.md` |
+| **Window management** | `references/patterns/multi-window.md` |
+| **Document-based apps** | `references/patterns/document-architecture.md` |
+| **Menu bar apps** | `references/patterns/menu-bar-apps.md` |
+| **Keyboard and menus** | `references/patterns/keyboard-shortcuts-menus.md` |
+| **Drag and drop** | `references/patterns/drag-and-drop.md` |
+| **Sandbox and entitlements** | `references/lifecycle/sandboxing-entitlements.md` |
+| **Mac App Store submission** | `references/lifecycle/app-store-submission.md` |
+| **Direct distribution** | `references/lifecycle/direct-distribution.md` |
+| **Performance profiling** | `references/lifecycle/performance-profiling.md` |
+| **Testing strategy** | `references/lifecycle/testing-strategy.md` |
+| **Full build walkthrough** | `references/worked-example-notes-app.md` |
+| **Menu bar app walkthrough** | `references/worked-example-menubar-utility.md` |
 
 All reference paths are relative to `references/`.
 

@@ -139,9 +139,9 @@ Phase 1: BRIEF          Phase 2: MODEL           Phase 3: CONTRACT        Phase 
 | Phase | Output | Reference |
 |-------|--------|-----------|
 | 1. Brief | Filled `assets/api-brief-worksheet.md` | — |
-| 2. Model | Resource/entity table, protocol decision, state machines | `rest-resource-modeling.md`, `graphql-schema-design.md` |
-| 3. Contract | Spec file + cross-cutting decisions (auth, errors, paging, versioning) | `openapi-workflow.md`, `auth-patterns.md`, `error-and-pagination-patterns.md` |
-| 4. Review | Completed `assets/api-design-checklist.md` + findings | `versioning-and-evolution.md` |
+| 2. Model | Resource/entity table, protocol decision, state machines | `references/rest-resource-modeling.md`, `references/graphql-schema-design.md` |
+| 3. Contract | Spec file + cross-cutting decisions (auth, errors, paging, versioning) | `references/openapi-workflow.md`, `references/auth-patterns.md`, `references/error-and-pagination-patterns.md` |
+| 4. Review | Completed `assets/api-design-checklist.md` + findings | `references/versioning-and-evolution.md` |
 
 ## Quick Start Guides
 
@@ -174,14 +174,14 @@ Phase 1: BRIEF          Phase 2: MODEL           Phase 3: CONTRACT        Phase 
 
 | Task | Read These |
 |------|-----------|
-| **Run any workflow as an agent** | `agent-playbook.claude-code.md` |
-| **Model REST resources, URLs, methods, relationships** | `rest-resource-modeling.md` |
-| **Design GraphQL schemas, mutations, federation** | `graphql-schema-design.md` |
-| **Choose/execute a versioning strategy, deprecate safely** | `versioning-and-evolution.md` |
-| **Define errors, pagination, rate limits, idempotency** | `error-and-pagination-patterns.md` |
-| **Select auth: OAuth2/OIDC, API keys, mTLS, webhook signing** | `auth-patterns.md` |
-| **Author, lint, mock an OpenAPI 3.1 spec** | `openapi-workflow.md` |
-| **See a full design end-to-end** | `worked-example-payments-api.md` |
+| **Run any workflow as an agent** | `references/agent-playbook.claude-code.md` |
+| **Model REST resources, URLs, methods, relationships** | `references/rest-resource-modeling.md` |
+| **Design GraphQL schemas, mutations, federation** | `references/graphql-schema-design.md` |
+| **Choose/execute a versioning strategy, deprecate safely** | `references/versioning-and-evolution.md` |
+| **Define errors, pagination, rate limits, idempotency** | `references/error-and-pagination-patterns.md` |
+| **Select auth: OAuth2/OIDC, API keys, mTLS, webhook signing** | `references/auth-patterns.md` |
+| **Author, lint, mock an OpenAPI 3.1 spec** | `references/openapi-workflow.md` |
+| **See a full design end-to-end** | `references/worked-example-payments-api.md` |
 
 All reference paths are relative to `references/`.
 
@@ -196,7 +196,7 @@ All reference paths are relative to `references/`.
 ## Bundled Resources
 
 ### References
-- [INTRODUCTION.md](INTRODUCTION.md) — Skill-level input/output contract, conventions, and reading order; read before running any workflow
+- [INTRODUCTION.md](references/INTRODUCTION.md) — Skill-level input/output contract, conventions, and reading order; read before running any workflow
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and four executable workflows
 - [rest-resource-modeling.md](references/rest-resource-modeling.md) — REST resource design: nouns, relationships, actions, bulk ops, worked example
 - [graphql-schema-design.md](references/graphql-schema-design.md) — SDL design, mutations, connections, federation v2, worked example

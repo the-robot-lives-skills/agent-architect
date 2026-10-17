@@ -120,15 +120,15 @@ Is there a native HTML element that does this?
 
 | Task | Read These |
 |------|-----------|
-| **Auditing a page or component** | `audit-workflow.md`, `assets/audit-checklist.md` |
-| **Looking up a WCAG criterion** | `wcag-quick-reference.md` |
-| **Building a modal/menu/tab/accordion** | `aria-patterns.md`, `keyboard-navigation.md` |
-| **Building or fixing a form** | `accessible-forms.md` |
-| **Fixing focus management** | `keyboard-navigation.md` |
-| **Checking color contrast** | `color-and-contrast.md` |
-| **Testing with screen readers** | `screen-reader-testing.md` |
-| **Understanding agent execution** | `agent-playbook.claude-code.md` |
-| **Full audit walkthrough (example)** | `worked-example-audit-react-form.md` |
+| **Auditing a page or component** | `references/audit-workflow.md`, `assets/audit-checklist.md` |
+| **Looking up a WCAG criterion** | `references/wcag-quick-reference.md` |
+| **Building a modal/menu/tab/accordion** | `references/aria-patterns.md`, `references/keyboard-navigation.md` |
+| **Building or fixing a form** | `references/accessible-forms.md` |
+| **Fixing focus management** | `references/keyboard-navigation.md` |
+| **Checking color contrast** | `references/color-and-contrast.md` |
+| **Testing with screen readers** | `references/screen-reader-testing.md` |
+| **Understanding agent execution** | `references/agent-playbook.claude-code.md` |
+| **Full audit walkthrough (example)** | `references/worked-example-audit-react-form.md` |
 
 All reference paths are relative to `references/`.
 

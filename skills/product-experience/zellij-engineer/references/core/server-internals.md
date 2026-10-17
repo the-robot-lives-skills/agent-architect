@@ -111,7 +111,7 @@ decoding layers.
 - **`pub trait Pane`** (`tab/mod.rs:233`) — the polymorphic pane interface. Implementors:
   - `panes/terminal_pane.rs` — a PTY-backed terminal
   - `panes/plugin_pane.rs` — a WASM plugin surface
-  - `panes/graphic_pane.rs` — *fork-only* (see `references/fork-notes.md`)
+  - `panes/graphic_pane.rs` — *fork-only* (see `../fork-notes.md`)
 
 > `Pane` is a **large trait** and the main extension seam. Adding a method means implementing it
 > for every pane type — a real cost. Prefer a default implementation when the behavior is

@@ -29,7 +29,7 @@ Author `.media.prompt` files in the canonical asset-prompt-payload v0.4 format a
 - **Knows the runtime.** This skill is the home for the `generate-media-prompt` CLI — its flags, invocation patterns, the `lab` web UI, and the env vars that select providers at runtime.
 - **Provider-aware.** The v0.4 quality tiers auto-select among candidate providers (filtered by which API keys are set). Images route to `gemini` (Imagen tiers; `gemini-2.5-flash-image` when reference attachments are present — the only reference-image path) with `qwen-image` fallback; there is **no Grok image provider** (grok is video-only).
 - **Cascading generation.** `depends_on` forms a DAG the tool resolves topologically, so composites, variants, and post-processing chains generate in the right order.
-- **Schema authority is shared.** The full YAML spec lives in `../shared/asset-prompt-payload-schema.md`; this skill is the fast reference + the runtime guide.
+- **Schema authority is shared.** The full YAML spec lives in `../../../shared/asset-prompt-payload-schema.md`; this skill is the fast reference + the runtime guide.
 
 ## Core Philosophy
 
@@ -48,7 +48,7 @@ Author `.media.prompt` files in the canonical asset-prompt-payload v0.4 format a
 - **Iterate with eval** — "it added a watermark, regenerate", "tighten the reject rules and rerun".
 - **Pick a provider** — "this hero needs to be Imagen-quality", "keep these on Grok", "what does `quality: high` actually select?"
 
-> For the authoritative YAML schema (every key, every type, every override rule), see **shared/asset-prompt-payload-schema** (`../shared/asset-prompt-payload-schema.md`).
+> For the authoritative YAML schema (every key, every type, every override rule), see **shared/asset-prompt-payload-schema** (`../../../shared/asset-prompt-payload-schema.md`).
 > For the UX-flavored "when do I need a generated asset" companion, see **user-experience-engineer** (`user-experience-engineer/references/outputs/media-prompts.md`).
 > For game-art-specific prompt styling (a Markdown-body variant), see **game-design** (`game-design/references/media-prompt-guide.md`).
 
@@ -79,7 +79,7 @@ Every `.media.prompt` is one YAML document (no frontmatter; `#` header comments 
 | `eval.reject_if[]` | Hard-reject rules | no |
 | `tags[]` / `product_targets[]` | Discovery + product linking | no |
 
-> This is the fast reference. For every nested field, backward-compat notes (v0.3/v0.2), and the full type-specific `requirements` shapes, see [references/schema-reference.md](references/schema-reference.md) and the canonical [shared schema](../shared/asset-prompt-payload-schema.md).
+> This is the fast reference. For every nested field, backward-compat notes (v0.3/v0.2), and the full type-specific `requirements` shapes, see [references/schema-reference.md](references/schema-reference.md) and the canonical [shared schema](../../../shared/asset-prompt-payload-schema.md).
 
 ### The generate-media-prompt CLI
 
@@ -172,7 +172,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - **user-experience-engineer** — Decides *when* a design needs generated brand/OG/hero art; ships the UX companion convention doc.
 - **game-design** — Game-art media prompting (a Markdown-body authoring variant) and asset pipelines.
 - **content-generator** — Article/editorial pipelines that consume generated media.
-- **mockup-direction-workflow** (`../shared/mockup-direction-workflow.md`) — Shared style-direction mockup loop that sits on top of this skill as its rendering engine; defaults to `gemini`/`gemini-2.5-flash-image` for reference-driven style mockups.
+- **mockup-direction-workflow** (`../../../shared/mockup-direction-workflow.md`) — Shared style-direction mockup loop that sits on top of this skill as its rendering engine; defaults to `gemini`/`gemini-2.5-flash-image` for reference-driven style mockups.
 - **skill-engineer** — Authoring and validating skills like this one.
 
 ## Bundled Resources
@@ -188,7 +188,7 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 - [placement-and-cascade.md](references/placement-and-cascade.md) — Repo `media/` vs asset-sibling placement, `depends_on` DAG, `.raw/` convention, post-processing pipelines.
 - [eval-and-iteration.md](references/eval-and-iteration.md) — `eval` block design, scoring, `--refine`, `-n` variants, vision selection.
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition + the five execution workflows.
-- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared style-direction mockup loop this skill powers (provider defaults for direction mockups included).
+- [mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared style-direction mockup loop this skill powers (provider defaults for direction mockups included).
 
 **Examples**:
 - [worked-example-brand-hero.md](references/worked-example-brand-hero.md) — End-to-end: author a brand hero, dry-run, generate, eval, refine.

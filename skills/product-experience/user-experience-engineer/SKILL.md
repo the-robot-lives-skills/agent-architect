@@ -118,24 +118,24 @@ The styleguide-engine is the **primary rendering target** for all style guides. 
 
 | File | Contents | Required? |
 |------|----------|-----------|
-| `style-guide.meta.yaml` | name, slug, title, description | **Yes** |
-| `style-guide.vars.yaml` | ~12 seed tokens (colors, fonts, radius) | **Yes** |
-| `branding.yaml` | Brand identity (intent, audience, tone, keywords) | **Yes** |
-| `style-guide.color-modes.yaml` | Distinct light/dark surface/text/border tokens | **Yes** |
+| `assets/theme-template/style-guide.meta.yaml` | name, slug, title, description | **Yes** |
+| `assets/theme-template/style-guide.vars.yaml` | ~12 seed tokens (colors, fonts, radius) | **Yes** |
+| `assets/theme-template/branding.yaml` | Brand identity (intent, audience, tone, keywords) | **Yes** |
+| `assets/theme-template/style-guide.color-modes.yaml` | Distinct light/dark surface/text/border tokens | **Yes** |
 
 **What the engine derives** — everything else: full gray ramp, spacing scale, font size scale, component tokens, dark mode, responsive breakpoints, scoped CSS for 22 component types.
 
 > `assets/theme-template/` ships the required 4 plus extended facet variants (`color-palette`, `css-snippets`, `page-layouts`, `semantic-classes`, `shell-layouts`, `spacing`, `typography`) — copy only what you need; the rest inherit from the base theme.
 
-> For the complete YAML schema, section-to-file mapping, and worked examples, see [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md).
-> For end-to-end setup (two workflows, checklist, pitfalls), see [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md).
+> For the complete YAML schema, section-to-file mapping, and worked examples, see [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md).
+> For end-to-end setup (two workflows, checklist, pitfalls), see [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md).
 > For fine-tuning treatises into engine theme YAML, see **theme-designer**.
 
 ### Package: `@noizu/styleguide`
 
 Published to Verdaccio (`npm.noizu.com`). Provides React components, CSS generation, and the interactive viewer, exposed via grouped subpath imports (`./primitives`, `./showcases`, `./layout`, `./providers`, `./viewers`, `./demos`, `./sections`, `./css-gen`, `./types`) for tree-shaking. Backward-compatible catch-alls (`./components`, `./viewer`) still work but pull in everything — prefer the grouped imports.
 
-> For the full component reference — every subpath, export, and type listed — see [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) §10.
+> For the full component reference — every subpath, export, and type listed — see [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) §10.
 
 ### CLI: `styleguide-serve` (preferred way to render a style guide)
 
@@ -149,25 +149,25 @@ npx @noizu/styleguide serve ./design/theme/
 npx @noizu/styleguide serve ./design/theme/ --port 3001 --clean
 ```
 
-The theme directory must contain `theme-*` subdirectories, each with `style-guide.meta.yaml`. First run installs dependencies (~20s); subsequent runs start in ~3s. Prefer this over `./serve-project.sh {domain}` (which requires the cloned engine) and over scaffolding a full app — use those only when the style guide must live inside a project's own Next.js frontend.
+The theme directory must contain `theme-*` subdirectories, each with `assets/theme-template/style-guide.meta.yaml`. First run installs dependencies (~20s); subsequent runs start in ~3s. Prefer this over `./serve-project.sh {domain}` (which requires the cloned engine) and over scaffolding a full app — use those only when the style guide must live inside a project's own Next.js frontend.
 
 #### Improperly set up themes are the most common failure — guard against it
 
 1. **Don't hand-author the base theme.** The launcher copies the canonical, complete `theme-style-guide` (the correct base, shipped in the package) into your config dir automatically. Each custom theme sets `base-theme: "theme-style-guide"` and overrides **only the facets that differ** — everything else inherits. A hand-rolled/partial base is the #1 cause of broken renders (no centered content, missing sections, generic styling). To inspect the canonical base, copy it from `node_modules/@noizu/styleguide/dist/engine-src/config/theme-style-guide/`.
-2. **Fill the required fields, or it won't render:** `name` + `slug` in `style-guide.meta.yaml` (slug must match the dir suffix), and a non-empty `vars.groups` in `style-guide.vars.yaml`. Strongly recommended: `branding.yaml`, `color-modes` (light + dark), `semantic-classes`, `page-layouts` (these inherit from base if omitted but should be set for production).
+2. **Fill the required fields, or it won't render:** `name` + `slug` in `assets/theme-template/style-guide.meta.yaml` (slug must match the dir suffix), and a non-empty `vars.groups` in `assets/theme-template/style-guide.vars.yaml`. Strongly recommended: `assets/theme-template/branding.yaml`, `color-modes` (light + dark), `semantic-classes`, `page-layouts` (these inherit from base if omitted but should be set for production).
 3. **Read the validation output.** Both CSS generation (console) and the running viewer (a static **alert card** at the top of the page) report problems as `✗ [slug] section: msg` (red = error, breaks rendering) and `⚠ [slug] section: msg` (amber = warning, degrades it). Treat them as a punch list: resolve every `✗`, then every `⚠`. The most common warning is a css/jsx snippet whose `target-section` isn't defined in `page-sections` — add the section id or fix the snippet.
 
-See [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) §2 for the full launcher workflow, required-fields table, and warning reference.
+See [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) §2 for the full launcher workflow, required-fields table, and warning reference.
 
 ## Component & Pattern Library
 
 | Category | File | Contents |
 |----------|------|----------|
-| **Layout** | `patterns/layout.md` | Bento grid, single column, sidebar+main, section stack, scroll snap |
-| **Components** | `patterns/components.md` | Buttons, forms, cards, navigation, modals, feedback, data display |
-| **Interaction** | `patterns/interaction.md` | Micro-interactions (50-100ms), hover (100-150ms), transitions (150-300ms) |
-| **Responsive** | `patterns/responsive.md` | Fluid typography (`clamp()`), container queries, mobile nav, touch targets |
-| **Accessibility** | `patterns/accessibility.md` | Visual contrast, keyboard nav, ARIA, screen readers, cognitive, motion |
+| **Layout** | `references/patterns/layout.md` | Bento grid, single column, sidebar+main, section stack, scroll snap |
+| **Components** | `references/patterns/components.md` | Buttons, forms, cards, navigation, modals, feedback, data display |
+| **Interaction** | `references/patterns/interaction.md` | Micro-interactions (50-100ms), hover (100-150ms), transitions (150-300ms) |
+| **Responsive** | `references/patterns/responsive.md` | Fluid typography (`clamp()`), container queries, mobile nav, touch targets |
+| **Accessibility** | `references/patterns/accessibility.md` | Visual contrast, keyboard nav, ARIA, screen readers, cognitive, motion |
 
 Patterns are starting points — customize within constraints (colors yes, maintain contrast; spacing ±20%; respect reduced-motion).
 
@@ -179,29 +179,29 @@ Application interfaces are a different discipline from marketing pages: the user
 
 | Need | File |
 |------|------|
-| **Start here / the sequence** | `app/index.md` |
-| **"Make it look designed"** — 20 tells, spacing rhythm, color ratios, hierarchy, craft details, 10-min diagnostic pass | `app/elegance-playbook.md` |
-| Precedent: what to study and what to steal | `app/exemplars.md` |
-| Shell, navigation IA, page headers, URL-as-state, density | `app/app-shell.md` |
-| Tables, filters, search, selection, bulk actions, virtualization | `app/data-display.md` |
-| Empty / loading / error / permission / offline states | `app/states.md` |
-| Forms at scale, validation timing, save models, wizards | `app/forms.md` |
-| Modal vs drawer vs popover, layering, toasts, undo | `app/overlays.md` |
-| KPI tiles, chart selection, time ranges, drill-down | `app/dashboards.md` |
-| Activation flows, settings scopes and IA | `app/onboarding-and-settings.md` |
-| Shortcuts, command palette, selection, focus management | `app/keyboard-and-power-users.md` |
-| Component contracts, composition, headless primitives | `app/component-api-design.md` |
-| Global search, faceted search, zero-results | `app/search-and-findability.md` |
-| Notification architecture: inbox, badges, channels, email | `app/notifications.md` |
-| Presence, comments, mentions, sharing & permissions | `app/collaboration.md` |
-| **AI features in-product** — when *not* to use chat, streaming, citations, undo | `app/ai-surfaces.md` |
-| Bulk import/export, column mapping, partial failure | `app/data-import-export.md` |
-| Usage meters, quota states, upgrade/dunning/cancellation | `app/billing-and-usage.md` |
-| String growth, RTL, 400% zoom reflow | `app/i18n-rtl-and-reflow.md` |
-| Print CSS, PDF reports, pagination | `app/print-and-reports.md` |
-| **The feedback loop** — render → lint → look → stress → drive | `app/render-and-critique.md` |
-| One-page rule summary | `app/cheatsheet.md` |
-| Pattern libraries, design systems, books, tooling | `app/resources.md` |
+| **Start here / the sequence** | `references/app/index.md` |
+| **"Make it look designed"** — 20 tells, spacing rhythm, color ratios, hierarchy, craft details, 10-min diagnostic pass | `references/app/elegance-playbook.md` |
+| Precedent: what to study and what to steal | `references/app/exemplars.md` |
+| Shell, navigation IA, page headers, URL-as-state, density | `references/app/app-shell.md` |
+| Tables, filters, search, selection, bulk actions, virtualization | `references/app/data-display.md` |
+| Empty / loading / error / permission / offline states | `references/app/states.md` |
+| Forms at scale, validation timing, save models, wizards | `references/app/forms.md` |
+| Modal vs drawer vs popover, layering, toasts, undo | `references/app/overlays.md` |
+| KPI tiles, chart selection, time ranges, drill-down | `references/app/dashboards.md` |
+| Activation flows, settings scopes and IA | `references/app/onboarding-and-settings.md` |
+| Shortcuts, command palette, selection, focus management | `references/app/keyboard-and-power-users.md` |
+| Component contracts, composition, headless primitives | `references/app/component-api-design.md` |
+| Global search, faceted search, zero-results | `references/app/search-and-findability.md` |
+| Notification architecture: inbox, badges, channels, email | `references/app/notifications.md` |
+| Presence, comments, mentions, sharing & permissions | `references/app/collaboration.md` |
+| **AI features in-product** — when *not* to use chat, streaming, citations, undo | `references/app/ai-surfaces.md` |
+| Bulk import/export, column mapping, partial failure | `references/app/data-import-export.md` |
+| Usage meters, quota states, upgrade/dunning/cancellation | `references/app/billing-and-usage.md` |
+| String growth, RTL, 400% zoom reflow | `references/app/i18n-rtl-and-reflow.md` |
+| Print CSS, PDF reports, pagination | `references/app/print-and-reports.md` |
+| **The feedback loop** — render → lint → look → stress → drive | `references/app/render-and-critique.md` |
+| One-page rule summary | `references/app/cheatsheet.md` |
+| Pattern libraries, design systems, books, tooling | `references/app/resources.md` |
 
 **Design order that produces elegant app UI:** object & permission model → screen inventory & IA → shell archetype → **state matrix before layout** → layout at real density with real data → tokens & components → keyboard/a11y pass → diagnostic pass + rubric.
 
@@ -241,12 +241,12 @@ Non-negotiable minimums for production work:
 |-------|------------|-----------|
 | Wireframes | Heuristic review | `eval/rubrics/heuristics.md` |
 | Visual design | Design rubric | `eval/rubrics/rubrics.md` |
-| Application screens | App UI rubric + diagnostic pass | `eval/rubrics/app-ui-rubric.md`, `app/elegance-playbook.md` |
+| Application screens | App UI rubric + diagnostic pass | `eval/rubrics/app-ui-rubric.md`, `references/app/elegance-playbook.md` |
 | Implementation | Automated checks | `eval/rubrics/automated-checks.md` |
 | Pre-launch | Full audit | All eval files |
 | Post-launch | Conversion analysis | `eval/rubrics/conversion-benchmarks.md` |
 
-> For detailed evaluation procedures, see [references/eval/](references/eval/).
+> For detailed evaluation procedures, see [eval/](eval/).
 
 ## Output Spectrum
 
@@ -277,21 +277,21 @@ Format-specific implementations:
 
 | Need | Format | Reference |
 |------|--------|-----------|
-| Full-stack project (backend + frontend + infra) | Project Scaffold | `outputs/project-scaffold.md` |
-| Personas, stories, screens, components | Product Mgmt Artifacts | `outputs/product-management-artifacts.md` |
-| Information architecture | Sitemap Markdown | `outputs/sitemap.md` |
-| Production web app | Next.js | `outputs/nextjs.md` |
-| Marketing/conversion page | Landing Pages | `outputs/landing-pages.md` |
-| Visual style guide | Engine Style Guide | `outputs/engine-styleguide.md` |
-| Style guide setup (end-to-end) | Setup Guide | `outputs/styleguide-setup-guide.md` |
-| Theme design rationale (pre-YAML) | Theme Treatise | `outputs/theme-treatise.md` |
-| Visual direction | SVG Mockups | `outputs/svg-mockups.md` |
-| Brand identity / logos | SVG Logos | `outputs/svg-logos.md` |
-| Interaction testing | p5.js | `outputs/p5js.md` |
-| CLI/terminal tool | Textual TUI | `outputs/textual-tui.md` |
-| External handoff | Figma Spec | `outputs/figma-spec.md` |
-| Static/simple site | HTML/CSS | `outputs/html-css.md` |
-| Brand/OG/hero/screen image generation | .media.prompt | `outputs/media-prompts.md` |
+| Full-stack project (backend + frontend + infra) | Project Scaffold | `references/outputs/project-scaffold.md` |
+| Personas, stories, screens, components | Product Mgmt Artifacts | `references/outputs/product-management-artifacts.md` |
+| Information architecture | Sitemap Markdown | `references/outputs/sitemap.md` |
+| Production web app | Next.js | `references/outputs/nextjs.md` |
+| Marketing/conversion page | Landing Pages | `references/outputs/landing-pages.md` |
+| Visual style guide | Engine Style Guide | `references/outputs/engine-styleguide.md` |
+| Style guide setup (end-to-end) | Setup Guide | `references/outputs/styleguide-setup-guide.md` |
+| Theme design rationale (pre-YAML) | Theme Treatise | `references/outputs/theme-treatise.md` |
+| Visual direction | SVG Mockups | `references/outputs/svg-mockups.md` |
+| Brand identity / logos | SVG Logos | `references/outputs/svg-logos.md` |
+| Interaction testing | p5.js | `references/outputs/p5js.md` |
+| CLI/terminal tool | Textual TUI | `references/outputs/textual-tui.md` |
+| External handoff | Figma Spec | `references/outputs/figma-spec.md` |
+| Static/simple site | HTML/CSS | `references/outputs/html-css.md` |
+| Brand/OG/hero/screen image generation | .media.prompt | `references/outputs/media-prompts.md` |
 
 > For wireframe format details (ASCII, PlantUML Salt, Wireweave DSL, Mermaid), see [references/wireframes.md](references/wireframes.md).
 > For implementation guides, see [references/outputs/](references/outputs/).
@@ -308,9 +308,9 @@ Add Color → Pattern Application → Quality Eval → Generate Output → Hando
 
 Product management artifacts (personas, user stories, screens, components) are generated after brief interpretation and before style selection. They define WHAT the product does and WHO it serves — the sitemap and wireframes then define HOW it looks.
 
-See `outputs/product-management-artifacts.md` for the full three-phase pipeline.
+See `references/outputs/product-management-artifacts.md` for the full three-phase pipeline.
 
-Start: `process/brief-interpretation.md` → Full sprint: `process/design-sprint.md`
+Start: `references/process/brief-interpretation.md` → Full sprint: `references/process/design-sprint.md`
 
 ### 1b. Web Application UI (3-7 days)
 
@@ -322,14 +322,14 @@ Tokens + component contracts → Keyboard & a11y pass → Diagnostic pass + rubr
 
 | Phase | Output | Reference |
 |-------|--------|-----------|
-| Model | Entities, relationships, who-can-do-what | `outputs/product-management-artifacts.md` |
-| IA | Screen list, nav tree, URL scheme | `app/app-shell.md`, `outputs/sitemap.md` |
-| Shell | One archetype + responsive collapse plan | `app/app-shell.md` |
-| States | State matrix per screen, written *before* layout | `app/states.md` |
-| Layout | Wireframes at production density with ugly real data | `app/data-display.md`, `wireframes.md` |
-| System | Spacing rhythm, tinted neutral ramp, type scale, component contracts | `app/elegance-playbook.md`, `app/component-api-design.md` |
-| Keyboard | Shortcut map, focus plan, WCAG 2.2 AA | `app/keyboard-and-power-users.md` |
-| Gate | Render → lint → visual pass → stress → keyboard drive → rubric ≥ 7.0 | `app/render-and-critique.md`, `eval/rubrics/app-ui-rubric.md` |
+| Model | Entities, relationships, who-can-do-what | `references/outputs/product-management-artifacts.md` |
+| IA | Screen list, nav tree, URL scheme | `references/app/app-shell.md`, `references/outputs/sitemap.md` |
+| Shell | One archetype + responsive collapse plan | `references/app/app-shell.md` |
+| States | State matrix per screen, written *before* layout | `references/app/states.md` |
+| Layout | Wireframes at production density with ugly real data | `references/app/data-display.md`, `references/wireframes.md` |
+| System | Spacing rhythm, tinted neutral ramp, type scale, component contracts | `references/app/elegance-playbook.md`, `references/app/component-api-design.md` |
+| Keyboard | Shortcut map, focus plan, WCAG 2.2 AA | `references/app/keyboard-and-power-users.md` |
+| Gate | Render → lint → visual pass → stress → keyboard drive → rubric ≥ 7.0 | `references/app/render-and-critique.md`, `eval/rubrics/app-ui-rubric.md` |
 
 ### 2. Product Management Artifacts (2-4 hours)
 
@@ -338,7 +338,7 @@ Read project → Normalize dirs → Generate Personas (5-10) →
 Generate User Stories (100) → Extract Screens → Extract Components → Validate
 ```
 
-Start: `outputs/product-management-artifacts.md`
+Start: `references/outputs/product-management-artifacts.md`
 
 ### 3. Market Validation Sprint (5 weeks)
 
@@ -347,7 +347,7 @@ Pitch → Personas → Positioning → Landing Page → Ad Creative →
 Traffic Experiment → Measurement → Decision: Build/Pivot/Kill
 ```
 
-Start: `marketing-validation.md` → Landing page: `outputs/landing-pages.md`
+Start: `references/marketing-validation.md` → Landing page: `references/outputs/landing-pages.md`
 
 ### 4. Accessibility Audit (5-10 hours)
 
@@ -356,7 +356,7 @@ Automated Checks → Manual Keyboard Nav → Screen Reader Test →
 Pattern Review → Documentation → Fixes → Re-test
 ```
 
-Start: `eval/rubrics/accessibility-audit.md` → Patterns: `patterns/accessibility.md`
+Start: `eval/rubrics/accessibility-audit.md` → Patterns: `references/patterns/accessibility.md`
 
 ### 5. Component Design (2-4 hours per component)
 
@@ -365,7 +365,7 @@ Need Identification → Pattern Selection → Style Application →
 Accessibility Review → Responsive Adaptation → Documentation
 ```
 
-Start: `patterns/components.md` → Style: `styles/<chosen>.md`
+Start: `references/patterns/components.md` → Style: `styles/<chosen>.md`
 
 ### 6. New Project Scaffold (5 minutes)
 
@@ -377,11 +377,11 @@ init-proj-scaffold <project_dir> <slug> <elixir_module>
   → cd projects/<project_dir>/app && make init && make build && make run
 ```
 
-Start: `outputs/project-scaffold.md`
+Start: `references/outputs/project-scaffold.md`
 
 ### 7. Style Guide Construction (2-4 hours)
 
-> **Rendering target:** The styleguide-engine is the primary output for all style guides. Write ~12 YAML seed values → engine generates 300+ CSS properties → full interactive style guide. See `outputs/engine-styleguide.md` for integration details.
+> **Rendering target:** The styleguide-engine is the primary output for all style guides. Write ~12 YAML seed values → engine generates 300+ CSS properties → full interactive style guide. See `references/outputs/engine-styleguide.md` for integration details.
 
 ```
 Brief → Style Selection → Color Derivation → Typography →
@@ -390,9 +390,9 @@ Spacing/Grid → Components → Interaction → Assets → Validation
 Convert to engine YAML → styleguide-serve (or ./serve-project.sh) → interactive style guide
 ```
 
-Start: `process/style-guide-construction.md` → Examples: `styles/examples/`
-Theme treatise (design rationale, written before YAML extraction): `outputs/theme-treatise.md`
-Engine output: `outputs/engine-styleguide.md` (YAML extraction, theme templates, dev server)
+Start: `references/process/style-guide-construction.md` → Examples: `styles/examples/`
+Theme treatise (design rationale, written before YAML extraction): `references/outputs/theme-treatise.md`
+Engine output: `references/outputs/engine-styleguide.md` (YAML extraction, theme templates, dev server)
 Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 
 ### Process Selection
@@ -412,7 +412,7 @@ Quick preview: `npx @noizu/styleguide serve ./design/theme/`
 
 ## Visual Direction Mockups
 
-Before committing to a visual style for a new page, site, or brand surface, run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
+Before committing to a visual style for a new page, site, or brand surface, run the shared mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`): plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana / `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction. Tool detection: `generate-media-prompt` CLI first, npl-mcp media tool when live, inline SVG/HTML fallback with disclosed downgrade.
 
 - **Mockup artifacts:** landing/product-page style boards, hero concepts
 - **Gate trigger:** new page/site/brand surface
@@ -424,19 +424,19 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 ### Scaffolding a New Project
 1. Run `init-proj-scaffold <domain> <slug> <ElixirModule>`
 2. `cd projects/<domain>/app && make init`
-3. Generate product management artifacts: personas → stories → screens → components (see [outputs/product-management-artifacts.md](references/outputs/product-management-artifacts.md))
+3. Generate product management artifacts: personas → stories → screens → components (see [references/outputs/product-management-artifacts.md](references/outputs/product-management-artifacts.md))
 4. Set up themes in `frontend/src/config/` → `make regen`
 5. Preview with `npx @noizu/styleguide serve ./design/theme/` (preferred; or `./serve-project.sh <domain>` if the engine is cloned)
 6. `make build && make run` for full Docker stack
-7. See [outputs/project-scaffold.md](references/outputs/project-scaffold.md) for full details (includes agent runbook)
+7. See [references/outputs/project-scaffold.md](references/outputs/project-scaffold.md) for full details (includes agent runbook)
 
 ### Designing a SaaS Product
 1. Read [core-philosophy.md](references/core-philosophy.md) (philosophy)
 2. [styles/minimal-tech.md](references/styles/minimal-tech.md) (SaaS default)
-3. [process/brief-interpretation.md](references/process/brief-interpretation.md) (requirements)
-4. [outputs/sitemap.md](references/outputs/sitemap.md) (define information architecture)
-5. [patterns/](references/patterns/) (build components)
-6. [outputs/nextjs.md](references/outputs/nextjs.md) (generate code)
+3. [references/process/brief-interpretation.md](references/process/brief-interpretation.md) (requirements)
+4. [references/outputs/sitemap.md](references/outputs/sitemap.md) (define information architecture)
+5. [references/patterns/](references/patterns/) (build components)
+6. [references/outputs/nextjs.md](references/outputs/nextjs.md) (generate code)
 7. [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md) (quality check)
 
 ### Designing a Web Application UI
@@ -463,28 +463,28 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 ### Validating a Product Idea
 1. Read [marketing-validation.md](references/marketing-validation.md)
 2. Generate personas and positioning
-3. Create landing page via [outputs/landing-pages.md](references/outputs/landing-pages.md)
+3. Create landing page via [references/outputs/landing-pages.md](references/outputs/landing-pages.md)
 4. Run traffic test and measure
 5. Check against [eval/rubrics/conversion-benchmarks.md](eval/rubrics/conversion-benchmarks.md)
 
 ### Improving Accessibility
 1. Run [eval/rubrics/accessibility-audit.md](eval/rubrics/accessibility-audit.md)
 2. Automated checks via [eval/rubrics/automated-checks.md](eval/rubrics/automated-checks.md)
-3. Reference [patterns/accessibility.md](references/patterns/accessibility.md)
+3. Reference [references/patterns/accessibility.md](references/patterns/accessibility.md)
 4. Fix violations and re-test
 
 ### Building a Style Guide
-1. Complete [process/brief-interpretation.md](references/process/brief-interpretation.md)
+1. Complete [references/process/brief-interpretation.md](references/process/brief-interpretation.md)
 2. Select style from Style Selector table above
-3. Follow [process/style-guide-construction.md](references/process/style-guide-construction.md)
+3. Follow [references/process/style-guide-construction.md](references/process/style-guide-construction.md)
 4. Reference [styles/examples/](references/styles/examples/) for worked examples
 5. Validate against [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md)
-6. Convert to engine YAML via [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 4 YAML files needed — engine derives the rest)
-7. Set up the engine: [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
+6. Convert to engine YAML via [references/outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 4 YAML files needed — engine derives the rest)
+7. Set up the engine: [references/outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
 8. Preview: `npx @noizu/styleguide serve ./design/theme/` or `./serve-project.sh {project-name}`
 
 ### Creating a Logo
-1. Read [outputs/svg-logos.md](references/outputs/svg-logos.md) (logo types, principles, templates)
+1. Read [references/outputs/svg-logos.md](references/outputs/svg-logos.md) (logo types, principles, templates)
 2. Select style from Style Selector table above (drives logo aesthetic)
 3. Choose logo type: logomark, logotype, combo mark, monogram, or emblem
 4. Build on construction grid, apply optical corrections
@@ -493,9 +493,9 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 7. Document usage rules (clear space, minimum sizes, don'ts)
 
 ### Building a Component Library
-1. Reference [patterns/](references/patterns/) for each component
+1. Reference [references/patterns/](references/patterns/) for each component
 2. Apply chosen [styles/](references/styles/) system
-3. Generate in target format via [outputs/](references/outputs/)
+3. Generate in target format via [references/outputs/](references/outputs/)
 4. Evaluate via [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md)
 
 ## Reference Guide
@@ -504,50 +504,50 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 
 | Task | Read These |
 |------|-----------|
-| **Scaffolding a new project** | `outputs/project-scaffold.md` |
-| **Generating personas, stories, screens** | `outputs/product-management-artifacts.md` |
-| **Starting any project** | `core-philosophy.md` |
+| **Scaffolding a new project** | `references/outputs/project-scaffold.md` |
+| **Generating personas, stories, screens** | `references/outputs/product-management-artifacts.md` |
+| **Starting any project** | `references/core-philosophy.md` |
 | **Choosing visual direction** | `styles/<industry-default>.md` |
-| **Understanding typography** | `typography.md` |
-| **Understanding visual design principles** | `visual-design-principles.md` |
-| **Wireframing** | `wireframes.md` |
-| **Market validation** | `marketing-validation.md` + `outputs/landing-pages.md` |
-| **Building layouts** | `patterns/layout.md` |
-| **Building components** | `patterns/components.md` + `patterns/interaction.md` |
-| **Designing a web application UI** | `app/index.md` → `app/elegance-playbook.md` → archetype file |
-| **UI looks generic / amateur** | `app/elegance-playbook.md` §2 + §13 |
-| **Data tables, filters, search** | `app/data-display.md` |
-| **Empty / loading / error states** | `app/states.md` |
-| **App forms, wizards, destructive actions** | `app/forms.md` |
-| **Modal vs drawer vs page** | `app/overlays.md` |
-| **App shell & navigation** | `app/app-shell.md` |
-| **Dashboards & analytics UI** | `app/dashboards.md` |
-| **Onboarding & settings IA** | `app/onboarding-and-settings.md` |
-| **Shortcuts & command palette** | `app/keyboard-and-power-users.md` |
-| **Component API contracts** | `app/component-api-design.md` |
-| **Finding prior art / exemplar apps** | `app/exemplars.md` + `app/resources.md` |
+| **Understanding typography** | `references/typography.md` |
+| **Understanding visual design principles** | `references/visual-design-principles.md` |
+| **Wireframing** | `references/wireframes.md` |
+| **Market validation** | `references/marketing-validation.md` + `references/outputs/landing-pages.md` |
+| **Building layouts** | `references/patterns/layout.md` |
+| **Building components** | `references/patterns/components.md` + `references/patterns/interaction.md` |
+| **Designing a web application UI** | `references/app/index.md` → `references/app/elegance-playbook.md` → archetype file |
+| **UI looks generic / amateur** | `references/app/elegance-playbook.md` §2 + §13 |
+| **Data tables, filters, search** | `references/app/data-display.md` |
+| **Empty / loading / error states** | `references/app/states.md` |
+| **App forms, wizards, destructive actions** | `references/app/forms.md` |
+| **Modal vs drawer vs page** | `references/app/overlays.md` |
+| **App shell & navigation** | `references/app/app-shell.md` |
+| **Dashboards & analytics UI** | `references/app/dashboards.md` |
+| **Onboarding & settings IA** | `references/app/onboarding-and-settings.md` |
+| **Shortcuts & command palette** | `references/app/keyboard-and-power-users.md` |
+| **Component API contracts** | `references/app/component-api-design.md` |
+| **Finding prior art / exemplar apps** | `references/app/exemplars.md` + `references/app/resources.md` |
 | **Scoring an application UI** | `eval/rubrics/app-ui-rubric.md` |
-| **Ensuring accessibility** | `patterns/accessibility.md` + `eval/rubrics/accessibility-audit.md` |
-| **Responsive design** | `patterns/responsive.md` |
+| **Ensuring accessibility** | `references/patterns/accessibility.md` + `eval/rubrics/accessibility-audit.md` |
+| **Responsive design** | `references/patterns/responsive.md` |
 | **Quality evaluation** | `eval/rubrics/rubrics.md` + `eval/rubrics/heuristics.md` |
 | **Performance tuning** | `eval/rubrics/performance-budget.md` + `eval/rubrics/automated-checks.md` |
-| **Conversion optimization** | `eval/rubrics/conversion-benchmarks.md` + `marketing-validation.md` |
-| **Planning site architecture** | `outputs/sitemap.md` |
-| **Generating web code** | `outputs/nextjs.md` or `outputs/html-css.md` |
-| **Terminal UI** | `outputs/textual-tui.md` |
-| **Interactive prototype** | `outputs/p5js.md` |
-| **Visual mockups** | `outputs/svg-mockups.md` |
-| **Creating logos** | `outputs/svg-logos.md` + `styles/<chosen>.md` |
-| **Design handoff** | `outputs/figma-spec.md` + `process/handoff.md` |
-| **Running a design sprint** | `process/design-sprint.md` + `process/quality-gates.md` |
-| **Building a style guide** | `process/style-guide-construction.md` + `styles/examples/` |
-| **Engine style guide** | `outputs/engine-styleguide.md` |
-| **Authoring a theme treatise** | `outputs/theme-treatise.md` |
-| **Engine setup (end-to-end)** | `outputs/styleguide-setup-guide.md` |
-| **Package imports & component API** | `outputs/engine-styleguide.md` §10 |
-| **Feedback iteration** | `process/iteration.md` |
-| **Generating brand/OG/hero/screen art** | `outputs/media-prompts.md` |
-| **Planning visual style directions** | `../shared/mockup-direction-workflow.md` |
+| **Conversion optimization** | `eval/rubrics/conversion-benchmarks.md` + `references/marketing-validation.md` |
+| **Planning site architecture** | `references/outputs/sitemap.md` |
+| **Generating web code** | `references/outputs/nextjs.md` or `references/outputs/html-css.md` |
+| **Terminal UI** | `references/outputs/textual-tui.md` |
+| **Interactive prototype** | `references/outputs/p5js.md` |
+| **Visual mockups** | `references/outputs/svg-mockups.md` |
+| **Creating logos** | `references/outputs/svg-logos.md` + `styles/<chosen>.md` |
+| **Design handoff** | `references/outputs/figma-spec.md` + `references/process/handoff.md` |
+| **Running a design sprint** | `references/process/design-sprint.md` + `references/process/quality-gates.md` |
+| **Building a style guide** | `references/process/style-guide-construction.md` + `styles/examples/` |
+| **Engine style guide** | `references/outputs/engine-styleguide.md` |
+| **Authoring a theme treatise** | `references/outputs/theme-treatise.md` |
+| **Engine setup (end-to-end)** | `references/outputs/styleguide-setup-guide.md` |
+| **Package imports & component API** | `references/outputs/engine-styleguide.md` §10 |
+| **Feedback iteration** | `references/process/iteration.md` |
+| **Generating brand/OG/hero/screen art** | `references/outputs/media-prompts.md` |
+| **Planning visual style directions** | `../../../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -564,7 +564,7 @@ All reference paths are relative to `references/`.
 ## Bundled Resources
 
 ### Root
-- [INTRODUCTION.md](INTRODUCTION.md) — Consumer I/O contract: inputs, outputs, conventions, reading order (read before this file)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — Consumer I/O contract: inputs, outputs, conventions, reading order (read before this file)
 
 ### References
 
@@ -576,7 +576,7 @@ All reference paths are relative to `references/`.
 - [worked-example-ops-console.md](references/worked-example-ops-console.md) — End-to-end application design: brief → IA → shell → state matrix → three screens → tokens → keyboard/a11y → diagnostic pass, including what the first draft got wrong
 - [visual-design-principles.md](references/visual-design-principles.md) — Seven foundations of visual design: Gestalt perception, elemental form, spatial structure, attentional hierarchy, communicative meaning, interactive affordance, systemic coherence
 
-**Evaluation** (`references/eval/`):
+**Evaluation** (`eval/`):
 - [rubrics.md](eval/rubrics/rubrics.md) — Design quality scoring criteria (visual, interaction, copywriting, accessibility)
 - [heuristics.md](eval/rubrics/heuristics.md) — Nielsen's 10 usability heuristics with evaluation process
 - [automated-checks.md](eval/rubrics/automated-checks.md) — Axe, Lighthouse, ESLint configurations and automation
@@ -652,13 +652,13 @@ All reference paths are relative to `references/`.
 - [media-prompts.md](references/outputs/media-prompts.md) — .media.prompt file convention for brand/OG/hero/screen asset generation
 
 **Shared:**
-- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
+- [mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [design-brief-worksheet.md](assets/design-brief-worksheet.md) — Fillable worksheet for capturing design requirements, constraints, and success criteria
 - [project-tracker.md](assets/project-tracker.md) — Project tracking template for monitoring design progress, deliverables, and quality scores
 - [theme-treatise-template.md](assets/theme-treatise-template.md) — Fillable 10-section skeleton for authoring a theme treatise
-- [app-starter/](assets/app-starter/) — Copy-in application baseline: `tokens.css` (tinted neutral ramp, 4-tier spacing, density modes, z-index and motion scales, light+dark) plus `PageHeader`, `DataTable`, `FilterBar`, `EmptyState`, `ConfirmDialog`, `StatusDot`, `AppShell` — the required-prop contracts make an undesigned empty state or a bare "Are you sure?" impossible to ship
+- [app-starter/](assets/app-starter/) — Copy-in application baseline: `assets/app-starter/tokens.css` (tinted neutral ramp, 4-tier spacing, density modes, z-index and motion scales, light+dark) plus `PageHeader`, `DataTable`, `FilterBar`, `EmptyState`, `ConfirmDialog`, `StatusDot`, `AppShell` — the required-prop contracts make an undesigned empty state or a bare "Are you sure?" impossible to ship
 - [hostile-fixtures/](assets/hostile-fixtures/) — Data designed to break layouts: 200-character names, CJK, RTL, nulls, empty strings, 12-digit numbers, unbroken tokens, at 0/1/3/250 rows
 
 ### Scripts

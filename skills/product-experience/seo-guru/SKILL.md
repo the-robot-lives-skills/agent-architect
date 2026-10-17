@@ -43,25 +43,25 @@ flowchart TD
 
 ## Knowledge Base
 
-Read `summary.md` from the skill's base directory (provided when the skill is invoked), under `kb/`, first for quick reference, then consult the numbered files in that `kb/` directory as needed:
+Read `kb/summary.md` from the skill's base directory (provided when the skill is invoked), under `kb/`, first for quick reference, then consult the numbered files in that `kb/` directory as needed:
 
 | File | When to Read |
 |------|-------------|
-| `summary.md` | Always -- condensed stats, checklists, platform data |
-| `01-ai-seo-complete-guide.md` | Broad AI SEO strategy questions |
-| `02-platform-specific-geo.md` | Platform-specific optimization (citation preference data) |
-| `03-aeo-complete-guide.md` | RAG pipeline, answer-first content, entity recognition |
-| `04-structured-data-for-llms.md` | Schema.org, JSON-LD, robots.txt, llms.txt implementation |
-| `05-adobe-llm-optimizer-best-practices.md` | Measurement framework, visibility metrics |
-| `06-geo-cross-functional-strategy.md` | Cross-team GEO planning |
-| `07-geo-vs-seo.md` | Explaining GEO vs SEO tradeoffs |
-| `08-seo-aeo-geo-complete-guide.md` | Three-way comparison (WARNING: uses GEO for Geographic, not Generative) |
-| `09-aeo-llmrefs-guide.md` | Fan-out queries, AEO implementation |
-| `10-geo-llmrefs-guide.md` | How generative engines work |
-| `11-optimize-chatgpt-perplexity.md` | Step-by-step implementation with time estimates |
-| `12-structured-data-seo-geo.md` | Structured data for dual SEO+GEO |
-| `13-video-youtube-geo.md` | *(planned)* YouTube/video GEO optimization |
-| `14-product-review-schema-gnp.md` | *(planned)* Product/Review/NGO schema for GNP |
+| `kb/summary.md` | Always -- condensed stats, checklists, platform data |
+| `kb/01-ai-seo-complete-guide.md` | Broad AI SEO strategy questions |
+| `kb/02-platform-specific-geo.md` | Platform-specific optimization (citation preference data) |
+| `kb/03-aeo-complete-guide.md` | RAG pipeline, answer-first content, entity recognition |
+| `kb/04-structured-data-for-llms.md` | Schema.org, JSON-LD, robots.txt, llms.txt implementation |
+| `kb/05-adobe-llm-optimizer-best-practices.md` | Measurement framework, visibility metrics |
+| `kb/06-geo-cross-functional-strategy.md` | Cross-team GEO planning |
+| `kb/07-geo-vs-seo.md` | Explaining GEO vs SEO tradeoffs |
+| `kb/08-seo-aeo-geo-complete-guide.md` | Three-way comparison (WARNING: uses GEO for Geographic, not Generative) |
+| `kb/09-aeo-llmrefs-guide.md` | Fan-out queries, AEO implementation |
+| `kb/10-geo-llmrefs-guide.md` | How generative engines work |
+| `kb/11-optimize-chatgpt-perplexity.md` | Step-by-step implementation with time estimates |
+| `kb/12-structured-data-seo-geo.md` | Structured data for dual SEO+GEO |
+| `kb/13-video-youtube-geo.md` | *(planned)* YouTube/video GEO optimization |
+| `kb/14-product-review-schema-gnp.md` | *(planned)* Product/Review/NGO schema for GNP |
 
 ## Invocation
 
@@ -280,4 +280,4 @@ This is useless. Every recommendation must name a specific file, specific change
 
 ## Summary
 
-Parse mode from `$ARGUMENTS[0]`. Read `summary.md` first, then relevant KB files. Audit against checklists, optimize by priority order, generate concrete artifacts, or produce executable measurement plans. Every recommendation includes pillar, platforms, quantified impact, and priority. Verify file paths via PROJ-LAYOUT (or the active project's equivalent) before editing.
+Parse mode from `$ARGUMENTS[0]`. Read `kb/summary.md` first, then relevant KB files. Audit against checklists, optimize by priority order, generate concrete artifacts, or produce executable measurement plans. Every recommendation includes pillar, platforms, quantified impact, and priority. Verify file paths via PROJ-LAYOUT (or the active project's equivalent) before editing.

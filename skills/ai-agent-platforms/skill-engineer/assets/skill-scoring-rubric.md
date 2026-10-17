@@ -96,7 +96,7 @@ Rate each criterion 1-10. Multiply by weight for weighted score.
 
 - [ ] All 11 required SKILL.md sections present
 - [ ] YAML frontmatter valid with name + description
-- [ ] INTRODUCTION.md exists at skill root with valid contract
+- [ ] references/INTRODUCTION.md exists with valid contract
 - [ ] scripts/ directory exists
 - [ ] Directory structure matches canonical layout
 - [ ] Naming conventions followed (kebab-case, title case)

@@ -211,39 +211,39 @@ Development → TestFlight (internal) → TestFlight (external) → App Store Re
 
 | Feature | Complexity | Value | Reference |
 |---------|-----------|-------|-----------|
-| Push notifications | Medium | High — re-engagement | [patterns/push-notifications.md](references/patterns/push-notifications.md) |
-| Widgets (WidgetKit) | Medium | High — home screen presence | [patterns/widgets-extensions.md](references/patterns/widgets-extensions.md) |
-| Deep linking / Universal Links | Medium | High — web-to-app bridge | [patterns/deep-linking.md](references/patterns/deep-linking.md) |
-| Data persistence (SwiftData) | Low-Medium | Essential | [patterns/data-persistence.md](references/patterns/data-persistence.md) |
-| In-app purchases (StoreKit 2) | High | Revenue | [patterns/in-app-purchases.md](references/patterns/in-app-purchases.md) |
-| App Shortcuts / Siri | Low | Medium — discoverability | [patterns/shortcuts-siri.md](references/patterns/shortcuts-siri.md) |
-| Live Activities | Medium | Medium — real-time status | [patterns/live-activities.md](references/patterns/live-activities.md) |
+| Push notifications | Medium | High — re-engagement | [references/patterns/push-notifications.md](references/patterns/push-notifications.md) |
+| Widgets (WidgetKit) | Medium | High — home screen presence | [references/patterns/widgets-extensions.md](references/patterns/widgets-extensions.md) |
+| Deep linking / Universal Links | Medium | High — web-to-app bridge | [references/patterns/deep-linking.md](references/patterns/deep-linking.md) |
+| Data persistence (SwiftData) | Low-Medium | Essential | [references/patterns/data-persistence.md](references/patterns/data-persistence.md) |
+| In-app purchases (StoreKit 2) | High | Revenue | [references/patterns/in-app-purchases.md](references/patterns/in-app-purchases.md) |
+| App Shortcuts / Siri | Low | Medium — discoverability | [references/patterns/shortcuts-siri.md](references/patterns/shortcuts-siri.md) |
+| Live Activities | Medium | Medium — real-time status | [references/patterns/live-activities.md](references/patterns/live-activities.md) |
 
 ## Quick Start Guides
 
 ### Build My First iOS App
-1. Read [foundations/swiftui-for-web-devs.md](references/foundations/swiftui-for-web-devs.md) for mental model translation
-2. Scaffold project with [foundations/xcode-workflow.md](references/foundations/xcode-workflow.md)
+1. Read [references/foundations/swiftui-for-web-devs.md](references/foundations/swiftui-for-web-devs.md) for mental model translation
+2. Scaffold project with [references/foundations/xcode-workflow.md](references/foundations/xcode-workflow.md)
 3. Follow [worked-example-fitness-app.md](references/worked-example-fitness-app.md) for a full walkthrough
-4. Deploy to TestFlight per [lifecycle/app-store-submission.md](references/lifecycle/app-store-submission.md)
+4. Deploy to TestFlight per [references/lifecycle/app-store-submission.md](references/lifecycle/app-store-submission.md)
 
 ### Port My Web App to iOS
 1. Map your web architecture using the concept map above
-2. Read [architecture/app-architecture.md](references/architecture/app-architecture.md) to choose your pattern
-3. Translate your components with [ui/swiftui-components.md](references/ui/swiftui-components.md)
-4. Reconnect your API layer with [backend/networking-patterns.md](references/backend/networking-patterns.md)
+2. Read [references/architecture/app-architecture.md](references/architecture/app-architecture.md) to choose your pattern
+3. Translate your components with [references/ui/swiftui-components.md](references/ui/swiftui-components.md)
+4. Reconnect your API layer with [references/backend/networking-patterns.md](references/backend/networking-patterns.md)
 
 ### Add a Backend to My App
 1. Choose a backend from the comparison table above
 2. Read the specific integration guide (CloudKit, Firebase, or Supabase)
-3. Implement auth with [backend/auth-flows.md](references/backend/auth-flows.md)
-4. Add offline support with [patterns/data-persistence.md](references/patterns/data-persistence.md)
+3. Implement auth with [references/backend/auth-flows.md](references/backend/auth-flows.md)
+4. Add offline support with [references/patterns/data-persistence.md](references/patterns/data-persistence.md)
 
 ### Ship to the App Store
-1. Complete [lifecycle/testing-strategy.md](references/lifecycle/testing-strategy.md) checklist
-2. Follow [lifecycle/app-store-submission.md](references/lifecycle/app-store-submission.md) step by step
-3. Optimize listing with [lifecycle/app-store-optimization.md](references/lifecycle/app-store-optimization.md)
-4. Set up [lifecycle/ci-cd-pipeline.md](references/lifecycle/ci-cd-pipeline.md) for future releases
+1. Complete [references/lifecycle/testing-strategy.md](references/lifecycle/testing-strategy.md) checklist
+2. Follow [references/lifecycle/app-store-submission.md](references/lifecycle/app-store-submission.md) step by step
+3. Optimize listing with [references/lifecycle/app-store-optimization.md](references/lifecycle/app-store-optimization.md)
+4. Set up [references/lifecycle/ci-cd-pipeline.md](references/lifecycle/ci-cd-pipeline.md) for future releases
 
 ### Build a Quick Prototype
 1. Read [worked-example-quick-prototype.md](references/worked-example-quick-prototype.md)
@@ -255,26 +255,26 @@ Development → TestFlight (internal) → TestFlight (external) → App Store Re
 
 | Task | Read These |
 |------|-----------|
-| **Starting iOS development** | `foundations/swiftui-for-web-devs.md`, `foundations/xcode-workflow.md` |
-| **Learning Swift basics** | `foundations/swift-essentials.md` |
-| **Understanding iOS design** | `foundations/ios-design-principles.md` |
-| **Choosing architecture** | `architecture/app-architecture.md` |
-| **Implementing navigation** | `architecture/navigation-patterns.md` |
-| **Managing state** | `architecture/state-management.md` |
-| **Building UI components** | `ui/swiftui-components.md`, `ui/layout-system.md` |
-| **Adding animations** | `ui/animations-transitions.md` |
-| **Using UIKit from SwiftUI** | `ui/uikit-interop.md` |
-| **iOS accessibility** | `ui/accessibility-ios.md` |
-| **API networking** | `backend/networking-patterns.md` |
-| **CloudKit integration** | `backend/cloudkit-guide.md` |
-| **Firebase integration** | `backend/firebase-integration.md` |
-| **Supabase integration** | `backend/supabase-integration.md` |
-| **Authentication** | `backend/auth-flows.md` |
-| **Writing tests** | `lifecycle/testing-strategy.md` |
-| **App Store submission** | `lifecycle/app-store-submission.md` |
-| **CI/CD setup** | `lifecycle/ci-cd-pipeline.md` |
-| **Performance tuning** | `lifecycle/performance-profiling.md` |
-| **ASO** | `lifecycle/app-store-optimization.md` |
+| **Starting iOS development** | `references/foundations/swiftui-for-web-devs.md`, `references/foundations/xcode-workflow.md` |
+| **Learning Swift basics** | `references/foundations/swift-essentials.md` |
+| **Understanding iOS design** | `references/foundations/ios-design-principles.md` |
+| **Choosing architecture** | `references/architecture/app-architecture.md` |
+| **Implementing navigation** | `references/architecture/navigation-patterns.md` |
+| **Managing state** | `references/architecture/state-management.md` |
+| **Building UI components** | `references/ui/swiftui-components.md`, `references/ui/layout-system.md` |
+| **Adding animations** | `references/ui/animations-transitions.md` |
+| **Using UIKit from SwiftUI** | `references/ui/uikit-interop.md` |
+| **iOS accessibility** | `references/ui/accessibility-ios.md` |
+| **API networking** | `references/backend/networking-patterns.md` |
+| **CloudKit integration** | `references/backend/cloudkit-guide.md` |
+| **Firebase integration** | `references/backend/firebase-integration.md` |
+| **Supabase integration** | `references/backend/supabase-integration.md` |
+| **Authentication** | `references/backend/auth-flows.md` |
+| **Writing tests** | `references/lifecycle/testing-strategy.md` |
+| **App Store submission** | `references/lifecycle/app-store-submission.md` |
+| **CI/CD setup** | `references/lifecycle/ci-cd-pipeline.md` |
+| **Performance tuning** | `references/lifecycle/performance-profiling.md` |
+| **ASO** | `references/lifecycle/app-store-optimization.md` |
 
 All reference paths are relative to `references/`.
 

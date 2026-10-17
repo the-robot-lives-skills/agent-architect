@@ -64,10 +64,10 @@ skills/{skill-name}/
 ├── .SKILL.md/
 │   ├── baseline.md          # authored content, retained forever (level 0)
 │   └── baseline.meta.md
-├── INTRODUCTION.md          -> .INTRODUCTION.md/baseline.md
-├── INTRODUCTION.md.prompt
-├── .INTRODUCTION.md/…
 ├── references/
+│   ├── INTRODUCTION.md      -> .INTRODUCTION.md/baseline.md
+│   ├── INTRODUCTION.md.prompt
+│   ├── .INTRODUCTION.md/…
 │   ├── agent-playbook.claude-code.md        -> .agent-playbook.claude-code.md/baseline.md
 │   ├── agent-playbook.claude-code.md.prompt
 │   └── .agent-playbook.claude-code.md/…
@@ -97,8 +97,8 @@ A **use case** is a named usage profile for the skill ("onboarding non-technical
     ├── meta.lock            # machine-written at each refresh (YAML content, no extension)
     └── overlay/             # mirrors the skill tree — symlinks only
         ├── SKILL.md         -> $SKILL_ROOT/.SKILL.md/npl-mandarin-farsi-mix.v2.4.md   (overridden)
-        ├── INTRODUCTION.md  -> $SKILL_ROOT/INTRODUCTION.md                            (not overridden)
         ├── references/
+        │   ├── INTRODUCTION.md -> $SKILL_ROOT/references/INTRODUCTION.md             (not overridden)
         │   └── agent-playbook.claude-code.md -> $SKILL_ROOT/references/agent-playbook.claude-code.md
         └── assets/          -> symlinks to root originals
 ```
@@ -142,11 +142,11 @@ refreshed_at: 2026-07-16T10:40:00Z
 skill_ref: <git sha or content hash of the skill root at refresh time>   # optional
 defaults:                     # resolved root default for EVERY participating file at refresh
   SKILL.md: baseline
-  INTRODUCTION.md: baseline
+  references/INTRODUCTION.md: baseline
   references/agent-playbook.claude-code.md: pointer-index-c4
 census:                       # full participating-file list (detects adds/removals)
   - SKILL.md
-  - INTRODUCTION.md
+  - references/INTRODUCTION.md
   - references/agent-playbook.claude-code.md
 ```
 

@@ -341,18 +341,18 @@ MetalCompute/
 
 | Task | Read These |
 |------|-----------|
-| **Starting any Metal project** | `fundamentals/metal-architecture.md`, `fundamentals/first-triangle.md` |
-| **Writing shaders** | `shaders/msl-reference.md`, `shaders/shader-compilation.md` |
-| **Render pipeline setup** | `fundamentals/render-pipeline-deep-dive.md` |
-| **Compute workloads** | `fundamentals/compute-basics.md`, `shaders/compute-patterns.md` |
-| **SwiftUI integration** | `patterns/swiftui-metal-integration.md` |
-| **AppKit + CAMetalLayer** | `patterns/appkit-metal-integration.md` |
-| **Memory optimization** | `profiling/memory-management.md` |
-| **GPU profiling** | `profiling/gpu-capture-guide.md`, `profiling/common-bottlenecks.md` |
-| **Cross-platform (iOS/visionOS)** | `patterns/cross-platform-metal.md` |
-| **Game engine architecture** | `outputs/game-engine-scaffold.md` |
-| **Image processing app** | `outputs/image-processing-app.md` |
-| **Full worked example** | `worked-example-particle-system.md` |
+| **Starting any Metal project** | `references/fundamentals/metal-architecture.md`, `references/fundamentals/first-triangle.md` |
+| **Writing shaders** | `references/shaders/msl-reference.md`, `references/shaders/shader-compilation.md` |
+| **Render pipeline setup** | `references/fundamentals/render-pipeline-deep-dive.md` |
+| **Compute workloads** | `references/fundamentals/compute-basics.md`, `references/shaders/compute-patterns.md` |
+| **SwiftUI integration** | `references/patterns/swiftui-metal-integration.md` |
+| **AppKit + CAMetalLayer** | `references/patterns/appkit-metal-integration.md` |
+| **Memory optimization** | `references/profiling/memory-management.md` |
+| **GPU profiling** | `references/profiling/gpu-capture-guide.md`, `references/profiling/common-bottlenecks.md` |
+| **Cross-platform (iOS/visionOS)** | `references/patterns/cross-platform-metal.md` |
+| **Game engine architecture** | `references/outputs/game-engine-scaffold.md` |
+| **Image processing app** | `references/outputs/image-processing-app.md` |
+| **Full worked example** | `references/worked-example-particle-system.md` |
 
 All reference paths are relative to `references/`.
 

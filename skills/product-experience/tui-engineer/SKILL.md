@@ -169,7 +169,7 @@ Each framework reference includes its idiomatic build setup. Cross-cutting conce
 
 Advisory tier — never block core TUI work on it. Mockup/visual-direction
 generation for surfaces around a TUI (docs, site, branding) is owned by the
-shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`);
+shared mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`);
 provider selection and the user-approval gate live there. The TUI itself
 ships as text — this skill contributes no mockup tooling of its own.
 
@@ -208,16 +208,16 @@ ships as text — this skill contributes no mockup tooling of its own.
 
 | Task | Read These |
 |------|-----------|
-| **Starting a TUI project** | Framework-specific ref + `patterns/layout-patterns.md` |
-| **Designing layouts** | `patterns/layout-patterns.md` + `assets/layout-worksheet.md` |
-| **Choosing colors** | `patterns/color-systems.md` |
-| **Keybinding design** | `patterns/interaction-patterns.md` |
-| **Framework deep-dive** | `frameworks/{rust,go,cpp,ts,java,shell}-*.md` |
-| **Build/release setup** | Framework ref + `build-systems/ci-templates.md` |
-| **Testing** | `patterns/testing-strategies.md` |
-| **Cross-platform issues** | `patterns/cross-platform.md` |
-| **Accessibility** | `patterns/accessibility.md` |
-| **Visual direction mockups** | `../shared/mockup-direction-workflow.md` |
+| **Starting a TUI project** | Framework-specific ref + `references/patterns/layout-patterns.md` |
+| **Designing layouts** | `references/patterns/layout-patterns.md` + `assets/layout-worksheet.md` |
+| **Choosing colors** | `references/patterns/color-systems.md` |
+| **Keybinding design** | `references/patterns/interaction-patterns.md` |
+| **Framework deep-dive** | `references/frameworks/{rust,go,cpp,ts,java,shell}-*.md` |
+| **Build/release setup** | Framework ref + `references/build-systems/ci-templates.md` |
+| **Testing** | `references/patterns/testing-strategies.md` |
+| **Cross-platform issues** | `references/patterns/cross-platform.md` |
+| **Accessibility** | `references/patterns/accessibility.md` |
+| **Visual direction mockups** | `../../../shared/mockup-direction-workflow.md` |
 
 All paths relative to `references/`.
 

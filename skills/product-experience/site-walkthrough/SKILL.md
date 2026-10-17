@@ -942,13 +942,13 @@ Shows issue count over time by reading `manifest.yaml` files across all fingerpr
 
 | Task | Read These |
 |------|-----------|
-| **Understanding the approach** | `task-flow-theory.md` |
-| **Writing good page inventories** | `page-inventory-guide.md` |
-| **Designing goal flows** | `goal-flow-patterns.md` |
-| **Agent execution workflows** | `agent-playbook.claude-code.md` |
-| **Defining persona lenses** | `persona-lenses.md` |
-| **Retesting and diffing** | `retest-workflow.md` |
-| **Full worked example** | `worked-example-ecommerce.md` |
+| **Understanding the approach** | `references/task-flow-theory.md` |
+| **Writing good page inventories** | `references/page-inventory-guide.md` |
+| **Designing goal flows** | `references/goal-flow-patterns.md` |
+| **Agent execution workflows** | `references/agent-playbook.claude-code.md` |
+| **Defining persona lenses** | `references/persona-lenses.md` |
+| **Retesting and diffing** | `references/retest-workflow.md` |
+| **Full worked example** | `references/worked-example-ecommerce.md` |
 
 All reference paths are relative to `references/`.
 

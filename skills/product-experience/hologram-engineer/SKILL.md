@@ -276,7 +276,7 @@ All interpolated expressions are **auto HTML-escaped** (XSS-safe). State/props a
 Advisory tier — run this when the user asks for visual direction or when
 starting a new public-facing surface; never block core Hologram work on it.
 Before committing to a visual style for the surface, run the shared
-mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
+mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan +
 prompts** → generate → agent critique + user feedback loop → proceed only
@@ -316,19 +316,19 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 
 | Task | Read These |
 |------|-----------|
-| **Understanding the model / setup** | `hologram-core-concepts.md` |
-| **Pages, routing, layouts, navigation** | `hologram-pages-and-layouts.md` |
-| **Components, props, state, cid, context** | `hologram-components-and-state.md` |
-| **Template syntax and events** | `hologram-templates-and-events.md` |
-| **Actions vs commands, state flow** | `hologram-actions-and-commands.md` |
-| **Client/server, realtime, JS interop** | `hologram-client-server-and-realtime.md` |
-| **Forms, session, cookies, middleware** | `hologram-forms-session-cookies.md` |
-| **What transpiles / debugging** | `hologram-transpilation-limits.md` |
-| **Testing and deployment** | `hologram-testing-and-deployment.md` |
-| **UX interaction patterns** | `patterns/ux-interaction-patterns.md` |
-| **Accessibility** | `patterns/accessibility-patterns.md` |
-| **End-to-end build** | `worked-example-interactive-dashboard.md` |
-| **Visual direction mockups** | `../shared/mockup-direction-workflow.md` |
+| **Understanding the model / setup** | `references/hologram-core-concepts.md` |
+| **Pages, routing, layouts, navigation** | `references/hologram-pages-and-layouts.md` |
+| **Components, props, state, cid, context** | `references/hologram-components-and-state.md` |
+| **Template syntax and events** | `references/hologram-templates-and-events.md` |
+| **Actions vs commands, state flow** | `references/hologram-actions-and-commands.md` |
+| **Client/server, realtime, JS interop** | `references/hologram-client-server-and-realtime.md` |
+| **Forms, session, cookies, middleware** | `references/hologram-forms-session-cookies.md` |
+| **What transpiles / debugging** | `references/hologram-transpilation-limits.md` |
+| **Testing and deployment** | `references/hologram-testing-and-deployment.md` |
+| **UX interaction patterns** | `references/patterns/ux-interaction-patterns.md` |
+| **Accessibility** | `references/patterns/accessibility-patterns.md` |
+| **End-to-end build** | `references/worked-example-interactive-dashboard.md` |
+| **Visual direction mockups** | `../../../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 

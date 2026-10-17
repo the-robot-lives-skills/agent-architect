@@ -82,7 +82,7 @@ since the last conformance note, and before any variant work.
    - **Violation** — contradicts a claim. Fix the YAML, unless the value exists because the claim proved wrong in practice — then escalate the claim
 3. **Sweep the treatise for unrealized claims.** Walk §1-§9; every pinned claim must be encoded or consciously waived. §8's "left at base" list counts: styling a component the treatise reserved is drift too.
 4. **Re-run the mode matrix** (§2 above) — §9 commitments are claims like any other.
-5. **Write/update the conformance note** (`conformance-{slug}.md`, template: `assets/theme-conformance-report.md`).
+5. **Write/update the conformance note** (`conformance-{slug}.md`, template: `../assets/theme-conformance-report.md`).
 
 ### Verdicts
 

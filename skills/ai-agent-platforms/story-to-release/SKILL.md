@@ -75,7 +75,7 @@ A story proceeds only when every row passes (or is explicitly waived with a reas
 | R1 | Identity | Story has ID, title, and lives in `project-management/user-stories/` | Route to generator commands, stop |
 | R2 | Persona link | ≥1 persona ID in frontmatter; each persona file exists | Ask user to link; do NOT invent a persona |
 | R3 | Testable criteria | Every criterion is Given/When/Then and observable | Rewrite criteria with user; log originals |
-| R4 | Sized | Complexity S/M/L; XL must be split first | Split into child stories (see `story-intake-and-grooming.md`) |
+| R4 | Sized | Complexity S/M/L; XL must be split first | Split into child stories (see `references/story-intake-and-grooming.md`) |
 | R5 | Unambiguous | No open questions that change the implementation shape | Surface ambiguity log; get answers or park |
 | R6 | Screen mapping | Screens touched exist in `screens/` or are declared net-new | Note gap; net-new screens flagged in plan |
 | R7 | Dependency clear | "Depends on US-XXX" stories are shipped or explicitly out of scope | Re-order backlog or narrow scope |
@@ -97,7 +97,7 @@ When constraint sources conflict, higher rows win. Every constraint in the check
 
 ### Verification Matrix (Phase 5)
 
-One row per (persona × criterion) pair. Shape (full method in `acceptance-verification.md`):
+One row per (persona × criterion) pair. Shape (full method in `references/acceptance-verification.md`):
 
 | Criterion | Persona | Walkthrough result | Style conformance | Edge cases checked | Verdict |
 |-----------|---------|--------------------|-------------------|--------------------|---------|
@@ -111,12 +111,12 @@ A story ships only when every row is PASS or explicitly waived by the user.
 
 | Phase | Purpose | Key inputs | Output artifact | Reference |
 |-------|---------|-----------|-----------------|-----------|
-| 1. Story intake & grooming | Parse story + criteria + personas; surface ambiguities; split oversized | `US-*.md`, `index.yaml`, personas | `grooming.md` + readiness verdict | `story-intake-and-grooming.md` |
-| 2. Constraint binding | Compile style guide + persona expectations into a frozen checklist | Style guide, persona files, screens | `constraints.md` | `constraint-binding.md` |
-| 3. Implementation planning | Map story → screens/components/APIs; sequence tasks; find reuse | Screens/components inventory, codebase | `plan.md` | `persona-conscious-implementation.md` §1 |
-| 4. Persona-conscious implementation | Build honoring the checklist, persona checkpoint per criterion | `constraints.md`, `plan.md` | Code + checkpoint log | `persona-conscious-implementation.md` |
-| 5. Verification | Persona × criteria walkthrough; style-guide audit; persona edge cases | Built feature, `constraints.md` | `conformance.md` | `acceptance-verification.md` |
-| 6. Release | Per-audience notes, changelog, rollout/flag strategy, post-release checks | `conformance.md`, story | `release-notes.md` | `release-notes-and-rollout.md` |
+| 1. Story intake & grooming | Parse story + criteria + personas; surface ambiguities; split oversized | `US-*.md`, `index.yaml`, personas | `grooming.md` + readiness verdict | `references/story-intake-and-grooming.md` |
+| 2. Constraint binding | Compile style guide + persona expectations into a frozen checklist | Style guide, persona files, screens | `constraints.md` | `references/constraint-binding.md` |
+| 3. Implementation planning | Map story → screens/components/APIs; sequence tasks; find reuse | Screens/components inventory, codebase | `plan.md` | `references/persona-conscious-implementation.md` §1 |
+| 4. Persona-conscious implementation | Build honoring the checklist, persona checkpoint per criterion | `constraints.md`, `plan.md` | Code + checkpoint log | `references/persona-conscious-implementation.md` |
+| 5. Verification | Persona × criteria walkthrough; style-guide audit; persona edge cases | Built feature, `constraints.md` | `conformance.md` | `references/acceptance-verification.md` |
+| 6. Release | Per-audience notes, changelog, rollout/flag strategy, post-release checks | `conformance.md`, story | `release-notes.md` | `references/release-notes-and-rollout.md` |
 
 ### Phase 1 — Story Intake & Grooming
 
@@ -176,7 +176,7 @@ Build task-by-task. At each acceptance criterion boundary, run the checkpoint:
 |------|--------|
 | 6.1 | Release notes per audience: end users (benefit language, per persona segment), operators/admins (config, migration), developers (API/changelog) |
 | 6.2 | Changelog entry (Keep-a-Changelog style: Added/Changed/Fixed) |
-| 6.3 | Rollout strategy: direct / flagged / percentage / cohort — chosen by the risk table in `release-notes-and-rollout.md` |
+| 6.3 | Rollout strategy: direct / flagged / percentage / cohort — chosen by the risk table in `references/release-notes-and-rollout.md` |
 | 6.4 | Post-release validation checklist: smoke path per persona, metrics to watch, rollback trigger |
 | 6.5 | Emit `release-notes.md`; tick story criteria checkboxes; hand off notes to marketing / technical-writer if launch content or doc polish is wanted |
 
@@ -206,12 +206,12 @@ Build task-by-task. At each acceptance criterion boundary, run the checkpoint:
 
 | Task | Read These |
 |------|-----------|
-| **Grooming / splitting / readiness gating** | `story-intake-and-grooming.md` |
-| **Turning a style guide into constraints** | `constraint-binding.md` |
-| **Planning + building with persona checkpoints** | `persona-conscious-implementation.md` |
-| **Verification matrices and conformance audit** | `acceptance-verification.md` |
-| **Release notes, changelog, rollout, flags** | `release-notes-and-rollout.md` |
-| **Calibrating on a full example** | `worked-example-dashboard-story.md` |
+| **Grooming / splitting / readiness gating** | `references/story-intake-and-grooming.md` |
+| **Turning a style guide into constraints** | `references/constraint-binding.md` |
+| **Planning + building with persona checkpoints** | `references/persona-conscious-implementation.md` |
+| **Verification matrices and conformance audit** | `references/acceptance-verification.md` |
+| **Release notes, changelog, rollout, flags** | `references/release-notes-and-rollout.md` |
+| **Calibrating on a full example** | `references/worked-example-dashboard-story.md` |
 | **Agent execution of any workflow** | `agent-playbook.claude-code.md` |
 
 All reference paths are relative to `references/`.

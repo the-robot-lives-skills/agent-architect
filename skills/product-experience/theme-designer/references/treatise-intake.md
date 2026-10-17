@@ -66,7 +66,7 @@ For each pinned claim, decide the cheapest encoding level (see `seed-extraction.
 
 ### Step 3 — Record deltas on the worksheet
 
-Fill `assets/seed-extraction-worksheet.md`: one row per claim — treatise section,
+Fill `../assets/seed-extraction-worksheet.md`: one row per claim — treatise section,
 claim quote, encoding level, target file/key, value, verification note.
 
 ### Step 4 — Reconcile with §10

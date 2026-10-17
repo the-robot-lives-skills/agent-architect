@@ -144,7 +144,7 @@ mechanics (`checklists`, `utilities` incl. bundled).
 1. Locate the run's `runs_dir` (printed when the run started; default
    `runs/<plan-name>/<run_id>/` beside the working directory).
 2. Re-invoke run mode on the same plan + working directory — the runner detects
-   `run-state.yaml` and takes the fingerprint path (`runner-protocol.md` §5).
+   `run-state.yaml` and takes the fingerprint path (`references/runner-protocol.md` §5).
 3. Consent (or don't) to any re-baseline; the runner re-verifies and continues.
 
 ## Reference Guide

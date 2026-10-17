@@ -292,15 +292,15 @@ Actionable checklist format organized by priority. Each item has a one-line desc
 
 | Task | Read These |
 |------|-----------|
-| **Understanding threat modeling methodology** | `stride-methodology.md` |
-| **Web application security analysis** | `web-application-security.md` |
-| **Kubernetes / container / cloud security** | `cloud-native-security.md` |
-| **Compliance assessment** | `compliance-frameworks.md` |
-| **Building an IR plan** | `incident-response-planning.md` |
-| **System hardening** | `hardening-checklists.md` |
-| **Full threat model walkthrough (K8s)** | `worked-example-k8s-threat-model.md` |
-| **Full threat model walkthrough (web app)** | `worked-example-web-app-review.md` |
-| **Agent behavior and workflows** | `agent-playbook.claude-code.md` |
+| **Understanding threat modeling methodology** | `references/stride-methodology.md` |
+| **Web application security analysis** | `references/web-application-security.md` |
+| **Kubernetes / container / cloud security** | `references/cloud-native-security.md` |
+| **Compliance assessment** | `references/compliance-frameworks.md` |
+| **Building an IR plan** | `references/incident-response-planning.md` |
+| **System hardening** | `references/hardening-checklists.md` |
+| **Full threat model walkthrough (K8s)** | `references/worked-example-k8s-threat-model.md` |
+| **Full threat model walkthrough (web app)** | `references/worked-example-web-app-review.md` |
+| **Agent behavior and workflows** | `references/agent-playbook.claude-code.md` |
 
 All reference paths are relative to `references/`.
 

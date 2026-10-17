@@ -53,7 +53,7 @@
 > For the theoretical foundations behind these criteria — why visual hierarchy works
 > (attentional dominance/flow/layering), why consistency matters (systemic coherence),
 > and how meaning operates (denotation/connotation/convention) — see
-> [visual-design-principles.md](../../visual-design-principles.md).
+> [visual-design-principles.md](../../references/visual-design-principles.md).
 
 ### 2.1 Criteria
 

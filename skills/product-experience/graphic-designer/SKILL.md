@@ -96,7 +96,7 @@ description: Visual/graphic design expertise — design theory (gestalt, negativ
 ## Bundled Resources
 
 ### Root
-- [INTRODUCTION.md](INTRODUCTION.md) — consumer I/O contract (read first)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — consumer I/O contract (read first)
 
 ### references/
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — design-director role + execution workflows

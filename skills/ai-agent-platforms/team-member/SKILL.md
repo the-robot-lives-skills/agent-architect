@@ -140,7 +140,7 @@ Members whose spawn prompt names `pubsub channels: [...]` run a push-side watche
 ## Bundled Resources
 
 - `SKILL.md` — this contract
-- `INTRODUCTION.md` — consumer input/output contract
+- `references/INTRODUCTION.md` — consumer input/output contract
 - `references/ticket-and-chat-protocol.md` — full protocol reference
 - `references/agent-playbook.claude-code.md` — executable cycle workflows
 - `references/worked-example-dev-member.md` — full worked lifecycle

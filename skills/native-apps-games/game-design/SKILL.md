@@ -510,7 +510,7 @@ game-project/
 │   ├── environments/
 │   │   ├── castle-exterior.media.prompt
 │   │   └── dungeon-interior.media.prompt
-│   ├── ui/
+│   ├── references/ui/
 │   │   ├── health-bar.media.prompt       # SVG icon
 │   │   └── inventory-screen.media.prompt # HTML mockup
 │   ├── audio/
@@ -534,7 +534,7 @@ game-project/
 ## Visual Direction Mockups
 
 Before committing to a visual style at an art-direction milestone, run the shared
-mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
@@ -617,23 +617,23 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 
 | Task | Read This |
 |------|-----------|
-| **Starting any game project** | `monetization-design.md`, `production/game-design-document-template.md` |
-| **Generating game assets** | `media-prompt-templates.md` |
-| **Prototyping a mini-game** | `media-prompt-templates.md` (HTML5 prototypes section) |
-| **Choosing a genre** | `genre-guides/` directory |
-| **Genre-specific quality gates** | `genre-checklists.md` |
-| **Staging a concept** | `game-concept-directory-spec.md`, `stage-promotion-checklist.md` |
-| **Writing media prompts** | `media-prompt-guide.md` |
-| **Planning game art direction** | `../shared/mockup-direction-workflow.md` |
-| **Designing retention** | `engagement-and-viral/retention-patterns.md` |
-| **Planning viral growth** | `engagement-and-viral/viral-mechanics.md` |
-| **Designing story** | `story-and-narrative/narrative-architecture.md` |
-| **Building a world** | `story-and-narrative/world-building-guide.md` |
-| **Choosing a platform** | `platform-guides/` directory |
-| **Scoping production** | `production/production-planning.md` |
-| **Planning soft launch** | `production/soft-launch-guide.md` |
-| **Balancing economy** | `monetization-design.md` (economy section) |
-| **Full build walkthrough** | `worked-example-mobile-rpg.md` |
+| **Starting any game project** | `references/monetization-design.md`, `references/production/game-design-document-template.md` |
+| **Generating game assets** | `references/media-prompt-templates.md` |
+| **Prototyping a mini-game** | `references/media-prompt-templates.md` (HTML5 prototypes section) |
+| **Choosing a genre** | `references/genre-guides/` directory |
+| **Genre-specific quality gates** | `references/genre-checklists.md` |
+| **Staging a concept** | `references/game-concept-directory-spec.md`, `references/stage-promotion-checklist.md` |
+| **Writing media prompts** | `references/media-prompt-guide.md` |
+| **Planning game art direction** | `../../../shared/mockup-direction-workflow.md` |
+| **Designing retention** | `references/engagement-and-viral/retention-patterns.md` |
+| **Planning viral growth** | `references/engagement-and-viral/viral-mechanics.md` |
+| **Designing story** | `references/story-and-narrative/narrative-architecture.md` |
+| **Building a world** | `references/story-and-narrative/world-building-guide.md` |
+| **Choosing a platform** | `references/platform-guides/` directory |
+| **Scoping production** | `references/production/production-planning.md` |
+| **Planning soft launch** | `references/production/soft-launch-guide.md` |
+| **Balancing economy** | `references/monetization-design.md` (economy section) |
+| **Full build walkthrough** | `references/worked-example-mobile-rpg.md` |
 
 ## Related Skills
 
@@ -690,7 +690,7 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 
 **Media & Asset Generation**:
 - [media-prompt-templates.md](references/media-prompt-templates.md) — Game-specific `.media.prompt` templates for art, audio, video, mini-game prototypes, and diagrams
-- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore art style directions with generated boards before committing (see Visual Direction Mockups)
+- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore art style directions with generated boards before committing (see Visual Direction Mockups)
 
 **Worked Examples**:
 - [worked-example-mobile-rpg.md](references/worked-example-mobile-rpg.md) — End-to-end: concept through soft launch for a mobile RPG

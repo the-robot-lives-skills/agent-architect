@@ -430,7 +430,7 @@ cargo build --release --target wasm32-wasip1
 ```
 
 For in-repo plugins, prefer the workspace task runner: `cargo xtask build` (see
-`references/core/testing-and-build.md`).
+`../core/testing-and-build.md`).
 
 ### Loading a plugin
 

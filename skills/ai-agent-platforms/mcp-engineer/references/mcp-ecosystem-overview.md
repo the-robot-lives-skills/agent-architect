@@ -422,7 +422,7 @@ Tools:
   - create_alert(service, condition, channel) -> routes to PagerDuty
 ```
 
-> This pattern is related to but distinct from Phase 3 Virtual MCP. A gateway server is a real deployed server with code; a Virtual MCP is an agent-composed interface without a dedicated server process. See [virtual-architect/ure.md](virtual-architect/ure.md).
+> This pattern is related to but distinct from Phase 3 Virtual MCP. A gateway server is a real deployed server with code; a Virtual MCP is an agent-composed interface without a dedicated server process. See [virtual-mcp-architecture.md](virtual-mcp-architecture.md).
 
 ---
 

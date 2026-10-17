@@ -338,7 +338,7 @@ Summary: {n} high / {n} med. {Blocking issues → re-plan before staffing.}
 
 ## Cross-References
 
-Model in `../SKILL.md`, I/O contract in `../INTRODUCTION.md` (see header). Peers in `references/`:
+Model in `../SKILL.md`, I/O contract in `INTRODUCTION.md` (see header). Peers in `references/`:
 
 | Need | Read |
 |------|------|

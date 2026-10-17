@@ -93,7 +93,7 @@ Quick luminance intuition for tuning direction:
 - Mid-lightness saturated hues (pure orange, medium blue) hover near 3-5:1 against both white AND black — the classic "accent as text" trap. Fix by reserving the accent for large text/UI (3:1 rule) or making a darker/lighter text-grade variant.
 - The `-tint` backgrounds the cascade derives are light — dark semantic text on its own tint usually passes; white text on a tint usually fails. Check `semantic-classes` `color`-on-`background` pairs specifically.
 
-**Checking without leaving the terminal:** the bundled checker at `scripts/check-contrast.mjs`
+**Checking without leaving the terminal:** the bundled checker at `../scripts/check-contrast.mjs`
 (implements exactly the formula above; `--all` adds AA/AAA verdicts):
 
 ```bash

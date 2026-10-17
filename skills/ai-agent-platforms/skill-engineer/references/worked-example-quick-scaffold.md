@@ -84,8 +84,8 @@ Reasoning: changelog generation is a pipeline — read git log, parse commits by
 ```
 skills/changelog-generator/
 ├── SKILL.md                                      # Entry point with full trigger description
-├── INTRODUCTION.md                               # Consumer I/O contract (read first)
 ├── references/
+│   ├── INTRODUCTION.md                           # Consumer I/O contract (read first)
 │   ├── agent-playbook.claude-code.md             # Agent role + phased workflows (stub)
 │   ├── commit-conventions.md                     # Conventional commits reference + parsing rules
 │   ├── output-formats.md                         # Markdown, JSON, RSS format specs
@@ -196,7 +196,7 @@ After receiving the scaffold, the user does the following:
 
 1. **Review SKILL.md** — confirm the trigger description covers real invocation patterns; add any missing anti-triggers.
 
-2. **Create INTRODUCTION.md** — write the consumer I/O contract per `references/introduction-specification.md`: frontmatter (skill, version, compatible_with, last_updated), summary, input contract, output contract, conventions, and reading order.
+2. **Create `references/INTRODUCTION.md`** — write the consumer I/O contract per `references/introduction-specification.md`: frontmatter (skill, version, compatible_with, last_updated), summary, input contract, output contract, conventions, and reading order.
 
 3. **Fill agent-playbook.claude-code.md** — write the actual agent instructions for each workflow phase. The stub has section headers; the user adds the procedural detail.
 

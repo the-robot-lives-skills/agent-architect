@@ -402,7 +402,7 @@ graph LR
 - What are the constraints? (Time, format, budget, accessibility)
 - What does success look like? (Measurable outcomes)
 
-**How knowledge-base implements this**: Learner profiling (see `references/learner-profiling.md`). The orchestrator completes the Analyze phase before dispatching any sub-skills.
+**How knowledge-base implements this**: Learner profiling (see `learner-profiling.md`). The orchestrator completes the Analyze phase before dispatching any sub-skills.
 
 #### Design
 

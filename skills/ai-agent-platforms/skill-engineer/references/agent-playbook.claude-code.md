@@ -301,8 +301,8 @@ steps:
     format: |
       skills/{skill-name}/
       ├── SKILL.md                              # [purpose description]
-      ├── INTRODUCTION.md                       # Consumer I/O contract (read first)
       ├── references/
+      │   ├── INTRODUCTION.md                   # Consumer I/O contract (read first)
       │   ├── agent-playbook.claude-code.md     # Agent role + 5 execution workflows
       │   ├── worked-example-{scenario}.md      # [what scenario this demonstrates]
       │   └── {domain-file}.md                  # [what this covers]
@@ -487,7 +487,7 @@ steps:
   - id: generate-introduction
     action: write
     description: >
-      Generate INTRODUCTION.md at the skill root following
+      Generate references/INTRODUCTION.md following
       references/introduction-specification.md. Include: frontmatter
       (skill, version, compatible_with, last_updated), a one-paragraph
       summary, the input contract (what the skill expects from its
@@ -524,7 +524,7 @@ steps:
     checklist:
       - "SKILL.md present with YAML frontmatter"
       - "All 11 required sections present in SKILL.md"
-      - "INTRODUCTION.md present with valid contract blocks"
+      - "references/INTRODUCTION.md present with valid contract blocks"
       - "agent-playbook.claude-code.md present with role definition"
       - "At least one worked-example-*.md present"
       - "assets/project-tracker.md present"
@@ -607,7 +607,7 @@ steps:
       Missing required files are automatic blockers regardless of other scores.
     required_files:
       - SKILL.md
-      - INTRODUCTION.md
+      - references/INTRODUCTION.md
       - references/agent-playbook.claude-code.md
       - "At least one references/worked-example-*.md"
       - "assets/ directory with at least one file"

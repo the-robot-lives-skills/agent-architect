@@ -261,7 +261,7 @@ Note: Go's `plugin` package only works on Linux and macOS and requires exact Go-
 | Task | Read These |
 |------|-----------|
 | **Starting any plugin architecture** | `design-principles.md`, `extension-point-checklist.md` |
-| **Choosing extension patterns** | `patterns/extension-patterns.md` |
+| **Choosing extension patterns** | `references/patterns/extension-patterns.md` |
 | **Designing plugin manifests** | `manifest-schema-guide.md` |
 | **Implementing lifecycle** | `lifecycle-state-machine.md` |
 | **Building the SDK** | `sdk-scaffold-guide.md` |

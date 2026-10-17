@@ -8,9 +8,9 @@ Every scaffold produces this structure:
 
 ```
 skills/{skill-name}/
-├── INTRODUCTION.md                       # Consumer I/O contract (read first) — see introduction-specification.md
 ├── SKILL.md                              # Entry point (generated with all required sections)
 ├── references/
+│   ├── INTRODUCTION.md                   # Consumer I/O contract (read first) — see introduction-specification.md
 │   ├── agent-playbook.claude-code.md     # Agent role + workflows (stub with structure)
 │   ├── worked-example-{scenario}.md      # At least one worked example (stub)
 │   └── {domain-specific files}           # Based on discovery results
@@ -277,7 +277,7 @@ description: >
 After scaffold generation, verify:
 
 - [ ] Directory structure matches canonical layout
-- [ ] `INTRODUCTION.md` exists with I/O contract (see `introduction-specification.md`)
+- [ ] `references/INTRODUCTION.md` exists with I/O contract (see `introduction-specification.md`)
 - [ ] SKILL.md has all 11 required sections
 - [ ] YAML frontmatter has `name` and a **concise** `description` (3–8 lines) with trigger language
 - [ ] `name` field matches directory name exactly (shared `` prefix included on both)

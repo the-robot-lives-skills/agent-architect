@@ -128,7 +128,7 @@ Check individual pairs without leaving the terminal: `node scripts/check-contras
 
 ## Visual Direction Mockups
 
-Before committing to a visual style for a new theme (or when the treatise lacks visual anchors), run the shared mockup-direction workflow (`../shared/mockup-direction-workflow.md`) — it owns provider selection and tool detection for generation: plan 3–5 style directions → prepare `.media.prompt` prompts → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction.
+Before committing to a visual style for a new theme (or when the treatise lacks visual anchors), run the shared mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`) — it owns provider selection and tool detection for generation: plan 3–5 style directions → prepare `.media.prompt` prompts → **hard gate: user approves plan + prompts** → generate → agent critique + user feedback loop → proceed only with the user-selected direction.
 
 - **Mockup artifacts:** theme style boards (palette + type + mood scenes)
 - **Gate trigger:** new theme, or treatise lacks visual anchors
@@ -162,15 +162,15 @@ Before committing to a visual style for a new theme (or when the treatise lacks 
 
 | Task | Read These |
 |------|-----------|
-| **Parse a treatise into deltas** | `treatise-intake.md` |
-| **Extract/adjust seeds, understand the cascade** | `seed-extraction.md` |
-| **Decide override vs inherit for any facet** | `facet-tuning-guide.md` |
-| **Pick/adjust hues, temperature, contrast ratios** | `color-theory-for-tuning.md` + `scripts/check-contrast.mjs` |
-| **Type scale, weights, line rhythm as vars** | `typography-and-rhythm-for-tuning.md` |
-| **Serve loop, mode matrix, drift audit** | `verification-and-drift.md` |
-| **See the whole pipeline end-to-end** | `worked-example-ember-theme.md` |
-| **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
-| **Planning visual style directions** | `../shared/mockup-direction-workflow.md` |
+| **Parse a treatise into deltas** | `references/treatise-intake.md` |
+| **Extract/adjust seeds, understand the cascade** | `references/seed-extraction.md` |
+| **Decide override vs inherit for any facet** | `references/facet-tuning-guide.md` |
+| **Pick/adjust hues, temperature, contrast ratios** | `references/color-theory-for-tuning.md` + `scripts/check-contrast.mjs` |
+| **Type scale, weights, line rhythm as vars** | `references/typography-and-rhythm-for-tuning.md` |
+| **Serve loop, mode matrix, drift audit** | `references/verification-and-drift.md` |
+| **See the whole pipeline end-to-end** | `references/worked-example-ember-theme.md` |
+| **Run a workflow as an agent** | `references/agent-playbook.claude-code.md` |
+| **Planning visual style directions** | `../../../shared/mockup-direction-workflow.md` |
 
 All reference paths are relative to `references/`.
 
@@ -194,7 +194,7 @@ All reference paths are relative to `references/`.
 - [worked-example-ember-theme.md](references/worked-example-ember-theme.md) — End-to-end: treatise → seeds → facets → contrast fixes → conformance
 
 **Shared** (path relative to the skill root, not `references/`):
-- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
+- [mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [project-tracker.md](assets/project-tracker.md) — Per-theme progress tracker

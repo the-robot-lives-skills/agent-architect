@@ -142,15 +142,15 @@ graph LR
 
 | Task | Read These |
 |------|-----------|
-| **Understand/audit the loop itself** | `the-improvement-loop.md` |
-| **Personas, stories, grooming, tickets** | `discovery-personas-and-backlog.md` |
-| **CI tiers, release strategies, rollouts, rollback** | `build-verify-release.md` |
-| **SLOs, alerts, incidents, postmortems** | `operate-and-observe.md` |
-| **Surveys, forms, NPS, verbatim triage** | `feedback-systems.md` |
-| **A/B, bandits, alpha/beta programs** | `experimentation.md` |
-| **Launches, changelog, funnel, growth signals** | `growth-and-discovery-marketing.md` |
-| **See the loop run end-to-end (greenfield)** | `worked-example-greenfield-launch.md` |
-| **See one mature-product cycle** | `worked-example-loop-cycle.md` |
+| **Understand/audit the loop itself** | `references/the-improvement-loop.md` |
+| **Personas, stories, grooming, tickets** | `references/discovery-personas-and-backlog.md` |
+| **CI tiers, release strategies, rollouts, rollback** | `references/build-verify-release.md` |
+| **SLOs, alerts, incidents, postmortems** | `references/operate-and-observe.md` |
+| **Surveys, forms, NPS, verbatim triage** | `references/feedback-systems.md` |
+| **A/B, bandits, alpha/beta programs** | `references/experimentation.md` |
+| **Launches, changelog, funnel, growth signals** | `references/growth-and-discovery-marketing.md` |
+| **See the loop run end-to-end (greenfield)** | `references/worked-example-greenfield-launch.md` |
+| **See one mature-product cycle** | `references/worked-example-loop-cycle.md` |
 | **Executing as the agent** | `agent-playbook.claude-code.md` |
 
 All reference paths are relative to `references/`.

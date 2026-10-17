@@ -102,11 +102,11 @@ noizu_labs_core (0.1.7) ─── foundation
 ```mermaid
 flowchart TD
     A[Parse $ARGUMENTS] --> B{Argument type?}
-    B -->|library name| C[Read summary.md + specific KB file]
-    B -->|topic keyword| D[Read index.md → route to KB file]
-    B -->|architecture/deps| E[Read 00-ecosystem-architecture.md]
-    B -->|integration/rag/cross-lib| F[Read 13-integration-patterns.md]
-    B -->|none| G[Read summary.md, ask user]
+    B -->|library name| C[Read kb/summary.md + specific KB file]
+    B -->|topic keyword| D[Read kb/index.md → route to KB file]
+    B -->|architecture/deps| E[Read kb/00-ecosystem-architecture.md]
+    B -->|integration/rag/cross-lib| F[Read kb/13-integration-patterns.md]
+    B -->|none| G[Read kb/summary.md, ask user]
     C --> H[Output API reference + code examples]
     D --> H
     E --> H
@@ -120,36 +120,36 @@ Read `${CLAUDE_SKILL_DIR}/kb/summary.md` first for quick reference, then consult
 
 | File | When to Read |
 |------|-------------|
-| `summary.md` | Always — compressed overview of all 13 libraries with key APIs |
-| `index.md` | When routing a question to the right KB file |
-| `00-ecosystem-architecture.md` | Dependency graph, version matrix, mix.exs snippets, config patterns |
-| `01-noizu-labs-core.md` | EntityReference protocol, Context system, Records |
-| `02-noizu-labs-entities.md` | def_entity, def_repo, field annotations, persistence layers |
-| `03-noizu-labs-services.md` | Pool hierarchy, s_call!/s_cast!, NodeManager, cluster coordination |
-| `04-genai-core.md` | ThreadProtocol, type system, graph execution, thread lifecycle |
-| `05-genai-providers.md` | 9 providers, Encoder pattern, adding new providers |
-| `06-genai-local-and-ex-llama.md` | Local inference, NIF wrapper, 27 chat templates |
-| `07-elixir-weaviate.md` | CRUD, GraphQL, class DSL, vector search |
-| `08-fragmented-keys.md` | Composite keys, versioned tags, KeyRing, CacheHandler |
-| `09-smart-token.md` | Dual-token design, chainable constraints, access audit |
-| `10-seed-helper.md` | seed/requires_seed macros, handle system, env filtering |
-| `11-elixir-github.md` | api_call/5, streaming, struct-based responses |
-| `12-sendgrid-elixir.md` | Email builder, Phoenix templates, Tesla HTTP |
-| `13-integration-patterns.md` | Cross-library: RAG pipeline, entity+genai, services+entities |
+| `kb/summary.md` | Always — compressed overview of all 13 libraries with key APIs |
+| `kb/index.md` | When routing a question to the right KB file |
+| `kb/00-ecosystem-architecture.md` | Dependency graph, version matrix, mix.exs snippets, config patterns |
+| `kb/01-noizu-labs-core.md` | EntityReference protocol, Context system, Records |
+| `kb/02-noizu-labs-entities.md` | def_entity, def_repo, field annotations, persistence layers |
+| `kb/03-noizu-labs-services.md` | Pool hierarchy, s_call!/s_cast!, NodeManager, cluster coordination |
+| `kb/04-genai-core.md` | ThreadProtocol, type system, graph execution, thread lifecycle |
+| `kb/05-genai-providers.md` | 9 providers, Encoder pattern, adding new providers |
+| `kb/06-genai-local-and-ex-llama.md` | Local inference, NIF wrapper, 27 chat templates |
+| `kb/07-elixir-weaviate.md` | CRUD, GraphQL, class DSL, vector search |
+| `kb/08-fragmented-keys.md` | Composite keys, versioned tags, KeyRing, CacheHandler |
+| `kb/09-smart-token.md` | Dual-token design, chainable constraints, access audit |
+| `kb/10-seed-helper.md` | seed/requires_seed macros, handle system, env filtering |
+| `kb/11-elixir-github.md` | api_call/5, streaming, struct-based responses |
+| `kb/12-sendgrid-elixir.md` | Email builder, Phoenix templates, Tesla HTTP |
+| `kb/13-integration-patterns.md` | Cross-library: RAG pipeline, entity+genai, services+entities |
 
 ## Quick Start Guides
 
 ### I need to define an entity
-Read `01-noizu-labs-core.md` (ERP basics) then `02-noizu-labs-entities.md` (full entity definition).
+Read `kb/01-noizu-labs-core.md` (ERP basics) then `kb/02-noizu-labs-entities.md` (full entity definition).
 
 ### I need to call an LLM
-Read `04-genai-core.md` (thread lifecycle) then `05-genai-providers.md` (provider config).
+Read `kb/04-genai-core.md` (thread lifecycle) then `kb/05-genai-providers.md` (provider config).
 
 ### I need distributed workers
-Read `01-noizu-labs-core.md` (context) → `02-noizu-labs-entities.md` (entity for worker state) → `03-noizu-labs-services.md` (pool setup).
+Read `kb/01-noizu-labs-core.md` (context) → `kb/02-noizu-labs-entities.md` (entity for worker state) → `kb/03-noizu-labs-services.md` (pool setup).
 
 ### I need a RAG pipeline
-Read `04-genai-core.md` + `05-genai-providers.md` (GenAI thread) + `07-elixir-weaviate.md` (vector search) + `13-integration-patterns.md` (full pipeline).
+Read `kb/04-genai-core.md` + `kb/05-genai-providers.md` (GenAI thread) + `kb/07-elixir-weaviate.md` (vector search) + `kb/13-integration-patterns.md` (full pipeline).
 
 ## Related Skills
 
@@ -161,22 +161,22 @@ Read `04-genai-core.md` + `05-genai-providers.md` (GenAI thread) + `07-elixir-we
 ## Bundled Resources
 
 ### Knowledge Base (`kb/`)
-- `summary.md` — Compressed reference loaded every invocation
-- `index.md` — Question → file routing table
-- `00-ecosystem-architecture.md` — Dependency graph, versions, config
-- `01-noizu-labs-core.md` — EntityReference, Context, Records
-- `02-noizu-labs-entities.md` — Entity/Repo macros, annotations, persistence
-- `03-noizu-labs-services.md` — Distributed worker pools
-- `04-genai-core.md` — ThreadProtocol, types, graph execution
-- `05-genai-providers.md` — 9 LLM providers, Encoder pattern
-- `06-genai-local-and-ex-llama.md` — Local inference, NIF
-- `07-elixir-weaviate.md` — Weaviate vector DB client
-- `08-fragmented-keys.md` — Cache invalidation
-- `09-smart-token.md` — Stateful tokens
-- `10-seed-helper.md` — Incremental seeding
-- `11-elixir-github.md` — GitHub API client
-- `12-sendgrid-elixir.md` — SendGrid email
-- `13-integration-patterns.md` — Cross-library patterns
+- `kb/summary.md` — Compressed reference loaded every invocation
+- `kb/index.md` — Question → file routing table
+- `kb/00-ecosystem-architecture.md` — Dependency graph, versions, config
+- `kb/01-noizu-labs-core.md` — EntityReference, Context, Records
+- `kb/02-noizu-labs-entities.md` — Entity/Repo macros, annotations, persistence
+- `kb/03-noizu-labs-services.md` — Distributed worker pools
+- `kb/04-genai-core.md` — ThreadProtocol, types, graph execution
+- `kb/05-genai-providers.md` — 9 LLM providers, Encoder pattern
+- `kb/06-genai-local-and-ex-llama.md` — Local inference, NIF
+- `kb/07-elixir-weaviate.md` — Weaviate vector DB client
+- `kb/08-fragmented-keys.md` — Cache invalidation
+- `kb/09-smart-token.md` — Stateful tokens
+- `kb/10-seed-helper.md` — Incremental seeding
+- `kb/11-elixir-github.md` — GitHub API client
+- `kb/12-sendgrid-elixir.md` — SendGrid email
+- `kb/13-integration-patterns.md` — Cross-library patterns
 
 ### Assets (`assets/`)
-- `project-tracker.md` — Checklist for integrating Noizu libraries into a new project
+- `assets/project-tracker.md` — Checklist for integrating Noizu libraries into a new project

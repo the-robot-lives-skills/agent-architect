@@ -688,4 +688,4 @@ main().catch((error) => {
 }
 ```
 
-> For specification design before building, see the [architect playbook](../architect/specification-checklist.md). For scaffold generation and deployment, see the forge playbook (`references/scaffold-nodejs-production.md`).
+> For specification design before building, see the [architect playbook](architect/specification-checklist.md). For scaffold generation and deployment, see the forge playbook (`references/scaffold-nodejs-production.md`).

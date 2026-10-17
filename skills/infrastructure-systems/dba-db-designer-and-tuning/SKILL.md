@@ -137,7 +137,7 @@ Verify the design against requirements before implementation.
 | **Surrogate key (BIGSERIAL)** | Single-database, internal IDs, high insert volume | `id BIGSERIAL PRIMARY KEY` |
 | **Natural key** | Immutable domain identifiers (ISO codes, SSN where legal) | `country_code CHAR(2) PRIMARY KEY` |
 | **Polymorphic association (≤5 types)** | Multiple parent types share a child table, small fixed set | Exclusive belongs-to: separate FK columns with `CHECK (num_nonnulls(post_id, ticket_id) = 1)` + partial indexes |
-| **Polymorphic association (extensible)** | Memberships, notes, tags, policies attachable to any entity type; growing type set | Enum-typed dual-key poly join: `(resource_type_enum, resource_id)` with PG enums, composite indexes, stored procedures, conditional LEFT JOINs. See `schema-design-patterns.md` Option 4 |
+| **Polymorphic association (extensible)** | Memberships, notes, tags, policies attachable to any entity type; growing type set | Enum-typed dual-key poly join: `(resource_type_enum, resource_id)` with PG enums, composite indexes, stored procedures, conditional LEFT JOINs. See `references/schema-design-patterns.md` Option 4 |
 | **EAV (Entity-Attribute-Value)** | User-defined fields, plugin systems, truly dynamic schemas | Use JSONB column instead: `attributes JSONB DEFAULT '{}'::jsonb` with GIN index |
 | **Soft delete** | Audit trail, undo support, regulatory retention | `deleted_at TIMESTAMPTZ DEFAULT NULL` + partial index `WHERE deleted_at IS NULL` |
 | **Temporal / history table** | Full audit trail of changes, point-in-time queries | Range-based: `valid_during TSTZRANGE` with `EXCLUDE USING gist (entity_id WITH =, valid_during WITH &&)` |
@@ -370,24 +370,24 @@ FROM pg_statio_user_tables;
 
 | Task | Read These |
 |------|-----------|
-| **Starting a new schema** | `schema-design-patterns.md`, `worked-example-ecommerce-schema.md` |
-| **Choosing indexes** | `indexing-strategy.md` |
-| **Fixing slow queries (PostgreSQL)** | `query-optimization.md`, `postgresql-tuning.md` |
-| **Fixing slow queries (MySQL)** | `mysql-query-optimization.md`, `mysql-tuning.md` |
-| **Choosing indexes (MySQL)** | `mysql-indexing-strategy.md` |
-| **Tuning PostgreSQL** | `postgresql-tuning.md`, `tools-and-utilities.md` |
-| **Tuning MySQL / MariaDB** | `mysql-tuning.md` |
-| **Tuning TimescaleDB** | `timescaledb-tuning.md`, `postgresql-tuning.md` (base PG settings) |
-| **Choosing between engines** | `engine-internals-compared.md` |
-| **Understanding MVCC / write amplification** | `engine-internals-compared.md` |
-| **Planning a migration** | `migration-planning.md`, `orm-framework-guide.md` |
-| **Migrating to TimescaleDB** | `worked-example-timescale-migration.md`, `timescaledb-tuning.md` |
-| **Choosing/configuring an ORM** | `orm-framework-guide.md` |
-| **Connection pooling** | `connection-pooling.md` |
-| **MySQL tools and diagnostics** | `mysql-tools-and-utilities.md` |
-| **Running a schema audit** | `schema-design-patterns.md` + `assets/schema-review-checklist.md` |
-| **Full design walkthrough** | `worked-example-ecommerce-schema.md` |
-| **Agent integration** | `agent-playbook.claude-code.md` |
+| **Starting a new schema** | `references/schema-design-patterns.md`, `references/worked-example-ecommerce-schema.md` |
+| **Choosing indexes** | `references/indexing-strategy.md` |
+| **Fixing slow queries (PostgreSQL)** | `references/query-optimization.md`, `references/postgresql-tuning.md` |
+| **Fixing slow queries (MySQL)** | `references/mysql-query-optimization.md`, `references/mysql-tuning.md` |
+| **Choosing indexes (MySQL)** | `references/mysql-indexing-strategy.md` |
+| **Tuning PostgreSQL** | `references/postgresql-tuning.md`, `references/tools-and-utilities.md` |
+| **Tuning MySQL / MariaDB** | `references/mysql-tuning.md` |
+| **Tuning TimescaleDB** | `references/timescaledb-tuning.md`, `references/postgresql-tuning.md` (base PG settings) |
+| **Choosing between engines** | `references/engine-internals-compared.md` |
+| **Understanding MVCC / write amplification** | `references/engine-internals-compared.md` |
+| **Planning a migration** | `references/migration-planning.md`, `references/orm-framework-guide.md` |
+| **Migrating to TimescaleDB** | `references/worked-example-timescale-migration.md`, `references/timescaledb-tuning.md` |
+| **Choosing/configuring an ORM** | `references/orm-framework-guide.md` |
+| **Connection pooling** | `references/connection-pooling.md` |
+| **MySQL tools and diagnostics** | `references/mysql-tools-and-utilities.md` |
+| **Running a schema audit** | `references/schema-design-patterns.md` + `assets/schema-review-checklist.md` |
+| **Full design walkthrough** | `references/worked-example-ecommerce-schema.md` |
+| **Agent integration** | `references/agent-playbook.claude-code.md` |
 
 All reference paths are relative to `references/` unless prefixed with `assets/`.
 
