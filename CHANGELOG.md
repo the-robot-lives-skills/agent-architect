@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-18
+
+- Reorg: moved evals/<skill> into skills/<category>/<skill>/eval/ (rubrics → eval/rubrics/); skill base dirs now SKILL.md (+README/LICENSE) + references/assets/scripts/eval/kb/tests only; INTRODUCTION.md → references/; topic dirs → references/<topic>/; fixed pre-broken ../shared + cross-skill links (broken relative links 950 → 118, 0 regressions). (chore/skills-reorg, direct merge)
+
 ## 2026-10-17
 
 - skill-engineer: move flat files into references/ + assets/ so ~65 internal links resolve (#38) → stage → main (#39/#40).
