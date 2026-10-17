@@ -681,7 +681,7 @@ underlying query unfiltered. Treat every export as its own authorization boundar
 - [../patterns/interaction.md](../patterns/interaction.md) — timing for upload progress and async job polling
 - [../patterns/accessibility.md](../patterns/accessibility.md) — live regions, focus management for async completion
 - [../patterns/layout.md](../patterns/layout.md) — wizard step layout, dense mapping-table layout
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring import/export flows in a design review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring import/export flows in a design review
 - [./index.md](./index.md) — application UI file map and design sequence
 - [./forms.md](./forms.md) — wizard stepper pattern, confirm-dialog copy formula, save-model conventions this reuses
 - [./states.md](./states.md) — long-running work, background jobs, error-state copy rules

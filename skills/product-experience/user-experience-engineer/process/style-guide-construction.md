@@ -597,5 +597,5 @@ See the [examples README](../styles/examples/README.md) for full company context
 - [core-philosophy.md Section 5](../core-philosophy.md#5-style-guide-development) — Style discovery workflow (precedes construction)
 - [styles/](../styles/) — The six source style specifications
 - [process/brief-interpretation.md](brief-interpretation.md) — Brief completion (prerequisite)
-- [eval/rubrics.md](../eval/rubrics.md) — Quality evaluation (post-construction)
+- [eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — Quality evaluation (post-construction)
 - [SKILL.md](../../SKILL.md) — Style Selector table and mixing compatibility rules

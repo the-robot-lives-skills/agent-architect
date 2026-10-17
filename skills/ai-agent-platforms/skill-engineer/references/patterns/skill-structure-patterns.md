@@ -212,12 +212,13 @@ user-experience-engineer/
 ├── SKILL.md
 └── references/
     ├── eval/
-    │   ├── accessibility-audit.md
-    │   ├── automated-checks.md
-    │   ├── conversion-benchmarks.md
-    │   ├── heuristics.md
-    │   ├── performance-budget.md
-    │   └── rubrics.md
+    │   └── rubrics/
+    │       ├── accessibility-audit.md
+    │       ├── automated-checks.md
+    │       ├── conversion-benchmarks.md
+    │       ├── heuristics.md
+    │       ├── performance-budget.md
+    │       └── rubrics.md
     ├── outputs/
     │   ├── engine-styleguide.md
     │   ├── figma-spec.md

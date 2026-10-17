@@ -175,7 +175,7 @@ Run this before designing a new screen. Twenty minutes, and it prevents most str
 - [ ] Decide explicitly which convention you are adopting and which single one you are breaking, and why
 - [ ] Record that decision in the design brief so it survives review
 
-> Then run the generated design through the diagnostic pass in [./elegance-playbook.md §13](./elegance-playbook.md#13-the-diagnostic-pass) and score it with [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md).
+> Then run the generated design through the diagnostic pass in [./elegance-playbook.md §13](./elegance-playbook.md#13-the-diagnostic-pass) and score it with [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md).
 
 ---
 
@@ -188,7 +188,7 @@ Run this before designing a new screen. Twenty minutes, and it prevents most str
 - [./dashboards.md](./dashboards.md) — Dashboard purpose and layout
 - [./keyboard-and-power-users.md](./keyboard-and-power-users.md) — Command palette and shortcut models
 - [./resources.md](./resources.md) — Pattern libraries, design systems, books, and tooling
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — Weighted application UI scoring
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — Weighted application UI scoring
 
 ---
 *Version: 0.1.0*

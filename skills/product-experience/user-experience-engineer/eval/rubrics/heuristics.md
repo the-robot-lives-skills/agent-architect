@@ -591,8 +591,8 @@ After independent evaluation:
 
 - Nielsen, J. (1994). *10 Usability Heuristics for User Interface Design*
 - `rubrics.md` - Quantitative scoring
-- `../patterns/accessibility.md` - Accessibility-specific evaluation
-- `../process/iteration.md` - Acting on findings
+- `../../patterns/accessibility.md` - Accessibility-specific evaluation
+- `../../process/iteration.md` - Acting on findings
 
 ---
 

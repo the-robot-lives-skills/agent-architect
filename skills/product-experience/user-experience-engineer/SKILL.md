@@ -230,7 +230,7 @@ Non-negotiable minimums for production work:
 | | INP | < 200ms | < 100ms |
 | | CLS | < 0.1 | < 0.05 |
 | **Design** | Rubric score | 7/10 | 8.5/10 |
-| | App UI rubric (`eval/app-ui-rubric.md`) | 7/10 | 8.5/10 |
+| | App UI rubric (`eval/rubrics/app-ui-rubric.md`) | 7/10 | 8.5/10 |
 | | Heuristic score | 70% | 85% |
 | **Conversion** | Landing page | > 2% | > 5% |
 | | Ad CTR | > 1% display, > 3% search | — |
@@ -239,12 +239,12 @@ Non-negotiable minimums for production work:
 
 | Phase | Evaluation | Reference |
 |-------|------------|-----------|
-| Wireframes | Heuristic review | `eval/heuristics.md` |
-| Visual design | Design rubric | `eval/rubrics.md` |
-| Application screens | App UI rubric + diagnostic pass | `eval/app-ui-rubric.md`, `app/elegance-playbook.md` |
-| Implementation | Automated checks | `eval/automated-checks.md` |
+| Wireframes | Heuristic review | `eval/rubrics/heuristics.md` |
+| Visual design | Design rubric | `eval/rubrics/rubrics.md` |
+| Application screens | App UI rubric + diagnostic pass | `eval/rubrics/app-ui-rubric.md`, `app/elegance-playbook.md` |
+| Implementation | Automated checks | `eval/rubrics/automated-checks.md` |
 | Pre-launch | Full audit | All eval files |
-| Post-launch | Conversion analysis | `eval/conversion-benchmarks.md` |
+| Post-launch | Conversion analysis | `eval/rubrics/conversion-benchmarks.md` |
 
 > For detailed evaluation procedures, see [references/eval/](references/eval/).
 
@@ -329,7 +329,7 @@ Tokens + component contracts → Keyboard & a11y pass → Diagnostic pass + rubr
 | Layout | Wireframes at production density with ugly real data | `app/data-display.md`, `wireframes.md` |
 | System | Spacing rhythm, tinted neutral ramp, type scale, component contracts | `app/elegance-playbook.md`, `app/component-api-design.md` |
 | Keyboard | Shortcut map, focus plan, WCAG 2.2 AA | `app/keyboard-and-power-users.md` |
-| Gate | Render → lint → visual pass → stress → keyboard drive → rubric ≥ 7.0 | `app/render-and-critique.md`, `eval/app-ui-rubric.md` |
+| Gate | Render → lint → visual pass → stress → keyboard drive → rubric ≥ 7.0 | `app/render-and-critique.md`, `eval/rubrics/app-ui-rubric.md` |
 
 ### 2. Product Management Artifacts (2-4 hours)
 
@@ -356,7 +356,7 @@ Automated Checks → Manual Keyboard Nav → Screen Reader Test →
 Pattern Review → Documentation → Fixes → Re-test
 ```
 
-Start: `eval/accessibility-audit.md` → Patterns: `patterns/accessibility.md`
+Start: `eval/rubrics/accessibility-audit.md` → Patterns: `patterns/accessibility.md`
 
 ### 5. Component Design (2-4 hours per component)
 
@@ -437,7 +437,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 4. [outputs/sitemap.md](references/outputs/sitemap.md) (define information architecture)
 5. [patterns/](references/patterns/) (build components)
 6. [outputs/nextjs.md](references/outputs/nextjs.md) (generate code)
-7. [eval/rubrics.md](references/eval/rubrics.md) (quality check)
+7. [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md) (quality check)
 
 ### Designing a Web Application UI
 1. Read [app/index.md](references/app/index.md) for the sequence and screen archetypes
@@ -449,7 +449,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 7. Keyboard + a11y pass ([app/keyboard-and-power-users.md](references/app/keyboard-and-power-users.md))
 8. Copy the token layer and components from [assets/app-starter/](assets/app-starter/) rather than re-deriving them
 9. Render it, lint it, look at it ([app/render-and-critique.md](references/app/render-and-critique.md)); stress with [assets/hostile-fixtures/](assets/hostile-fixtures/)
-10. Score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md) — iterate to 7.0+
+10. Score with [eval/rubrics/app-ui-rubric.md](eval/rubrics/app-ui-rubric.md) — iterate to 7.0+
 
 ### Fixing a UI That Looks Generic
 1. Run the twenty tells: [app/elegance-playbook.md](references/app/elegance-playbook.md) §2 — each row is a checkable defect
@@ -458,18 +458,18 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 4. Fix hierarchy (§7) — one primary action, chrome under 25% of viewport
 5. Fill in the missing states ([app/states.md](references/app/states.md)) — usually the largest gap
 6. Re-render and re-lint (`node scripts/design-lint-cli.mjs <url>`), then look at it again
-7. Re-score with [eval/app-ui-rubric.md](references/eval/app-ui-rubric.md)
+7. Re-score with [eval/rubrics/app-ui-rubric.md](eval/rubrics/app-ui-rubric.md)
 
 ### Validating a Product Idea
 1. Read [marketing-validation.md](references/marketing-validation.md)
 2. Generate personas and positioning
 3. Create landing page via [outputs/landing-pages.md](references/outputs/landing-pages.md)
 4. Run traffic test and measure
-5. Check against [eval/conversion-benchmarks.md](references/eval/conversion-benchmarks.md)
+5. Check against [eval/rubrics/conversion-benchmarks.md](eval/rubrics/conversion-benchmarks.md)
 
 ### Improving Accessibility
-1. Run [eval/accessibility-audit.md](references/eval/accessibility-audit.md)
-2. Automated checks via [eval/automated-checks.md](references/eval/automated-checks.md)
+1. Run [eval/rubrics/accessibility-audit.md](eval/rubrics/accessibility-audit.md)
+2. Automated checks via [eval/rubrics/automated-checks.md](eval/rubrics/automated-checks.md)
 3. Reference [patterns/accessibility.md](references/patterns/accessibility.md)
 4. Fix violations and re-test
 
@@ -478,7 +478,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 2. Select style from Style Selector table above
 3. Follow [process/style-guide-construction.md](references/process/style-guide-construction.md)
 4. Reference [styles/examples/](references/styles/examples/) for worked examples
-5. Validate against [eval/rubrics.md](references/eval/rubrics.md)
+5. Validate against [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md)
 6. Convert to engine YAML via [outputs/engine-styleguide.md](references/outputs/engine-styleguide.md) (only 4 YAML files needed — engine derives the rest)
 7. Set up the engine: [outputs/styleguide-setup-guide.md](references/outputs/styleguide-setup-guide.md) (end-to-end setup, two workflows, codefre.sh reference)
 8. Preview: `npx @noizu/styleguide serve ./design/theme/` or `./serve-project.sh {project-name}`
@@ -496,7 +496,7 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 1. Reference [patterns/](references/patterns/) for each component
 2. Apply chosen [styles/](references/styles/) system
 3. Generate in target format via [outputs/](references/outputs/)
-4. Evaluate via [eval/rubrics.md](references/eval/rubrics.md)
+4. Evaluate via [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md)
 
 ## Reference Guide
 
@@ -526,12 +526,12 @@ Before committing to a visual style for a new page, site, or brand surface, run 
 | **Shortcuts & command palette** | `app/keyboard-and-power-users.md` |
 | **Component API contracts** | `app/component-api-design.md` |
 | **Finding prior art / exemplar apps** | `app/exemplars.md` + `app/resources.md` |
-| **Scoring an application UI** | `eval/app-ui-rubric.md` |
-| **Ensuring accessibility** | `patterns/accessibility.md` + `eval/accessibility-audit.md` |
+| **Scoring an application UI** | `eval/rubrics/app-ui-rubric.md` |
+| **Ensuring accessibility** | `patterns/accessibility.md` + `eval/rubrics/accessibility-audit.md` |
 | **Responsive design** | `patterns/responsive.md` |
-| **Quality evaluation** | `eval/rubrics.md` + `eval/heuristics.md` |
-| **Performance tuning** | `eval/performance-budget.md` + `eval/automated-checks.md` |
-| **Conversion optimization** | `eval/conversion-benchmarks.md` + `marketing-validation.md` |
+| **Quality evaluation** | `eval/rubrics/rubrics.md` + `eval/rubrics/heuristics.md` |
+| **Performance tuning** | `eval/rubrics/performance-budget.md` + `eval/rubrics/automated-checks.md` |
+| **Conversion optimization** | `eval/rubrics/conversion-benchmarks.md` + `marketing-validation.md` |
 | **Planning site architecture** | `outputs/sitemap.md` |
 | **Generating web code** | `outputs/nextjs.md` or `outputs/html-css.md` |
 | **Terminal UI** | `outputs/textual-tui.md` |
@@ -577,13 +577,13 @@ All reference paths are relative to `references/`.
 - [visual-design-principles.md](references/visual-design-principles.md) — Seven foundations of visual design: Gestalt perception, elemental form, spatial structure, attentional hierarchy, communicative meaning, interactive affordance, systemic coherence
 
 **Evaluation** (`references/eval/`):
-- [rubrics.md](references/eval/rubrics.md) — Design quality scoring criteria (visual, interaction, copywriting, accessibility)
-- [heuristics.md](references/eval/heuristics.md) — Nielsen's 10 usability heuristics with evaluation process
-- [automated-checks.md](references/eval/automated-checks.md) — Axe, Lighthouse, ESLint configurations and automation
-- [accessibility-audit.md](references/eval/accessibility-audit.md) — WCAG 2.2 compliance testing procedures
-- [performance-budget.md](references/eval/performance-budget.md) — Core Web Vitals targets and monitoring
-- [conversion-benchmarks.md](references/eval/conversion-benchmarks.md) — Industry conversion standards and benchmarks
-- [app-ui-rubric.md](references/eval/app-ui-rubric.md) — Weighted scoring rubric for web application UI, plus a 10-minute triage pass
+- [rubrics.md](eval/rubrics/rubrics.md) — Design quality scoring criteria (visual, interaction, copywriting, accessibility)
+- [heuristics.md](eval/rubrics/heuristics.md) — Nielsen's 10 usability heuristics with evaluation process
+- [automated-checks.md](eval/rubrics/automated-checks.md) — Axe, Lighthouse, ESLint configurations and automation
+- [accessibility-audit.md](eval/rubrics/accessibility-audit.md) — WCAG 2.2 compliance testing procedures
+- [performance-budget.md](eval/rubrics/performance-budget.md) — Core Web Vitals targets and monitoring
+- [conversion-benchmarks.md](eval/rubrics/conversion-benchmarks.md) — Industry conversion standards and benchmarks
+- [app-ui-rubric.md](eval/rubrics/app-ui-rubric.md) — Weighted scoring rubric for web application UI, plus a 10-minute triage pass
 
 **Process** (`references/process/`):
 - [brief-interpretation.md](references/process/brief-interpretation.md) — Extract requirements, identify constraints, surface tensions

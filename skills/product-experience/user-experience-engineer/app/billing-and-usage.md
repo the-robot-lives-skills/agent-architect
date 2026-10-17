@@ -424,7 +424,7 @@ just to fix a card.
 - [../patterns/components.md](../patterns/components.md) — progress bar, banner, and table primitives used for meters and dunning
 - [../patterns/interaction.md](../patterns/interaction.md) — timing for banner escalation and notification cadence
 - [../patterns/accessibility.md](../patterns/accessibility.md) — live regions, focus management, color-independent state signaling
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring billing/usage surfaces in a design review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring billing/usage surfaces in a design review
 - [./index.md](./index.md) — application UI file map and design sequence
 - [./forms.md](./forms.md) — confirm-dialog copy formula and destructive-action rules reused for downgrade/cancellation
 - [./states.md](./states.md) — quota, error, and degraded-state patterns this specializes for billing

@@ -17,9 +17,9 @@ Plain tree: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) · Quick ref:
 | `catalog.yaml` | YAML | this repo (llm-toolkit) | Master metadata: skills, agents, commands, work_types, editor_profiles |
 | `categories.yaml` | YAML | this repo | Category index mirroring README groupings |
 | `tags.yaml` | YAML | this repo | Controlled tag vocabulary |
-| `evals/<slug>/eval.yaml` | YAML | this repo | Eval manifest: dimensions, thresholds, models, scenario/exam refs |
-| `evals/<slug>/exams/**/*.yaml` | YAML | this repo | Multiple-choice exam items |
-| `evals/<slug>/scenarios/*.yaml` | YAML | this repo | Scenario fixtures |
+| `skills/<category>/<slug>/eval/eval.yaml` | YAML | this repo | Eval manifest: dimensions, thresholds, models, scenario/exam refs |
+| `skills/<category>/<slug>/eval/exams/**/*.yaml` | YAML | this repo | Multiple-choice exam items |
+| `skills/<category>/<slug>/eval/scenarios/*.yaml` | YAML | this repo | Scenario fixtures |
 | `shared/asset-manifest-schema.md` | spec doc (YAML target v0.1) | this repo | `assets.yaml` batch manifest |
 | `shared/asset-prompt-payload-schema.md` | spec doc (YAML target v0.4) | this repo | `.media.prompt` payload |
 | `shared/mockup-direction-workflow.md` | spec doc | this repo | Mockup-direction workflow contract |
@@ -34,7 +34,7 @@ category `skills:` entries must match the package directory.
 erDiagram
     SKILL_DIR ||--o| SKILL_FRONTMATTER : "SKILL.md describes"
     SKILL_DIR ||--o| CATALOG_ENTRY : "key = dir name"
-    SKILL_DIR ||--o| EVAL_TREE : "evals/<slug> slug = dir name"
+    SKILL_DIR ||--o| EVAL_TREE : "eval/ subtree of the package dir, slug = dir name"
     CATALOG_ENTRY }o--|| TAG : "tags[] ids"
     CATALOG_ENTRY }o--|| CATEGORY : "category field"
     CATALOG_ENTRY }o--o| WORK_TYPE : "work_types[] membership"
@@ -119,7 +119,7 @@ tags:
 Grouped by comment banners (Domains, …). Prefer these ids when editing skill
 metadata.
 
-## evals/<slug>/eval.yaml
+## skills/<category>/<slug>/eval/eval.yaml
 
 Slug must equal the package directory. Eval tree per slug:
 `eval.yaml` + `exams/multiple-choice/*.yaml` + `scenarios/*.yaml`.

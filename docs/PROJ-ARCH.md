@@ -9,7 +9,7 @@ Layout companion: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) · inventory:
 [`../README.md`](../README.md). Quick ref: [`PROJ-ARCH.summary.md`](PROJ-ARCH.summary.md).
 
 **Status (tree-backed):** ~60 invocable packages with `SKILL.md`; root YAML
-catalog for `llm-toolkit skill`; eval harness subset under `evals/`; installs are
+catalog for `llm-toolkit skill`; eval harness subset under `skills/<category>/<slug>/eval/`; installs are
 usually **symlinks** into provider skill dirs, not copies.
 
 ---
@@ -30,7 +30,7 @@ Distribution is declarative:
 | Catalog | `catalog.yaml` keys = **dir names** | `llm-toolkit skill` list/enable |
 | Category index | `categories.yaml` | README flows + category field |
 | Tags | `tags.yaml` | Controlled vocabulary for catalog |
-| Evals | `evals/<unprefixed-slug>/` | Offline skill quality suites |
+| Evals | `skills/<category>/<unprefixed-slug>/eval/` | Offline skill quality suites |
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
   Catalog[catalog.yaml] -->|enable-set / tags| Toolkit[llm-toolkit skill]
   Toolkit -->|symlink| Harness
   Meta[skill-engineer / evaluator] -->|scaffold + score| Skill
-  Evals[evals/slug/] -->|scenarios + exams| Meta
+  Evals[skills/*/*/eval/] -->|scenarios + exams| Meta
 ```
 
 ---
@@ -62,7 +62,7 @@ flowchart LR
 | Catalog | `catalog.yaml` | Per-skill tags, work_types, providers; also `agents` / `commands` / `work_types` bundles / `editor_profiles` |
 | Categories | `categories.yaml` | Category → skills + recommended multi-skill flows |
 | Tags vocab | `tags.yaml` | Allowed tag ids |
-| Eval trees | `evals/<slug>/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
+| Eval trees | `skills/<category>/<slug>/eval/` | `eval.yaml` + `scenarios/` + `exams/` (unprefixed slug) |
 | Meta: author | `skills/ai-agent-platforms/skill-engineer/` | Discovery → archetype → scaffold → quality gate |
 | Meta: test | `skills/ai-agent-platforms/skill-evaluator/` | Scenarios, directed flows, exams, regression schemas |
 | Meta: prompts | `skills/ai-agent-platforms/prompt-engineer/` | Per-file variant convention |
@@ -179,7 +179,7 @@ Category definitions and flows: `categories.yaml` + README tables.
 In-repo fixtures (subset of packages):
 
 ```
-evals/<skill-slug>/          # same kebab name as the package dir
+skills/<category>/<skill-slug>/eval/   # eval/ subtree, same kebab name as the package dir
 ├── eval.yaml                # dimensions, thresholds, models, file lists
 ├── scenarios/*.yaml         # task + directed flow graph
 └── exams/multiple-choice/   # trigger/knowledge batteries
@@ -187,7 +187,7 @@ evals/<skill-slug>/          # same kebab name as the package dir
 
 Runtime eval workspace (skill-evaluator schema) targets `~/.claude/evals/{skill}/`
 with results, baselines, issues, patches — **separate** from the checked-in
-`evals/` seeds. Slug matches the package directory name.
+`eval/` seeds. Slug matches the package directory name.
 
 Coverage is **incomplete**: newer packages (hologram, zellij, theme-designer,
 ui-test, marketing, app-hydrator, …) often lack eval trees.
@@ -201,7 +201,7 @@ flowchart TD
   Brief[Skill brief / discovery] --> SE[skill-engineer]
   SE --> Scaffold[SKILL.md + references + assets]
   Scaffold --> Cat[Register catalog.yaml + categories]
-  Scaffold --> EV[skill-evaluator / evals/]
+  Scaffold --> EV[skill-evaluator / eval/ subtrees]
   EV -->|issues + patches| SE
   PO[prompt-engineer] -.->|optional variant groups| Scaffold
 ```
@@ -231,7 +231,7 @@ Used by design/product skills that emit image/video asset graphs.
 | Path | Status |
 |------|--------|
 | `shared/` | Cross-skill schemas — not invocable |
-| `evals/` | Offline eval seeds keyed by package slug |
+| `skills/*/*/eval/` | Offline eval seeds keyed by package slug |
 | `skills/` | Empty placeholder directory |
 | `merge-notes.md` | Scratch working notes |
 
@@ -256,7 +256,7 @@ Used by design/product skills that emit image/video asset graphs.
 | Tags / enable-sets / profiles | [`../catalog.yaml`](../catalog.yaml) |
 | Category index | [`../categories.yaml`](../categories.yaml) |
 | Build a skill | [`../skills/ai-agent-platforms/skill-engineer/`](../skills/ai-agent-platforms/skill-engineer/) |
-| Score a skill | [`../skills/ai-agent-platforms/skill-evaluator/`](../skills/ai-agent-platforms/skill-evaluator/) + [`../evals/`](../evals/) |
+| Score a skill | [`../skills/ai-agent-platforms/skill-evaluator/`](../skills/ai-agent-platforms/skill-evaluator/) + eval subtrees under [`../skills/`](../skills/) |
 | Shared media schemas | [`../shared/`](../shared/) |
 
 ---

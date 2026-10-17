@@ -757,8 +757,8 @@ Store metrics over time to track improvement:
 
 - `accessibility-audit.md` - Manual accessibility testing
 - `performance-budget.md` - Performance targets
-- `../process/quality-gates.md` - Gate criteria
-- `../patterns/accessibility.md` - Accessibility patterns
+- `../../process/quality-gates.md` - Gate criteria
+- `../../patterns/accessibility.md` - Accessibility patterns
 
 ---
 

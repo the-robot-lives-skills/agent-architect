@@ -669,7 +669,7 @@ Neither is ideal. `font-display` gives you control:
 | Number of font families | 1-2 | 3 |
 | Critical font load time | < 500ms | < 1000ms |
 
-> For the full performance monitoring framework, see [eval/performance-budget.md](eval/performance-budget.md).
+> For the full performance monitoring framework, see [eval/rubrics/performance-budget.md](eval/rubrics/performance-budget.md).
 
 ---
 
@@ -772,7 +772,7 @@ If a portfolio project targets non-Latin audiences, revisit all typography decis
 - `patterns/responsive.md` Section 8 — Fluid typography implementation
 - `patterns/accessibility.md` — WCAG compliance patterns
 - `process/style-guide-construction.md` Step 3 — Typography application workflow
-- `eval/performance-budget.md` — Font performance monitoring
+- `eval/rubrics/performance-budget.md` — Font performance monitoring
 - `core-philosophy.md` Section 5 — Style guide development workflow
 
 ### External

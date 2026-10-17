@@ -90,7 +90,7 @@ Score by **counting missing states**, not by impression. For every list/panel/fo
 
 **Observable checks:** build a state matrix (component × {empty, loading, error, permission, 1-item, many-item}) and mark each cell present/generic/missing; the missing-cell count drives the score.
 
-> Full state matrix and skeleton rules: [../app/states.md](../app/states.md).
+> Full state matrix and skeleton rules: [../../app/states.md](../../app/states.md).
 
 ### 3.4 Data Legibility & Density (10%)
 
@@ -104,7 +104,7 @@ Score by **counting missing states**, not by impression. For every list/panel/fo
 
 **Observable checks:** resize the viewport to the narrowest supported width and confirm which columns survive; verify `font-variant-numeric: tabular-nums` (or equivalent) on any updating numeric column.
 
-> Implementation patterns: [../app/data-display.md](../app/data-display.md).
+> Implementation patterns: [../../app/data-display.md](../../app/data-display.md).
 
 ### 3.5 Form & Input Quality (8%)
 
@@ -122,7 +122,7 @@ Score by **counting missing states**, not by impression. For every list/panel/fo
 
 | Score | Evidence |
 |-------|----------|
-| 9-10 | Every async action has a visible pending/success/failure state; errors name the problem and the next action (see [../app/elegance-playbook.md](../app/elegance-playbook.md) §9); destructive actions are confirmed or undoable |
+| 9-10 | Every async action has a visible pending/success/failure state; errors name the problem and the next action (see [../../app/elegance-playbook.md](../../app/elegance-playbook.md) §9); destructive actions are confirmed or undoable |
 | 7-8 | Feedback present for most actions; one action fails silently or shows a generic error |
 | 5-6 | Feedback inconsistent — some actions confirm, others don't; error copy is generic but present |
 | 3-4 | Multiple silent failures; destructive actions have no confirmation or undo |
@@ -150,7 +150,7 @@ Apply the 3-second squint test: what does the eye land on first, second, third?
 | 3-4 | Multiple one-off components duplicating existing ones with slight variation |
 | 1-2 | No evidence of a system; every screen looks independently designed |
 
-**Observable checks:** sample 20 spacing values across the screen — they should resolve to ≤7 distinct tokens (per [../app/elegance-playbook.md](../app/elegance-playbook.md) §13); grep the codebase for hard-coded hex/px values outside the token file.
+**Observable checks:** sample 20 spacing values across the screen — they should resolve to ≤7 distinct tokens (per [../../app/elegance-playbook.md](../../app/elegance-playbook.md) §13); grep the codebase for hard-coded hex/px values outside the token file.
 
 ### 3.9 Accessibility — WCAG 2.2 AA (8%)
 
@@ -316,11 +316,11 @@ A single criterion scoring ≤3 is a named blocker regardless of the overall ban
 
 ## References
 
-- [../app/elegance-playbook.md](../app/elegance-playbook.md) — §13 Diagnostic Pass; applied corrections for generic UI
-- [../app/states.md](../app/states.md) — Full state matrix and skeleton/spinner decision rules
-- [../app/data-display.md](../app/data-display.md) — Table/data-density implementation patterns
-- [../app/forms.md](../app/forms.md) — Form layout, validation timing, save models
-- [../app/resources.md](../app/resources.md) — External pattern libraries, design systems, tooling
+- [../../app/elegance-playbook.md](../../app/elegance-playbook.md) — §13 Diagnostic Pass; applied corrections for generic UI
+- [../../app/states.md](../../app/states.md) — Full state matrix and skeleton/spinner decision rules
+- [../../app/data-display.md](../../app/data-display.md) — Table/data-density implementation patterns
+- [../../app/forms.md](../../app/forms.md) — Form layout, validation timing, save models
+- [../../app/resources.md](../../app/resources.md) — External pattern libraries, design systems, tooling
 - [./rubrics.md](./rubrics.md) — Visual/landing/component scoring rubrics (complementary)
 - [./accessibility-audit.md](./accessibility-audit.md) — Accessibility audit procedure
 - [./performance-budget.md](./performance-budget.md) — Performance budget and measurement

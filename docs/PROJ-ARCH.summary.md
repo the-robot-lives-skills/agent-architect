@@ -11,7 +11,7 @@ User/session → harness loads skill (symlink via llm-toolkit)
   → SKILL.md (trigger frontmatter + lean workflows)
   → progressive load of references/ or kb/ + assets/
 Catalog (catalog.yaml) tags/work_types/providers → enable-sets
-Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
+Meta: skill-engineer scaffolds · skill-evaluator scores · skills/*/*/eval/ seeds
 ```
 
 ## Layers
@@ -20,7 +20,7 @@ Meta: skill-engineer scaffolds · skill-evaluator scores · evals/ seeds
 |-------|------|
 | Package | `<name>/SKILL.md` + `references/` + `assets/` (+ optional `INTRODUCTION.md`, `kb/`, `scripts/`) |
 | Metadata | `catalog.yaml` · `categories.yaml` · `tags.yaml` |
-| Evals | `evals/<skill-slug>/{eval.yaml,scenarios,exams}` |
+| Evals | `skills/<category>/<slug>/eval/{eval.yaml,scenarios,exams}` |
 | Shared | `shared/*-schema.md` (media asset manifests + mockup workflow — not invocable) |
 | Meta | engineer / evaluator / prompt-engineer |
 | Agent teams | foreman → team-member → sdet-engineer (+ pubsub-monitor) on tobor npl-mcp |

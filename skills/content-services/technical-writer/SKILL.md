@@ -136,7 +136,7 @@ Inventory → Gap Analysis → Staleness Check → Quality Score → Recommendat
 | 4. Score | Apply quality rubric to each doc | Per-doc scores |
 | 5. Recommend | Prioritized improvement plan | Action items |
 
-> For the scoring rubric, see `eval/doc-quality-rubric.md`.
+> For the scoring rubric, see `eval/rubrics/doc-quality-rubric.md`.
 
 ## Voice and Tone System
 
@@ -182,8 +182,8 @@ Reusable structures for common documentation needs:
 | **Freshness** | Updated within 90 days of code change | Updated with every release | Git comparison |
 | **Examples** | One example per concept | Example + counter-example per concept | Count |
 
-> For the full quality rubric, see `eval/doc-quality-rubric.md`.
-> For readability scoring methodology, see `eval/readability-metrics.md`.
+> For the full quality rubric, see `eval/rubrics/doc-quality-rubric.md`.
+> For readability scoring methodology, see `eval/rubrics/readability-metrics.md`.
 
 ## Quick Start Guides
 
@@ -197,7 +197,7 @@ Reusable structures for common documentation needs:
 ### Proof Edit an Existing Doc
 1. Read the doc end-to-end without editing (understand intent and audience)
 2. Run five editing passes per [proof-editing-checklist.md](references/process/proof-editing-checklist.md)
-3. Score with [doc-quality-rubric.md](references/eval/doc-quality-rubric.md)
+3. Score with [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md)
 4. Produce summary: what changed, what improved, what still needs attention
 
 ### Create an Onboarding Guide
@@ -210,7 +210,7 @@ Reusable structures for common documentation needs:
 ### Audit a Project's Documentation
 1. Inventory all existing docs (README, guides, API refs, comments)
 2. Run gap analysis against expected docs for the project type
-3. Score each doc with [doc-quality-rubric.md](references/eval/doc-quality-rubric.md)
+3. Score each doc with [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md)
 4. Produce prioritized improvement plan (high-impact gaps first)
 
 ## Reference Guide
@@ -224,7 +224,7 @@ Reusable structures for common documentation needs:
 | **Structuring content** | `patterns/information-architecture.md`, `patterns/structural-patterns.md` |
 | **Editing/reviewing docs** | `process/proof-editing-checklist.md` |
 | **Setting voice and tone** | `patterns/voice-and-tone.md` |
-| **Scoring doc quality** | `eval/doc-quality-rubric.md`, `eval/readability-metrics.md` |
+| **Scoring doc quality** | `eval/rubrics/doc-quality-rubric.md`, `eval/rubrics/readability-metrics.md` |
 | **Full worked example** | `worked-example-onboarding-guide.md` |
 
 ## Related Skills
@@ -255,8 +255,8 @@ Reusable structures for common documentation needs:
 - [information-architecture.md](references/patterns/information-architecture.md) — Organizing docs: hierarchy, navigation, cross-linking, and progressive disclosure
 
 **Evaluation** (`references/eval/`):
-- [doc-quality-rubric.md](references/eval/doc-quality-rubric.md) — Scoring rubric for documentation quality with weighted criteria
-- [readability-metrics.md](references/eval/readability-metrics.md) — Flesch-Kincaid, gunning fog, and practical readability assessment
+- [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md) — Scoring rubric for documentation quality with weighted criteria
+- [readability-metrics.md](eval/rubrics/readability-metrics.md) — Flesch-Kincaid, gunning fog, and practical readability assessment
 
 **Worked Examples**:
 - [worked-example-onboarding-guide.md](references/worked-example-onboarding-guide.md) — Full walkthrough: authoring an onboarding guide for a CLI tool from codebase analysis through polished output

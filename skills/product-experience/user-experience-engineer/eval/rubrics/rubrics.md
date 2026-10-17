@@ -53,7 +53,7 @@
 > For the theoretical foundations behind these criteria — why visual hierarchy works
 > (attentional dominance/flow/layering), why consistency matters (systemic coherence),
 > and how meaning operates (denotation/connotation/convention) — see
-> [visual-design-principles.md](../visual-design-principles.md).
+> [visual-design-principles.md](../../visual-design-principles.md).
 
 ### 2.1 Criteria
 
@@ -552,7 +552,7 @@ Use full rubric + this summary:
 - `heuristics.md` - Usability heuristic evaluation
 - `automated-checks.md` - Automated quality checks
 - `conversion-benchmarks.md` - Conversion rate expectations
-- `../process/quality-gates.md` - Where rubrics apply
+- `../../process/quality-gates.md` - Where rubrics apply
 
 ---
 

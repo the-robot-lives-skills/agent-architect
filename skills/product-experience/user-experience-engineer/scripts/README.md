@@ -60,7 +60,7 @@ Three checks are deliberately narrowed to avoid false positives: `ios-zoom` only
 
 ## What it does not check
 
-Hierarchy, grouping sense, empty-state quality, microcopy, brand fit, and whether the design is *good*. Those need eyes: `references/app/render-and-critique.md` is the visual pass, and `references/eval/app-ui-rubric.md` is the score.
+Hierarchy, grouping sense, empty-state quality, microcopy, brand fit, and whether the design is *good*. Those need eyes: `references/app/render-and-critique.md` is the visual pass, and `eval/rubrics/app-ui-rubric.md` is the score.
 
 Serve over `http://localhost`, not `file://` — `file://` makes `document.styleSheets` throw cross-origin, which silently disables the `focus-visible` and `hover-only-affordance` checks.
 
@@ -68,5 +68,5 @@ Serve over `http://localhost`, not `file://` — `file://` makes `document.style
 
 - `references/app/render-and-critique.md` — the full loop this tooling sits inside
 - `references/app/elegance-playbook.md` — the rules, with the reasoning
-- `references/eval/automated-checks.md` — axe and Lighthouse, which run alongside
+- `eval/rubrics/automated-checks.md` — axe and Lighthouse, which run alongside
 - `assets/hostile-fixtures/` — the data to load before the stress pass

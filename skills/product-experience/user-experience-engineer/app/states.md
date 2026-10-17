@@ -800,7 +800,7 @@ Per data-backed view, before it ships:
 - [../patterns/layout.md](../patterns/layout.md) — content regions that host these states
 - [../patterns/responsive.md](../patterns/responsive.md) — state layouts at small widths
 - [../design-tokens.md](../design-tokens.md) — color, space, and duration tokens used above
-- [../eval/rubrics.md](../eval/rubrics.md) — scoring state coverage in a design review
+- [../eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — scoring state coverage in a design review
 - [./app-shell.md](./app-shell.md) — where global banners and status regions live
 - [./data-display.md](./data-display.md) — table and list empty/loading treatments
 - [./dashboards.md](./dashboards.md) — per-widget partial failure

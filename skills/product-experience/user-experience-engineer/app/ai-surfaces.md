@@ -636,7 +636,7 @@ function ClaimWithCaveat({ text, uncertain }: { text: string; uncertain?: boolea
 - [../patterns/accessibility.md](../patterns/accessibility.md) — live regions, focus management underlying [11](#11-accessibility-of-streaming)
 - [../patterns/components.md](../patterns/components.md) — composer, chip, and button primitives
 - [../design-tokens.md](../design-tokens.md) — spacing and color tokens used above
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring AI surface design in a review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring AI surface design in a review
 - [./states.md](./states.md) — loading bands, error copy, undo windows this file builds on
 - [./overlays.md](./overlays.md) — surface choice (panel/drawer/modal) for AI-triggered content
 - [./forms.md](./forms.md) — the composer as a form control; destructive-action confirmation

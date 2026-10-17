@@ -526,10 +526,10 @@ How the seven foundations map to specific skill files:
 | **3. Spatial Structure** | Division | `patterns/layout.md` (grids), `patterns/responsive.md` (breakpoints) | Column grids, modular grids, baseline grids |
 | | Void | `styles/*.md` (spacing scales), `core-philosophy.md` (restraint) | Micro/macro white space; open vs closed |
 | | Balance | `patterns/layout.md` (asymmetric), `styles/bold-expressive.md` (discordant) | Symmetrical, asymmetrical, radial, mosaic |
-| **4. Attentional Hierarchy** | Dominance | `eval/rubrics.md` (visual hierarchy), `styles/*.md` (type scale) | Size, contrast, position for focal point |
+| **4. Attentional Hierarchy** | Dominance | `eval/rubrics/rubrics.md` (visual hierarchy), `styles/*.md` (type scale) | Size, contrast, position for focal point |
 | | Flow | `patterns/layout.md` (reading patterns), `patterns/responsive.md` | F-pattern, Z-pattern, Gutenberg diagram |
-| | Layering | `patterns/components.md` (progressive disclosure), `eval/rubrics.md` | Primary/secondary/tertiary; on-demand depth |
-| **5. Communicative Meaning** | Denotation | `eval/rubrics.md` (clarity), `typography.md` (readability) | Literal meaning; data-ink ratio |
+| | Layering | `patterns/components.md` (progressive disclosure), `eval/rubrics/rubrics.md` | Primary/secondary/tertiary; on-demand depth |
+| **5. Communicative Meaning** | Denotation | `eval/rubrics/rubrics.md` (clarity), `typography.md` (readability) | Literal meaning; data-ink ratio |
 | | Connotation | `styles/*.md` (color psychology, type personality), `typography.md` (signals) | Emotional/associative meaning |
 | | Convention | `patterns/accessibility.md` (ARIA, semantics), `patterns/components.md` | Platform patterns; learned conventions |
 | **6. Interactive Affordance** | Invitation | `patterns/components.md` (button anatomy, input patterns) | Signifiers; discoverability |
@@ -537,7 +537,7 @@ How the seven foundations map to specific skill files:
 | | Constraint | `patterns/accessibility.md` (keyboard nav), `patterns/components.md` (states) | Disabled states; forcing functions; validation |
 | **7. Systemic Coherence** | Consistency | `core-philosophy.md` (design tokens), `styles/*.md` (token systems) | Internal/external consistency |
 | | Rhythm | `patterns/layout.md` (vertical rhythm), `patterns/interaction.md` (timing) | Regular, flowing, progressive rhythm |
-| | Integrity | `core-philosophy.md` (outcomes, restraint), `eval/rubrics.md` (brand alignment) | Form-purpose alignment; honest design |
+| | Integrity | `core-philosophy.md` (outcomes, restraint), `eval/rubrics/rubrics.md` (brand alignment) | Form-purpose alignment; honest design |
 
 ---
 
@@ -596,7 +596,7 @@ When evaluating a design (your own or someone else's), walk through each foundat
 - [patterns/interaction.md](patterns/interaction.md) — Interaction patterns (Foundation 6)
 - [patterns/accessibility.md](patterns/accessibility.md) — Accessibility patterns (Foundations 1, 5, 6)
 - [patterns/responsive.md](patterns/responsive.md) — Responsive patterns (Foundation 3)
-- [eval/rubrics.md](eval/rubrics.md) — Visual design rubric (Foundations 4, 7)
+- [eval/rubrics/rubrics.md](eval/rubrics/rubrics.md) — Visual design rubric (Foundations 4, 7)
 - [styles/](styles/) — Six style specs demonstrating all foundations in practice
 
 ### External

@@ -578,7 +578,7 @@ async function insertMention(candidate: UserRef, doc: DocRef, currentUser: UserR
 - [../patterns/accessibility.md](../patterns/accessibility.md) — live regions, focus management, color-alone violations
 - [../patterns/components.md](../patterns/components.md) — avatar, badge, and timestamp primitives
 - [../design-tokens.md](../design-tokens.md) — spacing and color tokens used above
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring collaboration surfaces in a design review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring collaboration surfaces in a design review
 - [./states.md](./states.md) — undo windows, conflict/stale-data states this file builds on
 - [./overlays.md](./overlays.md) — share dialog as a modal, toast vs notification-center split
 - [./forms.md](./forms.md) — destructive-action confirmation patterns referenced in [10](#10-multiplayer-safe-destructive-actions)

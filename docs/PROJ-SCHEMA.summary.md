@@ -11,7 +11,7 @@
 | `catalog.yaml` | YAML | Master: `version, skills, agents, commands, work_types, editor_profiles` |
 | `categories.yaml` | YAML | `categories[id]{title, description, flow[], skills[]}` |
 | `tags.yaml` | YAML | Controlled vocabulary: `tags[{id, description}]` |
-| `evals/<slug>/eval.yaml` | YAML | `skill, version, dimensions[], thresholds{}, models_to_test[], scenarios[], exams[]` |
+| `skills/<category>/<slug>/eval/eval.yaml` | YAML | `skill, version, dimensions[], thresholds{}, models_to_test[], scenarios[], exams[]` |
 | `shared/asset-manifest-schema.md` | spec v0.1 | `assets.yaml` batch manifest + DAG |
 | `shared/asset-prompt-payload-schema.md` | spec v0.4 | `.media.prompt` payload (quality, output, refs, eval rubric) |
 
@@ -20,7 +20,7 @@
 ```mermaid
 erDiagram
     SKILL_DIR ||--o| CATALOG_ENTRY : "key = dir name"
-    SKILL_DIR ||--o| EVAL_TREE : "evals/<slug>"
+    SKILL_DIR ||--o| EVAL_TREE : "eval/ subtree of package dir"
     CATALOG_ENTRY }o--|| TAG : "tags[]"
     CATALOG_ENTRY }o--|| CATEGORY : "category field"
     WORK_TYPE ||--o{ WORK_TYPE_SKILL : "skills[]/agents[]"

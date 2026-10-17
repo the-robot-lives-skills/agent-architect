@@ -486,7 +486,7 @@ Global search is a **combobox** pattern: an input with an associated popup listb
 - [../patterns/interaction.md](../patterns/interaction.md) — debounce and motion timings
 - [../patterns/accessibility.md](../patterns/accessibility.md) — combobox ARIA pattern, live regions
 - [../design-tokens.md](../design-tokens.md) — spacing and elevation tokens used in the search overlay
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring findability in a design review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring findability in a design review
 
 ---
 

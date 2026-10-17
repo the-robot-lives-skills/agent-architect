@@ -62,7 +62,7 @@ Most of this skill's other references optimize for *persuasion* — landing page
 | [render-and-critique.md](./render-and-critique.md) | The feedback loop: render → lint → look → stress → drive | **Before declaring any design done** |
 | [cheatsheet.md](./cheatsheet.md) | One page: the rules that prevent 80% of bad app UI | When you need the rules, not the reasoning |
 | [resources.md](./resources.md) | Pattern libraries, design systems, headless libraries, books, a11y and color tooling | Looking for prior art or a reference implementation |
-| [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) | Weighted application UI scoring + 10-minute triage | Evaluating an app UI, before and after changes |
+| [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) | Weighted application UI scoring + 10-minute triage | Evaluating an app UI, before and after changes |
 
 ---
 
@@ -91,7 +91,7 @@ flowchart TD
 | 5. Layout with real data | Wireframe at production density, longest/emptiest/ugliest data | [../wireframes.md](../wireframes.md), [./data-display.md](./data-display.md) |
 | 6. Tokens + components | Spacing rhythm, neutral ramp, type scale, component contracts | [../design-tokens.md](../design-tokens.md), [./component-api-design.md](./component-api-design.md) |
 | 7. Keyboard & a11y | Shortcut map, focus plan, WCAG 2.2 AA pass | [./keyboard-and-power-users.md](./keyboard-and-power-users.md), [../patterns/accessibility.md](../patterns/accessibility.md) |
-| 8. Evaluate | Render → lint → look → stress → drive, then score ≥ 7.0 | [./render-and-critique.md](./render-and-critique.md), [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) |
+| 8. Evaluate | Render → lint → look → stress → drive, then score ≥ 7.0 | [./render-and-critique.md](./render-and-critique.md), [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) |
 
 **Do:** design the state matrix before the layout. It changes the layout.
 **Don't:** start from a component library and assemble upward — that produces a screen that is an inventory of components rather than an answer to a task.
@@ -135,7 +135,7 @@ Ship gates for any application UI. Each is checkable in under a minute.
 - [ ] `node scripts/design-lint-cli.mjs <url>` reports 0 failures
 - [ ] Stressed with hostile fixtures (`assets/hostile-fixtures/`) at 0/1/250 rows
 - [ ] Survives 400% zoom and +40% string growth ([./i18n-rtl-and-reflow.md](./i18n-rtl-and-reflow.md))
-- [ ] Rubric score ≥ 7.0 ([../eval/app-ui-rubric.md](../eval/app-ui-rubric.md))
+- [ ] Rubric score ≥ 7.0 ([../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md))
 
 ---
 
@@ -145,7 +145,7 @@ Ship gates for any application UI. Each is checkable in under a minute.
 → [./exemplars.md §3](./exemplars.md#3-precedent-by-problem) for precedent → [./app-shell.md](./app-shell.md) for the shell → [§4](#4-screen-archetypes) per screen → [./states.md](./states.md) → [./elegance-playbook.md §13](./elegance-playbook.md#13-the-diagnostic-pass).
 
 **"This UI looks generic / amateur, fix it"**
-→ [./elegance-playbook.md §2](./elegance-playbook.md#2-the-twenty-tells) (the twenty tells) → §3 spacing → §7 hierarchy → score with [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md).
+→ [./elegance-playbook.md §2](./elegance-playbook.md#2-the-twenty-tells) (the twenty tells) → §3 spacing → §7 hierarchy → score with [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md).
 
 **"Design a table/list screen"**
 → [./data-display.md](./data-display.md) → [./states.md](./states.md) → [./keyboard-and-power-users.md](./keyboard-and-power-users.md) for selection and bulk actions.
@@ -157,7 +157,7 @@ Ship gates for any application UI. Each is checkable in under a minute.
 → [./ai-surfaces.md §1](./ai-surfaces.md) first — the decision table for when *not* to use chat — then the surface archetypes.
 
 **"Review an existing app UI"**
-→ `node scripts/design-lint-cli.mjs <url>` → [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) 10-minute triage → [./render-and-critique.md](./render-and-critique.md) visual pass → [../eval/accessibility-audit.md](../eval/accessibility-audit.md).
+→ `node scripts/design-lint-cli.mjs <url>` → [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) 10-minute triage → [./render-and-critique.md](./render-and-critique.md) visual pass → [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md).
 
 **"Build the component library"**
 → [./component-api-design.md](./component-api-design.md) → [../design-tokens.md](../design-tokens.md) → [../outputs/engine-styleguide.md](../outputs/engine-styleguide.md).
@@ -176,7 +176,7 @@ Ship gates for any application UI. Each is checkable in under a minute.
 - [../design-tokens.md](../design-tokens.md) — Token layering and naming
 - [../visual-design-principles.md](../visual-design-principles.md) — Perceptual theory
 - [../patterns/](../patterns/) — Layout, component, interaction, responsive, accessibility patterns
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — Application UI scoring rubric
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — Application UI scoring rubric
 - [../outputs/nextjs.md](../outputs/nextjs.md) — Implementing the design in Next.js
 
 ---

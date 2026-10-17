@@ -57,4 +57,4 @@ Each example derives Ipso-specific brand values from the source specs. The hex v
 - **Methodology:** [process/style-guide-construction.md](../../process/style-guide-construction.md)
 - **Source specs:** [styles/](../) (minimal-tech, corporate-enterprise, consumer-playful, editorial, bold-expressive)
 - **Design brief worksheet:** [assets/design-brief-worksheet.md](../../../assets/design-brief-worksheet.md)
-- **Quality evaluation:** [eval/rubrics.md](../../eval/rubrics.md)
+- **Quality evaluation:** [eval/rubrics/rubrics.md](../../eval/rubrics/rubrics.md)

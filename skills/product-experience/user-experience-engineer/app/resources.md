@@ -125,7 +125,7 @@ Unstyled, accessible-by-default primitives. Use these for behavior (focus manage
 | Lighthouse | Built-in Chrome DevTools audit (perf, a11y, SEO, best practices) | Fast baseline audit during development | https://developer.chrome.com/docs/lighthouse |
 | Pa11y | CLI/CI accessibility testing tool | Automating a11y checks in a pipeline | https://pa11y.org |
 
-> See also: [../eval/accessibility-audit.md](../eval/accessibility-audit.md) for the audit procedure itself.
+> See also: [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) for the audit procedure itself.
 
 ---
 
@@ -199,8 +199,8 @@ Unstyled, accessible-by-default primitives. Use these for behavior (focus manage
 - [./forms.md](./forms.md) — Form layout, validation timing, save models
 - [./exemplars.md](./exemplars.md) — Applications worth studying and what to steal from each
 - [../design-tokens.md](../design-tokens.md) — Token layering and naming
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — Weighted application UI scoring
-- [../eval/accessibility-audit.md](../eval/accessibility-audit.md) — Accessibility audit procedure
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — Weighted application UI scoring
+- [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) — Accessibility audit procedure
 
 ---
 *Version: 0.1.0*

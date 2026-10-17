@@ -468,7 +468,7 @@ A props table with no do/don't examples is a reference, not documentation — it
 - [../patterns/components.md](../patterns/components.md) — the pattern-layer catalog (badges, menus, buttons) this API layer serves
 - [../patterns/accessibility.md](../patterns/accessibility.md) — ARIA name/role/value requirements referenced in §11
 - [../design-tokens.md](../design-tokens.md) — token layer definitions referenced in §1 and §8
-- [../eval/rubrics.md](../eval/rubrics.md) — scoring criteria for component-API review
+- [../eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — scoring criteria for component-API review
 
 ---
 

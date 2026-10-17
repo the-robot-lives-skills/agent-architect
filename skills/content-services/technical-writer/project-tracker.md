@@ -30,8 +30,8 @@
 | patterns/structural-patterns.md | ✓ | 5 reusable patterns with selection guide |
 | patterns/voice-and-tone.md | ✓ | Voice system, tone by context, grammar rules |
 | patterns/information-architecture.md | ✓ | Hierarchy, navigation, progressive disclosure |
-| eval/doc-quality-rubric.md | ✓ | 6-criterion weighted rubric with scoring template |
-| eval/readability-metrics.md | ✓ | Flesch-Kincaid, Gunning Fog, practical heuristics |
+| eval/rubrics/doc-quality-rubric.md | ✓ | 6-criterion weighted rubric with scoring template |
+| eval/rubrics/readability-metrics.md | ✓ | Flesch-Kincaid, Gunning Fog, practical heuristics |
 | worked-example-onboarding-guide.md | ✓ | Full walkthrough: datactl onboarding guide |
 | assets/doc-brief-worksheet.md | ✓ | Fillable intake form |
 | assets/editorial-checklist.md | ✓ | Printable five-pass checklist |

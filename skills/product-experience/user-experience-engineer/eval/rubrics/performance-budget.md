@@ -429,7 +429,7 @@ flowchart TD
 - [Web Vitals](https://web.dev/vitals/)
 - [Performance Budget Calculator](https://www.performancebudget.io/)
 - `automated-checks.md` - Lighthouse CI setup
-- `../outputs/landing-pages.md` - Landing page optimization
+- `../../outputs/landing-pages.md` - Landing page optimization
 
 ---
 

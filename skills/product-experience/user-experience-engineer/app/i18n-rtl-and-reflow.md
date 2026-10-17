@@ -382,8 +382,8 @@ Fixed-height text containers are the common root cause behind failures in §7 (z
 - [../patterns/accessibility.md](../patterns/accessibility.md) — focus management and landmark rules referenced for RTL nav
 - [./app-shell.md](./app-shell.md) — chrome budget and sticky mechanics that zoom/reflow stress hardest
 - [./data-display.md](./data-display.md) — the documented two-axis-scroll exception for tables
-- [../eval/accessibility-audit.md](../eval/accessibility-audit.md) — audit procedure covering 1.4.4, 1.4.10, 1.4.12
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring criteria this file's checklist feeds
+- [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) — audit procedure covering 1.4.4, 1.4.10, 1.4.12
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring criteria this file's checklist feeds
 
 ---
 

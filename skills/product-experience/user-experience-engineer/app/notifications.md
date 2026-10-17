@@ -364,7 +364,7 @@ Fatigue is not a user attitude problem to route around with copy — it's a meas
 - [../patterns/interaction.md](../patterns/interaction.md) — motion and timing for arriving notifications
 - [../patterns/accessibility.md](../patterns/accessibility.md) — live regions, list semantics, focus management
 - [../design-tokens.md](../design-tokens.md) — badge color and elevation tokens
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — scoring notification design in a design review
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — scoring notification design in a design review
 
 ---
 

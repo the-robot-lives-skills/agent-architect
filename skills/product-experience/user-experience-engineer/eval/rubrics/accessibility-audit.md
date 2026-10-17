@@ -543,7 +543,7 @@ Test all interactive elements without a mouse:
 - [WCAG 2.2 Guidelines](https://www.w3.org/WAI/WCAG22/quickref/)
 - [WebAIM Checklist](https://webaim.org/standards/wcag/checklist)
 - `automated-checks.md` - Automated testing configuration
-- `../patterns/accessibility.md` - Accessible design patterns
+- `../../patterns/accessibility.md` - Accessible design patterns
 
 ---
 

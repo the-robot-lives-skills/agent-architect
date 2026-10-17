@@ -114,7 +114,7 @@ Hover 80-120ms · menus 120-160ms · modals 200-260ms · **exit faster than ente
 - [ ] Hostile data loaded (200-char names, CJK, RTL, nulls, 0/1/250 rows)
 - [ ] Top 3 tasks completed **keyboard-only**, focus visible throughout
 - [ ] Refresh mid-task preserves filters, sort, tab, panel
-- [ ] Score ≥7.0 → [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md)
+- [ ] Score ≥7.0 → [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md)
 
 ## Where to go next
 

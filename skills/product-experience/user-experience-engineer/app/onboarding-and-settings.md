@@ -459,7 +459,7 @@ Key anatomy notes:
 > [exemplars.md](./exemplars.md) — real products to study for onboarding and settings execution
 > ../patterns/components.md — base component states and anatomy
 > ../design-tokens.md — spacing/color tokens used in the settings anatomy diagram
-> ../eval/rubrics.md — general UX scoring; see also [app-ui-rubric.md](../eval/app-ui-rubric.md) for application-specific scoring
+> ../eval/rubrics/rubrics.md — general UX scoring; see also [app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) for application-specific scoring
 
 ---
 

@@ -495,7 +495,7 @@ Run this on any generated or existing app screen. It takes ten minutes and catch
 
 Score: fewer than 3 failures = ship-worthy; 3-8 = remediate; more = redesign the structure, not the skin.
 
-> Weighted scoring version of this pass: [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md).
+> Weighted scoring version of this pass: [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md).
 
 ---
 
@@ -547,7 +547,7 @@ Score: fewer than 3 failures = ship-worthy; 3-8 = remediate; more = redesign the
 - [../typography.md](../typography.md) — Type fundamentals and pairing
 - [../patterns/interaction.md](../patterns/interaction.md) — Motion pattern catalog
 - [../patterns/accessibility.md](../patterns/accessibility.md) — WCAG patterns
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — Weighted application UI scoring
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — Weighted application UI scoring
 
 ---
 *Version: 0.1.0*

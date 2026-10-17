@@ -22,12 +22,6 @@ skills/   (Portfolio/skills)
 │   ├── asset-prompt-payload-schema.md
 │   └── mockup-direction-workflow.md
 │
-├── evals/                        # Eval harnesses (same slug as package dir)
-│   └── <skill-slug>/             #   eval.yaml + exams/ + scenarios/
-│       ├── eval.yaml
-│       ├── exams/multiple-choice/
-│       └── scenarios/
-│
 ├── docs/
 │   ├── PROJ-LAYOUT.md(+.summary) #   This file + tree-only companion
 │   └── layout/
@@ -64,7 +58,7 @@ Typical package (most skills):
 | `references/` | Progressive disclosure — load on demand, not all at once |
 | `assets/` | Fillable worksheets / trackers / scaffold snippets |
 | `kb/` | Numbered knowledge base + `index.md` / `summary.md` |
-| `evals/<slug>/` | Offline evals; slug matches the package directory name |
+| `eval/` (per package) | Offline evals — `eval.yaml` + `exams/` + `scenarios/`; slug matches the package directory name |
 
 ## Catalog & enable
 
@@ -92,7 +86,7 @@ are sibling llm-toolkit artifact kinds (not skill folders in this repo).
 | Tags / enable-sets | `../catalog.yaml` |
 | Category index | `../categories.yaml` |
 | Build a new skill | `../skills/ai-agent-platforms/skill-engineer/` |
-| Score a skill | `../skills/ai-agent-platforms/skill-evaluator/` + `../evals/` |
+| Score a skill | `../skills/ai-agent-platforms/skill-evaluator/` + package `eval/` subtrees |
 | Shared asset schemas | `../shared/` |
 
 ## Notes / caveats

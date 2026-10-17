@@ -317,7 +317,7 @@ Reports carry every i18n concern from [./i18n-rtl-and-reflow.md](./i18n-rtl-and-
 - [../patterns/accessibility.md](../patterns/accessibility.md) — color-is-never-the-only-signal, reused for grayscale chart legends
 - [../typography.md](../typography.md) — base type scale that printed reports inherit before scaling for paper
 - [../design-tokens.md](../design-tokens.md) — color and spacing tokens; print overrides should reference the same scale, not invent new values
-- [../eval/accessibility-audit.md](../eval/accessibility-audit.md) — audit procedure extended to PDF tagging and reading order
+- [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) — audit procedure extended to PDF tagging and reading order
 - [./index.md](./index.md) — series index
 
 ---

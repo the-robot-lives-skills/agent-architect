@@ -802,7 +802,7 @@ function NavItem({ href, label, icon: Icon, badge, collapsed }: NavItemProps) {
 - [./keyboard-and-power-users.md](./keyboard-and-power-users.md) — shortcut map, ⌘K, focus order
 - [./elegance-playbook.md](./elegance-playbook.md) — restraint heuristics for app chrome
 - [./exemplars.md](./exemplars.md) — annotated shells from shipped products
-- [../eval/rubrics.md](../eval/rubrics.md) — scoring an app shell
+- [../eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — scoring an app shell
 
 ---
 

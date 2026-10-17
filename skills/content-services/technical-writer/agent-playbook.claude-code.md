@@ -217,7 +217,7 @@ steps:
     description: >
       Produce an edit report summarizing what was changed and why.
       Score the document before and after using the quality rubric.
-    references: [eval/doc-quality-rubric.md]
+    references: [eval/rubrics/doc-quality-rubric.md]
     output: Edit report with before/after scores
 ```
 
@@ -300,7 +300,7 @@ steps:
     description: >
       Score 3-5 representative docs using the quality rubric.
       Focus on the most-read docs (README, getting started).
-    references: [eval/doc-quality-rubric.md]
+    references: [eval/rubrics/doc-quality-rubric.md]
     output: Quality scores
 
   - id: recommend

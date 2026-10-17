@@ -383,9 +383,9 @@ Over time, build your own benchmarks:
 ## References
 
 - `rubrics.md` - Quality scoring
-- `../outputs/landing-pages.md` - Implementation guide
-- `../marketing-validation.md` - Validation strategy
-- `../process/validation-sprint.md` - Testing workflow
+- `../../outputs/landing-pages.md` - Implementation guide
+- `../../marketing-validation.md` - Validation strategy
+- `../../process/validation-sprint.md` - Testing workflow
 
 ---
 

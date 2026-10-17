@@ -50,7 +50,7 @@ flowchart TD
     H --> I{Breaks?}
     I -->|yes| E
     I -->|no| J[Drive: keyboard-only task run]
-    J --> K[Score with eval/app-ui-rubric.md]
+    J --> K[Score with eval/rubrics/app-ui-rubric.md]
     K -->|< 7.0| E
     K -->|>= 7.0| L[Done]
 ```
@@ -267,8 +267,8 @@ Ship the render, the lint report, and the open questions together. A review that
 - [./i18n-rtl-and-reflow.md](./i18n-rtl-and-reflow.md) — Zoom, reflow, RTL, and string-growth stress
 - [./states.md](./states.md) — The states to force during the stress pass
 - [./keyboard-and-power-users.md](./keyboard-and-power-users.md) — What the drive pass is testing
-- [../eval/app-ui-rubric.md](../eval/app-ui-rubric.md) — Scoring after the loop converges
-- [../eval/automated-checks.md](../eval/automated-checks.md) — Axe and Lighthouse, which run alongside this
+- [../eval/rubrics/app-ui-rubric.md](../eval/rubrics/app-ui-rubric.md) — Scoring after the loop converges
+- [../eval/rubrics/automated-checks.md](../eval/rubrics/automated-checks.md) — Axe and Lighthouse, which run alongside this
 - [../../scripts/design-lint.js](../../scripts/design-lint.js) — The linter itself
 - [../../scripts/design-lint-cli.mjs](../../scripts/design-lint-cli.mjs) — Headless runner
 - [../../assets/hostile-fixtures/](../../assets/hostile-fixtures/) — Stress fixtures

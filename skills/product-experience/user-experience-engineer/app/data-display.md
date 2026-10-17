@@ -534,7 +534,7 @@ If you virtualize:
 - Subsequent page loads: keep old rows at 60% opacity + 2px top progress bar rather than swapping to skeletons; a full skeleton flash on every page turn reads as a slower app than it is.
 - Target: interaction → first painted row change ≤ **200ms** for cached/client ops, ≤ **500ms** p95 for server round-trips; beyond 500ms show the progress indicator.
 
-> Perf budgets and measurement: [../eval/performance-budget.md](../eval/performance-budget.md).
+> Perf budgets and measurement: [../eval/rubrics/performance-budget.md](../eval/rubrics/performance-budget.md).
 
 ---
 
@@ -605,7 +605,7 @@ Do not add `role="grid"` to a table you haven't implemented arrow-key navigation
 | Color independence | Status = glyph + label + color, never color alone |
 | Reduced motion | Skeleton shimmer and bulk-bar slide respect `prefers-reduced-motion` |
 
-> Full WCAG criteria and audit procedure: [../patterns/accessibility.md](../patterns/accessibility.md) and [../eval/accessibility-audit.md](../eval/accessibility-audit.md).
+> Full WCAG criteria and audit procedure: [../patterns/accessibility.md](../patterns/accessibility.md) and [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md).
 
 ### Section checklist
 
@@ -750,8 +750,8 @@ interface DataTableProps<T> {
 - [../patterns/responsive.md](../patterns/responsive.md) — breakpoints and touch targets
 - [../patterns/accessibility.md](../patterns/accessibility.md) — ARIA grid, live regions, focus management
 - [../design-tokens.md](../design-tokens.md) — density and color token definitions
-- [../eval/performance-budget.md](../eval/performance-budget.md) — latency budgets for data views
-- [../eval/accessibility-audit.md](../eval/accessibility-audit.md) — audit procedure for data grids
+- [../eval/rubrics/performance-budget.md](../eval/rubrics/performance-budget.md) — latency budgets for data views
+- [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) — audit procedure for data grids
 
 ---
 

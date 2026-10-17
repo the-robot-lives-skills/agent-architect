@@ -84,7 +84,7 @@ outputs:
     - name: "Rubric score"
       path: "inline or a report file"
       format: markdown
-      description: "Weighted score against eval/rubrics.md or eval/app-ui-rubric.md, with evidence per criterion."
+      description: "Weighted score against eval/rubrics/rubrics.md or eval/rubrics/app-ui-rubric.md, with evidence per criterion."
     - name: "PM artifacts"
       path: "project-management/"
       format: directory-tree
@@ -148,10 +148,10 @@ conventions:
 | 4 | The archetype file for the screen at hand | `app/{data-display,forms,dashboards,states,overlays,…}.md` |
 | 4 | `references/styles/<chosen>.md` | Visual direction for marketing work |
 | 5 | `references/app/render-and-critique.md` | Before declaring any design done |
-| 5 | `references/eval/app-ui-rubric.md` or `eval/rubrics.md` | Scoring and gates |
+| 5 | `eval/rubrics/app-ui-rubric.md` or `eval/rubrics/rubrics.md` | Scoring and gates |
 | 6 | `references/outputs/<format>.md` | Implementation in a specific target |
 
-**Fast paths.** "This UI looks generic" → `app/elegance-playbook.md` §2 then §3. "Design an admin console" → `app/index.md`. "Audit this page" → `scripts/design-lint-cli.mjs` then `eval/app-ui-rubric.md`.
+**Fast paths.** "This UI looks generic" → `app/elegance-playbook.md` §2 then §3. "Design an admin console" → `app/index.md`. "Audit this page" → `scripts/design-lint-cli.mjs` then `eval/rubrics/app-ui-rubric.md`.
 
 ---
 *Version: 1.0*

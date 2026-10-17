@@ -400,7 +400,7 @@ Power-user affordances aren't a separate concern from accessibility — done rig
 
 A keyboard-first power-user feature set is, by construction, a screen-reader- and switch-device-accessible feature set. Building §2–§9 well is most of a 2.1.x/2.4.x audit already passed.
 
-> Full success-criterion text and audit procedure: [../patterns/accessibility.md](../patterns/accessibility.md) and [../eval/accessibility-audit.md](../eval/accessibility-audit.md).
+> Full success-criterion text and audit procedure: [../patterns/accessibility.md](../patterns/accessibility.md) and [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md).
 
 ---
 
@@ -447,7 +447,7 @@ Run this on every new interactive surface before it ships, unplugging the mouse 
 - [../patterns/interaction.md](../patterns/interaction.md) — hover, timing, and debounce conventions
 - [../patterns/accessibility.md](../patterns/accessibility.md) — ARIA, focus management, keyboard patterns in depth
 - [../design-tokens.md](../design-tokens.md) — focus-ring and motion tokens
-- [../eval/accessibility-audit.md](../eval/accessibility-audit.md) — audit procedure referenced in §10-11
+- [../eval/rubrics/accessibility-audit.md](../eval/rubrics/accessibility-audit.md) — audit procedure referenced in §10-11
 
 ---
 

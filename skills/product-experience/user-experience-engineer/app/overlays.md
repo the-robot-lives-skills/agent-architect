@@ -638,7 +638,7 @@ function ToastViewport({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id:
 - [../patterns/responsive.md](../patterns/responsive.md) — breakpoints driving the mobile adaptations in [§10](#10-mobile-adaptations)
 - [../design-tokens.md](../design-tokens.md) — z-index, spacing, and duration tokens
 - [../typography.md](../typography.md) — type scale used in toast/banner/dialog copy
-- [../eval/rubrics.md](../eval/rubrics.md) — scoring overlay and feedback usage in a design review
+- [../eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — scoring overlay and feedback usage in a design review
 - [./app-shell.md](./app-shell.md) — status bar and shell-level banners
 - [./data-display.md](./data-display.md) — inline expand and row-level popovers in tables
 - [./states.md](./states.md) — the state matrix and placement rules this file specializes for overlays

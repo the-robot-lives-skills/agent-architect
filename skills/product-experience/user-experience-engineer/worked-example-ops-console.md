@@ -404,7 +404,7 @@ Running [app/elegance-playbook.md §13](app/elegance-playbook.md#13-the-diagnost
 | Content stress | 0/1/10,000 rows verified; 200-char service name truncates with tooltip ✅ |
 | Interaction | Top 3 tasks keyboard-only; focus visible throughout; rollback confirmed ✅ |
 
-Rubric score ([eval/app-ui-rubric.md](eval/app-ui-rubric.md)): **8.3 / 10** — ship-worthy. Weakest criteria: onboarding (no first-run guidance for a new org) and responsive behavior below 768px (usable, not good). Both logged as follow-ups rather than blockers, since the product's users are desktop-first.
+Rubric score ([eval/rubrics/app-ui-rubric.md](eval/rubrics/app-ui-rubric.md)): **8.3 / 10** — ship-worthy. Weakest criteria: onboarding (no first-run guidance for a new org) and responsive behavior below 768px (usable, not good). Both logged as follow-ups rather than blockers, since the product's users are desktop-first.
 
 ---
 
@@ -443,7 +443,7 @@ The first pass at this design — generated before consulting the app references
 - [app/keyboard-and-power-users.md](app/keyboard-and-power-users.md) — Shortcut map and focus management
 - [app/component-api-design.md](app/component-api-design.md) — Component contracts
 - [app/exemplars.md](app/exemplars.md) — Precedent for each screen
-- [eval/app-ui-rubric.md](eval/app-ui-rubric.md) — The scoring used in §11
+- [eval/rubrics/app-ui-rubric.md](eval/rubrics/app-ui-rubric.md) — The scoring used in §11
 - [worked-example-nocturne-landing.md](worked-example-nocturne-landing.md) — The marketing-side counterpart
 
 ---

@@ -757,7 +757,7 @@ form should reach for these first.
 - [../patterns/accessibility.md](../patterns/accessibility.md) — label association, focus management, live regions
 - [../design-tokens.md](../design-tokens.md) — spacing, color, and radius tokens used above
 - [../typography.md](../typography.md) — label/help/error type scale
-- [../eval/rubrics.md](../eval/rubrics.md) — scoring form usability in a design review
+- [../eval/rubrics/rubrics.md](../eval/rubrics/rubrics.md) — scoring form usability in a design review
 - [./app-shell.md](./app-shell.md) — surfaces that host full-page forms
 - [./data-display.md](./data-display.md) — inline click-to-edit inside tables
 - [./states.md](./states.md) — saving, error, and stale-data states referenced throughout
