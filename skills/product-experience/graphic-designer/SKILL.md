@@ -13,6 +13,8 @@ description: Visual/graphic design expertise — design theory (gestalt, negativ
 - Provides **award-exemplar analysis** (web, brand/print, industrial) — what canonized each work and the transferable mechanism, not adjectives.
 - Bridges to **media generation**: converts design decisions into intent briefs that `media-generator` executes.
 
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — audiences, voice, brand visual refs, and demo feed design direction and demographic style mapping; don't overwrite marketing-owned fields — propose changes.
+
 ## Core Philosophy
 
 1. **Mechanism over adjectives.** "Clean" and "modern" are banned without a named cause. If a critique can't point to the spacing rule, type scale, or gestalt law that fires, it isn't a critique.

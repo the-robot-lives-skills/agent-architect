@@ -1,6 +1,6 @@
 # Announcement Writing
 
-How to write the announcement set: release posts, changelogs-as-marketing, and demo scripts. All copy derives from the message hierarchy in `positioning-and-messaging.md` — never invent new framing here.
+How to write the announcement set: release posts, changelogs-as-marketing, and demo scripts. All copy derives from the message hierarchy in `positioning-and-messaging.md` — never invent new framing here. Every piece also cites a `Voice profile: {audience_id}` (`audience-voice-profiling.md`) and is drafted in that voice — register, colloquialisms, and taboo phrases come from the card, not habit. HN/dev-community pieces strip to plain factual voice regardless of how casual the card allows elsewhere.
 
 ## The Announcement Set
 
@@ -91,6 +91,7 @@ From one release post, derive (details per-platform in `social-campaign-patterns
 
 - [ ] Lede is quotable verbatim by a third party
 - [ ] Every claim has a number, demo, or quote attached
+- [ ] Every piece cites its `Voice profile: {audience_id}` and passes the card's self-check (register, taboo phrases, CTA style)
 - [ ] Try-it block is copy-pasteable and <60s to value
 - [ ] All phrasing matches the message hierarchy (no new taglines invented)
 - [ ] Every link carries UTMs (`launch-metrics.md`)

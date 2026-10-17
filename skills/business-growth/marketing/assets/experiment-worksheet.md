@@ -8,7 +8,8 @@
 | Field | Value |
 |-------|-------|
 | Product / base page URL | |
-| Dimension family | copy / layout-style / price-scheme |
+| Dimension family | copy / layout-style / price-scheme (copy includes voice/tone: register, jargon density, CTA verb style) |
+| Voice profile baseline | `Voice profile: {audience_id}` from `marketing-overview.yaml` — control arm's card |
 | Hypothesis | (e.g. "anchored pricing copy lifts CTA click-through ≥15%") |
 | Primary metric | CTA click / signup / activation |
 | Guardrail metric | bounce rate, trial→paid, page perf |
@@ -63,4 +64,5 @@ Tags on every event: `{variant_id, utm_source, consent_state}` — no PII.
 | Per-source agreement? | (winner direction holds across primary sources? Y/N) |
 | Action | promote to base page · retire arm URLs (redirects) · retro entry |
 | Positioning update | winning copy folded into `marketing/{product}/positioning.md`? Y/N |
+| Overview write-back | result logged in `marketing-overview.yaml` (`experiments[]`); winning voice variant → update `audiences[].voice` card? Y/N |
 | Next dimension queued | |

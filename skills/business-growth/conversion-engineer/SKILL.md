@@ -24,6 +24,8 @@ ch-description: >-
 
 Strategic coordinator for building and managing a multi-stream passive income portfolio.
 
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — audiences, voice, channels, campaigns, and ads rules (targeting, copy constraints) feed sequencing and promo work; don't overwrite marketing-owned fields — propose changes.
+
 ## Overview
 
 This skill orchestrates three independent income streams into a coherent portfolio strategy. Each stream has its own dedicated skill for execution — this coordinator handles **selection, sequencing, synergies, and portfolio-level decisions**.

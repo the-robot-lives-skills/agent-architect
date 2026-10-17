@@ -72,6 +72,8 @@ Every campaign uses one hierarchy so all copy agrees:
 
 Copy only — hand structure to user-experience-engineer for design.
 
+**Prerequisite: the Voice Profile card for the page's primary audience** (`audience-voice-profiling.md`) — the hierarchy below fixes *what each slot says*; the card fixes *how it sounds* (register, tone, colloquialisms, CTA verb style). Draft each slot in voice, then self-check against the card before delivery; cite `Voice profile: {audience_id}` in the copy block.
+
 | Slot | Job | Pattern | shipctl Example |
 |------|-----|---------|-----------------|
 | **Headline** | Pass the 3-second test: what + for whom | Outcome, not category | "Ship your side project tonight" |
@@ -96,8 +98,9 @@ Before finalizing, check the message against the Message-Market Fit Matrix in SK
 
 `marketing/{product}/positioning.md` should contain, in order:
 
-1. JTBD summary (trigger, job, alternatives, switch trigger, objections)
-2. Positioning statement (Dunford form)
-3. Category POV (enemy / shift / new way / proof)
-4. Message hierarchy table (tagline → proof points)
-5. Landing-page copy block (all eight slots, final copy)
+1. Voice profile citation (`Voice profile: {audience_id}` from `marketing-overview.yaml`)
+2. JTBD summary (trigger, job, alternatives, switch trigger, objections)
+3. Positioning statement (Dunford form)
+4. Category POV (enemy / shift / new way / proof)
+5. Message hierarchy table (tagline → proof points)
+6. Landing-page copy block (all eight slots, final copy)

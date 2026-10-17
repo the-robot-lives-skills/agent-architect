@@ -14,6 +14,8 @@ Copy to `marketing/{product}/launch-checklist.md`. Fill the header, then work th
 ## T-30 → T-14 (Position & Prepare)
 
 - [ ] Messaging worksheet complete and signed off (`assets/messaging-worksheet.md`)
+- [ ] `marketing-overview.yaml` created/updated at the product repo root (`references/marketing-overview-schema.md`)
+- [ ] Voice Profile card(s) built per segment and stored in `marketing-overview.yaml` (`references/audience-voice-profiling.md`)
 - [ ] `positioning.md` written: statement, POV, message hierarchy, landing copy block
 - [ ] Landing page copy live (design via user-experience-engineer)
 - [ ] Launch type selected via decision tree; this checklist pruned to match

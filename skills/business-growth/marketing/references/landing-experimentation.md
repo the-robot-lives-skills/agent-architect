@@ -48,6 +48,12 @@ underpowered cells. Sequence:
 2. Layout/style experiment (build cost — route variants to UXE)
 3. Price-scheme experiment last (affects existing-user perception; run as fixed A/B if results will justify a pricing change)
 
+**Voice/tone is a valid copy dimension family**: register shift (casual vs
+professional), jargon density, or CTA verb style — arms differ only in voice and
+each names the voice profile it derives from (`audience-voice-profiling.md`).
+The baseline arm is the card in `marketing-overview.yaml`; a winning voice variant
+is promoted by *updating that card*, so the profile never diverges from the live page.
+
 Variant matrix rules:
 - 2–4 arms per experiment. More arms = slower convergence than the traffic supports.
 - One control = current default page. Every arm differs from control in exactly the

@@ -33,6 +33,8 @@ ch-description: >-
 
 Comprehensive design methodology for building conversion-focused, accessible, and beautiful interfaces. LLM-native and optimized for AI-assisted design at every stage.
 
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — take audiences, voice, demo, and positioning from it for briefs and copy you implement; don't overwrite marketing-owned fields — propose changes.
+
 ## Overview
 
 This skill transforms design briefs into production-ready interfaces through a structured, outcome-focused methodology. It provides:

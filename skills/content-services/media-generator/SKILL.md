@@ -22,6 +22,8 @@ extended_description: >
 
 Author `.media.prompt` files in the canonical asset-prompt-payload v0.4 format and drive the `generate-media-prompt` CLI to actually produce the assets.
 
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — brand visual refs, audiences, and campaign creative refs feed briefs for marketing assets; don't overwrite marketing-owned fields — propose changes.
+
 ## Overview
 
 - **One format, every asset type.** A single `.media.prompt` YAML file describes an image, music, voice, audio, video, component, react-page, html, style-guide, diagram, or document — the type lives *inside* the YAML, not in the extension.

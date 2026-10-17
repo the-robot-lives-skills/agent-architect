@@ -3,9 +3,10 @@ name: marketing
 description: >
   Plan and execute positioning, messaging, GTM launches, announcements, social campaigns,
   demo scripts, landing copy, and landing-page conversion experiments (A/B and
-  multi-armed bandit). Use for launch, publicity, press kits, Product Hunt,
-  Hacker News, changelog marketing, or conversion testing of landing pages; excludes
-  SEO, pricing strategy, and page design.
+  multi-armed bandit). Copy is audience-tailored: target audience and voice (tone,
+  register, colloquialisms) are profiled before any copy is drafted. Use for launch,
+  publicity, press kits, Product Hunt, Hacker News, changelog marketing, ads/campaigns,
+  or conversion testing of landing pages; excludes SEO, pricing strategy, and page design.
 extended_description: >
   Product marketing and launch execution: positioning, messaging, go-to-market (GTM)
   planning, and announcement campaigns. Use this skill (or /marketing) to launch a
@@ -14,7 +15,8 @@ extended_description: >
   landing-page copy, or plan an A/B or multi-armed-bandit landing-page experiment —
   even if they don't say "marketing." Also trigger on: launch, GTM,
   press kit, publicity, demo script, changelog marketing, A/B test, split test,
-  bandit, variant testing, conversion experiment. NOT for SEO (seo-guru),
+  bandit, variant testing, conversion experiment, target audience, tone of voice,
+  voice profile, ad copy. NOT for SEO (seo-guru),
   newsletters (content-publishing), niche validation (market-intelligence),
   page design (user-experience-engineer), or pricing strategy (monetization-strategy —
   but designing the *test* of proposed price schemes lives here).
@@ -37,6 +39,8 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Press & outreach** — press kits, embargo mechanics, and influencer/dev-advocate outreach sequences
 - **Launch measurement** — activation funnels, UTM discipline, and structured launch retros that feed the next launch
 - **Landing-page experimentation** — A/B and multi-armed-bandit experiment design (price schemes, copy, layout variants) with sticky consent-gated assignment, source-attributed funnels, and social-share-stable URLs
+- **Audience & voice profiling** — every copy deliverable is tailored to its target audience: speech rules (register, tone, colloquialisms, jargon policy, proof style) are profiled before drafting and scored after
+- **marketing-overview.yaml ownership** — the per-product source of truth (audiences, voice, demo, campaigns, ads, experiments) that marketing maintains and copy/UX/design/ads all read
 
 ## Core Philosophy
 
@@ -56,6 +60,7 @@ The Marketing skill turns a finished (or nearly finished) product into a launch:
 - **Running a social campaign** — Multi-day, multi-platform promotion around a launch or major release
 - **Press and outreach** — Assembling a press kit, pitching newsletters/podcasts, recruiting dev advocates
 - **Landing-page messaging** — Headline/subhead/CTA copy hierarchy (copy only — not page design)
+- **Copy for a specific audience** — Landing pages, ads, social, emails, launch posts written in the audience's voice: profile tone/register/colloquialisms first (`references/audience-voice-profiling.md`)
 - **Post-launch analysis** — Activation funnel review, UTM attribution, launch retro
 - **Planning landing-page experiments** — A/B or multi-armed-bandit tests of price schemes, copy, or layout, with sticky cookie/IP assignment (consent-gated), per-source funnel tracking, and share-stable variant URLs
 - **Running a name/domain focus group** — synthetic-persona gut-feel testing of domain/product names before committing branding, placeholder content, or registrations
@@ -111,6 +116,16 @@ Match message emphasis to how aware the audience is of the problem and of you:
 
 Full framework with jobs-to-be-done intake and message hierarchy: `references/positioning-and-messaging.md`.
 
+## Audience & Voice Profile (mandatory, before any copy)
+
+**No copy is drafted until the target audience is identified and a Voice Profile card exists for it.** Method, heuristics table, and pitfalls: `references/audience-voice-profiling.md`; card template: `assets/voice-profile-template.md`.
+
+1. **Read `marketing-overview.yaml`** at the product repo root (schema: `references/marketing-overview-schema.md`). Missing → create it from the brief/README/site/personas, flagging assumptions. **Every marketing activity — ads, campaigns, social, email, launches, PR, A/B tests, landing pages — reads the overview first and writes outcomes/learnings back after.**
+2. **Identify the audience** — segment(s), role/JTBD, awareness stage (matrix above), sophistication, pains/desires/objections, where they gather. Thin evidence ⇒ state assumptions explicitly and flag them; never invent.
+3. **Derive speech rules** — register/formality, tone (+ per-section shifts), reading level, POV, jargon policy, colloquialisms/slang use-and-avoid lists (with examples), locale, humor level, emoji/punctuation norms, taboo phrases, proof style the audience trusts, CTA verb style.
+4. **Write the Voice Profile card** — do/don't word lists, 3-5 in-voice sample lines, one wrong-voice counter-example. One card per segment; mixed-audience landing pages pick a primary and note per-section shifts. Store it in `marketing-overview.yaml` (`audiences[].voice`) so copy, UX, and design reuse one source.
+5. **Apply and self-check** — every deliverable (landing hero/subhead/sections/CTA, ads, social, emails, launch posts, PH/HN — dev audiences reject hype by policy) cites `Voice profile: {audience_id}`; the finished draft is scored pass/fail against the card's rules, failures rewritten. Voice/tone can be an experiment dimension (`references/landing-experimentation.md`); winners update the card, not just the page.
+
 ## Launch Workflow
 
 ```
@@ -121,7 +136,8 @@ JTBD interviews/      Launch type chosen    Private/beta users  Announcement liv
  self-audit           Assets drafted        Feedback loop       Founder present in    Changelog cadence
 Positioning stmt      Press kit built       Fix onboarding       comments all day     Follow-up content
 Message hierarchy     Outreach list warm    Seed testimonials   Cross-post wave       Next-beat planning
-Landing copy          UTMs assigned         Dry-run demo        Metrics live
+Voice profiles        UTMs assigned         Dry-run demo        Metrics live
+Landing copy
 ```
 
 ## Visual Direction Mockups
@@ -142,27 +158,30 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 ## Quick Start Guides
 
 ### Path 1: "I built something, help me launch it" (full launch, ~4 weeks)
-1. Fill out `assets/messaging-worksheet.md` — product, audience, job-to-be-done, alternatives
-2. Draft positioning statement and message hierarchy (`references/positioning-and-messaging.md`)
-3. Select launch type from the Launch-Type Selection table; copy `assets/launch-checklist.md` and set dates
-4. Write the announcement set — release post, launch thread, platform posts (`references/announcement-writing.md`)
-5. Execute launch week per the checklist; run the retro at T+7 (`references/launch-metrics.md`)
+1. Read/create `marketing-overview.yaml` at the product repo root (`references/marketing-overview-schema.md`)
+2. Fill out `assets/messaging-worksheet.md` — product, audience, job-to-be-done, alternatives
+3. Draft positioning statement and message hierarchy (`references/positioning-and-messaging.md`)
+4. Build Voice Profile card(s) per audience segment (`references/audience-voice-profiling.md`); store in `marketing-overview.yaml` (`audiences[].voice`)
+5. Select launch type from the Launch-Type Selection table; copy `assets/launch-checklist.md` and set dates
+6. Write the announcement set — release post, launch thread, platform posts (`references/announcement-writing.md`), each citing its `Voice profile: {audience_id}`
+7. Execute launch week per the checklist; run the retro at T+7 (`references/launch-metrics.md`) and write outcomes back to `marketing-overview.yaml`
 
 ### Path 2: "Announce this release" (single announcement, ~1 day)
-1. Identify the audience state (Message-Market Fit Matrix) — usually product-aware or existing users
-2. Write changelog-as-marketing entry + one platform-native post per active channel (`references/announcement-writing.md`)
-3. Add UTM tags, post, engage with replies for 24 hours, log metrics in `assets/project-tracker.md`
+1. Read `marketing-overview.yaml`; identify the audience state (Message-Market Fit Matrix) — usually product-aware or existing users — and pull the segment's Voice Profile card
+2. Write changelog-as-marketing entry + one platform-native post per active channel (`references/announcement-writing.md`) in that voice
+3. Add UTM tags, post, engage with replies for 24 hours, log metrics in `assets/project-tracker.md`; write results back to `marketing-overview.yaml`
 
 ### Path 3: "Write my landing-page copy" (~half day)
-1. Complete the positioning sections of `assets/messaging-worksheet.md`
-2. Build the copy hierarchy — headline, subhead, CTA, three benefit blocks, objection row (`references/positioning-and-messaging.md`, "Landing-Page Copy Hierarchy")
-3. Hand copy to **user-experience-engineer** for page design and implementation
+1. Read/create `marketing-overview.yaml`; complete the positioning sections of `assets/messaging-worksheet.md`
+2. Build the Voice Profile card for the page's primary audience (`references/audience-voice-profiling.md`) — before drafting, including per-section shifts for mixed audiences
+3. Build the copy hierarchy — headline, subhead, CTA, three benefit blocks, objection row (`references/positioning-and-messaging.md`, "Landing-Page Copy Hierarchy"); self-check against the card before delivery
+4. Hand copy to **user-experience-engineer** for page design and implementation
 
 ### Path 4: "Set up a landing-page experiment" (~half day plan, 2+ weeks run)
-1. Pick the dimension family and bandit-vs-A/B type; fill `assets/experiment-worksheet.md` (`references/landing-experimentation.md`)
+1. Pick the dimension family and bandit-vs-A/B type; fill `assets/experiment-worksheet.md` (`references/landing-experimentation.md`) — voice/tone (register, jargon density, CTA verb style) is a valid dimension family; read the baseline card from `marketing-overview.yaml`
 2. Have **monetization-strategy** propose price schemes (if testing price) and draft copy variants from `positioning.md`
 3. Hand the spec to **user-experience-engineer**: variant URLs, consent-gated sticky assignment, event schema
-4. Wire campaign/social links to variant URLs with source UTMs; run per the stopping rule; close out into the retro and `positioning.md`
+4. Wire campaign/social links to variant URLs with source UTMs; run per the stopping rule; close out into the retro, `positioning.md`, and `marketing-overview.yaml` (`experiments[]`) — winning voice variants update the card
 
 ### Path 5: "Run a name/domain focus group" (~1 session)
 1. Build the persona roster (8–12, one axis per perception driver) and the stimulus list from `references/focus-group-simulation.md`; copy the templates in `assets/focus-group-form.md`
@@ -177,6 +196,8 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 
 | Task | Read These |
 |------|-----------|
+| **Create/read the product's marketing-overview.yaml** | `marketing-overview-schema.md` |
+| **Profile the target audience's voice before any copy** | `audience-voice-profiling.md` |
 | **Position or message a product; landing copy** | `positioning-and-messaging.md` |
 | **Choose launch type; plan the sequence** | `launch-playbook.md` |
 | **Write release posts, changelogs, demo scripts** | `announcement-writing.md` |
@@ -202,9 +223,13 @@ All reference paths are relative to `references/`.
 - **conversion-engineer** — Sequences marketing efforts across multiple products/streams
 - **media-generator** — Author `.media.prompt` files + run `generate-media-prompt` to render direction mockups
 
+Consumer skills — **user-experience-engineer**, **graphic-designer**, **content-generator**, **conversion-engineer**, **media-generator**, **seo-guru** — read `marketing-overview.yaml` at the product repo root for audiences, voice, demo, and campaign/ads rules before their own work; they propose changes to marketing-owned fields rather than overwriting them (`references/marketing-overview-schema.md`, "Consumer Rules").
+
 ## Bundled Resources
 
 ### References
+- [marketing-overview-schema.md](references/marketing-overview-schema.md) — `marketing-overview.yaml` schema: the per-product source of truth (audiences, voice, demo, campaigns, ads, experiments) all go-to-market work reads and writes back
+- [audience-voice-profiling.md](references/audience-voice-profiling.md) — Mandatory pre-copy step: audience identification, speech-rule derivation, voice heuristics per audience type, colloquialism sourcing, self-check
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role + executable workflows (position, plan launch, write announcements, run campaign)
 - [positioning-and-messaging.md](references/positioning-and-messaging.md) — JTBD intake, positioning statements, category POV, landing-page copy hierarchy
 - [launch-playbook.md](references/launch-playbook.md) — Per-launch-type playbooks, timelines, decision tree
@@ -218,6 +243,8 @@ All reference paths are relative to `references/`.
 - [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
 
 ### Assets
+- [marketing-overview.template.yaml](assets/marketing-overview.template.yaml) — Fillable `marketing-overview.yaml` form (product, positioning, audiences + voice, demo, campaigns, ads, experiments)
+- [voice-profile-template.md](assets/voice-profile-template.md) — Per-segment Voice Profile card (speech rules, do/don't lists, sample lines, wrong-voice example)
 - [project-tracker.md](assets/project-tracker.md) — Launch pipeline and metrics tracking template
 - [launch-checklist.md](assets/launch-checklist.md) — Fillable T-30/T-7/T-0/T+7 launch checklist
 - [messaging-worksheet.md](assets/messaging-worksheet.md) — Positioning intake form (product, audience, JTBD, alternatives, proof)

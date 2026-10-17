@@ -21,6 +21,8 @@ ch-description: >-
 
 Research-driven content ideation, validation, and abstract creation pipeline for technical publishing.
 
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — audiences, voice profiles, positioning, and campaign/ads copy rules shape tone and framing for all generated content; don't overwrite marketing-owned fields — propose changes.
+
 ## Overview
 
 This skill provides the **operational pipeline** for turning domain expertise into publishable content. It handles everything from initial trend research through validated, platform-optimized article abstracts ready for drafting.

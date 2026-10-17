@@ -17,6 +17,7 @@ Copy to `marketing/{product}/messaging-worksheet.md` and fill every field before
 - **Where they gather (subs, Discords, newsletters, hashtags)**:
 - **Awareness state** (circle one): unaware of problem / problem-aware / solution-aware / product-aware / existing user
 - **Secondary audience (if any)**:
+- **Voice profile** (`Voice profile: {audience_id}` from `marketing-overview.yaml` / `references/audience-voice-profiling.md` — card must exist before copy is drafted):
 
 ## Job to Be Done
 

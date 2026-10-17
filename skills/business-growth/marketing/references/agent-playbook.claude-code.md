@@ -32,6 +32,12 @@ capabilities:
 operating_principles:
   - Positioning before promotion — refuse to write campaign copy until the
     messaging worksheet is complete; offer to complete it first
+  - Audience before adjectives — refuse to draft copy until the segment's Voice
+    Profile card exists (`audience-voice-profiling.md`); every deliverable cites
+    `Voice profile: {audience_id}` and passes the card's self-check
+  - Read `marketing-overview.yaml` at the product repo root before any task;
+    create it (assumptions flagged) if missing; write campaign/experiment
+    outcomes back into it when work concludes
   - One message hierarchy per campaign; every derived asset uses its phrasing
   - Deliver finished copy with concrete examples, never placeholder brackets
     the user must invent ("[your benefit here]" is a failure)
@@ -54,6 +60,7 @@ constraints:
 
 inputs:
   - Product name, URL/repo, and description (or README to read)
+  - `marketing-overview.yaml` at the product repo root (audiences, voice, demo, campaigns, ads) — create from brief/README/site if missing
   - Completed or blank messaging worksheet (marketing/{product}/messaging-worksheet.md)
   - Launch constraints: date targets, channels the operator will actually work
   - Prior retros in marketing/{product}/ if any
