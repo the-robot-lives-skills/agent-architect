@@ -9,20 +9,19 @@ skills/
 ├── README.md
 ├── catalog.yaml · categories.yaml · tags.yaml · merge-notes.md
 ├── shared/                     # asset-manifest + prompt-payload schemas + mockup workflow
-├── evals/                      # <skill-slug>/{eval.yaml,exams,scenarios}
 ├── docs/
 │   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
 │   └── layout/skill-packages.md
 └── skills/                     # All skill packages, by category
     └── <category-dir>/<skill-name>/   # SKILL.md · INTRODUCTION.md ·
-                                       # references/ | kb/ | examples/ ·
+                                       # references/ | kb/ | examples/ | eval/ ·
                                        # assets/ · scripts/
 ```
 
 ## Skill anatomy (one-liner)
 
 `SKILL.md` entry + progressive `references/` (or `kb/`) + `assets/` templates.
-Evals live under `evals/<slug>/` with the same slug as the package dir.
+Evals live under `skills/<category>/<slug>/eval/` with the same slug as the package dir.
 
 ## Metadata
 

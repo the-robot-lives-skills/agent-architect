@@ -245,7 +245,7 @@ Each solution file includes: installation, API overview, code examples, and use-
 ## Visual Direction Mockups
 
 Before committing to a visual style for article or social visuals, run the shared
-mockup-direction workflow ([../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
@@ -293,7 +293,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **Choosing visualization tools** | `references/media-reference.md` |
 | **Specific tool implementation** | `references/fim/solution/<tool>.md` |
 | **Media use-case overview** | `references/fim/use-case/<category>.md` |
-| **Planning visual/artwork style directions** | `../shared/mockup-direction-workflow.md` |
+| **Planning visual/artwork style directions** | `../../../shared/mockup-direction-workflow.md` |
 
 ## Related Skills
 
@@ -314,13 +314,13 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 - [content-calendar.md](references/content-calendar.md) — Monthly calendar, content pillar mapping, series planning, and cross-posting templates
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows for Claude Code
 - [media-reference.md](references/media-reference.md) — Index and decision tree for 179 visualization/media tools across 13 categories
-- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing (see Visual Direction Mockups)
+- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing (see Visual Direction Mockups)
 
 ### FIM Library (references/fim/)
 Detailed implementation guides for visualization tools, document formats, and media processing:
-- [fim/INVENTORY.md](references/fim/INVENTORY.md) — Complete inventory with categories and completion status
-- `fim/use-case/*.md` — 16 concise + 11 verbose cross-cutting use-case guides
-- `fim/solution/*.md` — 179 individual tool/library reference files with API details and code examples (incl. publishing & distribution output formats)
+- [references/fim/INVENTORY.md](references/fim/INVENTORY.md) — Complete inventory with categories and completion status
+- `references/fim/use-case/*.md` — 16 concise + 11 verbose cross-cutting use-case guides
+- `references/fim/solution/*.md` — 179 individual tool/library reference files with API details and code examples (incl. publishing & distribution output formats)
 
 ### Assets
 - [content-brief.md](assets/content-brief.md) — Fillable intake form for capturing content requirements, niche, audience, and goals

@@ -1,6 +1,6 @@
 # Seed Extraction Worksheet — {slug}
 
-Fill during treatise intake (`references/treatise-intake.md`). One row per treatise
+Fill during treatise intake (`../references/treatise-intake.md`). One row per treatise
 claim; every planned YAML value must trace to a row. Claim types: **pinned** (encode
 exactly), **delegated** (leave to the cascade — record as a non-action), **verification**
 (a check, not a value), **undecidable** (question for the treatise author — do not guess).

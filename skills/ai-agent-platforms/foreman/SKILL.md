@@ -176,8 +176,8 @@ flowchart TD
 ```
 foreman/
 ├── SKILL.md                                    # this file
-├── INTRODUCTION.md                             # consumer I/O contract
 ├── references/
+│   ├── INTRODUCTION.md                         # consumer I/O contract
 │   ├── agent-playbook.claude-code.md           # foreman role + executable workflows
 │   ├── team-framework.md                       # deriving multi-member teams
 │   ├── npl-mcp-protocol.md                     # exact tobor MCP tool reference

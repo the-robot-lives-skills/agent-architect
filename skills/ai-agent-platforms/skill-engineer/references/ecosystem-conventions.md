@@ -8,9 +8,9 @@ Every skill follows an identical internal layout:
 
 ```
 skills/{skill-name}/
-├── INTRODUCTION.md   # Consumer contract: inputs, outputs, conventions (read first)
 ├── SKILL.md          # Entry point: purpose, workflow, outputs, cross-refs
-├── references/       # Deep-dive playbooks, guides, frameworks
+├── references/       # Deep-dive playbooks, guides, frameworks; holds INTRODUCTION.md
+│                     #   (consumer contract: inputs, outputs, conventions — read first)
 ├── assets/           # Fillable templates, trackers, worksheets
 └── scripts/          # Reserved for future automation (create empty)
 ```
@@ -141,7 +141,7 @@ Each `skills/{name}/SKILL.md` is automatically invocable as `/{name}` in Claude 
 
 | File | Present In | Purpose |
 |------|-----------|---------|
-| `INTRODUCTION.md` | All skills (root) | Consumer contract: I/O declarations, conventions, reading order |
+| `references/INTRODUCTION.md` | All skills | Consumer contract: I/O declarations, conventions, reading order |
 | `agent-playbook.claude-code.md` | All skills (references/) | Agent role definition + execution workflows in YAML |
 | At least one `worked-example-*.md` | All skills (references/) | End-to-end demonstration |
 

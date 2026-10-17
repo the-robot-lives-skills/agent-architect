@@ -131,7 +131,7 @@ references one level deep with paths relative to the skill root.
 | Item | Issue | Handling |
 |------|-------|----------|
 | `agents/openai.yaml` | Codex-only (interface + policy + tool deps) | Ship it; inert elsewhere |
-| `INTRODUCTION.md` | This repo's convention, not read natively by any harness router | Keep — it serves invoking *agents*, not the router |
+| `references/INTRODUCTION.md` | This repo's convention, not read natively by any harness router | Keep — it serves invoking *agents*, not the router |
 | Claude-specific tools in workflows (Task/Agent spawning, MCP wiring) | Absent on Grok, different on Codex | Isolate in `references/`; mark `> **Requires:** ...` |
 | `allowed-tools` frontmatter | Claude Code only; spec-experimental | Optional; never load-bearing for safety |
 | Claude Code extras (`disable-model-invocation`, `context: fork`, `` !`command` `` preprocessing, plugin packaging — owned by claude-plugin-engineer) | Not in the open spec; Codex won't honor; Grok subset unverified | Don't use in portable skills; isolate in Claude-only variants |

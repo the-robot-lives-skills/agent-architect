@@ -132,7 +132,7 @@ Focus 100% on AI Templates to $5K/month. All effort on validation, build, scale.
 Advisory tier — run this during per-stream brand reviews or when the user
 asks for visual direction; never block portfolio planning or core stream
 work on it. Before committing to a visual style for a stream, run the shared
-mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
+mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan +
 prompts** → generate → agent critique + user feedback loop → proceed only
@@ -183,7 +183,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **content-publishing** | When executing content strategy within your portfolio | `SKILL.md` + `references/content-calendar.md` |
 | **print-on-demand** | When executing POD products within your portfolio | `SKILL.md` + `references/prompt-library.md` |
 | **user-experience-engineer** | When designing landing pages, mockups, or brand identity for any stream | `references/outputs/landing-pages.md` |
-| **media-generator** | When generating brand/OG/hero art for a stream via the mockup direction workflow | `../shared/mockup-direction-workflow.md` |
+| **media-generator** | When generating brand/OG/hero art for a stream via the mockup direction workflow | `../../../shared/mockup-direction-workflow.md` |
 
 ## Bundled Resources
 
@@ -194,4 +194,4 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent-executable version of portfolio reviews, cross-promotion audits, and rebalancing workflows. Read when running a structured review programmatically.
 - [legal-basics.md](references/legal-basics.md) — Legal fundamentals for selling digital products and merch (business structure, taxes, IP, platform terms). Read before first launch or when entering a new market.
 - [worked-example-month3-review.md](references/worked-example-month3-review.md) — Realistic Month 3 portfolio review with dashboard, per-stream analysis, and rebalancing decision. Read to see what a completed review looks like before running your own.
-- [../shared/mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Shared mockup direction loop (plan → prompts → user gate → generate → critique → lock-in) for per-stream brand reviews.
+- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup direction loop (plan → prompts → user gate → generate → critique → lock-in) for per-stream brand reviews.

@@ -10,10 +10,10 @@
 
 When designing a skill's agent playbook, select patterns that match the skill's problem domain:
 
-1. Check the [Reasoning Pattern Selection Guide](reasoning-pattern-selection.md) for which pattern fits which problem type
+1. Check the [Reasoning Pattern Selection Guide](../../skill-engineer/references/patterns/reasoning-pattern-selection.md) for which pattern fits which problem type
 2. Read the pattern entry below for mechanism, examples, and caveats
 3. Wire the pattern into the agent playbook's workflow steps
-4. For agentic patterns (orchestration, multi-agent), see [Agent Prompt Patterns](agent-prompt-patterns.md)
+4. For agentic patterns (orchestration, multi-agent), see [Agent Prompt Patterns](../../skill-engineer/references/patterns/agent-prompt-patterns.md)
 
 ---
 

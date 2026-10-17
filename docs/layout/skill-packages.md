@@ -4,7 +4,7 @@ Canonical packages under `Portfolio/skills/skills/<category-dir>/<name>/`.
 Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 `SKILL.md` unless noted.
 
-**Enable keys** = directory names. Evals under `evals/` use the same slug.
+**Enable keys** = directory names. Evals live in each package's `eval/` subtree under the same slug.
 
 ## Passive income & strategy
 
@@ -135,12 +135,11 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | Path | Status |
 |------|--------|
 | `shared/` | Schemas only — not invocable |
-| `evals/` | Harnesses keyed by the same skill slug as the package dir |
 | `merge-notes.md` | Scratch working notes — not a package |
 
 ## Evals coverage
 
-`evals/` currently covers a **subset** of packages.
+Eval subtrees (`skills/<category>/<slug>/eval/`) currently cover a **subset** of packages.
 The foreman-fleet suite (foreman, team-member, sdet-engineer, pubsub-monitor) and
 other newer skills (hologram, zellij, theme-designer, ui-test, prompt-engineer,
 app-hydrator, marketing, story-to-release, devops-engineer, sdlc-engineer,

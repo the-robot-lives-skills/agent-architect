@@ -61,7 +61,7 @@ graph TD
 
 #### Step 1: Profile the Learner
 
-Adaptive profiling. Use whatever the user provides, infer the rest. See `references/learner-profiling.md` for the full methodology.
+Adaptive profiling. Use whatever the user provides, infer the rest. See `learner-profiling.md` for the full methodology.
 
 **Minimum viable profile:**
 - Subject area (explicit from request)

@@ -130,7 +130,7 @@ All reference paths are relative to `references/`.
 ## Bundled Resources
 
 ### Root
-- [INTRODUCTION.md](INTRODUCTION.md) — consumer I/O contract (read first)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — consumer I/O contract (read first)
 
 ### References
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — agent role + 4 executable workflows (PR review, codebase audit, focused pass, style sweep)

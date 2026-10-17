@@ -144,23 +144,23 @@ It provides:
 
 | Task | Read These |
 |------|-----------|
-| **Choosing codecs or encoding parameters** | `codecs-and-transcoding.md` |
-| **Designing encoding ladders or measuring quality** | `codecs-and-transcoding.md` |
-| **Hardware transcoding (NVENC, QSV, VideoToolbox)** | `codecs-and-transcoding.md` |
-| **FFmpeg encoding examples and rate control** | `codecs-and-transcoding.md` |
-| **CDN architecture, caching, PoP placement** | `cdn-distribution-architecture.md` |
-| **Load balancing, GeoDNS, anycast** | `cdn-distribution-architecture.md` |
-| **Bandwidth cost modeling** | `cdn-distribution-architecture.md` |
-| **HLS, DASH, CMAF protocol details** | `streaming-protocols-and-packaging.md` |
-| **WebRTC, RTMP, SRT ingestion** | `streaming-protocols-and-packaging.md` |
-| **DRM, encryption, license servers** | `streaming-protocols-and-packaging.md` |
-| **ABR strategy and segment duration tradeoffs** | `streaming-protocols-and-packaging.md` |
-| **K8s media pipelines, GPU scheduling** | `infrastructure-and-pipelines.md` |
-| **Storage backends and tiering** | `infrastructure-and-pipelines.md` |
-| **GPU selection and cost-per-stream** | `infrastructure-and-pipelines.md` |
-| **Monitoring, metrics, observability** | `infrastructure-and-pipelines.md` |
-| **Full end-to-end design walkthrough** | `worked-example-self-hosted-cdn.md` |
-| **Architecture selection decision trees** | `decision-framework.md` |
+| **Choosing codecs or encoding parameters** | `references/codecs-and-transcoding.md` |
+| **Designing encoding ladders or measuring quality** | `references/codecs-and-transcoding.md` |
+| **Hardware transcoding (NVENC, QSV, VideoToolbox)** | `references/codecs-and-transcoding.md` |
+| **FFmpeg encoding examples and rate control** | `references/codecs-and-transcoding.md` |
+| **CDN architecture, caching, PoP placement** | `references/cdn-distribution-architecture.md` |
+| **Load balancing, GeoDNS, anycast** | `references/cdn-distribution-architecture.md` |
+| **Bandwidth cost modeling** | `references/cdn-distribution-architecture.md` |
+| **HLS, DASH, CMAF protocol details** | `references/streaming-protocols-and-packaging.md` |
+| **WebRTC, RTMP, SRT ingestion** | `references/streaming-protocols-and-packaging.md` |
+| **DRM, encryption, license servers** | `references/streaming-protocols-and-packaging.md` |
+| **ABR strategy and segment duration tradeoffs** | `references/streaming-protocols-and-packaging.md` |
+| **K8s media pipelines, GPU scheduling** | `references/infrastructure-and-pipelines.md` |
+| **Storage backends and tiering** | `references/infrastructure-and-pipelines.md` |
+| **GPU selection and cost-per-stream** | `references/infrastructure-and-pipelines.md` |
+| **Monitoring, metrics, observability** | `references/infrastructure-and-pipelines.md` |
+| **Full end-to-end design walkthrough** | `references/worked-example-self-hosted-cdn.md` |
+| **Architecture selection decision trees** | `references/decision-framework.md` |
 
 All reference paths are relative to `references/`.
 

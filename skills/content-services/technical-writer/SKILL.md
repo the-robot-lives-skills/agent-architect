@@ -67,22 +67,22 @@ This skill transforms documentation needs into clear, correct, audience-calibrat
 
 | If you need... | Choose | Typical Length | Reference |
 |----------------|--------|---------------|-----------|
-| New user setup | **Onboarding Guide** | 500-2000 words | `doc-types/onboarding-guides.md` |
-| Endpoint/SDK reference | **API Documentation** | Varies by surface | `doc-types/api-documentation.md` |
-| Project overview | **README / Project Docs** | 300-1500 words | `doc-types/readme-and-project-docs.md` |
-| Ops procedures | **Runbook** | 500-3000 words | `doc-types/runbooks-and-operations.md` |
-| Version history | **Changelog / Release Notes** | 100-500 words/release | `doc-types/runbooks-and-operations.md` |
-| System design | **Architecture Doc** | 1000-5000 words | `doc-types/readme-and-project-docs.md` |
-| Agent instructions | **CLAUDE.md** | 500-3000 words | `doc-types/readme-and-project-docs.md` |
+| New user setup | **Onboarding Guide** | 500-2000 words | `references/doc-types/onboarding-guides.md` |
+| Endpoint/SDK reference | **API Documentation** | Varies by surface | `references/doc-types/api-documentation.md` |
+| Project overview | **README / Project Docs** | 300-1500 words | `references/doc-types/readme-and-project-docs.md` |
+| Ops procedures | **Runbook** | 500-3000 words | `references/doc-types/runbooks-and-operations.md` |
+| Version history | **Changelog / Release Notes** | 100-500 words/release | `references/doc-types/runbooks-and-operations.md` |
+| System design | **Architecture Doc** | 1000-5000 words | `references/doc-types/readme-and-project-docs.md` |
+| Agent instructions | **CLAUDE.md** | 500-3000 words | `references/doc-types/readme-and-project-docs.md` |
 
 ### Audience Calibration
 
 | Audience | Vocabulary | Assumed Knowledge | Example Depth | Reference |
 |----------|-----------|-------------------|---------------|-----------|
-| **New user (external)** | Plain language, define jargon | None about this tool | Full working examples | `process/audience-calibration.md` |
-| **Developer (integration)** | Technical, domain-specific OK | Programming basics, HTTP, CLI | Code snippets with context | `process/audience-calibration.md` |
-| **Team member (internal)** | Internal terminology OK | Codebase familiarity | References to files/modules | `process/audience-calibration.md` |
-| **Operator (DevOps/SRE)** | Ops vocabulary, terse OK | Infrastructure concepts | Commands with expected output | `process/audience-calibration.md` |
+| **New user (external)** | Plain language, define jargon | None about this tool | Full working examples | `references/process/audience-calibration.md` |
+| **Developer (integration)** | Technical, domain-specific OK | Programming basics, HTTP, CLI | Code snippets with context | `references/process/audience-calibration.md` |
+| **Team member (internal)** | Internal terminology OK | Codebase familiarity | References to files/modules | `references/process/audience-calibration.md` |
+| **Operator (DevOps/SRE)** | Ops vocabulary, terse OK | Infrastructure concepts | Commands with expected output | `references/process/audience-calibration.md` |
 
 ## Core Workflows
 
@@ -96,10 +96,10 @@ Outline → Draft Sections → Internal Review → Polish → Ship
 | Phase | Action | Output | Reference |
 |-------|--------|--------|-----------|
 | 1. Discover | Analyze codebase, identify doc needs | Doc brief | `assets/doc-brief-worksheet.md` |
-| 2. Architect | Define structure, sections, flow | Outline with section summaries | `patterns/information-architecture.md` |
-| 3. Draft | Write section by section | Raw draft | `patterns/structural-patterns.md` |
-| 4. Review | Self-edit for accuracy, clarity, completeness | Revised draft | `process/proof-editing-checklist.md` |
-| 5. Polish | Voice/tone consistency, formatting, examples | Final doc | `patterns/voice-and-tone.md` |
+| 2. Architect | Define structure, sections, flow | Outline with section summaries | `references/patterns/information-architecture.md` |
+| 3. Draft | Write section by section | Raw draft | `references/patterns/structural-patterns.md` |
+| 4. Review | Self-edit for accuracy, clarity, completeness | Revised draft | `references/process/proof-editing-checklist.md` |
+| 5. Polish | Voice/tone consistency, formatting, examples | Final doc | `references/patterns/voice-and-tone.md` |
 
 > For large files (200+ lines), break into sections per the repo's large file generation protocol.
 
@@ -120,7 +120,7 @@ Five-pass editing framework:
 | **Consistency** | Terminology, formatting, voice, naming | Mixed conventions, inconsistent capitalization |
 | **Mechanics** | Grammar, spelling, punctuation, links | Typos, broken links, markdown errors |
 
-> For the complete checklist with per-pass items, see `process/proof-editing-checklist.md`.
+> For the complete checklist with per-pass items, see `references/process/proof-editing-checklist.md`.
 
 ### 3. Doc Quality Audit
 
@@ -136,7 +136,7 @@ Inventory → Gap Analysis → Staleness Check → Quality Score → Recommendat
 | 4. Score | Apply quality rubric to each doc | Per-doc scores |
 | 5. Recommend | Prioritized improvement plan | Action items |
 
-> For the scoring rubric, see `eval/doc-quality-rubric.md`.
+> For the scoring rubric, see `eval/rubrics/doc-quality-rubric.md`.
 
 ## Voice and Tone System
 
@@ -155,7 +155,7 @@ Inventory → Gap Analysis → Staleness Check → Quality Score → Recommendat
 - Present tense for current behavior ("The API returns..." not "The API will return...")
 - Imperative for steps ("Install the package" not "You should install the package")
 
-> For the full voice guide with examples and anti-patterns, see `patterns/voice-and-tone.md`.
+> For the full voice guide with examples and anti-patterns, see `references/patterns/voice-and-tone.md`.
 
 ## Structural Patterns
 
@@ -169,7 +169,7 @@ Reusable structures for common documentation needs:
 | **Before → During → After** | Migration guides, upgrades | Current state, transition steps, new state |
 | **Concept → Example → Gotchas** | Explanatory docs | What it is, see it work, watch out for this |
 
-> For detailed structural pattern templates, see `patterns/structural-patterns.md`.
+> For detailed structural pattern templates, see `references/patterns/structural-patterns.md`.
 
 ## Quality Baselines
 
@@ -182,8 +182,8 @@ Reusable structures for common documentation needs:
 | **Freshness** | Updated within 90 days of code change | Updated with every release | Git comparison |
 | **Examples** | One example per concept | Example + counter-example per concept | Count |
 
-> For the full quality rubric, see `eval/doc-quality-rubric.md`.
-> For readability scoring methodology, see `eval/readability-metrics.md`.
+> For the full quality rubric, see `eval/rubrics/doc-quality-rubric.md`.
+> For readability scoring methodology, see `eval/rubrics/readability-metrics.md`.
 
 ## Quick Start Guides
 
@@ -197,7 +197,7 @@ Reusable structures for common documentation needs:
 ### Proof Edit an Existing Doc
 1. Read the doc end-to-end without editing (understand intent and audience)
 2. Run five editing passes per [proof-editing-checklist.md](references/process/proof-editing-checklist.md)
-3. Score with [doc-quality-rubric.md](references/eval/doc-quality-rubric.md)
+3. Score with [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md)
 4. Produce summary: what changed, what improved, what still needs attention
 
 ### Create an Onboarding Guide
@@ -210,7 +210,7 @@ Reusable structures for common documentation needs:
 ### Audit a Project's Documentation
 1. Inventory all existing docs (README, guides, API refs, comments)
 2. Run gap analysis against expected docs for the project type
-3. Score each doc with [doc-quality-rubric.md](references/eval/doc-quality-rubric.md)
+3. Score each doc with [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md)
 4. Produce prioritized improvement plan (high-impact gaps first)
 
 ## Reference Guide
@@ -219,13 +219,13 @@ Reusable structures for common documentation needs:
 
 | Task | Read These |
 |------|-----------|
-| **Starting any doc project** | `process/authoring-workflow.md`, `process/audience-calibration.md` |
-| **Writing a specific doc type** | Relevant file in `doc-types/` |
-| **Structuring content** | `patterns/information-architecture.md`, `patterns/structural-patterns.md` |
-| **Editing/reviewing docs** | `process/proof-editing-checklist.md` |
-| **Setting voice and tone** | `patterns/voice-and-tone.md` |
-| **Scoring doc quality** | `eval/doc-quality-rubric.md`, `eval/readability-metrics.md` |
-| **Full worked example** | `worked-example-onboarding-guide.md` |
+| **Starting any doc project** | `references/process/authoring-workflow.md`, `references/process/audience-calibration.md` |
+| **Writing a specific doc type** | Relevant file in `references/doc-types/` |
+| **Structuring content** | `references/patterns/information-architecture.md`, `references/patterns/structural-patterns.md` |
+| **Editing/reviewing docs** | `references/process/proof-editing-checklist.md` |
+| **Setting voice and tone** | `references/patterns/voice-and-tone.md` |
+| **Scoring doc quality** | `eval/rubrics/doc-quality-rubric.md`, `eval/rubrics/readability-metrics.md` |
+| **Full worked example** | `references/worked-example-onboarding-guide.md` |
 
 ## Related Skills
 
@@ -255,8 +255,8 @@ Reusable structures for common documentation needs:
 - [information-architecture.md](references/patterns/information-architecture.md) — Organizing docs: hierarchy, navigation, cross-linking, and progressive disclosure
 
 **Evaluation** (`references/eval/`):
-- [doc-quality-rubric.md](references/eval/doc-quality-rubric.md) — Scoring rubric for documentation quality with weighted criteria
-- [readability-metrics.md](references/eval/readability-metrics.md) — Flesch-Kincaid, gunning fog, and practical readability assessment
+- [doc-quality-rubric.md](eval/rubrics/doc-quality-rubric.md) — Scoring rubric for documentation quality with weighted criteria
+- [readability-metrics.md](eval/rubrics/readability-metrics.md) — Flesch-Kincaid, gunning fog, and practical readability assessment
 
 **Worked Examples**:
 - [worked-example-onboarding-guide.md](references/worked-example-onboarding-guide.md) — Full walkthrough: authoring an onboarding guide for a CLI tool from codebase analysis through polished output

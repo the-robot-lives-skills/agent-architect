@@ -259,13 +259,13 @@ knowledge-base/research → [prior art scan] → R&D Question Formation
 
 | Task | Read These |
 |------|-----------|
-| **Starting any R&D project** | `experiment-design-guide.md`, `hypothesis-formation.md` |
+| **Starting any R&D project** | `references/experiment-design-guide.md`, `references/hypothesis-formation.md` |
 | **Choosing a methodology** | `methods/` directory — one file per method type |
-| **Analyzing results** | `analysis-frameworks.md` |
-| **Detecting bias** | `bias-catalog.md` |
-| **Publishing findings** | `publication-formats.md` |
-| **Running the full workflow** | `agent-playbook.claude-code.md` |
-| **End-to-end example** | `worked-example-ab-test.md` |
+| **Analyzing results** | `references/analysis-frameworks.md` |
+| **Detecting bias** | `references/bias-catalog.md` |
+| **Publishing findings** | `references/publication-formats.md` |
+| **Running the full workflow** | `references/agent-playbook.claude-code.md` |
+| **End-to-end example** | `references/worked-example-ab-test.md` |
 
 All reference paths are relative to `references/`.
 

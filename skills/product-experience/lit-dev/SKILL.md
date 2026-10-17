@@ -266,21 +266,21 @@ Property change / requestUpdate()
 
 | Task | Read These |
 |------|-----------|
-| **Building any component** | `lit-v3-core-api.md`, `lit-v3-reactive-properties.md` |
-| **Template logic and rendering** | `lit-v3-templates-directives.md` |
-| **Component lifecycle** | `lit-v3-lifecycle.md` |
-| **Styling and theming** | `lit-v3-styles.md` |
-| **Shared state and async data** | `lit-v3-context-tasks-signals.md` |
-| **Component architecture** | `lit-v3-composition-patterns.md` |
-| **Testing and shipping** | `lit-v3-testing-publishing.md` |
-| **Server rendering** | `lit-v3-ssr.md` |
-| **Framework interop** | `lit-v3-framework-integration.md` |
-| **Upgrading from Lit 2** | `lit-v3-migration.md` |
-| **Full design system example** | `worked-example-design-system.md` |
-| **Noizu toolkit: family layout, configurator, examples, e2e stubs** | **`Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` first**, then `noizu-tobor-kit.md` |
-| **Noizu toolkit: placement, standalone pages, Elixir-backed components** | `noizu-tobor-kit.md` |
-| **Noizu CDN deployment (publish-cdn.sh, vendor bundles, gotchas)** | `noizu-cdn-deploy.md` |
-| **Noizu BDD/Cypress testing of islands** | `noizu-bdd-cypress.md` (stubs live in each family `test/` per CONVENTIONS.md) |
+| **Building any component** | `references/lit-v3-core-api.md`, `references/lit-v3-reactive-properties.md` |
+| **Template logic and rendering** | `references/lit-v3-templates-directives.md` |
+| **Component lifecycle** | `references/lit-v3-lifecycle.md` |
+| **Styling and theming** | `references/lit-v3-styles.md` |
+| **Shared state and async data** | `references/lit-v3-context-tasks-signals.md` |
+| **Component architecture** | `references/lit-v3-composition-patterns.md` |
+| **Testing and shipping** | `references/lit-v3-testing-publishing.md` |
+| **Server rendering** | `references/lit-v3-ssr.md` |
+| **Framework interop** | `references/lit-v3-framework-integration.md` |
+| **Upgrading from Lit 2** | `references/lit-v3-migration.md` |
+| **Full design system example** | `references/worked-example-design-system.md` |
+| **Noizu toolkit: family layout, configurator, examples, e2e stubs** | **`Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md` first**, then `references/noizu/noizu-tobor-kit.md` |
+| **Noizu toolkit: placement, standalone pages, Elixir-backed components** | `references/noizu/noizu-tobor-kit.md` |
+| **Noizu CDN deployment (publish-cdn.sh, vendor bundles, gotchas)** | `references/noizu/noizu-cdn-deploy.md` |
+| **Noizu BDD/Cypress testing of islands** | `references/noizu/noizu-bdd-cypress.md` (stubs live in each family `test/` per CONVENTIONS.md) |
 
 ## Related Skills
 
@@ -315,9 +315,9 @@ Property change / requestUpdate()
 
 **Noizu Integration** (Portfolio-specific; read when working in Noizu repos):
 - **`Portfolio/Libs/tobor-kit/docs/CONVENTIONS.md`** — **mandatory** family layout: configurator.ts, docs/, examples/{elixir,go,python,ts,js,rust,html}, test/{unit,e2e,steps,asserts}. Not bundled in this skill; always read from the kit repo.
-- [noizu-tobor-kit.md](noizu-tobor-kit.md) — placement rules, standalone lit pages via import map, Elixir-backed components (defers layout to CONVENTIONS.md)
-- [noizu-cdn-deploy.md](noizu-cdn-deploy.md) — publish-cdn.sh runbook, vendor lit bundles, CORS/Cloudflare-purge/local-port gotchas
-- [noizu-bdd-cypress.md](noizu-bdd-cypress.md) — BDD-style Cypress conventions; per-family stubs are defined in CONVENTIONS.md
+- [noizu-tobor-kit.md](references/noizu/noizu-tobor-kit.md) — placement rules, standalone lit pages via import map, Elixir-backed components (defers layout to CONVENTIONS.md)
+- [noizu-cdn-deploy.md](references/noizu/noizu-cdn-deploy.md) — publish-cdn.sh runbook, vendor lit bundles, CORS/Cloudflare-purge/local-port gotchas
+- [noizu-bdd-cypress.md](references/noizu/noizu-bdd-cypress.md) — BDD-style Cypress conventions; per-family stubs are defined in CONVENTIONS.md
 
 **Execution**:
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows

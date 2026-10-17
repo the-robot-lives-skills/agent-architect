@@ -1,6 +1,6 @@
 # Schema Reference — asset-prompt-payload v0.4
 
-Fast reference for the `.media.prompt` YAML format. The **canonical authority** is [`shared/asset-prompt-payload-schema.md`](../../shared/asset-prompt-payload-schema.md) — this file is a quick-lookup companion, not a replacement. When this doc and the shared schema disagree, the shared schema wins.
+Fast reference for the `.media.prompt` YAML format. The **canonical authority** is [`shared/asset-prompt-payload-schema.md`](../../../../shared/asset-prompt-payload-schema.md) — this file is a quick-lookup companion, not a replacement. When this doc and the shared schema disagree, the shared schema wins.
 
 ## File rules
 

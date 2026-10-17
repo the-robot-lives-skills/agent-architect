@@ -208,18 +208,18 @@ grep -rn "SaveSession" --include='*.rs' --include='*.proto' zellij-utils/src zel
 
 | Task | Read |
 |---|---|
-| **Any Zellij work** | `agent-playbook.claude-code.md` |
-| Plugin API: trait, events, permissions, shim, ui_components | `plugins/plugin-api.md` |
-| Plugin scaffold, build, dev loop, debugging | `plugins/plugin-development.md` |
-| Layout KDL: nodes, templates, swap layouts, floating | `config/layouts.md` |
-| Keybinds, modes, the 137-action vocabulary | `config/keybinds-and-actions.md` |
-| Config options, themes, plugin aliases | `config/kdl-config.md` |
-| Crates, threads, IPC, screen/tab/pane, where to start reading | `core/server-internals.md` |
-| The cross-layer action recipe | `core/adding-an-action.md` |
-| xtask, unit/snapshot/e2e tests, verification | `core/testing-and-build.md` |
-| Fork divergence + rebase workflow | `fork-notes.md` |
-| End-to-end plugin build | `worked-example-plugin.md` |
-| End-to-end core action | `worked-example-core-action.md` |
+| **Any Zellij work** | `references/agent-playbook.claude-code.md` |
+| Plugin API: trait, events, permissions, shim, ui_components | `references/plugins/plugin-api.md` |
+| Plugin scaffold, build, dev loop, debugging | `references/plugins/plugin-development.md` |
+| Layout KDL: nodes, templates, swap layouts, floating | `references/config/layouts.md` |
+| Keybinds, modes, the 137-action vocabulary | `references/config/keybinds-and-actions.md` |
+| Config options, themes, plugin aliases | `references/config/kdl-config.md` |
+| Crates, threads, IPC, screen/tab/pane, where to start reading | `references/core/server-internals.md` |
+| The cross-layer action recipe | `references/core/adding-an-action.md` |
+| xtask, unit/snapshot/e2e tests, verification | `references/core/testing-and-build.md` |
+| Fork divergence + rebase workflow | `references/fork-notes.md` |
+| End-to-end plugin build | `references/worked-example-plugin.md` |
+| End-to-end core action | `references/worked-example-core-action.md` |
 
 All paths relative to `references/`.
 
@@ -237,7 +237,7 @@ All paths relative to `references/`.
 ## Bundled Resources
 
 ### Root
-- [INTRODUCTION.md](INTRODUCTION.md) — Consumer I/O contract (read first)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — Consumer I/O contract (read first)
 
 ### References
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Role, grounding

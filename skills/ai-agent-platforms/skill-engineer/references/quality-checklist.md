@@ -7,7 +7,7 @@ Pre-ship quality gate. Every item must pass before a skill is considered ready f
 ## 1. Structural Compliance
 
 - [ ] `skills/{name}/` directory exists
-- [ ] `INTRODUCTION.md` exists at the skill root with valid YAML frontmatter (`name`, `version`, `compatible_with`, `last_updated`)
+- [ ] `references/INTRODUCTION.md` exists with valid YAML frontmatter (`name`, `version`, `compatible_with`, `last_updated`)
 - [ ] `SKILL.md` exists with valid YAML frontmatter (parseable, no syntax errors)
 - [ ] `name` field matches the directory name exactly (kebab-case, no org prefix — an installed skill name like `skill-engineer` is canonical; a `trl-`-prefixed variant in either the name or the directory is a naming-drift defect to fix)
 - [ ] No stale `trl-`-prefixed skill names anywhere in the skill (grep for `trl-` across SKILL.md, INTRODUCTION.md, references/, assets/ — zero matches required)

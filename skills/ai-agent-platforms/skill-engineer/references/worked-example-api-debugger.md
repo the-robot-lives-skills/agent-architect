@@ -156,8 +156,8 @@ All five archetypes evaluated:
 ```
 skills/api-debugger/
 ├── SKILL.md                              # Entry point; trigger, overview, workflow, quality baseline
-├── INTRODUCTION.md                       # Consumer I/O contract (read first)
 ├── references/
+│   ├── INTRODUCTION.md                   # Consumer I/O contract (read first)
 │   ├── agent-playbook.claude-code.md     # YAML step sequences for each workflow scenario
 │   ├── error-classification.md           # HTTP status codes, error pattern taxonomy
 │   ├── diagnostic-procedures.md          # Step-by-step flows for each error class
@@ -174,7 +174,7 @@ skills/api-debugger/
 
 **Rationale per file:**
 
-- `INTRODUCTION.md` — required at the skill root; states the input/output contract so consumers know what to provide and expect before opening SKILL.md.
+- `references/INTRODUCTION.md` — states the input/output contract so consumers know what to provide and expect before opening SKILL.md.
 - `error-classification.md` — the taxonomy is foundational. Every other reference needs it. Kept separate so it can be referenced independently.
 - `diagnostic-procedures.md` — the operational core. Maps error classes to step-by-step procedures. Heavy file; needs its own space.
 - `performance-diagnosis.md` — separated from error classification because performance issues often have no error code. Different mental model; different reference.

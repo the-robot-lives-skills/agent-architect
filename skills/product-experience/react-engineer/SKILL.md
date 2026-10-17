@@ -58,7 +58,7 @@ This skill does NOT cover:
 Advisory tier — run this when the user asks for visual direction or when
 starting a new public-facing surface; never block core React work on it.
 Before committing to a visual style for the surface, run the shared
-mockup-direction workflow (`../shared/mockup-direction-workflow.md`):
+mockup-direction workflow (`../../../shared/mockup-direction-workflow.md`):
 plan 3–5 style directions → prepare `.media.prompt` prompts (provider
 choice per the workflow's provider quick reference) → **hard gate: user
 approves plan + prompts** → generate → agent critique + user feedback
@@ -126,7 +126,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | Security advisories and mitigations | `references/security-advisories.md` |
 | TypeScript patterns for React | `references/typescript-patterns.md` |
 | Testing (Vitest, RTL, Playwright, Server Actions) | `references/testing-guide.md` |
-| Visual direction mockups (new public-facing surface) | `../shared/mockup-direction-workflow.md` |
+| Visual direction mockups (new public-facing surface) | `../../../shared/mockup-direction-workflow.md` |
 
 ## Related Skills
 

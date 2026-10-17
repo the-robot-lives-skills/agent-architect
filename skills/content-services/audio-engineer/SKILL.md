@@ -95,7 +95,7 @@ description: Use this skill when the task involves sound design, synthesis, or m
 ## Bundled Resources
 
 ### Root
-- [INTRODUCTION.md](INTRODUCTION.md) — consumer I/O contract (read first)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — consumer I/O contract (read first)
 
 ### References
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — role definition + execution workflows

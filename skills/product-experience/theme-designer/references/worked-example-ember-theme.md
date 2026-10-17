@@ -19,7 +19,7 @@ typographic weight, and motion timing only.
 
 ## 1. Intake
 
-Walking §1-§9 with the worksheet (`assets/seed-extraction-worksheet.md`) produced 23
+Walking §1-§9 with the worksheet (`../assets/seed-extraction-worksheet.md`) produced 23
 claim rows. The decisive extracts:
 
 | § | Claim (quoted/condensed) | Type | Encoding |
@@ -218,7 +218,7 @@ Measured with the WCAG one-liner (`color-theory-for-tuning.md` §5):
 ## 6. Conformance Note (final artifact)
 
 `projects/forge.dev/design/theme/conformance-ember.md` (from
-`assets/theme-conformance-report.md`), abridged:
+`../assets/theme-conformance-report.md`), abridged:
 
 ```markdown
 # Theme Conformance — ember (2026-07-15)

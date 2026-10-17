@@ -347,19 +347,19 @@ require approval → merge → terraform apply → post apply result
 
 | Task | Read These |
 |------|-----------|
-| **Starting any Terraform project** | `best-practices.md`, `agent-playbook.claude-code.md` |
-| **Module design** | `best-practices.md` (Module Design section) |
-| **Choosing/configuring providers** | `providers/cloud-providers.md`, `providers/platform-providers.md` |
-| **Debugging failures** | `anti-patterns-and-pitfalls.md`, `refactoring-and-migration.md` |
-| **Setting up CI/CD** | `ci-cd-patterns.md` |
-| **Writing tests** | `testing-and-validation.md` |
-| **Building custom providers** | `custom-providers.md` |
-| **Infrastructure recipes** | `cookbooks/networking.md`, `cookbooks/kubernetes.md`, `cookbooks/databases.md` |
-| **Multi-cloud deployments** | `cookbooks/multi-cloud.md` |
-| **Refactoring/migration** | `refactoring-and-migration.md` |
-| **Security hardening** | `security-and-compliance.md` |
-| **Multi-environment patterns** | `best-practices.md` (Environment Separation section) |
-| **Full build walkthrough** | `worked-example-eks-platform.md` |
+| **Starting any Terraform project** | `references/best-practices.md`, `references/agent-playbook.claude-code.md` |
+| **Module design** | `references/best-practices.md` (Module Design section) |
+| **Choosing/configuring providers** | `references/providers/cloud-providers.md`, `references/providers/platform-providers.md` |
+| **Debugging failures** | `references/anti-patterns-and-pitfalls.md`, `references/refactoring-and-migration.md` |
+| **Setting up CI/CD** | `references/ci-cd-patterns.md` |
+| **Writing tests** | `references/testing-and-validation.md` |
+| **Building custom providers** | `references/custom-providers.md` |
+| **Infrastructure recipes** | `references/cookbooks/networking.md`, `references/cookbooks/kubernetes.md`, `references/cookbooks/databases.md` |
+| **Multi-cloud deployments** | `references/cookbooks/multi-cloud.md` |
+| **Refactoring/migration** | `references/refactoring-and-migration.md` |
+| **Security hardening** | `references/security-and-compliance.md` |
+| **Multi-environment patterns** | `references/best-practices.md` (Environment Separation section) |
+| **Full build walkthrough** | `references/worked-example-eks-platform.md` |
 
 All reference paths are relative to `references/`.
 

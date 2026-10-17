@@ -71,7 +71,7 @@ Every skill follows an identical internal layout:
 
 | File / Directory | Purpose | Required |
 |-----------|---------|----------|
-| `INTRODUCTION.md` | Consumer contract read *before* SKILL.md: I/O declarations, conventions, reading order | Yes |
+| `references/INTRODUCTION.md` | Consumer contract read *before* SKILL.md: I/O declarations, conventions, reading order | Yes |
 | `SKILL.md` | Entry point: purpose, workflow, outputs, cross-refs | Yes |
 | `references/` | Deep-dive playbooks, guides, frameworks | Yes |
 | `assets/` | Fillable templates, trackers, worksheets | Yes |
@@ -99,7 +99,7 @@ Every skill follows an identical internal layout:
 
 | File | Location | Purpose |
 |------|----------|---------|
-| `INTRODUCTION.md` | root | Consumer I/O contract, read first |
+| `references/INTRODUCTION.md` | `references/` | Consumer I/O contract, read first |
 | `agent-playbook.claude-code.md` | `references/` | Agent role definition + execution workflows |
 | At least one `worked-example-*.md` | `references/` | End-to-end demonstration of the skill in action |
 | `project-tracker.md` | `assets/` | Progress tracking template |
@@ -382,11 +382,11 @@ All reference paths are relative to `references/` unless prefixed with `assets/`
 
 ## Bundled Resources
 
-### Root
-
-- [INTRODUCTION.md](INTRODUCTION.md) — Consumer I/O contract for this skill (read first)
+The skill root holds only `SKILL.md` (plus README/LICENSE if present); everything else lives in subfolders.
 
 ### References
+
+- [INTRODUCTION.md](references/INTRODUCTION.md) — Consumer I/O contract for this skill (read first)
 
 **Foundation** (read first for any skill project):
 - [skill-design-principles.md](references/skill-design-principles.md) — General best practices: trigger language, layering, agent persona design, prompt testing, failure modes

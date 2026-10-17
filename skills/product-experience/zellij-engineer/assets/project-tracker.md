@@ -70,7 +70,7 @@ The API moves fast; recalled signatures are a top failure mode. Confirm before w
 
 ### If core
 
-- [ ] Complete touched-file list enumerated **before** editing (see `references/core/adding-an-action.md`)
+- [ ] Complete touched-file list enumerated **before** editing (see `../references/core/adding-an-action.md`)
 - [ ] Every layer updated: KDL parse, CLI, protobuf/plugin API, route, screen/tab
 - [ ] Existing precedent traced end-to-end as the template
 - [ ] Unit tests added/updated
@@ -95,7 +95,7 @@ The API moves fast; recalled signatures are a top failure mode. Confirm before w
 | Target upstream ref | |
 | Commits to carry | |
 
-- [ ] Divergence inventoried by feature (see `references/fork-notes.md`)
+- [ ] Divergence inventoried by feature (see `../references/fork-notes.md`)
 - [ ] High-conflict seams identified
 - [ ] Rebase performed on a scratch branch first
 - [ ] Full build + test pass post-rebase

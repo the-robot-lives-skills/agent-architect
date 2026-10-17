@@ -22,7 +22,7 @@
 | File | Status | Priority | Notes |
 |------|--------|----------|-------|
 | SKILL.md | ☐ | Critical | |
-| INTRODUCTION.md | ☐ | Critical | |
+| references/INTRODUCTION.md | ☐ | Critical | |
 | agent-playbook.claude-code.md | ☐ | Critical | |
 | worked-example-___.md | ☐ | High | |
 | project-tracker.md | ☐ | Medium | |

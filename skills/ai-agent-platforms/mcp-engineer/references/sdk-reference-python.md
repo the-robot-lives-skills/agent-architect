@@ -623,4 +623,4 @@ httpx>=0.27.0
 uvicorn>=0.34.0
 ```
 
-> For specification design before building, see the [architect playbook](../architect/specification-checklist.md). For scaffold generation and deployment, see the forge playbook (`references/scaffold-python-production.md`).
+> For specification design before building, see the [architect playbook](architect/specification-checklist.md). For scaffold generation and deployment, see the forge playbook (`references/scaffold-python-production.md`).

@@ -2,7 +2,7 @@
 
 How to translate a design direction into `.media.prompt` files that the media-generator skill can execute, and how generated assets stay answerable to the design sign-off.
 
-> **Mechanics authority:** the **media-generator** skill (installed alongside this one; see its `SKILL.md`) owns the YAML schema (`asset-prompt-payload` v0.4), the `generate-media-prompt` CLI, provider selection, cascades, and eval gating. This doc covers only the *design-decision translation layer*. Read media-generator's `references/schema-reference.md` before authoring any file; don't re-derive keys from memory.
+> **Mechanics authority:** the **media-generator** skill (installed alongside this one; see its `../SKILL.md`) owns the YAML schema (`asset-prompt-payload` v0.4), the `generate-media-prompt` CLI, provider selection, cascades, and eval gating. This doc covers only the *design-decision translation layer*. Read media-generator's `references/schema-reference.md` before authoring any file; don't re-derive keys from memory.
 
 ---
 

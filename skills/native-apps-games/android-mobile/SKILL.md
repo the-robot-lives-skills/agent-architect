@@ -313,13 +313,13 @@ Tag (v*):
 
 | Task | Read These |
 |------|-----------|
-| **Starting any Android project** | `android-architecture-guide.md`, `material-design-patterns.md` |
-| **Setting up CI/CD** | `android-ci-cd-guide.md` |
-| **Designing mobile screens** | `material-design-patterns.md` |
-| **Writing tests** | `testing-strategy.md` |
-| **Publishing to Play Store** | `play-store-publishing.md` |
-| **Performance optimization** | `android-architecture-guide.md` (performance section) |
-| **Full build walkthrough** | `worked-example-companion-app.md` |
+| **Starting any Android project** | `references/android-architecture-guide.md`, `references/material-design-patterns.md` |
+| **Setting up CI/CD** | `references/android-ci-cd-guide.md` |
+| **Designing mobile screens** | `references/material-design-patterns.md` |
+| **Writing tests** | `references/testing-strategy.md` |
+| **Publishing to Play Store** | `references/play-store-publishing.md` |
+| **Performance optimization** | `references/android-architecture-guide.md` (performance section) |
+| **Full build walkthrough** | `references/worked-example-companion-app.md` |
 
 All reference paths are relative to `references/`.
 

@@ -263,7 +263,7 @@ All reference paths are relative to `references/`.
 - [worked-example-api-integration.md](references/worked-example-api-integration.md) — Full walkthrough: evaluating whether a third-party API meets latency and reliability requirements
 
 ### Shared
-- [mockup-direction-workflow.md](../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
+- [mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Cross-skill visual direction mockup loop (plan → gate → generate → lock-in)
 
 ### Assets
 - [prototype-brief.md](assets/prototype-brief.md) — Fillable intake form for hypothesis, success criteria, timebox, and anti-scope

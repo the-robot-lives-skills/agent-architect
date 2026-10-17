@@ -2,7 +2,7 @@
 
 Treatise-vs-YAML audit record. Lives at
 `projects/{domain}/design/theme/conformance-{slug}.md`, updated at the end of every
-tuning session and after every drift audit (`references/verification-and-drift.md`).
+tuning session and after every drift audit (`../references/verification-and-drift.md`).
 
 - **Treatise**: treatise-{slug}.md @ {rev/date}
 - **Theme**: theme-{slug}/ ({n} files) · base chain: {…} → theme-style-guide

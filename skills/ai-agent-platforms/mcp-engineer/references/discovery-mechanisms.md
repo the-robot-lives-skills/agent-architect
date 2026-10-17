@@ -409,4 +409,4 @@ Two approaches to providing multiple capabilities:
 | Multiple independent servers | Separation of concerns, independent deployment, mix languages | More config, tool name conflicts, no shared state |
 | Single composite server | Unified namespace, shared state, single config entry | Monolithic, single language, single failure domain |
 
-> For composing multiple servers into a unified interface without building a new server, see [virtual-architect/ure.md](virtual-architect/ure.md) (Phase 3).
+> For composing multiple servers into a unified interface without building a new server, see [virtual-mcp-architecture.md](virtual-mcp-architecture.md) (Phase 3).

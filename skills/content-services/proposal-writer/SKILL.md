@@ -339,11 +339,11 @@ This pipeline is why assumptions matter: they're your contractual basis for hand
 
 | Task | Read These |
 |------|-----------|
-| **Writing any proposal/SOW** | `doc-types/proposal-template.md`, `doc-types/sow-template.md` |
-| **Choosing pricing** | `patterns/pricing-models.md` |
-| **Writing deliverables** | `patterns/deliverables-patterns.md` |
-| **Agent-driven generation** | `agent-playbook.claude-code.md` |
-| **Full worked example** | `worked-example-saas-rebuild.md` |
+| **Writing any proposal/SOW** | `references/doc-types/proposal-template.md`, `references/doc-types/sow-template.md` |
+| **Choosing pricing** | `references/patterns/pricing-models.md` |
+| **Writing deliverables** | `references/patterns/deliverables-patterns.md` |
+| **Agent-driven generation** | `references/agent-playbook.claude-code.md` |
+| **Full worked example** | `references/worked-example-saas-rebuild.md` |
 
 All reference paths are relative to `references/`.
 
