@@ -269,6 +269,7 @@ Note: Go's `plugin` package only works on Linux and macOS and requires exact Go-
 | **Full design walkthrough** | `worked-example-vscode-style.md` |
 | **Quick audit** | `worked-example-audit.md` |
 | **Executing as a Claude Code agent** | `agent-playbook.claude-code.md` |
+| **Building a mod incrementally (repo + hot-patch + stub-visible UI)** | `incremental-mod-hotpatching.md` |
 
 All reference paths are relative to `references/`.
 
