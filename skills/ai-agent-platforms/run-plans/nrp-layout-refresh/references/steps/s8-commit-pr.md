@@ -8,7 +8,7 @@ explicit user approval (`confirmation: user`), every run, no exceptions.
 - **Product/portfolio submodules:** work happens off `develop`; PRs target `develop`.
   If {inputs.repo_path} is not on a feature branch, create one
   (e.g. `docs/layout-refresh-<date>`) before committing — never commit source changes
-  to `develop` or `main` directly. `main` is CI/CD-only.
+  to `develop` or `main` directly. `main` is release-triggered — merging to `main` kicks off CI/CD (build → bump-chart → ArgoCD sync); promotions land via stage→main PRs.
 - **Monorepo roots with a work-on-main policy:** some repos (e.g. trl-infra) explicitly
   direct doc commits to `main`. Ask the user which policy applies if the repo carries
   no signal (CLAUDE.md/contributing docs); never guess.

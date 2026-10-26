@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-26
+
+- docs: correct stale "main is CI/CD-only" deploy note — merging into main triggers CI/CD (user-verified 2026-10-26)
+
 ## 2026-10-18
 
 - marketing: mandatory audience & voice profiling before copy (speech rules, tone, colloquialisms, self-check) + per-product `marketing-overview.yaml` as shared source for copy/UX/design/ads/campaigns (new references/audience-voice-profiling.md + marketing-overview-schema.md, assets/voice-profile-template.md + marketing-overview.template.yaml); consumer notes added to user-experience-engineer, graphic-designer, content-generator, conversion-engineer, media-generator, seo-guru.
