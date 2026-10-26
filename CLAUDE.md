@@ -1,3 +1,4 @@
+<!-- 〚📁:fe2d8356-4dbb-5b7a-935b-d90a30523bca〛 skills CLAUDE :: Agent conventions — worktree/branch policy and monorepo pointers. -->
 # CLAUDE.md — skills
 
 A collection of skills for Claude Code, Codex, and Grok — executable knowledge modules for monetization, engineering, design, security, knowledge management, Cloudflare, and AI agent development.

@@ -1,3 +1,4 @@
+<!-- 〚📁:077f1945-29e3-58c0-97f3-3e16225cce83〛 category index README :: Human catalog by category with per-skill descriptions and flows. -->
 # Skills
 
 A collection of 63 Claude Code skills — executable knowledge modules for monetization, engineering, design, security, knowledge management, and AI agent development.

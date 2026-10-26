@@ -1,3 +1,4 @@
+<!-- 〚📁:c66fc40e-7fb7-5290-8bfa-dafc38106228〛 skills AGENTS :: Harness-shaped conventions sibling of CLAUDE.md for Codex/Grok/Cursor. -->
 # AGENTS.md — skills
 
 Guidance for **Codex**, **Grok**, **Cursor**, and other `AGENTS.md` / `AGENT.md` tools.

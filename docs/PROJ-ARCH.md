@@ -1,3 +1,4 @@
+<!-- 〚📁:ec51fbcd-2e90-5920-ae4c-510bb8bb3f4f〛 PROJ-ARCH :: Architecture overview — package model, catalog/enable flow, evals, meta-skills. -->
 # Architecture — Portfolio/skills
 
 Git submodule of **executable skill modules** for Claude Code, Codex, and Grok.

@@ -1,3 +1,4 @@
+<!-- 〚📁:74420deb-92ca-5554-8db0-89469efbc768〛 skills README :: Repo entry point — what this pack is, catalog tables, flows, structure notes. -->
 # skills
 
 **Repo:** https://github.com/the-robot-lives/skills

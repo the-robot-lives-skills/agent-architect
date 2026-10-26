@@ -1,3 +1,4 @@
+<!-- 〚📁:4191ab08-ebeb-5020-8e97-c5e2a7bf0550〛 PROJ-LAYOUT :: Repo layout map — top-level tree, package anatomy, catalog files. -->
 # Project Layout — Portfolio/skills
 
 Claude Code / Codex / Grok **skill pack** (git submodule): self-contained

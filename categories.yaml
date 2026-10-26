@@ -1,3 +1,4 @@
+# 〚📁:f8c0d107-54ed-566c-8784-69a0482207fd〛 skill category index :: Category → skill membership + recommended flows, mirroring README groupings.
 # Skill category index for monorepo skills/
 # Mirrors skills/README.md groupings. Names are canonical; every skill lives at
 # skills/<category-dir>/<skill-name>/.
