@@ -2,6 +2,7 @@
 
 ## 2026-10-26
 
+- docs: doc-sweep — refresh stale counts/layout (68 packages + 33 run plans; catalog drift: audio-engineer/graphic-designer/principal-engineer missing keys; dropped fixed prompt-engineer-dup caveat), inventory gains 5 missing packages, create THREAT-MODEL(+summary); seed doc-pointer store with 9 entry-point anchors (#42)
 - docs: correct stale "main is CI/CD-only" deploy note — merging into main triggers CI/CD (user-verified 2026-10-26)
 
 ## 2026-10-18

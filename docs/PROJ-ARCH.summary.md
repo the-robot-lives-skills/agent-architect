@@ -41,4 +41,7 @@ bundles (those live outside this tree).
 
 ## Caveats
 
-Incomplete eval coverage; `scripts/` mostly empty; README count may lag tree.
+Incomplete eval coverage (36 of 68 packages); `scripts/` mostly empty; README
+count may lag tree. Catalog drift: `audio-engineer`, `graphic-designer`,
+`principal-engineer` lack `catalog.yaml` keys. Threat model:
+[`THREAT-MODEL.md`](THREAT-MODEL.md).

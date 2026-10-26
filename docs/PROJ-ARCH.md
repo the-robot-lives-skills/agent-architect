@@ -9,9 +9,10 @@ Layout companion: [`PROJ-LAYOUT.md`](PROJ-LAYOUT.md) · inventory:
 [`layout/skill-packages.md`](layout/skill-packages.md) · human catalog:
 [`../README.md`](../README.md). Quick ref: [`PROJ-ARCH.summary.md`](PROJ-ARCH.summary.md).
 
-**Status (tree-backed):** ~60 invocable packages with `SKILL.md`; root YAML
-catalog for `llm-toolkit skill`; eval harness subset under `skills/<category>/<slug>/eval/`; installs are
-usually **symlinks** into provider skill dirs, not copies.
+**Status (tree-backed, 2026-10-26):** 68 invocable packages + 33 `nrp-*` run-plan
+packages (`skills/ai-agent-platforms/run-plans/`) — 101 `SKILL.md` trees; catalog
+carries 98 skill keys; 36 packages ship `eval/` trees; installs are usually
+**symlinks** into provider skill dirs, not copies.
 
 ---
 
@@ -190,8 +191,9 @@ Runtime eval workspace (skill-evaluator schema) targets `~/.claude/evals/{skill}
 with results, baselines, issues, patches — **separate** from the checked-in
 `eval/` seeds. Slug matches the package directory name.
 
-Coverage is **incomplete**: newer packages (hologram, zellij, theme-designer,
-ui-test, marketing, app-hydrator, …) often lack eval trees.
+Coverage is **incomplete** — 36 of 68 packages have eval trees; the foreman fleet
+and newer packages (hologram, zellij, theme-designer, prompt-engineer, marketing,
+app-hydrator, cloudflare, devops-engineer, …) lack them.
 
 ---
 
@@ -264,9 +266,10 @@ Used by design/product skills that emit image/video asset graphs.
 
 ## Caveats
 
-- README “49 skills” is stale vs tree + catalog (~60 packages).  
+- README says “63 skills”; the tree holds 68 packages + 33 run plans, catalog 98 keys — counts drift, trust the tree.  
+- Catalog ↔ tree drift: `audio-engineer`, `graphic-designer`, `principal-engineer` have no `catalog.yaml` key (invisible to enable-sets).  
 - Catalog `agents`/`commands` refer to **sibling** llm-toolkit artifacts (NPL), not dirs under this submodule.  
-- `prompt-engineer:` key is duplicated in `catalog.yaml` — dedupe before keying tooling off catalog uniqueness.  
+- Run plans nest one level below the standard shape: `skills/ai-agent-platforms/run-plans/<nrp-slug>/`.  
 - `scripts/` directories are structural placeholders — almost no executable automation checked in.  
 - Largest packages (content-generator, UX engineer) dominate token/disk; prefer selective reference loading.  
-- INTRODUCTION.md required by skill-engineer canon is **not** yet universal across older packages.  
+- INTRODUCTION.md required by skill-engineer canon is **not** yet universal (61 of 101 `SKILL.md` trees).  

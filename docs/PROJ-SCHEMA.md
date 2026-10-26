@@ -165,8 +165,10 @@ external `~/.config/skill-manage/config.yaml` sets `catalog:` to
 
 ## Drift / caveats
 
-- **`catalog.yaml` duplicate key**: `prompt-engineer:` appears twice under
-  `skills:` — dedupe before relying on key uniqueness.
+- **Catalog ↔ tree drift**: `audio-engineer`, `graphic-designer`,
+  `principal-engineer` exist in the tree but have no `catalog.yaml` key; the 33
+  `nrp-*` catalog keys resolve to
+  `skills/ai-agent-platforms/run-plans/<slug>/` (nested, not category children).
 - Catalog `skills:`/`agents:`/`commands:` keys outnumber directories by
   design (agents/commands are sibling artifact kinds).
 - `.gitignore` covers only `.DS_Store` and `.tmp/` — no generated data.

@@ -25,6 +25,9 @@ skills/   (Portfolio/skills)
 │
 ├── docs/
 │   ├── PROJ-LAYOUT.md(+.summary) #   This file + tree-only companion
+│   ├── PROJ-ARCH.md(+.summary)   #   Architecture overview
+│   ├── PROJ-SCHEMA.md(+.summary) #   Config/data formats (no persistence layer)
+│   ├── THREAT-MODEL.md(+.summary)#   Threat model
 │   └── layout/
 │       └── skill-packages.md     #   Full package inventory by category
 │
@@ -36,7 +39,9 @@ Categories (under `skills/`): `ai-agent-platforms` (incl. the foreman fleet,
 code-auditor, prompt-engineer, sdet-engineer, mcp-engineer), `business-growth`,
 `content-services`, `infrastructure-systems` (incl. elixir-engineer),
 `knowledge-learning` (incl. knowledge-base), `native-apps-games`,
-`product-experience`.
+`product-experience`. A 33-plan `nrp-*` run-plan family nests at
+`skills/ai-agent-platforms/run-plans/<slug>/`, one level below the standard
+`<category>/<skill>/` shape.
 
 ## Skill package anatomy
 

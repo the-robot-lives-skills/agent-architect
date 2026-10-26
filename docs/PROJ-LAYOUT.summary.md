@@ -10,12 +10,14 @@ skills/
 ├── catalog.yaml · categories.yaml · tags.yaml · merge-notes.md
 ├── shared/                     # asset-manifest + prompt-payload schemas + mockup workflow
 ├── docs/
-│   ├── PROJ-LAYOUT.md · PROJ-LAYOUT.summary.md
+│   ├── PROJ-LAYOUT.md(+.summary) · PROJ-ARCH.md(+.summary)
+│   ├── PROJ-SCHEMA.md(+.summary) · THREAT-MODEL.md(+.summary)
 │   └── layout/skill-packages.md
 └── skills/                     # All skill packages, by category
-    └── <category-dir>/<skill-name>/   # SKILL.md · INTRODUCTION.md ·
-                                       # references/ | kb/ | examples/ | eval/ ·
-                                       # assets/ · scripts/
+    ├── <category-dir>/<skill-name>/   # SKILL.md · INTRODUCTION.md ·
+    │                                  # references/ | kb/ | examples/ | eval/ ·
+    │                                  # assets/ · scripts/
+    └── ai-agent-platforms/run-plans/<nrp-slug>/   # 33 gated run plans
 ```
 
 ## Skill anatomy (one-liner)

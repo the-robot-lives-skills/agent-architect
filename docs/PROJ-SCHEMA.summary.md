@@ -34,4 +34,6 @@ Directory name is the universal join key across catalog, categories, and evals.
   llm-toolkit artifact kinds, not folders here.
 - Installs are symlinks via `llm-toolkit skill enable --provider claude|codex|grok`;
   no runtime data written in-repo.
-- Caveat: `prompt-engineer:` key duplicated in `catalog.yaml`.
+- Caveat: catalog ↔ tree drift — `audio-engineer`, `graphic-designer`,
+  `principal-engineer` lack `catalog.yaml` keys; `nrp-*` keys map to
+  `skills/ai-agent-platforms/run-plans/<slug>/`.

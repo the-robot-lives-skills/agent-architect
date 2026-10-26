@@ -37,6 +37,7 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | `agent-architect` | Agent design patterns |
 | `agentic-harness-engineer` | Production agent harnesses |
 | `agentic-project-manager` | Agent-driven PM |
+| `code-auditor` | Staff-level review — severity-ranked findings across correctness, security, perf, types, style |
 | `rapid-prototype` | Single-session feasibility |
 | `research-and-development` | Structured R&D |
 | `persona-session` | In-session persona adoption |
@@ -67,6 +68,7 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | Package | Notes |
 |---------|--------|
 | `user-experience-engineer` | Large UX corpus + theme starter |
+| `graphic-designer` | Visual/graphic design — theory, critique + sign-off gates, brand/identity judgment; feeds media-generator intent |
 | `react-engineer` | React / Next.js |
 | `lit-dev` | Lit web components |
 | `seo-guru` | SEO/GEO/AEO via `kb/` |
@@ -95,6 +97,8 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | `terraform-engineer` | TF modules + asset template |
 | `devops-engineer` | CI/CD pipeline speed — parallel builds, layer caching, test scoping |
 | `dba-db-designer-and-tuning` | Schema / Postgres |
+| `elixir-engineer` | Production Elixir/OTP engineering — idiomatic patterns, supervision, Ecto |
+| `principal-engineer` | Senior-IC judgment — perf regressions, architecture calls across the system lifecycle |
 | `threat-modeler` | STRIDE / PASTA / OWASP |
 | `media-solution-architect` | CDN / streaming |
 | `plugin-architect` | Plugin systems |
@@ -111,6 +115,7 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 | Package | Notes |
 |---------|--------|
 | `media-generator` | Authors `.media.prompt` files + runs `generate-media-prompt` (image/music/voice/video) |
+| `audio-engineer` | Sound design/synthesis/music DSP — synth patches, VST/CLAP/AU plugins, mixing; not media generation |
 
 ## Elixir frameworks
 
@@ -139,8 +144,8 @@ Grouped like `categories.yaml` / `README.md`. Every listed dir has a
 
 ## Evals coverage
 
-Eval subtrees (`skills/<category>/<slug>/eval/`) currently cover a **subset** of packages.
-The foreman-fleet suite (foreman, team-member, sdet-engineer, pubsub-monitor) and
-other newer skills (hologram, zellij, theme-designer, ui-test, prompt-engineer,
-app-hydrator, marketing, story-to-release, devops-engineer, sdlc-engineer,
-web-accessibility, media-generator) have no eval trees yet.
+Eval subtrees (`skills/<category>/<slug>/eval/`) currently cover a **subset** —
+36 of 68 packages. The foreman-fleet suite (foreman, team-member, sdet-engineer,
+pubsub-monitor) and other newer skills (hologram, zellij, theme-designer,
+prompt-engineer, app-hydrator, marketing, story-to-release, devops-engineer,
+sdlc-engineer, web-accessibility, media-generator) have no eval trees yet.
