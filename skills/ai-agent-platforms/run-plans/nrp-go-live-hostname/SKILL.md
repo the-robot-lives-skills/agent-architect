@@ -14,7 +14,7 @@ this file orients; the runner executes from the manifest.
 
 1. **Preflight & conflict check** — tooling present, cluster reachable, hostname NOT
    already live (a 200 at M1 means someone beat you to it — stop and reconcile).
-2. **Explicit A record** — the `*.noizu.com` (and cross-account `*.therrobotlives.com`)
+2. **Explicit A record** — the `*.noizu.com` (and cross-account `*.therobotlives.com`)
    wildcards do NOT auto-cover new hosts: uncovered hostnames return Cloudflare error
    1014 until an explicit proxied A record to the cluster edge IP exists. Created via
    CF API/dashboard on the zone's account — user-gated, and it is Terraform drift by

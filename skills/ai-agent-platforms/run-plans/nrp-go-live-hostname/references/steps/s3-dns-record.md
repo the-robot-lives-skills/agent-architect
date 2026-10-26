@@ -8,7 +8,7 @@ write call or dashboard action.
 - `terraform/cloudflare/zones/noizu.com/main.tf` defines a `*` wildcard record, yet a
   brand-new `*.noizu.com` host returns **Cloudflare error 1014** until an explicit DNS
   record exists. The wildcard does not save you.
-- Cross-account variant: `*.therrobotlives.com` (TRL zone) wildcards to `derobot.is`
+- Cross-account variant: `*.therobotlives.com` (TRL zone) wildcards to `derobot.is`
   (noizu zone). A proxied CNAME whose target lives on a different CF account is blocked
   (1014, CNAME Cross-User Banned) unless the accounts are linked. stage/foryou/kb/pitch
   under that zone all use explicit A records to the cluster IP instead.

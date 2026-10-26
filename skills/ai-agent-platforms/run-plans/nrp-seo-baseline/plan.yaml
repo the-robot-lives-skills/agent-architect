@@ -22,7 +22,7 @@ x-provenance: "docs/seo/planning.md (fleet plan) + docs/seo/social-sharing-og.md
 
 inputs:
   - id: repo_path
-    ask: "Path to the site repo (relative to the working directory or absolute), e.g. Portfolio/WebApps/Product/therrobotplans.com"
+    ask: "Path to the site repo (relative to the working directory or absolute), e.g. Portfolio/WebApps/ProjectManagement/therobotplans.com"
     from: user
     required: true
     dest: run_context.repo_path

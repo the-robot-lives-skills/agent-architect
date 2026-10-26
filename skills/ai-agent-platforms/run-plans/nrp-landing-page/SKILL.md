@@ -13,7 +13,7 @@ description: >
 
 A gated, resumable run plan for the portfolio's most repeated pattern: **library or
 tool repo + small marketing landing on an owned domain** (`genai` + `elixirgenai.dev`,
-`media-tool` + `media-tool.therrobotlives.com` — repeated for every P0 row in
+`media-tool` + `media-tool.therobotlives.com` — repeated for every P0 row in
 `docs/repo-to-site.md`).
 
 The normative contract is `plan.yaml` (schema `noizu.run-plan/v1`). The runner
