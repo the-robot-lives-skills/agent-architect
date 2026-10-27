@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-27
+
+- fix(catalog): Declare validated nested paths for all 101 skills, add three missing entries and category memberships, and add dependency-free coverage validation — PR #43 → develop
+
 ## 2026-10-26
 
 - docs: doc-sweep — refresh stale counts/layout (68 packages + 33 run plans; catalog drift: audio-engineer/graphic-designer/principal-engineer missing keys; dropped fixed prompt-engineer-dup caveat), inventory gains 5 missing packages, create THREAT-MODEL(+summary); seed doc-pointer store with 9 entry-point anchors (#42)

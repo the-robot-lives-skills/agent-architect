@@ -3,9 +3,8 @@
 # Mirrors skills/README.md groupings. Names are canonical; every skill lives at
 # skills/<category-dir>/<skill-name>/.
 # catalog.yaml references these via each skill's `category` field.
-# NOTE: llm-toolkit's one-level source scans (packages/api listSkillDirs,
-# skill-manage scan_skills) do NOT descend into category dirs — point source
-# roots at skills/<category-dir>/ per category (or add recursion) until then.
+# Toolkit resolves nested skill paths from catalog.yaml; membership below supplies
+# category descriptions and suggested flows.
 version: 1
 
 categories:
@@ -77,6 +76,7 @@ categories:
     description: UX, React, Lit, SEO, TUI, Zellij, Hologram
     skills:
       - user-experience-engineer
+      - graphic-designer
       - react-engineer
       - lit-dev
       - seo-guru
@@ -132,6 +132,7 @@ categories:
     description: Docs, proposals, content, skills meta, games, walkthroughs
     skills:
       - technical-writer
+      - audio-engineer
       - proposal-writer
       - content-generator
       - skill-engineer

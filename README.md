@@ -126,7 +126,7 @@ YAML metadata for listing, tagging, work-type profiles, and enable-sets:
 
 | File | Purpose |
 |------|---------|
-| [`catalog.yaml`](catalog.yaml) | llm-toolkit skill catalog — per-skill tags, work_types, providers; work-type bundles; editor profiles |
+| [`catalog.yaml`](catalog.yaml) | Authoritative Toolkit skill paths, categories, tags, work_types, providers; work-type bundles; editor profiles |
 | [`categories.yaml`](categories.yaml) | README-aligned category index + recommended flows |
 | [`tags.yaml`](tags.yaml) | Controlled tag vocabulary |
 
@@ -140,7 +140,11 @@ llm-toolkit skill enable-set --work-type agents --provider claude
 llm-toolkit skill profiles -i
 ```
 
-Keys in `catalog.yaml` match **directory names**.
+Keys in `catalog.yaml` are stable skill names; each entry has an explicit `path`
+relative to this repository, including nested run plans. Toolkit treats the
+catalog as authoritative and uses those directories for provider symlinks.
+Update the catalog when adding or moving a skill, then run
+`python3 scripts/check-catalog.py` to verify paths and complete coverage.
 
 ## Skill Structure
 

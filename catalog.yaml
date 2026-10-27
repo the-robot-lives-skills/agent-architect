@@ -2,18 +2,15 @@
 # llm-toolkit skill catalog for monorepo skills/
 # Point llm-toolkit skill config at this file:
 #   catalog: /path/to/Noizu/skills/catalog.yaml
-# Keys match skill directory names. Every skill lives at
-# skills/<category-dir>/<name>/;
-# `category` maps to categories.yaml. This file carries metadata only —
-# it holds no paths, so the layout change needs no per-entry edits.
-# NOTE: skill-manage/llm-toolkit source scans are one level deep; point
-# skill source roots at skills/<category-dir>/ per category until the
-# scanners recurse (see categories.yaml header).
+# Each entry declares its skill directory relative to this catalog root.
+# catalog.yaml is authoritative for Toolkit Skills discovery and installation;
+# categories.yaml provides category labels and recommended flows.
 version: 1
 
 skills:
   # ── Passive income & strategy ──────────────────────────────────────────────
   monetization-strategy:
+    path: skills/business-growth/monetization-strategy
     tags: [business, strategy, monetization, passive-income]
     work_types: [planning, business]
     providers: [claude, codex, grok]
@@ -21,6 +18,7 @@ skills:
     category: passive-income
 
   market-intelligence:
+    path: skills/business-growth/market-intelligence
     tags: [business, research, niches, validation]
     work_types: [planning, business, research]
     providers: [claude, codex, grok]
@@ -28,6 +26,7 @@ skills:
     category: passive-income
 
   conversion-engineer:
+    path: skills/business-growth/conversion-engineer
     tags: [business, portfolio, conversion, strategy]
     work_types: [business, planning]
     providers: [claude, codex, grok]
@@ -35,24 +34,28 @@ skills:
     category: passive-income
 
   ai-templates:
+    path: skills/business-growth/ai-templates
     tags: [business, products, templates, ai]
     work_types: [business, feature-dev]
     providers: [claude, codex, grok]
     category: passive-income
 
   content-publishing:
+    path: skills/business-growth/content-publishing
     tags: [business, content, newsletter, writing]
     work_types: [business, content, docs]
     providers: [claude, codex, grok]
     category: passive-income
 
   print-on-demand:
+    path: skills/business-growth/print-on-demand
     tags: [business, merch, design, pod]
     work_types: [business, design]
     providers: [claude, codex, grok]
     category: passive-income
 
   marketing:
+    path: skills/business-growth/marketing
     tags: [marketing, launch, gtm, positioning, social, announcements]
     work_types: [business, content]
     providers: [claude, codex, grok]
@@ -61,6 +64,7 @@ skills:
 
   # ── Knowledge management ─────────────────────────────────────────────────
   knowledge-base:
+    path: skills/knowledge-learning/knowledge-base
     tags: [knowledge, learning, research, curriculum, bibliography, synthesis, writing]
     work_types: [research, learning, docs, planning]
     providers: [claude, codex, grok]
@@ -69,6 +73,7 @@ skills:
 
   # ── MCP ──────────────────────────────────────────────────────────────────
   mcp-engineer:
+    path: skills/ai-agent-platforms/mcp-engineer
     tags: [mcp, agents, architecture, security, implementation, scaffold]
     work_types: [feature-dev, mcp, planning]
     providers: [claude, codex, grok]
@@ -77,18 +82,21 @@ skills:
 
   # ── AI & agents ──────────────────────────────────────────────────────────
   agent-architect:
+    path: skills/ai-agent-platforms/agent-architect
     tags: [agents, architecture, prompts, multi-agent]
     work_types: [agents, planning, feature-dev]
     providers: [claude, codex, grok]
     category: agents
 
   agentic-harness-engineer:
+    path: skills/ai-agent-platforms/agentic-harness-engineer
     tags: [agents, harness, production, security]
     work_types: [agents, feature-dev, security]
     providers: [claude, codex, grok]
     category: agents
 
   agentic-project-manager:
+    path: skills/ai-agent-platforms/agentic-project-manager
     tags: [agents, planning, parallelization, coordination, multi-agent, tobor]
     work_types: [planning, agents, feature-dev]
     providers: [claude, codex, grok]
@@ -96,18 +104,21 @@ skills:
     category: agents
 
   rapid-prototype:
+    path: skills/ai-agent-platforms/rapid-prototype
     tags: [prototype, spike, feasibility]
     work_types: [feature-dev, research, planning]
     providers: [claude, codex, grok]
     category: agents
 
   research-and-development:
+    path: skills/knowledge-learning/research-and-development
     tags: [research, experiments, r-and-d]
     work_types: [research, planning]
     providers: [claude, codex, grok]
     category: agents
 
   persona-session:
+    path: skills/ai-agent-platforms/persona-session
     tags: [agents, persona, session]
     work_types: [agents, feature-dev]
     providers: [claude, codex, grok]
@@ -115,6 +126,7 @@ skills:
     category: agents
 
   foreman:
+    path: skills/ai-agent-platforms/foreman
     tags: [agents, multi-agent, coordination, tobor, coordinator]
     work_types: [agents, planning, feature-dev]
     providers: [claude, codex, grok]
@@ -122,6 +134,7 @@ skills:
     category: agents
 
   team-member:
+    path: skills/ai-agent-platforms/team-member
     tags: [agents, multi-agent, coordination, tobor, qa]
     work_types: [agents, feature-dev, qa]
     providers: [claude, codex, grok]
@@ -129,6 +142,7 @@ skills:
     category: agents
 
   pubsub-monitor:
+    path: skills/infrastructure-systems/pubsub-monitor
     tags: [agents, multi-agent, pubsub, tobor, notifications, monitoring]
     work_types: [agents, feature-dev]
     providers: [claude, codex, grok]
@@ -136,6 +150,7 @@ skills:
     category: agents
 
   sdet-engineer:
+    path: skills/ai-agent-platforms/sdet-engineer
     tags: [qa, testing, quality, review, agents, multi-agent, tobor]
     work_types: [qa, feature-dev, testing]
     providers: [claude, codex, grok]
@@ -143,6 +158,7 @@ skills:
     category: agents
 
   code-auditor:
+    path: skills/ai-agent-platforms/code-auditor
     tags: [review, security, quality, audit]
     work_types: [audit, qa, security]
     providers: [claude, codex, grok]
@@ -150,6 +166,7 @@ skills:
     category: agents
 
   run-planner:
+    path: skills/ai-agent-platforms/run-planner
     tags: [agents, planning, run-plans, meta, quality]
     work_types: [planning, meta, agents]
     providers: [claude, codex, grok]
@@ -158,30 +175,35 @@ skills:
 
   # ── Mobile & desktop ─────────────────────────────────────────────────────
   ios-mobile-engineer:
+    path: skills/native-apps-games/ios-mobile-engineer
     tags: [mobile, ios, swiftui, apple]
     work_types: [feature-dev, mobile]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
   android-mobile:
+    path: skills/native-apps-games/android-mobile
     tags: [mobile, android, kotlin, compose]
     work_types: [feature-dev, mobile]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
   osx-design-and-develop:
+    path: skills/native-apps-games/osx-design-and-develop
     tags: [desktop, macos, swiftui, apple]
     work_types: [feature-dev, desktop]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
   unity-developer:
+    path: skills/native-apps-games/unity-developer
     tags: [games, unity, csharp, realtime]
     work_types: [feature-dev, games]
     providers: [claude, codex, grok]
     category: mobile-desktop
 
   metal-graphics-dev:
+    path: skills/native-apps-games/metal-graphics-dev
     tags: [graphics, metal, gpu, apple]
     work_types: [feature-dev, graphics]
     providers: [claude, codex, grok]
@@ -189,12 +211,14 @@ skills:
 
   # ── Design & frontend ────────────────────────────────────────────────────
   user-experience-engineer:
+    path: skills/product-experience/user-experience-engineer
     tags: [ux, design, frontend, accessibility]
     work_types: [design, feature-dev, frontend]
     providers: [claude, codex, grok]
     category: design-frontend
 
   react-engineer:
+    path: skills/product-experience/react-engineer
     tags: [frontend, react, nextjs, typescript]
     work_types: [feature-dev, frontend, migration]
     providers: [claude, codex, grok]
@@ -202,24 +226,28 @@ skills:
     category: design-frontend
 
   lit-dev:
+    path: skills/product-experience/lit-dev
     tags: [frontend, lit, web-components]
     work_types: [feature-dev, frontend]
     providers: [claude, codex, grok]
     category: design-frontend
 
   seo-guru:
+    path: skills/product-experience/seo-guru
     tags: [seo, geo, aeo, content]
     work_types: [content, docs, business]
     providers: [claude, codex, grok]
     category: design-frontend
 
   tui-engineer:
+    path: skills/product-experience/tui-engineer
     tags: [tui, cli, terminal, ratatui]
     work_types: [feature-dev, desktop, cli]
     providers: [claude, codex, grok]
     category: design-frontend
 
   zellij-engineer:
+    path: skills/product-experience/zellij-engineer
     tags: [zellij, terminal, multiplexer, plugins, wasm, rust, kdl]
     work_types: [feature-dev, cli, rust]
     providers: [claude, codex, grok]
@@ -227,6 +255,7 @@ skills:
     category: design-frontend
 
   hologram-engineer:
+    path: skills/product-experience/hologram-engineer
     tags: [frontend, hologram, templates, noizu, elixir]
     work_types: [feature-dev, frontend, elixir]
     providers: [claude, codex, grok]
@@ -234,6 +263,7 @@ skills:
     category: design-frontend
 
   theme-designer:
+    path: skills/product-experience/theme-designer
     tags: [themes, styleguide-engine, design-tokens, yaml, dark-mode]
     work_types: [design, frontend]
     providers: [claude, codex, grok]
@@ -242,42 +272,49 @@ skills:
 
   # ── Backend & infrastructure ─────────────────────────────────────────────
   kubernetes-engineer:
+    path: skills/infrastructure-systems/kubernetes-engineer
     tags: [infra, k8s, helm, gitops]
     work_types: [infra, deploy, feature-dev]
     providers: [claude, codex, grok]
     category: infrastructure
 
   terraform-engineer:
+    path: skills/infrastructure-systems/terraform-engineer
     tags: [infra, terraform, iac, cloud]
     work_types: [infra, deploy]
     providers: [claude, codex, grok]
     category: infrastructure
 
   dba-db-designer-and-tuning:
+    path: skills/infrastructure-systems/dba-db-designer-and-tuning
     tags: [database, postgres, schema, performance]
     work_types: [infra, feature-dev, debugging]
     providers: [claude, codex, grok]
     category: infrastructure
 
   threat-modeler:
+    path: skills/infrastructure-systems/threat-modeler
     tags: [security, threat-model, stride, owasp]
     work_types: [security, planning, audit]
     providers: [claude, codex, grok]
     category: infrastructure
 
   media-solution-architect:
+    path: skills/infrastructure-systems/media-solution-architect
     tags: [media, streaming, cdn, video]
     work_types: [infra, feature-dev, planning]
     providers: [claude, codex, grok]
     category: infrastructure
 
   plugin-architect:
+    path: skills/ai-agent-platforms/plugin-architect
     tags: [architecture, plugins, extensibility]
     work_types: [planning, feature-dev]
     providers: [claude, codex, grok]
     category: infrastructure
 
   claude-plugin-engineer:
+    path: skills/ai-agent-platforms/claude-plugin-engineer
     tags: [claude-code, plugins, mods, tui, hooks]
     work_types: [feature-dev, meta, agents]
     providers: [claude]
@@ -285,12 +322,14 @@ skills:
     category: docs-meta
 
   signoz-terraform-provider:
+    path: skills/infrastructure-systems/signoz-terraform-provider
     tags: [infra, observability, signoz, terraform]
     work_types: [infra, deploy, observability]
     providers: [claude, codex, grok]
     category: infrastructure
 
   app-hydrator:
+    path: skills/infrastructure-systems/app-hydrator
     tags: [elixir, phoenix, nextjs, hologram, scaffolding, oidc, sso, authentik, helm, secrets]
     work_types: [infra, feature-dev, deploy]
     providers: [claude, codex, grok]
@@ -299,6 +338,7 @@ skills:
 
   # ── Cloudflare platform (names match upstream skill packs) ───────────────
   cloudflare:
+    path: skills/infrastructure-systems/cloudflare
     tags: [cloudflare, workers, infra, cloud]
     work_types: [infra, feature-dev, deploy, security, migration]
     providers: [claude, codex, grok]
@@ -306,6 +346,7 @@ skills:
     category: cloudflare
 
   wrangler:
+    path: skills/infrastructure-systems/wrangler
     tags: [cloudflare, workers, wrangler, cli, infra]
     work_types: [infra, deploy, cli]
     providers: [claude, codex, grok]
@@ -313,6 +354,7 @@ skills:
     category: cloudflare
 
   agents-sdk:
+    path: skills/ai-agent-platforms/agents-sdk
     tags: [cloudflare, workers, agents, mcp]
     work_types: [agents, feature-dev]
     providers: [claude, codex, grok]
@@ -320,6 +362,7 @@ skills:
     category: cloudflare
 
   turnstile-spin:
+    path: skills/infrastructure-systems/turnstile-spin
     tags: [cloudflare, turnstile, security, captcha]
     work_types: [security, feature-dev, frontend]
     providers: [claude, codex, grok]
@@ -327,6 +370,7 @@ skills:
     category: cloudflare
 
   web-perf:
+    path: skills/product-experience/web-perf
     tags: [frontend, performance, accessibility, vitals]
     work_types: [frontend, audit, observability]
     providers: [claude, codex, grok]
@@ -335,6 +379,7 @@ skills:
 
   # ── API & delivery (category: infrastructure) ────────────────────────────
   api-designer:
+    path: skills/infrastructure-systems/api-designer
     tags: [api, rest, graphql, openapi, contracts, versioning]
     work_types: [feature-dev, planning, api]
     providers: [claude, codex, grok]
@@ -342,6 +387,7 @@ skills:
     category: infrastructure
 
   story-to-release:
+    path: skills/ai-agent-platforms/story-to-release
     tags: [stories, implementation, release, style-guide, personas, delivery]
     work_types: [feature-dev, planning, qa]
     providers: [claude, codex, grok]
@@ -349,12 +395,14 @@ skills:
     category: infrastructure
 
   devops-engineer:
+    path: skills/infrastructure-systems/devops-engineer
     tags: [infra, cicd, docker, deploy]
     work_types: [infra, deploy, feature-dev]
     providers: [claude, codex, grok]
     category: infrastructure
 
   sdlc-engineer:
+    path: skills/ai-agent-platforms/sdlc-engineer
     tags: [stories, delivery, planning, implementation, qa, experiments, coordination]
     work_types: [feature-dev, planning, qa]
     providers: [claude, codex, grok]
@@ -362,6 +410,7 @@ skills:
     category: infrastructure
 
   refactoring-engineer:
+    path: skills/ai-agent-platforms/refactoring-engineer
     tags: [architecture, backend, parallelization, migration]
     work_types: [feature-dev, debugging, migration]
     providers: [claude, codex, grok]
@@ -370,6 +419,7 @@ skills:
 
   # ── Elixir / Noizu ───────────────────────────────────────────────────────
   elixir-engineer:
+    path: skills/infrastructure-systems/elixir-engineer
     tags: [elixir, backend, beam, qa, review]
     work_types: [feature-dev, elixir, debugging, review]
     providers: [claude, codex, grok]
@@ -377,6 +427,7 @@ skills:
     category: elixir
 
   noizu-frameworks:
+    path: skills/infrastructure-systems/noizu-frameworks
     tags: [elixir, noizu, genai, beam]
     work_types: [elixir, feature-dev, research]
     providers: [claude, codex, grok]
@@ -385,24 +436,28 @@ skills:
 
   # ── Docs, services, meta ─────────────────────────────────────────────────
   technical-writer:
+    path: skills/content-services/technical-writer
     tags: [docs, writing, readme]
     work_types: [docs, feature-dev, planning]
     providers: [claude, codex, grok]
     category: docs-meta
 
   proposal-writer:
+    path: skills/content-services/proposal-writer
     tags: [docs, business, proposals, consulting]
     work_types: [planning, business, docs]
     providers: [claude, codex, grok]
     category: docs-meta
 
   content-generator:
+    path: skills/content-services/content-generator
     tags: [content, research, publishing, ideas]
     work_types: [content, business, research]
     providers: [claude, codex, grok]
     category: docs-meta
 
   skill-engineer:
+    path: skills/ai-agent-platforms/skill-engineer
     tags: [meta, skills, scaffold]
     work_types: [meta, agents, planning]
     providers: [claude, codex, grok]
@@ -410,18 +465,21 @@ skills:
     category: docs-meta
 
   skill-evaluator:
+    path: skills/ai-agent-platforms/skill-evaluator
     tags: [meta, skills, evals, quality]
     work_types: [meta, agents, audit]
     providers: [claude, codex, grok]
     category: docs-meta
 
   game-design:
+    path: skills/native-apps-games/game-design
     tags: [games, design, monetization]
     work_types: [games, planning, design]
     providers: [claude, codex, grok]
     category: docs-meta
 
   site-walkthrough:
+    path: skills/product-experience/site-walkthrough
     tags: [ux, qa, walkthrough, accessibility]
     work_types: [audit, design, qa]
     providers: [claude, codex, grok]
@@ -429,6 +487,7 @@ skills:
 
   # ── Additional packages ──────────────────────────────────────────────
   prompt-engineer:
+    path: skills/ai-agent-platforms/prompt-engineer
     tags: [prompts, compression, evals, variants, npl, prompt-engineering, llm, syntax, security]
     work_types: [agents, meta, content, prompt-dev, feature-dev]
     providers: [claude, codex, grok]
@@ -436,6 +495,7 @@ skills:
     category: agents
 
   media-generator:
+    path: skills/content-services/media-generator
     tags: [media, prompts, images, generation]
     work_types: [design, content, feature-dev]
     providers: [claude, codex, grok]
@@ -443,6 +503,7 @@ skills:
     category: design-frontend
 
   web-accessibility:
+    path: skills/product-experience/web-accessibility
     tags: [accessibility, a11y, wcag, frontend]
     work_types: [frontend, audit, design]
     providers: [claude, codex, grok]
@@ -451,6 +512,7 @@ skills:
 
   # ── Run plans ────────────────────────────────────────────────────────────
   nrp-a11y-audit:
+    path: skills/ai-agent-platforms/run-plans/nrp-a11y-audit
     tags: [agents, planning, run-plans, accessibility]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -458,6 +520,7 @@ skills:
     category: plans
 
   nrp-app-dashboard:
+    path: skills/ai-agent-platforms/run-plans/nrp-app-dashboard
     tags: [agents, planning, run-plans, frontend]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -465,6 +528,7 @@ skills:
     category: plans
 
   nrp-arch-refresh:
+    path: skills/ai-agent-platforms/run-plans/nrp-arch-refresh
     tags: [agents, planning, run-plans, docs, meta]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -472,6 +536,7 @@ skills:
     category: plans
 
   nrp-branch-consolidation:
+    path: skills/ai-agent-platforms/run-plans/nrp-branch-consolidation
     tags: [agents, planning, run-plans]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -479,6 +544,7 @@ skills:
     category: plans
 
   nrp-ci-pipeline:
+    path: skills/ai-agent-platforms/run-plans/nrp-ci-pipeline
     tags: [agents, planning, run-plans, cicd]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -486,6 +552,7 @@ skills:
     category: plans
 
   nrp-code-audit:
+    path: skills/ai-agent-platforms/run-plans/nrp-code-audit
     tags: [agents, planning, run-plans, review, quality]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -493,6 +560,7 @@ skills:
     category: plans
 
   nrp-content-pipeline:
+    path: skills/ai-agent-platforms/run-plans/nrp-content-pipeline
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -500,6 +568,7 @@ skills:
     category: plans
 
   nrp-coverage-campaign:
+    path: skills/ai-agent-platforms/run-plans/nrp-coverage-campaign
     tags: [agents, planning, run-plans, qa, elixir]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -507,6 +576,7 @@ skills:
     category: plans
 
   nrp-go-live-hostname:
+    path: skills/ai-agent-platforms/run-plans/nrp-go-live-hostname
     tags: [agents, planning, run-plans, infra, cloudflare]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -514,6 +584,7 @@ skills:
     category: plans
 
   nrp-landing-page:
+    path: skills/ai-agent-platforms/run-plans/nrp-landing-page
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -521,6 +592,7 @@ skills:
     category: plans
 
   nrp-launch:
+    path: skills/ai-agent-platforms/run-plans/nrp-launch
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -528,6 +600,7 @@ skills:
     category: plans
 
   nrp-layout-refresh:
+    path: skills/ai-agent-platforms/run-plans/nrp-layout-refresh
     tags: [agents, planning, run-plans, docs, meta]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -535,6 +608,7 @@ skills:
     category: plans
 
   nrp-marketing-plan:
+    path: skills/ai-agent-platforms/run-plans/nrp-marketing-plan
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -542,6 +616,7 @@ skills:
     category: plans
 
   nrp-migrate-k8-config:
+    path: skills/ai-agent-platforms/run-plans/nrp-migrate-k8-config
     tags: [agents, planning, run-plans, infra, k8s]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -549,6 +624,7 @@ skills:
     category: plans
 
   nrp-niche-validation:
+    path: skills/ai-agent-platforms/run-plans/nrp-niche-validation
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -556,6 +632,7 @@ skills:
     category: plans
 
   nrp-perf-audit:
+    path: skills/ai-agent-platforms/run-plans/nrp-perf-audit
     tags: [agents, planning, run-plans, performance, vitals]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -563,6 +640,7 @@ skills:
     category: plans
 
   nrp-ppc-campaign:
+    path: skills/ai-agent-platforms/run-plans/nrp-ppc-campaign
     tags: [agents, planning, run-plans, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -570,6 +648,7 @@ skills:
     category: plans
 
   nrp-proposal:
+    path: skills/ai-agent-platforms/run-plans/nrp-proposal
     tags: [agents, planning, run-plans, docs, business]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -577,6 +656,7 @@ skills:
     category: plans
 
   nrp-refactor:
+    path: skills/ai-agent-platforms/run-plans/nrp-refactor
     tags: [agents, planning, run-plans, architecture]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -584,6 +664,7 @@ skills:
     category: plans
 
   nrp-release-promote:
+    path: skills/ai-agent-platforms/run-plans/nrp-release-promote
     tags: [agents, planning, run-plans, cicd]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -591,6 +672,7 @@ skills:
     category: plans
 
   nrp-repo-hydrate:
+    path: skills/ai-agent-platforms/run-plans/nrp-repo-hydrate
     tags: [agents, planning, run-plans, scaffold, elixir]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -598,6 +680,7 @@ skills:
     category: plans
 
   nrp-rnd-study:
+    path: skills/ai-agent-platforms/run-plans/nrp-rnd-study
     tags: [agents, planning, run-plans, research, experiments]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -605,6 +688,7 @@ skills:
     category: plans
 
   nrp-schema-refresh:
+    path: skills/ai-agent-platforms/run-plans/nrp-schema-refresh
     tags: [agents, planning, run-plans, docs, meta]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -612,6 +696,7 @@ skills:
     category: plans
 
   nrp-sdlc-cycle:
+    path: skills/ai-agent-platforms/run-plans/nrp-sdlc-cycle
     tags: [agents, planning, run-plans, quality]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -619,6 +704,7 @@ skills:
     category: plans
 
   nrp-seo-audit:
+    path: skills/ai-agent-platforms/run-plans/nrp-seo-audit
     tags: [agents, planning, run-plans, seo]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -626,6 +712,7 @@ skills:
     category: plans
 
   nrp-seo-baseline:
+    path: skills/ai-agent-platforms/run-plans/nrp-seo-baseline
     tags: [agents, planning, run-plans, seo]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -633,6 +720,7 @@ skills:
     category: plans
 
   nrp-site-walkthrough:
+    path: skills/ai-agent-platforms/run-plans/nrp-site-walkthrough
     tags: [agents, planning, run-plans, walkthrough, qa]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -640,6 +728,7 @@ skills:
     category: plans
 
   nrp-spike:
+    path: skills/ai-agent-platforms/run-plans/nrp-spike
     tags: [agents, planning, run-plans, spike, feasibility]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -647,6 +736,7 @@ skills:
     category: plans
 
   nrp-sso-smoke:
+    path: skills/ai-agent-platforms/run-plans/nrp-sso-smoke
     tags: [agents, planning, run-plans, qa]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -654,6 +744,7 @@ skills:
     category: plans
 
   nrp-story-to-release:
+    path: skills/ai-agent-platforms/run-plans/nrp-story-to-release
     tags: [agents, planning, run-plans, implementation]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -661,6 +752,7 @@ skills:
     category: plans
 
   nrp-test-hardening:
+    path: skills/ai-agent-platforms/run-plans/nrp-test-hardening
     tags: [agents, planning, run-plans, qa]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -668,6 +760,7 @@ skills:
     category: plans
 
   nrp-theme:
+    path: skills/ai-agent-platforms/run-plans/nrp-theme
     tags: [agents, planning, run-plans, design]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
@@ -675,11 +768,34 @@ skills:
     category: plans
 
   nrp-threat-model:
+    path: skills/ai-agent-platforms/run-plans/nrp-threat-model
     tags: [agents, planning, run-plans, security, threat-model]
     work_types: [planning, agents]
     providers: [claude, codex, grok]
     notes: "Threat model for a repo/system/URL — trust-boundary decomposition, full STRIDE enumeration, scored register"
     category: plans
+
+  audio-engineer:
+    path: skills/content-services/audio-engineer
+    tags: [audio, music, synthesis, dsp]
+    work_types: [design, feature-dev]
+    providers: [claude, codex, grok]
+    category: docs-meta
+
+  graphic-designer:
+    path: skills/product-experience/graphic-designer
+    tags: [design, visual, branding, typography]
+    work_types: [design]
+    providers: [claude, codex, grok]
+    category: design-frontend
+
+  principal-engineer:
+    path: skills/infrastructure-systems/principal-engineer
+    tags: [architecture, performance, systems, engineering]
+    work_types: [planning, feature-dev]
+    providers: [claude, codex, grok]
+    category: infrastructure
+
 
 agents:
   nb:
