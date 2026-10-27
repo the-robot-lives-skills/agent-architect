@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-28
+
+- docs: add AGENT-README.md (agent orientation)
+
 ## 2026-10-27
 
 - fix(catalog): Declare validated nested paths for all 101 skills, add three missing entries and category memberships, and add dependency-free coverage validation — PR #43 → develop
