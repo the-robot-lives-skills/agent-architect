@@ -57,6 +57,7 @@ tags:
   - id: kotlin
   - id: compose
   - id: macos
+  - id: electron
   - id: unity
   - id: csharp
   - id: metal

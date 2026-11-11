@@ -195,6 +195,13 @@ skills:
     providers: [claude, codex, grok]
     category: mobile-desktop
 
+  electron-app-engineer:
+    path: skills/native-apps-games/electron-app-engineer
+    tags: [desktop, electron, react, typescript]
+    work_types: [feature-dev, desktop, deploy]
+    providers: [claude, codex, grok]
+    category: mobile-desktop
+
   unity-developer:
     path: skills/native-apps-games/unity-developer
     tags: [games, unity, csharp, realtime]

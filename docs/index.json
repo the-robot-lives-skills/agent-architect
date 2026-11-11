@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-11-11T10:09:53+07:00",
-  "source": "the-robot-lives/skills@1e8b937",
+  "generated_at": "2026-11-11T14:17:00+07:00",
+  "source": "the-robot-lives/skills@97d27cd",
   "categories": [
     {
       "id": "passive-income",
@@ -409,6 +409,20 @@
         "android",
         "kotlin",
         "compose"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "name": "electron-app-engineer",
+      "category": "mobile-desktop",
+      "description": "Design, build, and ship production Electron desktop apps (React + TypeScript via electron-vite): desktop UX, typed IPC, hardening, signing, notarization, auto-update, and CI release on macOS, Windows, and Linux.",
+      "repo_url": null,
+      "visibility": "private",
+      "tags": [
+        "desktop",
+        "electron",
+        "react",
+        "typescript"
       ],
       "status": "coming-soon"
     },
