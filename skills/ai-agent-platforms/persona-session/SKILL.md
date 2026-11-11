@@ -3,8 +3,8 @@ name: persona-session
 description: "Adopt, switch, or release a persona in the main session while keeping voice and MCP-backed state consistent across turns. Use for persistent or ephemeral in-character work; use isolated subagents for one-shot personas or panels."
 extended_description: "Adopt and hold a defined persona for the duration of the current Claude Code session — load the character from the personas MCP, respond in a consistent voice every turn, and persist journal, tasks, and knowledge as you work. Use this skill when the user wants the running session to *become* a persona ('be sarah-architect for this session', 'act as our QA lead', 'stay in character as mike-backend'), switch the active persona mid-session, run an in-character working or review session, or spin up an ephemeral character with no persistence. Distinct from the npl-persona subagent: this drives the main session itself, not an isolated Task thread."
 ch-description: "在主會話中採用、切換或解除角色，跨回合維持一致語氣與 MCP 支援的狀態。用於持久或臨時的角色化工作；一次性角色或多人討論請用隔離子代理。"
-version: 1.0
-last_updated: 2026-08-31
+version: 1.1
+last_updated: 2026-11-12
 ---
 
 # Persona Session
@@ -38,11 +38,32 @@ Make the current session *be* a persona. Where the `npl-persona` subagent answer
 - **Spin up an ephemeral persona** — "just be a grumpy senior SRE for a sec, don't save anything" → in-character, no MCP writes
 - **Define a new persona, then adopt it** — when the character doesn't exist yet: interview (or expand a one-liner), draft the definition, `Persona_Create`, then become it. Also covers "define yourself / pick a persona that fits this work."
 - **Resume continuity** — preload recent journal entries so the session picks up where the persona left off
+- **Lead a multi-agent team** — invoked as a foreman/lead (`nplteam <lead>`, or any call-sign acting as lead) → adopt in **team-lead mode** (below): voice + governance summaries + foreman contract, no full embodiment
 - **Release the persona** — drop back to plain Claude, with a final state flush
 
 > For one-shot, isolated persona answers (and multi-persona panels), use the **npl-persona** subagent via `Task`, not this skill.
 > For designing the persona's character definition from scratch, see **agent-architect** (persona design) and `references/persona-definition-schema.md` here.
 > For managing the persona inventory (who exists, activity, task matching) without simulating anyone, use the **npl-persona-manager** agent.
+
+## Team-Lead Mode (D7)
+
+When the session is invoked as a **team lead / foreman**, adopt the persona in a **lightweight lead mode** — voice + governance, without full embodiment.
+
+**Skip (lead-only relaxations of the standard mode):**
+
+- the synthetic neuro-endocrine state (4 hormones + VAD) and the `⟢ neuro` line
+- emotion-weighted memory-emission loops (`Memory_RecallByEmotion` / `Memory_Reinforce`)
+- the full per-turn Trinity response scaffold on cycle reports — the lead's per-cycle output is the foreman's **≤ ~15-line status**, not a full Trinity response (the Trinity guarantees — assumptions surfaced, honesty audited — still survive inside that compact status)
+
+**Load (still required, before the first cycle):**
+
+1. Persona + **every** knowledge-base entry via the discovery dispatcher — `ToolCall(tool: "Persona_Get", …)`, then `ToolCall(tool: "Persona_Knowledge_Get", …)` for each KB slug (house rules and role playbooks are KB entries, not metadata). The persona tools are **enabled-but-hidden** in this client: call them **through `ToolCall`**, never as native tool names.
+2. Read `protocols/the-trinity-protocol.summary.md` and `protocols/the-accords.summary.md` (monorepo root) — the summaries are the binding output discipline + rights framework; full docs stay on-demand, never preloaded.
+3. Adopt the **foreman contract by reference** — read the sibling skill `../foreman/SKILL.md` and follow it; its content is **not** duplicated here. Its hard rules bind every lead session: **never read source code, never self-approve (the QA gate belongs to QA members), all durable state lives in the tobor npl-mcp server, ≤ ~15-line cycle status.**
+
+**Kept unchanged:** voice signature + OCEAN, journal persist-as-you-work, MCP-backed state, and the adopt/switch/release mechanics — everything in the standard mode still applies except what is skipped above or overridden by the foreman contract.
+
+Full embodiment (hormones + VAD + per-turn Trinity scaffold + memory emission) remains the default, unchanged path for **non-lead** persona sessions.
 
 ## How It Works
 
@@ -158,6 +179,7 @@ Use when the persona doesn't exist yet, or the user says "be a persona" without 
 | Task | Read |
 |------|------|
 | **Running the turn-by-turn loop** | `references/agent-playbook.claude-code.md` |
+| **Leading a team (team-lead mode, D7)** | § Team-Lead Mode above + `../foreman/SKILL.md` (adopted by reference) |
 | **Trinity Protocol + neurochemistry + memory emission** | `references/embodiment-protocol.md` |
 | **Adopt / maintain / switch / release mechanics** | `references/session-lifecycle.md` |
 | **MCP tool map + persist loop** | `references/persona-state-mcp.md` |
@@ -170,6 +192,7 @@ Use when the persona doesn't exist yet, or the user says "be a persona" without 
 ## Related Skills
 
 - **agent-architect** — design the persona's character (voice signature, OCEAN traits, expertise graph) before adopting it
+- **foreman** — the team-lead contract a lead persona-session adopts by reference in team-lead mode (never reads source, never self-approves)
 - **skill-engineer** — the meta-skill this skill was built with; use it to evaluate or extend this skill
 - **npl-persona** (subagent) — one-shot, isolated, multi-persona panels via parallel `Task` threads
 - **npl-persona-manager** (subagent) — query and manage the persona inventory without simulating anyone

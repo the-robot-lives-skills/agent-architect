@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-12
+
+- feat(skills): persona-session team-lead mode (D7 / S1.4) — lead/foreman persona sessions (`nplteam <lead>`) adopt lightweight: skip hormone/VAD embodiment + memory-emission loops + full per-turn Trinity scaffold (cycle output = foreman ≤15-line status, Trinity guarantees kept in compact form); still load persona + every KB entry via ToolCall dispatcher (enabled-but-hidden tools), read trinity/accords summaries, adopt foreman contract by reference (never read source, never self-approve, state in MCP); full embodiment unchanged for non-lead sessions — PR #49 → develop
+
 ## 2026-11-11
 
 - docs(skills): agent-optimize Q9/Q10 owner rulings — tier A every-agent-pays clause (over-ceiling + concern-test-fail + no header, or a doc/pointer routes agents there — keeps A reachable in squash-merged repos, ISS-025 closed) + § Metrics canonical execution pinned to `scripts/audit-metrics <repo> --format md` (tested source of truth; per-metric shell lines → § Appendix with a mandatory test-run verify gate) — direct to develop
