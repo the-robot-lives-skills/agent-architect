@@ -111,9 +111,9 @@ steps:
       PubSub_FetchAll -> act only on seq > per-channel high-water -> record
       findings to ticket/room -> PubSub_Ack drained channels -> checkpoint
       high-water seqs. Pong every Notify ping (Notify pong_to:<id>) in-round.
-      Assignments: handle BOTH the @mention+Notify DM workaround (until
-      AGENTK-189) and the ticket_assigned push (once live) — dedupe by id so
-      a double signal is not acted twice. Full channel contract:
+      Assignments: ticket_assigned push is primary (AGENTK-189, live; fires
+      on create/assign/reassign), fallback = @mention + Notify DM pair.
+      Dedupe by id so a double signal is not acted twice. Full channel contract:
       pubsub-monitor skill.
     output: watchers armed; notifications/channels drained (skipped when no channels named)
 

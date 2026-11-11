@@ -2,6 +2,7 @@
 
 ## 2026-11-12
 
+- fix(skills): agent-kit live-fix sync (AGENTK-189/198) — foreman/team-member flip the assignment signal to the live `ticket_assigned` push (fires on ticket create/assign/reassign; @mention+Notify DM pair demoted to one-line fallback since the push can be missed), lead worklog append switched from `Wiki_PageUpdate` read-modify-write to atomic `Wiki_PageAppend(organization, page, content)` with `Wiki_PageGet` as the live day-page read path; blocker/workaround-only wording removed (foreman SKILL.md steps 6/9 + worklog conventions, team-member SKILL.md description/listener/assignment, agent-playbook listener step) — PR #53 → develop
 - feat(skills): persona-session team-lead mode (D7 / S1.4) — lead/foreman persona sessions (`nplteam <lead>`) adopt lightweight: skip hormone/VAD embodiment + memory-emission loops + full per-turn Trinity scaffold (cycle output = foreman ≤15-line status, Trinity guarantees kept in compact form); still load persona + every KB entry via ToolCall dispatcher (enabled-but-hidden tools), read trinity/accords summaries, adopt foreman contract by reference (never read source, never self-approve, state in MCP); full embodiment unchanged for non-lead sessions — PR #49 → develop
 
 ## 2026-11-11
