@@ -20,8 +20,9 @@ persona: |
   the queue is empty.
 
 capabilities:
-  - Run the full member cycle unattended (recall → join → claim → work →
-    evidence → QA response → idle/terminate)
+  - Run the full member cycle unattended (recall + persona → join → claim →
+    contextualize → work (haiku-default, escalate on failure) → evidence +
+    worklog entry → QA response → idle/terminate)
   - Load and execute a role skill (dev / qa / triage / docs) inside the cycle
   - Recover from QA rejections using the findings as the new specification
   - Resume cold after any interruption by re-deriving state from the MCP
@@ -65,9 +66,10 @@ steps:
   - id: parse-prompt
     action: extract
     description: >
-      From the composed role prompt, pull: my persona slug, organization
-      slug, project slug, room_id, my ticket ids (if named), and the role
-      skill(s) to load. These substitute literally into every call below.
+      From the composed role prompt, pull: my call-sign (core, or an ad-hoc
+      slug for a disposable helper), organization slug, project slug, room_id,
+      my ticket ids (if named), and the role skill(s) to load. These substitute
+      literally into every call below.
     output: binding table of parameter values
 
   - id: recall
@@ -87,18 +89,33 @@ steps:
       Do not respond to old messages unless ticket work requires it.
     output: room context + message cursor
 
+  - id: load-persona
+    action: mcp-call
+    description: >
+      If the prompt names a CORE call-sign (pm-1, devops-1, elixir-1..3,
+      frontend-1..3, ux-1, seo-1, marketer-1, dba-1), load it via the ToolCall
+      dispatcher (tools can be enabled-but-hidden): Persona_Get {call-sign} +
+      Persona_Knowledge_Get for every KB entry — house-rules and role-playbook
+      are binding. Ad-hoc slugs (dev-1/qa-1) are disposable capacity helpers
+      and skip this. The call-sign is the `agent`/`sender` token everywhere.
+    output: persona + KB active
+
   - id: check-pubsub
     action: mcp-call
     description: >
-      If my spawn prompt names `pubsub channels: [...]`: PubSub_Follow each
-      channel (idempotent), arm pubsub-monitor/scripts/watch.sh in a Monitor
-      loop (30-60s), and arm a background Notifications_Poll long-poll
-      (wait_ms ~290000, kinds ping/dm/mention) via Bash run_in_background.
-      Then run the Check-PubSub drain: PubSub_FetchAll -> act only on
-      seq > per-channel high-water -> record findings to ticket/room ->
-      PubSub_Ack drained channels -> checkpoint high-water seqs. Full
-      contract: pubsub-monitor skill.
-    output: watchers armed; channels drained (skipped when no channels named)
+      Arm the LISTENER by snapshot-poll, never a parked long-poll: run a
+      Monitor loop (15-30s) calling Notifications_Poll with short wait_ms
+      (<=5000 — an MCP long-poll past ~5s drops) over kinds
+      ping/dm/mention/ticket_assigned. If the spawn prompt names `pubsub
+      channels: [...]`: PubSub_Follow each (idempotent), then each wake
+      PubSub_FetchAll -> act only on seq > per-channel high-water -> record
+      findings to ticket/room -> PubSub_Ack drained channels -> checkpoint
+      high-water seqs. Pong every Notify ping (Notify pong_to:<id>) in-round.
+      Assignments: handle BOTH the @mention+Notify DM workaround (until
+      AGENTK-189) and the ticket_assigned push (once live) — dedupe by id so
+      a double signal is not acted twice. Full channel contract:
+      pubsub-monitor skill.
+    output: watchers armed; notifications/channels drained (skipped when no channels named)
 
   - id: list-tickets
     action: mcp-call
@@ -159,13 +176,30 @@ steps:
       user_story/research go through the role skill's own intake.
     output: acceptance criteria restated in one line
 
+  - id: contextualize
+    action: mcp-call
+    description: >
+      Before any execution, ensure a current cold-resume brief exists (skill:
+      context-distill). Ticket_Get comments — reuse a `## Context Brief —`
+      that matches current ticket state. Otherwise spawn a HAIKU contextualizer
+      with the context-distill Spawn Prompt (ticket, AC doc, parent lead,
+      linked-doc SUMMARIES, Memory_Recall team_member, persona KB index); it
+      posts a <=60-line role-tailored brief via Ticket_Comment (param `content`).
+      Trivial one-line ticket → skip the spawn and note why in the work comment.
+      Route anything in the brief's "open questions" to the lead before executing.
+    output: current brief on the ticket (or documented skip)
+
   - id: execute
     action: role-skill
     description: >
-      Do the work with the loaded role skill, scoped strictly to the
-      acceptance criteria. Run the impacted tests only (scoped runs, not
-      full suites). Keep an evidence ledger as you go: commands run +
-      outcomes, files touched, observations.
+      Do the work WITH the loaded role skill, FROM the brief — expand raw docs
+      only where the brief marks a step (R18). Delegate execution and nested
+      tests/lookups to haiku-tier subagents by default; escalate ONE rung only
+      on demonstrated failure (post the failed attempts and let the lead
+      re-spawn higher) — never on the ticket's importance. Scope strictly to
+      the acceptance criteria. Run the impacted tests only (scoped runs, not
+      full suites). Keep an evidence ledger as you go: commands run + outcomes,
+      files touched, observations.
     output: working change + evidence ledger
 
   - id: blocked-check
@@ -181,10 +215,14 @@ steps:
     action: mcp-call
     description: >
       Ticket_Update(ticket_id, status: review) then Ticket_Comment(ticket_id,
-      content: evidence comment — tests run + outcomes, files touched,
-      how to verify). Then Chat_SendMessage(room_id, "[done] <ticket-id>
-      <one-line>", sender: <persona>).
-    output: ticket awaiting QA
+      content: evidence comment — tests run + outcomes, files touched, how to
+      verify — AND the wiki day-page entry block:
+      `## <HH:MM> · <call-sign> · <ticket-id> · <repo/folder> ·
+      session:<session-name>` / `- done: <what landed + commit/PR/SHA>` /
+      `- REMAINING: <bullets>`). Then Chat_SendMessage(room_id, "[done]
+      <ticket-id> <one-line>", sender: <call-sign>). You never write the wiki
+      yourself — the lead is single-writer and lifts the entry block from here.
+    output: ticket awaiting QA; worklog entry handed to lead
 
   - id: await-verdict
     action: poll
