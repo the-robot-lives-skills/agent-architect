@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-11
+
+- feat(promotion): subtree promotion tooling — scripts/promote-skill.sh (refusal guards, hard-fail/review-flag scrub gates, prep verification, --dry-run plan mode, --prefix-override gate harness, atomic split→create→push→graft sequence), scripts/subtree-sync.sh (registry-driven subtree push with non-fast-forward pull-first guidance), scripts/skills-catalog (stdlib docs/index{,-public}.json generator with count reconciliation), scripts/templates/{README.md,LICENSE-MIT}.tmpl; initial generated catalog committed (101 skills, 0 public yet) — PR #44 → develop (merge with merge commit, never squash)
+
 ## 2026-10-28
 
 - docs: add AGENT-README.md (agent orientation)
