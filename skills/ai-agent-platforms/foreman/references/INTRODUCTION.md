@@ -46,4 +46,6 @@ The foreman is the topmost team-lead skill for an autonomous multi-agent softwar
 4. `references/team-framework.md` — topology patterns + spawn-prompt composition (when standing up a team).
 5. `references/context-discipline.md` — budgets + teardown loop (before long autonomous runs).
 6. `references/worked-example-therobotdrafts-cycle.md` — one full cycle end to end with real tool-call shapes.
-7. `assets/instructions/*.md` — the role templates you will compose spawn prompts from.
+7. `references/planning-poker.md` — estimation rounds (before assigning any un-estimated ticket).
+8. `references/decomposition.md` — splitting >5-pt items + complexity→tier routing (before electing assignees).
+9. `assets/instructions/*.md` — the role templates you will compose spawn prompts from.

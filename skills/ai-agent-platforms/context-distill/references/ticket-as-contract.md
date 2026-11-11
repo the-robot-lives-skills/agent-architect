@@ -75,8 +75,12 @@ Every subtask carries, in its description lead zone:
 - **Top-level `story_points` / `estimate` params on `Ticket_Update` are silent
   no-ops** — they return success and persist nothing. Never trust a success
   payload: estimate your writes through `custom_fields` only.
-- Poker (S2.2) is the scoring ritual; until it lands, the lead sets estimates
-  directly and says so in the ticket.
+- Poker (S2.2) is the scoring ritual — landed as
+  `foreman/references/planning-poker.md`: ≥3-member fibonacci votes on the
+  `poker-<project>` PubSub channel, median tally, consensus recorded through
+  this section's rules. On a roster too small for quorum, the lead sets
+  estimates directly and says so in the ticket (rounds are why the roster may
+  grow on demand).
 
 ## 6. `custom_fields` is REPLACE, not merge
 
@@ -148,17 +152,34 @@ Verified against the live endpoint during E0/E1 (re-corrected memory
   listing — reach them via the `ToolCall` dispatcher; a missing tool from
   `ToolSearch` is not a missing capability.
 
-## 11. Follow-up stubs (deliberately NOT built here)
+## 11. Follow-up stubs — now landed
 
-- **poker-ritual (plan S2.2, own ticket):** estimation round on a PubSub
-  channel — lead posts the candidate scope, ≥3 members vote fibonacci within
-  a window, lead tallies (median or disclosed rule), records
-  `custom_fields.estimate`, decomposes anything >5 before assignment. Open
-  spec questions: vote-cast format on the channel; tie-break rule; quorum
-  when the team is smaller than 3.
-- **decomposition-playbook (plan S2.3, own ticket):** how to split a >5-pt
-  story — by AC criterion, by artifact touched, by interface seam; how the
-  role-lead adds capacity/complexity notes and elects the tier
-  (principal→staff→senior→engineer down from planning weight). Open spec
-  questions: re-poker after split? subtask-vs-story boundary when a piece
-  needs its own AC doc.
+Both E2 siblings of this convention are defined as foreman references; this
+section records where they resolved the questions left open here.
+
+- **poker-ritual (plan S2.2) → `foreman/references/planning-poker.md`.**
+  Estimation rounds on the durable `poker-<project>` PubSub channel
+  (`PubSub_Publish`/`Follow`/`FetchChannel`/`Ack`, existing tools only): lead
+  posts round-open with the item list; ≥3 distinct members vote fibonacci
+  1/2/3/5/8 (8 = "decompose me"); lead tallies by median (between-ladder
+  rounds up), one discussion round on spread ≥2, disclosed lead/principal
+  call after; consensus lands here via §5 (`custom_fields.estimate` TEXT)
+  and §6 (full key set, re-Get diff). Open questions resolved: vote-cast
+  format = one JSON `vote` message per voter per item (§3); tie-break =
+  median-round-up → discussion → disclosed call (§4); quorum <3 = grow the
+  roster on demand, else lead-direct estimate marked no-quorum (§5.4).
+  Anything >5 goes to decomposition before assignment — never assigned as-is.
+- **decomposition-playbook (plan S2.3) → `foreman/references/decomposition.md`.**
+  Lead/principal splits >5-pt items along AC-criterion / artifact-touched /
+  interface-seam axes into contract-shaped ≤5-pt children (plain lead, AC
+  carried down, parent big-picture copy-forward, `parent_id`); the role-lead
+  posts a capacity/complexity note before electing the assignee, and
+  complexity routes to seniority/tier (architectural→principal/fable,
+  complex→staff/opus, moderate→senior/sonnet, routine and easy-but-long→
+  engineer/haiku, delegated down). Escalation on demonstrated failure
+  bubbles one rung up. Open questions resolved: no re-poker after a split
+  (lead prices children directly; a new round covers only ≥2-member disputes);
+  subtask-vs-story boundary = a child needs its own AC doc when its Done is
+  externally verifiable beyond the parent's steps (§3.1). Validation of a
+  full round on a real epic is AC2.2 — the ritual and playbook are defined
+  now, exercised on the next live estimation batch.

@@ -72,7 +72,7 @@ The foreman runs this loop once per cycle (autonomous tick or user "run a cycle"
 3. **Pull board.** `Ticket_List` (organization, project, status `open` + `review`). Optionally `Chat_ListMessages` with `after=<last-seen>` for the incremental delta.
 4. **Delta.** Diff current board vs. last known state: newly-open, newly-review, stuck-in-review, unclaimed, blocked. No prior state? This cycle's board IS the baseline — reconstruct from ticket comments.
 5. **Audit the QA gate.** For each `review` ticket: did a QA member act this cycle (qa-approved/qa-rejected comment)? Approvals → verify `status=done` + approval comment exist. Tickets in `review` with no QA action ≥1 cycle → spawn/refresh a QA member (skill: sdet-engineer). Stuck ≥2 cycles → escalate to user (see `escalate-blocked`).
-6. **Assign open work.** For each unassigned `open` ticket: pick role (dev bug/task/user_story → dev member; user report → triage member; docs → technical-writer), `Ticket_Update` assignee if pre-assigning or leave claim-on-spawn, then spawn/refresh a member with a composed role prompt (template from `assets/instructions/` + ticket id + project slug + framework-contract excerpt + `pubsub channels: [...]` from the roster). Update tickets blocked > 1 cycle: re-scope, split, or block with a comment.
+6. **Assign open work.** Estimate gate first (plan E2): an unassigned ticket with no `custom_fields.estimate` goes through a poker round (`references/planning-poker.md`) before any spawn; anything closing >5 pts is split via the decomposition playbook (`references/decomposition.md`) — no >5-pt ticket is assignable, and the role-lead's capacity/complexity note precedes each assignment. Then for each open ticket that has a ≤5-pt estimate: pick role (dev bug/task/user_story → dev member; user report → triage member; docs → technical-writer), `Ticket_Update` assignee if pre-assigning or leave claim-on-spawn, then spawn/refresh a member with a composed role prompt (template from `assets/instructions/` + ticket id + project slug + framework-contract excerpt + `pubsub channels: [...]` from the roster). Update tickets blocked > 1 cycle: re-scope, split, or block with a comment.
 7. **Roster + watchdog.** Write/update the `team-roster-<project>` MCP instruction record (format: `pubsub-monitor/assets/roster-template.yaml`) whenever a member is spawned or retired (slug, role_template, pubsub channels, spawn_args). Keep `pubsub-monitor/scripts/watchdog.sh` armed in a Monitor loop at the roster's `watchdog_interval_min`; on `member_offline` events with strikes >= 2, relaunch via the spawn formula (the member's `role_template` + its `pubsub channels: [...]` literal) — never message the stopped member itself. Roster drift guard: cross-check recent `[idle]` tags before relaunching — a cleanly-retired member is NOT relaunched; fix the roster record instead.
 8. **Tear down idle members.** Any member that posted `[idle]` (qa-approved ticket + no next assignment) is done — do not message it again. A FRESH member is spawned next cycle; zero accumulated context is the anti-bloat mechanism.
 9. **Report ≤15 lines.** Emit the cycle status: board counts (open/review/done), moved tickets, spawned/retired members, escalations, `watchdog: armed|down`. Nothing else.
@@ -155,6 +155,8 @@ flowchart TD
 | Exact npl-mcp tool reference (Session, Ticket, Chat, Notify, Memory, Instruction, discovery) + status ladder + message tags | `references/npl-mcp-protocol.md` |
 | Context budgets; the `[idle]`/teardown loop; what never enters foreman context; compaction-by-reconstruction | `references/context-discipline.md` |
 | End-to-end worked cycle (bootstrap → 3 tickets → QA reject/approve → idle teardown → 8-line status) | `references/worked-example-therobotdrafts-cycle.md` |
+| Run a planning-poker estimation round (PubSub channel, fibonacci votes, median tally, ≤5-pt assignability gate) | `references/planning-poker.md` |
+| Split a >5-pt item into contract-shaped ≤5-pt children + complexity→tier assignee election | `references/decomposition.md` |
 | Role spawn-prompt templates (sdlc-handoff, qa-review, dev-implement, triage-report) | `assets/instructions/*.md` |
 | Team roster + ticket-board tracking template | `assets/project-tracker.md` |
 | Member pubsub watching (Follow/FetchAll/Ack, ping/pong, watcher scripts, roster format) | `pubsub-monitor` (sibling skill) |
@@ -182,6 +184,8 @@ foreman/
 │   ├── team-framework.md                       # deriving multi-member teams
 │   ├── npl-mcp-protocol.md                     # exact tobor MCP tool reference
 │   ├── context-discipline.md                   # context budgets + teardown loop
+│   ├── planning-poker.md                       # estimation rounds on PubSub (S2.2)
+│   ├── decomposition.md                        # >5-pt splits + tier routing (S2.3)
 │   └── worked-example-therobotdrafts-cycle.md  # full worked cycle
 ├── assets/
 │   ├── instructions/
