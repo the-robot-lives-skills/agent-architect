@@ -803,6 +803,13 @@ skills:
     providers: [claude, codex, grok]
     category: infrastructure
 
+  agent-optimize:
+    path: skills/infrastructure-systems/agent-optimize
+    tags: [agents, code-quality, refactoring, documentation, audit, developer-experience]
+    work_types: [infra, feature-dev, docs]
+    providers: [claude, codex, grok]
+    category: infrastructure
+
 
 agents:
   nb:
