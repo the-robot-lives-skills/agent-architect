@@ -2,6 +2,7 @@
 
 ## 2026-11-11
 
+- feat(skills): new skill context-distill (ai-agent-platforms) — contextualizer contract (E2: assignee spawns haiku subagent before execution; ≤60-line role-tailored brief posted as Ticket_Comment{content}; summaries-not-whole-docs; cold-resume artifact; dry-run AGENTK-193 economics ~60 vs ~400 lines ≈6–7x) + references/ticket-as-contract.md convention (≤5-pt hierarchy, plain-English lead + `---`, AC-doc double-link, custom_fields.estimate TEXT + replace-all rule, blocks/blocked_by/relates_to, live-param field notes; poker-ritual S2.2 + decomposition-playbook S2.3 stubbed as follow-ups) — PR #46 → develop
 - feat(promotion): subtree promotion tooling — scripts/promote-skill.sh (refusal guards, hard-fail/review-flag scrub gates, prep verification, --dry-run plan mode, --prefix-override gate harness, atomic split→create→push→graft sequence), scripts/subtree-sync.sh (registry-driven subtree push with non-fast-forward pull-first guidance), scripts/skills-catalog (stdlib docs/index{,-public}.json generator with count reconciliation), scripts/templates/{README.md,LICENSE-MIT}.tmpl; initial generated catalog committed (101 skills, 0 public yet) — PR #44 → develop (merge with merge commit, never squash)
 - feat(skills): new skill electron-app-engineer (native-apps-games) — principal Electron UX+dev, full lifecycle, cross-platform; gate 65/65 + 8.80/10
 

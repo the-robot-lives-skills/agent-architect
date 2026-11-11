@@ -141,6 +141,14 @@ skills:
     notes: "Base operating contract for foreman-spawned fleet members: member cycle, ticket/chat/memory protocols, context hygiene"
     category: agents
 
+  context-distill:
+    path: skills/ai-agent-platforms/context-distill
+    tags: [agents, multi-agent, context, memory, tobor, coordination]
+    work_types: [agents, planning, feature-dev]
+    providers: [claude, codex, grok]
+    notes: "Contextualizer contract: assignee spawns a haiku subagent to distill ticket+AC+memory into a ≤60-line brief posted as a Ticket_Comment; ticket-as-contract convention reference"
+    category: agents
+
   pubsub-monitor:
     path: skills/infrastructure-systems/pubsub-monitor
     tags: [agents, multi-agent, pubsub, tobor, notifications, monitoring]

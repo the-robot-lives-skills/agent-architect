@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-11-11T14:17:00+07:00",
-  "source": "the-robot-lives/skills@97d27cd",
+  "generated_at": "2026-11-11T22:03:45+07:00",
+  "source": "the-robot-lives/skills@affe094",
   "categories": [
     {
       "id": "passive-income",
@@ -259,6 +259,22 @@
         "security",
         "quality",
         "audit"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "name": "context-distill",
+      "category": "agents",
+      "description": "Turn an assigned ticket into a \u226460-line role-tailored context brief BEFORE execution: the assignee spawns a haiku contextualizer subagent that reads the ticket, its AC doc, the parent big-picture, linked-doc summaries, and team_member memory, then posts the brief as a Ticket_Comment \u2014 a durable cold-resume artifact the executor works from instead of raw docs.",
+      "repo_url": null,
+      "visibility": "private",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "context",
+        "memory",
+        "tobor",
+        "coordination"
       ],
       "status": "coming-soon"
     },
@@ -708,6 +724,22 @@
         "wrangler",
         "cli",
         "infra"
+      ],
+      "status": "coming-soon"
+    },
+    {
+      "name": "agent-optimize",
+      "category": "infrastructure",
+      "description": "Audit and optimize a codebase for AI-agent development: split oversized mixed-concern files, organize code so each file is a self-sufficient edit target, add inline per-file context headers declaring what each file works with, and keep project docs (layout, schema, architecture, threat model, doc pointers) fresh.",
+      "repo_url": null,
+      "visibility": "private",
+      "tags": [
+        "agents",
+        "code-quality",
+        "refactoring",
+        "documentation",
+        "audit",
+        "developer-experience"
       ],
       "status": "coming-soon"
     },
