@@ -9,7 +9,7 @@ Prompts are not portable by default. Structure, system-prompt placement, delimit
 | Family | Structure preference | System prompt | Delimiting | Notes |
 |---|---|---|---|---|
 | Claude (Anthropic) | Long, explicit, well-sectioned; XML-style tags honored strongly | First-class top-level system parameter (not a role message) | XML tags (`<doc>`, `<instructions>`) are the idiomatic fence | Follows multi-step instructions verbatim; over-long preambles dilute — put critical constraints last or repeat at close |
-| OpenAI GPT family | Markdown headings + numbered steps | `system`/`developer` role message | Markdown fences, triple-quotes, JSON blocks | Developer/system instructions outrank user; function/tool schemas consume attention — keep them tight |
+| OpenAI GPT family | Markdown headings + numbered steps | `system`/`developer` role message | Markdown code blocks, triple-quotes, JSON blocks | Developer/system instructions outrank user; function/tool schemas consume attention — keep them tight |
 | Gemini (Google) | Structured sections, explicit role labels | `system_instruction` field | Markdown + XML both accepted | Sensitive to instruction ordering; prefers examples early |
 | Qwen / GLM / DeepSeek (open, CN-lineage) | Dense structured prompts; strong on Chinese+English mixed instructions | System role or template slot per chat template | Chat-template control tokens (`<|im_start|>` family) | Check the model's chat template — raw-text prompts bypass trained formatting and degrade sharply |
 | Llama / Mistral (open, community) | Compact, directive | Chat-template system slot | Template-mandated tokens | Smaller variants drift without few-shot anchors; keep prompts short and examples concrete |

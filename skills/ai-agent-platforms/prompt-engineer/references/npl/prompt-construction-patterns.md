@@ -21,7 +21,7 @@ guidance and anti-patterns. Assumes familiarity with
 | Non-negotiable rule (sparingly — 1-2 per prompt max) | `🎯` |
 | Define a reusable output shape | `⌜🧱 template⌝` special section or `type="template"` prompt-section |
 | Formal grammar / API shape | `type="syntax"` prompt-section (`X := ...`) |
-| Algorithm spec | `type="alg"` / `alg-pseudo` / ```` ```alg-* ```` fences |
+| Algorithm spec | `type="alg"` / `alg-pseudo` / ```` ```alg-* ```` fenced blocks |
 | Mathematical/logical constraint | `type="logic"` / `symbolic-latex` / ```` ```proof ```` |
 | Set the task's response mode | prefix (`🖥️➤`, `📄➤`, `🏷️➤`, …) |
 | Inline control (table shape, todo, ID gen, note) | directives (`⟪▦: …⟫`, `⟪⬜: …⟫`, …) |

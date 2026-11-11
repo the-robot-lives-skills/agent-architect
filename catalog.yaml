@@ -509,6 +509,14 @@ skills:
     notes: "Full-lifecycle prompt engineering — author NPL-syntax prompts (NPLLoad/NPLSpec preambles), compress/restyle with measured loss, per-file variant convention, eval scoring, model tuning, security hardening; not skill-engineer or MCP implementation"
     category: agents
 
+  npl-author:
+    path: skills/ai-agent-platforms/npl-author
+    tags: [npl, agents, prompts, prompt-engineering, llm, syntax, personas]
+    work_types: [agents, meta, prompt-dev]
+    providers: [claude, codex, grok]
+    notes: "Author NPL agent definitions — element selection (use/avoid per component), declarations, boot blocks via npl-mcp NPLLoad/NPLSpec with live-verified ids, 9 task-category cookbooks incl. living agent, id+glyph lint script, frontiers; not general prompt eval/compression (prompt-engineer) or agent architecture (agent-architect)"
+    category: agents
+
   media-generator:
     path: skills/content-services/media-generator
     tags: [media, prompts, images, generation]

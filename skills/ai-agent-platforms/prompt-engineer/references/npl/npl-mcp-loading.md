@@ -14,15 +14,19 @@ blocks for the syntax elements your prompt actually uses.
 
 ---
 
-## The eight loadable section families
+## The seven loadable section families
 
 Both tools address components by the same taxonomy:
 
 `syntax` · `declarations` · `directives` · `prefixes` · `prompt-sections` ·
-`special-sections` · `pumps` · `fences`
+`special-sections` · `pumps`
 
 Within a family, individual components are addressable by name
-(e.g. `syntax#placeholder`, `pumps#npl-intent`, `pumps#chain-of-thought`).
+(e.g. `syntax#placeholder`, `pumps#intent-declaration`, `pumps#chain-of-thought`).
+Aliases (short forms like `pumps#cot` ≡ `pumps#chain-of-thought`) resolve on
+servers ≥ wave 1 — prefer the canonical id. `instructional:` entries (e.g.
+`pumps#pump-ordering`) load only when named explicitly; whole-section loads
+exclude them.
 See [npl-syntax-reference.md](npl-syntax-reference.md) for what each family
 contains.
 
@@ -46,7 +50,7 @@ preamble into a system prompt.
 ```text
 term     := ["-"] section [ "#" component ] [ ":" "+" priority ]
 section  := syntax | declarations | directives | prefixes |
-            prompt-sections | special-sections | pumps | fences
+            prompt-sections | special-sections | pumps
 ```
 
 **Examples:**
@@ -113,7 +117,7 @@ extensions, documentation.
 
 | Param | Type | Meaning |
 |---|---|---|
-| `components` | list (empty = all conventions) | Each item: `spec` string (e.g. `"syntax:*"`, `"pumps:npl-intent,chain-of-thought"`), optional `component_priority` (default 0), `example_priority` (default 0) |
+| `components` | list (empty = all conventions) | Each item: `spec` string (e.g. `"syntax:*"`, `"pumps:intent-declaration,chain-of-thought"`), optional `component_priority` (default 0), `example_priority` (default 0) |
 | `rendered` | list | Component specs already rendered elsewhere — excluded from output but treated as known |
 | `concise` | bool (default true) | Brief descriptions |
 | `xml` | bool (default false) | XML tags for examples instead of fenced code blocks |
@@ -123,14 +127,14 @@ extensions, documentation.
 **Spec-string forms:**
 
 - `"syntax:*"` — whole family
-- `"pumps:npl-intent,chain-of-thought"` — named components within a family
+- `"pumps:intent-declaration,chain-of-thought"` — named components within a family
 
 **When to set flags:**
 
 - `extension: true` — when the block customizes NPL conventions for a project
   (pairs with `⌜extend:NPL@1.0⌝` declarations)
 - `xml: true` — when fenced code blocks would collide with surrounding
-  markdown fences
+  markdown code blocks
 - `rendered` — same dedup role as `NPLLoad.skip`, for multi-block assembly
 
 ---

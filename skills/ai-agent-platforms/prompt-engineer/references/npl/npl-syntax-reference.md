@@ -18,7 +18,6 @@ families** (these exact names are what the NPL MCP service loads):
 | `prompt-sections` | `<npl-prompt-section type="...">` tagged content blocks |
 | `special-sections` | Highest-precedence framework control blocks |
 | `pumps` | Reasoning/self-assessment blocks (`<npl-cot>`, `<npl-ref>`, …) |
-| `fences` | ```` ```alg ````-style fenced specs (proof, annotation, algorithms) |
 
 ---
 
@@ -334,7 +333,7 @@ Tagged content containers: `<npl-prompt-section type="...">`.
 - `type="logic"` — propositional/predicate logic (`∀x (Human(x) → Mortal(x))`)
 - `type="higher-order-logic"`
 - `type="symbolic-latex"` — mathematical instruction in LaTeX
-- ```` ```proof ```` fences — Given / To Prove / numbered steps with justifications
+- ```` ```proof ```` fenced form — Given / To Prove / numbered steps with justifications — load `prompt-sections#formal-proof`
 
 ---
 
@@ -380,22 +379,23 @@ Prefixes declare *mode* for a whole instruction line; directives
 
 ---
 
-## 8. Fences (`fences`)
+## 8. Fenced specifications (served by `prompt-sections`)
 
-Fenced code-block specifications:
+Fenced code-block specifications load from the `prompt-sections` family —
+address them by the component ids below. (Older NPL material grouped them
+under a legacy section alias that was never a served file; servers ≥ wave 1
+resolve that alias to `prompt-sections` — the ids are what you should write.)
 
-| Fence | Purpose |
-|---|---|
-| ` ```alg ` | Structured algorithm specification |
-| ` ```alg-pseudo ` | Pseudocode |
-| ` ```alg-<language> ` | Language-specific implementation |
-| ` ```alg-flowchart ` | Mermaid flowchart of an algorithm |
-| ` ```annotation ` | `original:` / `issues:` / `refinement:` refinement pattern |
-| ` ```annotation-cycle ` | `iteration:` / `focus:` / `changes:` / `validation:` |
-| ` ```proof ` | Formal proof structure |
-| ` ```purpose ` | States the purpose/rationale of a section (used throughout NPL docs) |
-| ` ```example ` | Full thread example (system/user/assistant roles) |
-| ` ```mermaid ` | Mermaid diagrams (used inside `<npl-poa>`) |
+| Fence | Load id | Purpose |
+|---|---|---|
+| ` ```alg ` | `prompt-sections#alg-prompt-section` (`type="alg"`) | Structured algorithm specification |
+| ` ```alg-pseudo ` | `prompt-sections#alg-pseudo-prompt-section` | Pseudocode (`BEGIN ... END`) |
+| ` ```alg-<language> ` / ` ```alg-flowchart ` | `prompt-sections#algorithm-specification` | Language-specific implementation / Mermaid flowchart (variants; no catalog examples yet) |
+| ` ```annotation ` / ` ```annotation-cycle ` | `prompt-sections#iterative-annotation` | `original:` / `issues:` / `refinement:` refinement pattern; `iteration:` / `focus:` / `changes:` / `validation:` cycle |
+| ` ```proof ` | `prompt-sections#formal-proof` | Formal proof structure |
+| ` ```purpose ` | — (prose convention in NPL docs; no load id) | States the purpose/rationale of a section |
+| ` ```example ` | `prompt-sections#example-prompt-section` | Full thread example (system/user/assistant roles) |
+| ` ```mermaid ` | `prompt-sections#diagram-prompt-section` | Mermaid diagrams (used inside `<npl-poa>`) |
 
 ---
 
