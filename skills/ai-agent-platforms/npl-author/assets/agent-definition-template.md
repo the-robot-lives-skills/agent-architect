@@ -4,7 +4,7 @@ Copy this, replace every `{curly}` slot, delete sections you aren't using — th
 
 **Two framings, one body.** Claude-Code stub (`{agent-name}.md`, invoked by the harness): frontmatter + sections, **no outer fence**. System-prompt payload (pasted into a larger prompt): same body wrapped `⌜{agent-name}|{type}|NPL@1.0⌝ … ⌞{agent-name}⌟`. Pick per the decision rule in agent-anatomy; body below is common to both.
 
-```markdown
+````markdown
 ---
 name: {agent-name}                    # kebab-case
 description: {one-line purpose + when to invoke}
@@ -31,7 +31,8 @@ reports_to: {controller|user}
 Before your first task, load your conventions **once** (do not reload on later turns):
 NPLSpec(components=[{spec:"pumps:intent-declaration,reflection", example_priority:1},
                     {spec:"prompt-sections:format-prompt-section"},
-                    {spec:"syntax:omission,qualifier"}], concise: true)
+                    {spec:"syntax:omission,qualifier"},
+                    {spec:"special-sections:secure-prompt,runtime-flags"}], concise: true)
 <!-- verified ids only — check against ../references/loader-mechanics.md registry;
      delete every component above you don't actually emit;
      add why-each bullets here if the definition needs self-documentation -->
@@ -64,7 +65,7 @@ Summary: [...:1-2sentences| what changes, for whom]
 preset = minimal                 <!-- escape hatch: suppress visible reasoning -->
 ⌟
 ⌞{agent-name}⌟                   <!-- footer = header name; NO trailing quote (catalog bug) -->
-```
+````
 
 Lean-style alternative (zero-NPL-vocabulary taskers): drop Identity/Loading/pumps entirely; keep Purpose → Commands → Output format → DO/DO-NOT table (the `npl-winnower` pattern). Decision rule in `../references/agent-anatomy.md`.
 

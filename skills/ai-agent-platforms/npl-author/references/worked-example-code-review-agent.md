@@ -20,7 +20,7 @@ Answer recorded before any element was chosen: three human readers, zero parsers
 
 ## Step 2 — Worksheet: candidate → keep/drop
 
-Ran every candidate through `../assets/element-selection-worksheet.md`. Kept 8 ids, dropped the rest:
+Ran every candidate through `../assets/element-selection-worksheet.md`. Kept 9 ids, dropped the rest:
 
 | Candidate | Load id | Verdict | Why |
 |---|---|---|---|
@@ -60,11 +60,11 @@ Claude-Code subagent file or system-prompt payload? The ask says "posts findings
 
 ## Step 5 — Boot block (and one trim before it)
 
-The first shortlist (Step 2 keeps + mode-of-thought + note + todo-task) was probed live: ~700 rendered lines, est 9–11k tokens — outside the band. After the three gate-drops above, the shipped block is 8 component ids.
+The first shortlist (Step 2 keeps + mode-of-thought + note + todo-task) was probed live: ~700 rendered lines, est 9–11k tokens — outside the band. After the three gate-drops above, the shipped block is 9 component ids.
 
 ## Step 6 — Verify gate
 
-1. **Id lint:** `python3 scripts/check-npl-ids.py references/worked-example-code-review-agent.md` → exit 0 (clean).
+1. **Id lint:** `python3 scripts/check-npl-ids.py references/worked-example-code-review-agent.md --conventions <npl-conventions-dir>` → exit 0 (clean).
 2. **Live NPLSpec** (read-only, tobor NPL MCP, 2026-11-11) — exactly the call the definition ships:
 
    ```
@@ -76,7 +76,7 @@ The first shortlist (Step 2 keeps + mode-of-thought + note + todo-task) was prob
    ], concise: true)
    ```
 
-   Observed: rendered framed `⌜NPL@1.0⌝ … ⌞NPL@1.0⌟` with all 8 requested components present; deps (placeholder, in-fill, qualifier, size-indicator) auto-resolved in. Size: ~550–650 rendered lines, est **7–8k tokens** — top of the 2–8k band for a set this size, and the unavoidable chunk is the category combined examples, not my components. Accepted for a reviewer; a cheaper agent would cut to intent+reflection like the SKILL.md minimal example.
+   Observed: rendered framed `⌜NPL@1.0⌝ … ⌞NPL@1.0⌟` with all 9 requested components present; deps (placeholder, in-fill, qualifier, size-indicator) auto-resolved in. Size: ~550–650 rendered lines, est **7–8k tokens** — top of the 2–8k band for a set this size, and the unavoidable chunk is the category combined examples, not my components. Accepted for a reviewer; a cheaper agent would cut to intent+reflection like the SKILL.md minimal example.
 3. **Traceability:** every 🔒 floor and checklist rule above appears in the definition below; nothing shipped un-gated.
 
 Glyph check note (the trap this authoring pass exists to catch): id probes confirm components load, *not* that a glyph is real. Every marker used below — `⟪ ⟫`-free as decided, `[___| …]`, `[...:1sentence| …]`, `⌜🔒 … ⌟`, `⌜🏳️ … ⌟`, `🎯`, `⌞name⌟` — was read off the `syntax:` lines of the catalog (directives/prefixes/syntax/special-sections yaml) or the NPLLoad `**Syntax:**` blocks of the pumps probed. Never trust a glyph copied from memory.
@@ -253,7 +253,7 @@ rubric:
 ## What this example is really teaching
 
 The final set has zero directives, zero prefixes, and zero persona pumps — not because reviewers can't
-use them, but because this ask had three named human consumers and no tool surface. The trim from 12 to 8
+use them, but because this ask had three named human consumers and no tool surface. The trim from 12 to 9
 ids happened *at the gate*, after a measured probe, and the sample above shows the rubric number a reader
 can recompute. Copy the shape, re-run the gate on your own ask.
 

@@ -64,7 +64,8 @@ outputs:
         🙋 triage pr-sort
         ## NPL Convention Loading
         Before the first task, load once via NPLSpec — do not reload later turns:
-        NPLSpec(components=[{spec:"pumps:intent-declaration,reflection",example_priority:1}])
+        NPLSpec(components=[{spec:"pumps:intent-declaration,reflection",example_priority:1},
+                            {spec:"special-sections:runtime-flags"}])
         ⌞pr-triage⌟
     - name: "Boot block (standalone)"
       path: "inline in the definition; variants at assets/load-block-template.md"

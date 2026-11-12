@@ -1,6 +1,6 @@
 # Load-Block Template — three verified variants
 
-The `## NPL Convention Loading` block an agent definition ships. Pick ONE primary variant (usually V1) plus V3 only if the agent grows mid-session. All expressions verified live 2026-11-11 against the tobor NPL MCP; behavior and budget: `../references/loader-mechanics.md`. Replace ids ONLY with entries from the live registry; re-lint after editing (`python3 scripts/check-npl-ids.py <file>`).
+The `## NPL Convention Loading` block an agent definition ships. Pick ONE primary variant (usually V1) plus V3 only if the agent grows mid-session. All expressions verified live 2026-11-11 against the tobor NPL MCP; behavior and budget: `../references/loader-mechanics.md`. Replace ids ONLY with entries from the live registry; re-lint after editing (`python3 scripts/check-npl-ids.py <file> --conventions <npl-conventions-dir>`; env `NPL_CONVENTIONS_DIR` is honored if set).
 
 ## V1 — NPLSpec self-boot payload (default for agents with MCP access)
 

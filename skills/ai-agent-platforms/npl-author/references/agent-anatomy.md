@@ -29,7 +29,7 @@ The `declarations` section also renders each of these inside an XML envelope, `<
 | `tool` | simulate an interactive CLI/utility with a repeatable command/response contract | the tool is **real** and callable via MCP — never simulate what you can invoke |
 | `service` | front an external system in prose (GitHub, vector DB, memory store); multi-agent nodes | pretending the simulation authorizes real calls |
 
-A fourth type, `specialist`, appears in `special-sections#agent-declaration` (its `multi-section-agent` example uses `⌜code-reviewer|specialist|NPL@1.0⌝`) and passes that section's regex — but `declarations#agent-declaration`'s detector accepts only `persona|tool|service`. **Ship the three canonical types**; a `specialist` agent validates in one section and fails in the other. Load the typed variants (`declarations#persona-agent-declaration`, `declarations#tool-agent-declaration`, `declarations#service-agent-declaration`) only while *choosing* — they add one slot to the same fence, no new syntax.
+A fourth type, `specialist`, appears in `special-sections#agent-declaration` (its `multi-section-agent` example uses `⌜code-reviewer|specialist|NPL@1.0⌝`). It passes both sections' detectors now — the `declarations#agent-declaration` regex was unified to accept `specialist` as of wave 1 (NPL #114) — but **ship the three canonical types** anyway: pre-wave-1 servers still reject `specialist`, and the typed variants below have no `specialist` slot. Load the typed variants (`declarations#persona-agent-declaration`, `declarations#tool-agent-declaration`, `declarations#service-agent-declaration`) only while *choosing* — they add one slot to the same fence, no new syntax.
 
 ## 🙋 aliases
 

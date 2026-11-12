@@ -140,7 +140,7 @@ intent = on
 ⌞pr-triage⌟
 ```
 
-### Response skeleton (the catalog's `pump-ordering`, inlined because it can't be loaded)
+### Response skeleton (the catalog's `pump-ordering`; loadable by explicit id on wave-1 servers, inlined here for older ones)
 
 `vos-open → hormones → mindread → intent → mode → poa → cot → thought → [work] → thought → vos-close → ref`. Keep the order and drop the pumps you aren't using. Most production agents use `intent → [work] → ref`.
 
@@ -153,7 +153,7 @@ intent = on
 | 3. Frame | Declaration, 🙋 aliases, ⌜🔒⌝ secure block, sections | Skeleton |
 | 4. Express | Sequencing → FSM/alg-pseudo; output → format section; judgment → prose with ⟪📖⟫ reasons | Body |
 | 5. Wire | Boot block from the shortlist: NPLSpec for the payload; add deps NPLLoad won't resolve | Load block |
-| 6. Gate | `scripts/check-npl-ids.py <file>`; one live NPLSpec of the block; size check | Verified agent |
+| 6. Gate | `scripts/check-npl-ids.py <file> --conventions <npl-conventions-dir>` (env `NPL_CONVENTIONS_DIR` is honored if set); one live NPLSpec of the block; size check | Verified agent |
 
 > Full procedure with yaml steps: [references/agent-playbook.claude-code.md](references/agent-playbook.claude-code.md).
 
@@ -164,7 +164,7 @@ intent = on
 2. Copy [assets/agent-definition-template.md](assets/agent-definition-template.md)
 3. Fill the [element-selection worksheet](assets/element-selection-worksheet.md), and drop every element that has no consumer
 4. Write the boot block from [assets/load-block-template.md](assets/load-block-template.md)
-5. Run `python3 scripts/check-npl-ids.py your-agent.md`
+5. Run `python3 scripts/check-npl-ids.py your-agent.md --conventions <npl-conventions-dir>` (env `NPL_CONVENTIONS_DIR` is honored if set; without it the baked-in registry is used, which goes stale when the spec changes)
 
 ### Convert a plain prompt to NPL
 1. Mark the non-negotiables 🎯 and move them into ⌜🔒⌝
@@ -173,7 +173,7 @@ intent = on
 4. Add `intent` + `reflection` only if someone reads them. See [worked-example-convert-plain-prompt.md](references/worked-example-convert-plain-prompt.md)
 
 ### Audit an existing NPL agent
-1. `python3 scripts/check-npl-ids.py path/to/agent.md` finds dead ids, legacy grammar, and whole-section loads
+1. `python3 scripts/check-npl-ids.py path/to/agent.md --conventions <npl-conventions-dir>` finds dead ids, legacy grammar, and whole-section loads
 2. Check emitted tags against the id/tag table above
 3. Cut pumps with no consumer and add a `runtime-flags` minimal preset
 4. Check [references/catalog-defects.md](references/catalog-defects.md) before copying any catalog example verbatim

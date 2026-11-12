@@ -61,7 +61,7 @@ The pump aliases below resolve on servers ≥ wave 1 (load fine, but prefer cano
 
 1. **Narrow set** — enumerate exactly the components you use. `NPLLoad("pumps#intent-declaration pumps#reflection prompt-sections#format-prompt-section")`. Add the `syntax#…` deps the tool only *lists* for you. This is the default posture.
 2. **Broad-then-narrow** — study a section, then re-load narrowed: `NPLLoad("syntax pumps directives")` <!-- npl-lint:ignore --> → later `NPLLoad("pumps#critical-analysis", skip: ["pumps"])`. Legitimate for author-time exploration only; never ship the broad first call in an agent definition (whole-section = the top source of stale/bloated boot blocks).
-3. **Extension + rendered** — append to a spec already in context without re-rendering what's there: `NPLSpec(components=[{spec:"pumps:plan-of-action"}], extension: true, rendered=[{spec:"pumps:intent-declaration"},{spec:"pumps:reflection"}])`. `rendered` entries are excluded from output but count as known for example selection. Caveat: `rendered` suppresses *component* entries only — the unavoidable category-combined examples re-render anyway (see Budget).
+3. **Extension + rendered** — append to a spec already in context without re-rendering what's there: `NPLSpec(components=[{spec:"pumps:plan-of-action"}], extension: true, rendered: [{spec:"pumps:intent-declaration"},{spec:"pumps:reflection"}])`. `rendered` entries are excluded from output but count as known for example selection. Caveat: `rendered` suppresses *component* entries only — the unavoidable category-combined examples re-render anyway (see Budget).
 
 ## Boot-block patterns
 
