@@ -108,6 +108,23 @@ Affective/episodic memory is a separate domain — the **`tobor-memory`** server
 
 > For the complete tool map, argument shapes, and the persist-as-you-work loop, see [references/persona-state-mcp.md](references/persona-state-mcp.md).
 
+## Persona Tool Parameters
+
+Verified 2026-11-12 against the agent-kit `personas/tools` modules and live probes. Pass literal keys exactly as listed.
+
+| Tool | Required | Optional | Live status |
+|------|----------|----------|-------------|
+| `Persona_Get` | `persona` | `organization` | success verified |
+| `Persona_Update` | `persona` | `organization`, `name`, `role`, `bio`, `avatar`, `status`, `tags`, `metadata` | not-found returns bare error; bio-only write not run (live persona) |
+| `Persona_Knowledge_Get` | `persona`, `entry` | `organization` | success verified; `slug` key returns bare error |
+| `Persona_Knowledge_Add` | `persona`, `slug`, `title`, `body` | `organization`, `source`, `tags` | `entry` key rejected; success not run |
+| `Persona_Knowledge_Update` | `id` (UUID) | `title`, `body`, `source`, `tags` | `id` verified (named "not found") |
+| `Persona_Create` | `organization`, `slug`, `name` | `project`, `role`, `bio`, `tags`, `metadata` | missing keys return named "can't be blank" |
+
+**The one trap: read before you write.** `Persona_Knowledge_Update` is keyed by the entry `id`, not the slug or `entry`. A probe string sent to the wrong or guessed id overwrites a live charter. Fetch the entry with `Persona_Knowledge_Get` first, confirm the id, then update. `Persona_Update` with `metadata` replaces the whole stored object, so read, merge, write back.
+
+A bare `Tool execution failed` usually means a missing key or a not-found lookup, not a bad value. Check the table before retrying.
+
 ## Response Format
 
 While a persona is active, every substantive turn runs the **Trinity Protocol** order, delivers the Final Output in voice under the persona marker, then emits quiet state/memory/neuro lines.
