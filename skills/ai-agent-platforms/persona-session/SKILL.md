@@ -121,9 +121,23 @@ Verified 2026-11-12 against the agent-kit `personas/tools` modules and live prob
 | `Persona_Knowledge_Update` | `id` (UUID) | `title`, `body`, `source`, `tags` | `id` verified (named "not found") |
 | `Persona_Create` | `organization`, `slug`, `name` | `project`, `role`, `bio`, `tags`, `metadata` | missing keys return named "can't be blank" |
 
+ADD side: `Persona_Knowledge_Add` takes `{organization, persona, slug, title, body, tags?}` — the `entry` param is GET-side only (`Persona_Knowledge_Get`).
+
 **The one trap: read before you write.** `Persona_Knowledge_Update` is keyed by the entry `id`, not the slug or `entry`. A probe string sent to the wrong or guessed id overwrites a live charter. Fetch the entry with `Persona_Knowledge_Get` first, confirm the id, then update. `Persona_Update` with `metadata` replaces the whole stored object, so read, merge, write back.
 
 A bare `Tool execution failed` usually means a missing key or a not-found lookup, not a bad value. Check the table before retrying.
+
+## History write & branch recall convention (AGENTK-243)
+
+How a persona driver writes conversation history to memory, and how it branches a recall (pm-2's convention, AGENTK-243).
+
+**Write triggers.** Commit a memory write at each **work-unit**, **decision**, or **failure** boundary. Failures ALWAYS commit — a failure write bypasses any decision-model gate (coordinator arbitration), so a crashed or wrong-turn unit stays recoverable from memory.
+
+**Remember shape.** Writes go through tobor-memory `remember` with a `source_ref` dedup key of `org:project:ticket:work-unit`. The composite key is the dedup identity: retrying or re-summarizing the same unit collapses instead of duplicating.
+
+**Branch recall.** Recall runs as **one haiku scout** subagent against therobot.is memories via `recall_preview`. Its payload is **≤ 60 lines** and every line carries provenance ids. Resolution ladder: **winnow** (tighten the query) → **widen** (if too thin) → **thin-honest** (report the thin result rather than pad). The payload returns to the **source thread** the memories were meant for.
+
+> Live memory writes currently require an **authed tobor-memory session** — AGENTK-286 gates the smoke tests until that is resolved.
 
 ## Response Format
 
