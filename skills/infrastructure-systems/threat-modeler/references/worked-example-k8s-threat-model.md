@@ -1,13 +1,13 @@
 # Worked Example: Kubernetes Web Application Threat Model
 
 **Date:** 2026-05-12
-**Scope:** Full-stack web application deployed on Kubernetes — Next.js frontend, Phoenix API, PostgreSQL, Redis, Infisical secrets, OpenEBS storage, Cloudflare ingress
+**Scope:** Full-stack web application deployed on Kubernetes — Next.js frontend, Phoenix API, PostgreSQL, Redis, a secrets manager, OpenEBS storage, Cloudflare ingress
 **Framework:** STRIDE
 **Risk Appetite:** Balanced
 
 ## System Overview
 
-Acme Dashboard is a multi-tenant SaaS analytics platform. Users authenticate via JWT, interact with a Next.js frontend served through Cloudflare, which proxies requests to a Phoenix API backend. The API reads and writes to PostgreSQL for persistent data and Redis for session caching. The entire stack runs on a self-hosted Kubernetes cluster managed with Helm charts. Secrets are managed by Infisical Operator syncing InfisicalSecret CRDs to Kubernetes Secrets. Storage uses OpenEBS LVM with pre-provisioned PersistentVolumes.
+Acme Dashboard is a multi-tenant SaaS analytics platform. Users authenticate via JWT, interact with a Next.js frontend served through Cloudflare, which proxies requests to a Phoenix API backend. The API reads and writes to PostgreSQL for persistent data and Redis for session caching. The entire stack runs on a self-hosted Kubernetes cluster managed with Helm charts. Secrets are managed by Secrets Manager operator syncing SecretsSync CRDs to Kubernetes Secrets. Storage uses OpenEBS LVM with pre-provisioned PersistentVolumes.
 
 The system handles PII (user email, name, billing info) and business-sensitive analytics data. Regulatory scope includes GDPR (EU users) and SOC2 Type II (enterprise customers).
 
@@ -34,8 +34,8 @@ graph TD
             PG[(PostgreSQL)]
             Redis[(Redis)]
         end
-        subgraph NS_Secrets["infisical-ns namespace"]
-            Infisical[Infisical Operator]
+        subgraph NS_Secrets["secrets-ns namespace"]
+            SM[Secrets Manager operator]
         end
     end
 
@@ -49,7 +49,7 @@ graph TD
     FE -->|REST API / JWT| API
     API -->|TCP 5432| PG
     API -->|TCP 6379| Redis
-    Infisical -->|Syncs K8s Secrets| NS_App
+    SM -->|Syncs K8s Secrets| NS_App
     PG --- OpenEBS
 ```
 
@@ -63,7 +63,7 @@ graph TD
 | Phoenix API | Application server | Application zone | JWT tokens, PII, analytics data, business logic |
 | PostgreSQL | Database | Data zone | All persistent data including PII and credentials |
 | Redis | Cache/session store | Data zone | Session data, cached queries, rate limit counters |
-| Infisical Operator | Secrets sync | Secrets zone | Database credentials, API keys, JWT signing keys |
+| Secrets Manager operator | Secrets sync | Secrets zone | Database credentials, API keys, JWT signing keys |
 | OpenEBS LVM | Storage provisioner | Node-level | Database files, WAL logs |
 
 ### Data Flows
@@ -76,7 +76,7 @@ graph TD
 | Frontend | API | REST calls with JWT | HTTP (cluster internal) | No |
 | API | PostgreSQL | SQL queries with PII | TCP | No (cluster-internal) |
 | API | Redis | Session data | TCP | No (cluster-internal) |
-| Infisical | K8s API | Secret objects | HTTPS (mTLS) | Yes |
+| Secrets Manager | K8s API | Secret objects | HTTPS (mTLS) | Yes |
 
 ### Trust Boundaries
 
@@ -86,7 +86,7 @@ graph TD
 | Cluster Perimeter to App | Ingress <-> Pods | NGINX rate limiting, path-based routing |
 | App to Data | API <-> PostgreSQL/Redis | Network policies, credential-based auth |
 | Namespace Isolation | app-ns <-> data-ns | Kubernetes network policies, RBAC |
-| Secrets Boundary | Infisical <-> Workloads | RBAC on Secret objects, Infisical access policies |
+| Secrets Boundary | Secrets Manager <-> Workloads | RBAC on Secret objects, secrets-manager access policies |
 
 ---
 
@@ -100,7 +100,7 @@ graph TD
 4. **PostgreSQL port 5432** — Accessible within data-ns, credential-protected
 5. **Redis port 6379** — Accessible within data-ns, no authentication by default
 6. **Kubernetes API server** — Cluster management plane
-7. **Infisical webhook** — Secret sync trigger endpoint
+7. **Secrets-manager webhook** — Secret sync trigger endpoint
 
 ### Assets Worth Protecting
 
@@ -125,7 +125,7 @@ graph TD
 
 | Category | Threat | L | I | Risk | Mitigation |
 |----------|--------|---|---|------|------------|
-| Spoofing | Forged JWT allows impersonation of any user | 3 | 5 | Critical | Validate JWT signature, enforce expiration, rotate signing keys via Infisical |
+| Spoofing | Forged JWT allows impersonation of any user | 3 | 5 | Critical | Validate JWT signature, enforce expiration, rotate signing keys via the secrets manager |
 | Tampering | SQL injection modifies database records | 2 | 5 | High | Parameterized queries via Ecto, input validation on all endpoints |
 | Repudiation | User denies performing destructive actions | 3 | 3 | Medium | Structured audit logging with user ID, timestamp, action, and resource |
 | Info Disclosure | Verbose error responses leak stack traces or schema | 4 | 3 | High | Custom error handler in prod, strip internal details from 4xx/5xx responses |
@@ -153,7 +153,7 @@ graph TD
 
 | Category | Threat | L | I | Risk | Mitigation |
 |----------|--------|---|---|------|------------|
-| Spoofing | Unauthenticated access from any pod in data-ns | 4 | 3 | High | Enable Redis AUTH, enforce requirepass via Infisical-managed secret |
+| Spoofing | Unauthenticated access from any pod in data-ns | 4 | 3 | High | Enable Redis AUTH, enforce requirepass via secrets-manager-managed secret |
 | Info Disclosure | Session tokens readable by compromised neighbor pod | 3 | 4 | High | Network policy restricts Redis access to API pods only |
 | Tampering | Attacker modifies cached session to escalate privileges | 2 | 4 | Medium | Sign session data before caching, validate signature on read |
 
@@ -164,10 +164,10 @@ graph TD
 | ID | Threat | Category | L | I | Risk | Status | Owner | Remediation | Target |
 |----|--------|----------|---|---|------|--------|-------|-------------|--------|
 | T-001 | IDOR allows cross-tenant data access | EoP | 3 | 5 | Critical | Open | API Team | Add ownership validation to all data-access functions | 2 weeks |
-| T-002 | JWT signing key compromise enables account takeover | Spoofing | 3 | 5 | Critical | Open | Platform | Rotate JWT keys quarterly via Infisical, add key ID (kid) header | 30 days |
+| T-002 | JWT signing key compromise enables account takeover | Spoofing | 3 | 5 | Critical | Open | Platform | Rotate JWT keys quarterly via the secrets manager, add key ID (kid) header | 30 days |
 | T-003 | Stolen DB credentials from compromised pod | Spoofing | 3 | 5 | Critical | Open | Platform | Network policy restricting PG access + credential rotation schedule | 30 days |
 | T-004 | Verbose API errors leak internal details | Info Disc | 4 | 3 | High | Open | API Team | Custom error handler stripping stack traces in production | 2 weeks |
-| T-005 | Redis unauthenticated access | Spoofing | 4 | 3 | High | Open | Platform | Enable Redis AUTH with Infisical-managed password | 1 week |
+| T-005 | Redis unauthenticated access | Spoofing | 4 | 3 | High | Open | Platform | Enable Redis AUTH with secrets-manager-managed password | 1 week |
 | T-006 | Unbounded API queries cause resource exhaustion | DoS | 3 | 4 | High | Open | API Team | Enforce pagination limits and statement timeouts | 2 weeks |
 | T-007 | No audit logging for destructive operations | Repudiation | 3 | 3 | Medium | Open | API Team | Implement structured audit log with user, action, resource, timestamp | 30 days |
 | T-008 | Unencrypted intra-cluster traffic (Ingress to pods) | Info Disc | 2 | 4 | Medium | Open | Platform | Evaluate service mesh (Linkerd/Istio) for mTLS between pods | 90 days |
@@ -182,13 +182,13 @@ graph TD
 
 1. **T-001: Enforce ownership checks on all data access** — Add a `scope_to_tenant/2` plug to every Phoenix controller action that accesses tenant data. Every query must include `WHERE tenant_id = ^current_tenant_id`. [Effort: Medium]
 
-2. **T-002: Implement JWT key rotation** — Store the JWT signing key in Infisical with a rotation schedule. Include a `kid` (Key ID) header in JWTs so the API can validate tokens signed by the previous key during rotation windows. [Effort: Medium]
+2. **T-002: Implement JWT key rotation** — Store the JWT signing key in the secrets manager with a rotation schedule. Include a `kid` (Key ID) header in JWTs so the API can validate tokens signed by the previous key during rotation windows. [Effort: Medium]
 
-3. **T-003: Restrict PostgreSQL network access** — Deploy a NetworkPolicy in data-ns allowing TCP/5432 ingress only from pods with label `app: phoenix-api` in app-ns. Rotate the database password via Infisical on a 90-day schedule. [Effort: Low]
+3. **T-003: Restrict PostgreSQL network access** — Deploy a NetworkPolicy in data-ns allowing TCP/5432 ingress only from pods with label `app: phoenix-api` in app-ns. Rotate the database password via the secrets manager on a 90-day schedule. [Effort: Low]
 
 ### High (address within 30 days)
 
-4. **T-005: Enable Redis authentication** — Set `requirepass` using an Infisical-managed secret. Update the API Redis client configuration to include the password. [Effort: Low]
+4. **T-005: Enable Redis authentication** — Set `requirepass` using an secrets-manager-managed secret. Update the API Redis client configuration to include the password. [Effort: Low]
 
 5. **T-004: Sanitize error responses** — Implement a Phoenix error view that returns generic messages for 4xx/5xx in production. Log full stack traces server-side only. [Effort: Low]
 

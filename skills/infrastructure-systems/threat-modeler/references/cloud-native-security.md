@@ -1,6 +1,6 @@
 # Cloud-Native Security
 
-Reference guide for threat modeling Kubernetes clusters in self-hosted environments. Assumes Helm-based deployments, OpenEBS LVM storage, Cloudflare ingress/TLS, and Infisical for secrets management.
+Reference guide for threat modeling Kubernetes clusters in self-hosted environments. Assumes Helm-based deployments, OpenEBS LVM storage, Cloudflare ingress/TLS, and a secrets manager for all secrets.
 
 ---
 
@@ -357,23 +357,23 @@ Enabling etcd encryption-at-rest mitigates storage exposure but does not address
 
 | Solution | Pattern | Strengths | Weaknesses |
 |----------|---------|-----------|------------|
-| **Infisical** (CRD) | InfisicalSecret syncs to K8s Secret | GitOps-friendly, auto-rotation, audit trail | Operator dependency, sync latency |
+| **a secrets manager** (CRD) | SecretsSync syncs to K8s Secret | GitOps-friendly, auto-rotation, audit trail | Operator dependency, sync latency |
 | **Vault** (sidecar/CSI) | Agent injects secrets at pod start | Dynamic secrets, lease management | Complexity, HA requirements |
 | **Sealed Secrets** | Encrypted in Git, decrypted in-cluster | GitOps-native, no external dependency | No rotation, key management burden |
 | **External Secrets Operator** | Syncs from any external store to K8s | Multi-provider, standardized CRD | Another operator to manage |
 
-### InfisicalSecret CRD Pattern
+### SecretsSync CRD Pattern
 
-As used in this repository -- secrets are declared as InfisicalSecret CRDs and auto-synced to Kubernetes Secrets by the Infisical operator.
+As used in this repository -- secrets are declared as SecretsSync CRDs and auto-synced to Kubernetes Secrets by the secrets-manager operator.
 
 ```yaml
-apiVersion: secrets.infisical.com/v1alpha1
-kind: InfisicalSecret
+apiVersion: secrets.example.com/v1alpha1
+kind: SecretsSync
 metadata:
   name: my-app-secrets
   namespace: my-namespace
 spec:
-  hostAPI: https://<your-infisical-host>/api  # e.g. https://infisical.noizu.com/api (fleet-specific example)
+  hostAPI: https://<your-secrets-manager-host>/api  # e.g. https://secrets.example.internal/api (fleet-specific example)
   resyncInterval: 60  # seconds
   authentication:
     universalAuth:
@@ -382,8 +382,8 @@ spec:
         envSlug: prod
         secretsPath: /
       credentialsRef:
-        secretName: infisical-machine-identity
-        secretNamespace: infisical-core
+        secretName: secrets-sync-identity
+        secretNamespace: secrets-operator-ns
   managedSecretReference:
     secretName: my-app-k8s-secret
     secretNamespace: my-namespace
@@ -394,7 +394,7 @@ spec:
 
 | Strategy | Mechanism | Downtime Risk |
 |----------|-----------|---------------|
-| Operator resync | `resyncInterval` on InfisicalSecret | Near-zero (pod reads updated Secret on next mount refresh) |
+| Operator resync | `resyncInterval` on SecretsSync | Near-zero (pod reads updated Secret on next mount refresh) |
 | Rolling restart | Update secret, then `kubectl rollout restart` | Brief (rolling update) |
 | Dual-read | Application reads both old and new key during transition | None (application handles) |
 | Sidecar refresh | Vault agent / CSI driver refreshes mounted secrets | None (file-based mounts auto-update) |
@@ -522,7 +522,7 @@ Combined with Cloudflare IP whitelisting, this provides two layers:
 |----------|-----------|----------|
 | Cloudflare Origin CA | 15-year certs issued by Cloudflare | Manual (long-lived) |
 | cert-manager + Let's Encrypt | Automatic ACME challenge | Automatic (90-day) |
-| Infisical-managed certs | Synced via InfisicalSecret CRD | Automatic (resync interval) |
+| Secrets-manager-managed certs | Synced via SecretsSync CRD | Automatic (resync interval) |
 | Manual certs in K8s Secrets | `kubectl create secret tls` | Manual |
 
 ### mTLS Between Services
@@ -672,7 +672,7 @@ Top 20 checks organized by severity. Run `kube-bench` for automated assessment. 
 | 1.2.10 | API server: enable RBAC | Set `--authorization-mode=Node,RBAC` |
 | 1.1.19 | API server: set TLS cert and key | Configure `--tls-cert-file` and `--tls-private-key-file` |
 | 5.3.2 | NetworkPolicies: default deny per namespace | Apply default-deny NetworkPolicy |
-| 5.4.1 | Secrets: prefer external management | Use Infisical/Vault instead of inline Secrets |
+| 5.4.1 | Secrets: prefer external management | Use a secrets manager/Vault instead of inline Secrets |
 | 5.7.4 | Namespace: avoid using `default` | Deploy workloads to named namespaces |
 
 ---
@@ -682,7 +682,7 @@ Top 20 checks organized by severity. Run `kube-bench` for automated assessment. 
 - [Kubernetes Security Documentation](https://kubernetes.io/docs/concepts/security/)
 - [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes)
 - [NIST SP 800-190: Container Security Guide](https://csrc.nist.gov/publications/detail/sp/800-190/final)
-- [Infisical Kubernetes Operator](https://infisical.com/docs/integrations/platforms/kubernetes)
+- Secrets Manager operator docs
 - [Cloudflare Authenticated Origin Pull](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/)
 - [Falco Runtime Security](https://falco.org/docs/)
 - [Sigstore / cosign](https://docs.sigstore.dev/)

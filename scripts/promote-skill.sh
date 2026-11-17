@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # promote-skill.sh — split skills/<category>/<skill> into its own repo in the
-# the-robot-lives-skill org, then adopt it back as a subtree and register it.
+# the-robot-lives-skills org, then adopt it back as a subtree and register it.
 #
 # Usage:
 #   scripts/promote-skill.sh <category>/<skill> [--public|--private] [--dry-run] [--yes] [--prefix-override <dir>]
 #
 # Sequence (real mode, aborts on any failed step):
 #   1. git subtree split --prefix=<prefix> -b split/<skill>
-#   2. gh repo create the-robot-lives-skill/<skill> --<visibility> --description "<desc>"
-#   3. git push git@github.com:the-robot-lives-skill/<skill>.git split/<skill>:main
+#   2. gh repo create the-robot-lives-skills/<skill> --<visibility> --description "<desc>"
+#   3. git push git@github.com:the-robot-lives-skills/<skill>.git split/<skill>:main
 #   4. git rm -r <prefix> + commit (untrack prior to adoption)
 #   5. git subtree add --prefix=<prefix> split/<skill> --squash
 #   6. git branch -D split/<skill>
@@ -21,7 +21,7 @@
 
 set -euo pipefail
 
-ORG="the-robot-lives-skill"
+ORG="the-robot-lives-skills"
 # HARD-FAIL scrub patterns — any hit blocks --public.
 # Brand/host tokens match case-insensitively; the macOS path token /Users/ is
 # case-SENSITIVE so code examples like url: "/users/1" are not false positives.
@@ -36,7 +36,7 @@ info() { printf '%s\n' "$*"; }
 
 usage() {
   cat <<'EOF'
-promote-skill.sh — split skills/<category>/<skill> into its own the-robot-lives-skill repo (subtree).
+promote-skill.sh — split skills/<category>/<skill> into its own the-robot-lives-skills repo (subtree).
 
 Usage:
   scripts/promote-skill.sh <category>/<skill> [--public|--private] [--dry-run] [--yes] [--prefix-override <dir>]
@@ -280,11 +280,13 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   info " 6. git branch -D split/$SKILL"
   info " 7. git diff <sha-before>..HEAD -- $PREFIX (must be empty); append registry line (above)"
   info ""
-  esc() { local s="$1"; s="${s//&/\\&}"; printf '%s' "$s"; }
   info "== README.md preview (rendered from scripts/templates/README.md.tmpl — commit the real file by hand) =="
-  awk -v n="$(esc "$NAME")" -v d="$(esc "$DESC_SENT")" -v u="$(esc "$REPO_URL")" \
-    '{ gsub(/\{\{NAME\}\}/, n); gsub(/\{\{DESCRIPTION\}\}/, d); gsub(/\{\{REPO_URL\}\}/, u); print }' \
-    "$SCRIPT_DIR/templates/README.md.tmpl"
+  # Literal substitution via index/substr — NOT gsub, whose replacement treats
+  # `&` as "the matched text" (corrupted any description containing `&`).
+  awk -v n="$NAME" -v d="$DESC_SENT" -v u="$REPO_URL" '
+    function lit(s, tok, rep,   out, i) { out=""; while ((i = index(s, tok)) > 0) { out = out substr(s, 1, i - 1) rep; s = substr(s, i + length(tok)) } return out s }
+    { line = lit($0, "{{NAME}}", n); line = lit(line, "{{DESCRIPTION}}", d); line = lit(line, "{{REPO_URL}}", u); print line }
+  ' "$SCRIPT_DIR/templates/README.md.tmpl"
   info ""
   info "[dry-run] no changes made"
   exit 0

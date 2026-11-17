@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# subtree-sync.sh — push adopted skill subtrees to their the-robot-lives-skill mirrors.
+# subtree-sync.sh — push adopted skill subtrees to their the-robot-lives-skills mirrors.
 #
 # Usage:
 #   scripts/subtree-sync.sh [all | <category>/<skill>…] [--dry-run]

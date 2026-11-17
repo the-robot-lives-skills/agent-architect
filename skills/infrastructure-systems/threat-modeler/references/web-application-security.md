@@ -66,7 +66,7 @@ Reference document for threat modeling web applications built on modern framewor
 
 - Force TLS everywhere; set HSTS with `max-age=31536000; includeSubDomains`.
 - Use `argon2id` or `bcrypt` (cost factor >= 12) for password hashing.
-- Rotate signing keys periodically; store them in a secrets manager (Vault, Infisical, AWS SSM).
+- Rotate signing keys periodically; store them in a secrets manager (Vault, AWS SSM).
 - Never prefix secrets with `NEXT_PUBLIC_` in Next.js.
 - Use authenticated encryption (AES-256-GCM) for data at rest, not AES-ECB or AES-CBC without HMAC.
 

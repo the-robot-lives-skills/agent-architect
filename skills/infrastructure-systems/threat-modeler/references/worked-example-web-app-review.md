@@ -63,7 +63,7 @@ This review identified 5 findings across 4 OWASP categories. Two are rated High 
 | Refresh token lifetime | 30 days | Acceptable if stored securely and revocable |
 | Refresh token storage | httpOnly cookie | Correct — not accessible to JavaScript |
 | Token revocation | None | Gap — compromised tokens valid until expiry |
-| Key rotation | Manual | Gap — should be automated via Infisical with kid header |
+| Key rotation | Manual | Gap — should be automated via the secrets manager with kid header |
 | Claims | sub, email, tenant_id, iat, exp | Adequate; tenant_id in token enables authorization checks |
 
 ### Auth Flow Analysis
@@ -186,7 +186,7 @@ Token generation uses a static lifetime with no revocation check in the verifica
 1. Reduce access token lifetime to 15 minutes
 2. Implement refresh token rotation (invalidate old refresh token on use)
 3. Add a token blacklist in Redis checked during JWT verification (for logout and compromise response)
-4. Automate JWT signing key rotation via Infisical with a kid header for key identification
+4. Automate JWT signing key rotation via the secrets manager with a kid header for key identification
 
 **Effort:** Medium
 

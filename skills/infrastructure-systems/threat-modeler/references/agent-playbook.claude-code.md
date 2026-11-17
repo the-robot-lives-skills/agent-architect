@@ -154,7 +154,7 @@ steps:
     action: Audit secret storage, rotation, access control
     checks:
       - Secrets not in environment variables (prefer volume mounts)
-      - External secret management (Vault, Infisical, etc.)
+      - External secret management (Vault, a secrets manager, etc.)
       - Rotation strategy defined
       - RBAC limits secret access
     output: Secrets management findings

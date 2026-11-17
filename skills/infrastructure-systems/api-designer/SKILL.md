@@ -191,7 +191,7 @@ All reference paths are relative to `references/`.
 - **dba-db-designer-and-tuning** — designs the persistence schema your resources map onto; hand off the resource model
 - **technical-writer** — turns the finished OpenAPI spec into published reference docs and onboarding guides
 - **threat-modeler** — STRIDE review of the auth model and attack surface once the contract is drafted
-- **noizu-frameworks** — Elixir-side implementation context when the backend is a Noizu-stack Phoenix service
+- **noizu-frameworks** — Elixir-side implementation context when the backend is a house-stack Phoenix service
 
 ## Bundled Resources
 

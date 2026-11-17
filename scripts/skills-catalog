@@ -11,7 +11,7 @@ skills_dir = root / "skills"
 docs_dir = root / "docs"
 tsv_path = root / "scripts" / "subtrees.tsv"
 plan_container = skills_dir / "ai-agent-platforms" / "run-plans"
-org = "the-robot-lives-skill"
+org = "the-robot-lives-skills"
 
 warnings = []
 
