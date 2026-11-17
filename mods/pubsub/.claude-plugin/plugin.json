@@ -32,13 +32,19 @@
       "type": "string",
       "title": "Remote config URL",
       "default": "",
-      "description": "Optional URL of a JSON config merged over these fields"
+      "description": "Optional https URL of a JSON config merged over these fields; the host must be on the built-in agentonomi.com/*.noizu.com family AND listed in remoteConfigHosts or the URL is never fetched"
     },
     "pollSeconds": {
       "type": "number",
       "title": "Poll interval (seconds)",
       "default": 20,
       "description": "Poll interval in seconds"
+    },
+    "remoteConfigHosts": {
+      "type": "string",
+      "title": "Remote config hosts",
+      "default": "",
+      "description": "Comma-separated host allowlist (primary gate; exact match, https enforced) for remoteConfigUrl; empty = remote config disabled. The built-in agentonomi.com/*.noizu.com family applies on top."
     }
   },
   "author": {

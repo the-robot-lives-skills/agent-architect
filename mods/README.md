@@ -33,7 +33,7 @@ claude plugin test mods/pubsub      # run the mod's *.test.ts suite
 claude plugin validate mods/pubsub  # static check of manifest + hooks source
 ```
 
-`mods/pubsub` currently passes **34/34** tests. Generated editor types under
+`mods/pubsub` currently passes **88/88** tests. Generated editor types under
 `.claude-plugin/types/` are engine-written and gitignored — they regenerate on
 load; never edit or commit them.
 

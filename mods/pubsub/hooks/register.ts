@@ -2,7 +2,9 @@
 //
 // Bridges the agent-kit broker plane into the session: polls the connected
 // tobor-tobor MCP server for this recipient's notifications, toasts every
-// arrival, and injects configured kinds as provenance-quoted DATA rows.
+// arrival, and stores configured kinds as provenance-quoted notice rows. A
+// notice is for the person at the terminal: the model never reads it
+// (AGENTK-266), so broker text cannot steer the agent through this mod.
 //
 // Layout: every untrusted-data and state-transition rule lives in ./logic.ts
 // as a pure function (the plugin test harness covers pure functions only);
@@ -19,40 +21,45 @@ import {
   BACKOFF_MIN_FAILURES,
   BREAKER_FAILURES_TO_OPEN,
   CACHE_CAP,
+  HISTORY_SKEW_MS,
+  INJECT_MAX_ATTEMPTS,
+  POLL_MAX,
+  REMOTE_CONFIG_MAX_CHARS,
   REMOTE_REFRESH_MS,
   type CursorValue,
+  type InjectOutcome,
+  type InjectRetry,
   type NormalizedItem,
-  type PollOutcome,
   type ResolvedConfig,
+  asCursor,
   backoffSkipMs,
   breakerCooloffMs,
   breakerOpen,
   cursorAdvances,
-  inChannelFilter,
+  drainItems,
+  headerField,
   isThrottled,
   isTransportDrop,
   jitterMs,
-  matchesKind,
   mergeRemoteConfig,
-  normalizeItem,
   parsePollResult,
   payloadText,
-  pickSeedCursor,
+  pollWaitMs,
+  tickMayStart,
+  TICK_STALE_MS,
   provenanceNotice,
   resolveUserConfig,
   throttleDeadline,
   toastLine,
+  validateRemoteConfigUrl,
 } from './logic';
 
 const SERVER = 'tobor-tobor';
 const POLL_TOOL = 'Notifications_Poll';
-const GET_TOOL = 'Notifications_Get';
 // Fast-return poll: long-held MCP calls (25s wait_ms) repeatedly dropped on
 // this transport ("transport dropped mid-call") while short calls never do.
-// 5s keeps the call short; the poll interval already bounds delivery latency
-// (worst case ~pollSeconds + 5s).
-const POLL_WAIT_MS = 5_000;
-const POLL_MAX = 20;
+// POLL_WAIT_MS (5s, logic.ts) keeps the call short; pollWaitMs() keeps it under
+// the poll period so one call never outlasts the timer that starts the next.
 const THROTTLE_CATCHUP_SLACK_MS = 250;
 
 // --- per-register-instance state (one record per module load) ---
@@ -62,10 +69,23 @@ type Runtime = {
   cfg: ResolvedConfig;
   sessionId: string;
   cursor: CursorValue | undefined;
-  seeded: boolean;
+  /** When this listener first started for the recipient, ms; 0 until known. Older events are never delivered. */
+  sinceMs: number;
+  commandRegistered: boolean;
+  probed: boolean;
+  /** The item whose injection last failed, and how many times in a row. */
+  injectRetry: InjectRetry | null;
+  historySkipped: number;
+  injectDropped: number;
   paused: boolean;
   booted: boolean;
   booting: boolean;
+  /** A tick is running: the next one returns at once (AGENTK-266). */
+  ticking: boolean;
+  /** When the running tick started, ms (valid while `ticking`). */
+  tickStartedAt: number;
+  /** Id of the newest tick; only that tick may clear `ticking`. */
+  tickSeq: number;
   pollTimer: Timer | null;
   throttleTimer: Timer | null;
   remoteTimer: Timer | null;
@@ -93,10 +113,18 @@ function newRuntime(baseConfig: ResolvedConfig): Runtime {
     cfg: baseConfig,
     sessionId: '',
     cursor: undefined,
-    seeded: false,
+    sinceMs: 0,
+    commandRegistered: false,
+    probed: false,
+    injectRetry: null,
+    historySkipped: 0,
+    injectDropped: 0,
     paused: false,
     booted: false,
     booting: false,
+    ticking: false,
+    tickStartedAt: 0,
+    tickSeq: 0,
     pollTimer: null,
     throttleTimer: null,
     remoteTimer: null,
@@ -121,18 +149,19 @@ function newRuntime(baseConfig: ResolvedConfig): Runtime {
 
 // --- small helpers ($-free) ---
 
+/**
+ * Error text for any surface the person reads (log, toast, `/pubsub`): one line,
+ * no control or invisible characters, at most 140 characters (AGENTK-266). An
+ * MCP error message is server-controlled, so it is cleaned where it is made.
+ */
 function errText(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  if (typeof err === 'string') return err;
-  return 'unknown error';
+  const raw = err instanceof Error ? err.message : typeof err === 'string' ? err : 'unknown error';
+  return headerField(raw, 140);
 }
 
 /** One-line, bounded reason for status surfaces and logs. */
 function shortReason(err: unknown): string {
-  return errText(err)
-    .replace(/[\r\n\t]+/g, ' ')
-    .trim()
-    .slice(0, 140);
+  return errText(err);
 }
 
 function storeKey(rt: Runtime): string {
@@ -177,24 +206,34 @@ function showStatus($: EngineInterface, rt: Runtime): void {
   }
 }
 
-function loadStoredCursor($: EngineInterface, rt: Runtime): Promise<void> {
+/**
+ * `sinceMs` for a listener that ran before AGENTK-266: its stored value has a
+ * cursor and no `since`. That cursor is already past everything the listener
+ * consumed, so every event after it is new to it and none is held back for
+ * its age.
+ */
+const NO_AGE_LIMIT_MS = 1;
+
+/**
+ * Reads what an earlier session stored for this recipient: the cursor, and
+ * `since`, the time the listener first started. Whatever is missing or
+ * unreadable stays unset and boot fills it in.
+ */
+function loadStored($: EngineInterface, rt: Runtime): Promise<void> {
   return $.store
     .get(storeKey(rt))
     .then((stored) => {
-      if (typeof stored === 'object' && stored !== null) {
-        const raw = (stored as { cursor?: unknown }).cursor;
-        if (typeof raw === 'number' && Number.isFinite(raw)) {
-          rt.cursor = raw;
-          rt.seeded = true;
-          return;
-        }
-        if (typeof raw === 'string' && raw !== '') {
-          rt.cursor = raw;
-          rt.seeded = true;
-        }
+      if (typeof stored !== 'object' || stored === null) return;
+      const kept = stored as { cursor?: unknown; since?: unknown };
+      const storedCursor = asCursor(kept.cursor);
+      if (storedCursor !== undefined) rt.cursor = storedCursor;
+      if (typeof kept.since === 'number' && Number.isFinite(kept.since) && kept.since > 0) {
+        rt.sinceMs = kept.since;
+      } else if (rt.cursor !== undefined) {
+        rt.sinceMs = NO_AGE_LIMIT_MS;
       }
     })
-    .catch((err: unknown) => logLine($, rt, `cursor load failed (${errText(err)}); will seed from the broker`));
+    .catch((err: unknown) => logLine($, rt, `stored state unreadable (${errText(err)}); starting from now`));
 }
 
 /** One probe for hidden durable-channel tools; decision recorded, v0.1 stays on the poll. */
@@ -211,7 +250,7 @@ async function probeTransport($: EngineInterface, rt: Runtime): Promise<void> {
       const res = await $.mcp.call(SERVER, 'ToolSummary', { filter: 'PubSub' });
       text = payloadText(res);
     } catch (err) {
-      rt.transportNote = `probe failed (${errText(err)}); Notifications_Poll`;
+      rt.transportNote = headerField(`probe failed (${errText(err)}); Notifications_Poll`, 140);
       logLine($, rt, `probe failed (${errText(err)}) — staying on Notifications_Poll`);
       return;
     }
@@ -220,11 +259,11 @@ async function probeTransport($: EngineInterface, rt: Runtime): Promise<void> {
   names.delete('PubSub');
   if (names.size > 0) {
     const found = [...names].slice(0, 5).join(', ');
-    rt.transportNote = `durable tools present (${found}); using Notifications_Poll (shapes unverified)`;
+    rt.transportNote = headerField(`durable tools present (${found}); using Notifications_Poll (shapes unverified)`, 140);
     logLine(
       $,
       rt,
-      `probe found ${[...names].join(', ')} — staying on Notifications_Poll for v0.1: response shapes unverified and the poll is read-only + cursor-safe`,
+      `probe found ${headerField([...names].join(', '), 140)} — staying on Notifications_Poll for v0.1: response shapes unverified and the poll is read-only + cursor-safe`,
     );
   } else {
     rt.transportNote = 'no durable channel tools surfaced; Notifications_Poll';
@@ -234,10 +273,23 @@ async function probeTransport($: EngineInterface, rt: Runtime): Promise<void> {
 
 async function refreshRemoteConfig($: EngineInterface, rt: Runtime): Promise<void> {
   if (rt.cfg.remoteConfigUrl === '') return;
+  // AGENTK-266: a remote URL is fetched only when validateRemoteConfigUrl
+  // passes it: https, no credentials, host on the explicit local allowlist
+  // (remoteConfigHosts) and inside the built-in host family. Anything else
+  // leaves remote config off: the URL is never fetched.
+  const check = validateRemoteConfigUrl(rt.cfg.remoteConfigUrl, rt.cfg.remoteConfigHosts);
+  if (!check.ok) {
+    logLine($, rt, `remote config off (${check.error}); using local settings`);
+    return;
+  }
   try {
-    const res = await $.http.fetch(rt.cfg.remoteConfigUrl);
+    const res = await $.http.fetch(check.url);
     if (!res.ok) {
       logLine($, rt, `remote config HTTP ${res.status} — failing open to userConfig`);
+      return;
+    }
+    if (typeof res.text === 'string' && res.text.length > REMOTE_CONFIG_MAX_CHARS) {
+      logLine($, rt, 'remote config too large — failing open to userConfig');
       return;
     }
     const merged = mergeRemoteConfig(rt.baseConfig, res.text);
@@ -258,53 +310,45 @@ async function refreshRemoteConfig($: EngineInterface, rt: Runtime): Promise<voi
   }
 }
 
-async function seed($: EngineInterface, rt: Runtime): Promise<void> {
-  if (rt.seeded) return;
-  let outcome: PollOutcome;
-  try {
-    const res = await $.mcp.call(SERVER, GET_TOOL, {
-      organization: rt.cfg.org,
-      recipient: rt.cfg.recipient,
-      cursor: 0,
-      max: 1,
-      auto_read: false,
-    });
-    outcome = parsePollResult(res);
-  } catch (err) {
-    logLine($, rt, `seed call failed (${errText(err)}); will retry on the next tick`);
-    return;
-  }
-  if (outcome.type === 'throttled') {
-    armThrottleCatchup($, rt, outcome.retryAfterMs);
-    return;
-  }
-  const seedCursor = pickSeedCursor(outcome);
-  if (seedCursor === null) {
-    logLine($, rt, 'seed response carried no cursor; will retry on the next tick');
-    return;
-  }
-  rt.cursor = seedCursor;
-  rt.seeded = true;
-  await persistCursor($, rt);
-  logLine($, rt, `seeded at latest (cursor ${String(rt.cursor)}); earlier notifications are skipped`);
-  showStatus($, rt);
-}
-
+/**
+ * Boot. AGENTK-266: there is no "seed the cursor at latest" call any more.
+ * The broker cannot answer it (a `cursor: 0, max: 1` pull returns the oldest
+ * notification), so a seeded cursor started at the beginning of history and a
+ * failed seed left the cursor unknown. What stops history from replaying is
+ * `sinceMs`: the time this listener first started for the recipient, stored
+ * beside the cursor. The poll loop never delivers an event older than that
+ * (logic.isHistorical), whatever the cursor says. Each step that must happen
+ * once is flagged, so a boot retried after a failure repeats nothing.
+ */
 async function ensureBoot($: EngineInterface, rt: Runtime): Promise<void> {
   if (rt.booted || rt.booting) return;
   rt.booting = true;
   armPoll($, rt);
   try {
     rt.sessionId = await $.session.id();
-    await $.command.register({
-      name: 'pubsub',
-      description: 'pubsub listener: status, pause, resume.',
-      argumentHint: '[status|pause|resume]',
-    });
-    await loadStoredCursor($, rt);
+    if (!rt.commandRegistered) {
+      await $.command.register({
+        name: 'pubsub',
+        description: 'pubsub listener: status, pause, resume.',
+        argumentHint: '[status|pause|resume]',
+      });
+      rt.commandRegistered = true;
+    }
+    await loadStored($, rt);
+    if (rt.sinceMs === 0) {
+      rt.sinceMs = await $.clock.now();
+      await persistCursor($, rt);
+      logLine(
+        $,
+        rt,
+        `first start for ${rt.cfg.recipient}@${rt.cfg.org}: delivering events from now on; earlier ones are skipped`,
+      );
+    }
     await refreshRemoteConfig($, rt);
-    await probeTransport($, rt);
-    await seed($, rt);
+    if (!rt.probed) {
+      await probeTransport($, rt);
+      rt.probed = true;
+    }
     if (rt.remoteTimer === null) {
       rt.remoteTimer = $.clock.every(REMOTE_REFRESH_MS, () => {
         void refreshRemoteConfig($, rt);
@@ -340,6 +384,23 @@ function armThrottleCatchup($: EngineInterface, rt: Runtime, retryAfterMs: numbe
 // --- poll tick ---
 
 async function tick($: EngineInterface, rt: Runtime): Promise<void> {
+  // AGENTK-266: one tick at a time. The periodic timer and the throttle catch-up
+  // timer both land here; a tick that started while another still runs would
+  // fetch the same window and deliver it twice.
+  // F3c: a tick open for TICK_STALE_MS or longer (a poll that never settles)
+  // no longer blocks; a clock failure means "do not start".
+  let startNow: number;
+  try {
+    startNow = await $.clock.now();
+  } catch {
+    return;
+  }
+  // No await between the check and the claim: two ticks cannot both pass.
+  if (!tickMayStart(rt.ticking, rt.tickStartedAt, startNow)) return;
+  if (rt.ticking) logLine($, rt, `previous poll still open after ${TICK_STALE_MS / 1000}s; starting a new one`);
+  rt.ticking = true;
+  rt.tickStartedAt = startNow;
+  const mine = ++rt.tickSeq;
   // The clock.every interval must outlive any single failure: NOTHING inside
   // tickBody may propagate. A rejected mcp.call or any throw lands here as
   // one counted, logged failure with a backoff window (logic.backoffSkipMs).
@@ -386,6 +447,9 @@ async function tick($: EngineInterface, rt: Runtime): Promise<void> {
     } catch {
       // never let the failure handler itself throw into the clock
     }
+  } finally {
+    // A late finish of a passed-over tick must not clear a newer tick's flag.
+    if (rt.tickSeq === mine) rt.ticking = false;
   }
 }
 
@@ -408,15 +472,15 @@ async function tickBody($: EngineInterface, rt: Runtime): Promise<void> {
     recipient: rt.cfg.recipient,
     ...(rt.cursor !== undefined ? { cursor: rt.cursor } : {}),
     auto_read: false,
-    wait_ms: POLL_WAIT_MS,
+    wait_ms: pollWaitMs(rt.cfg.pollMs),
     max: POLL_MAX,
   });
-  const outcome = parsePollResult(result);
+  const outcome = parsePollResult(result, POLL_MAX);
   rt.batchesReceived++;
   if (outcome.type === 'error') {
     // The broker answered — transport is up. Payload problems count as neither
     // failures (no backoff) nor successes; the reason is surfaced only.
-    rt.lastError = outcome.reason;
+    rt.lastError = headerField(outcome.reason, 140);
     logLine($, rt, `poll unusable: ${outcome.reason}`);
     return;
   }
@@ -448,52 +512,77 @@ async function tickBody($: EngineInterface, rt: Runtime): Promise<void> {
     }
     return;
   }
-  // items: deliver first, advance the cursor only after processing.
-  let delivered = 0;
-  for (const raw of outcome.items) {
-    const item = normalizeItem(raw);
-    if (item === null) continue;
-    if (item.channel !== '' && !inChannelFilter(item.channel, rt.cfg.channels)) continue;
-    if (!remember(rt, item.key)) continue;
-    deliver($, rt, item);
-    delivered++;
+  // items, in order (AGENTK-266). logic.drainItems makes every decision: which
+  // items are skipped, toasted or injected, whether a failed injection holds
+  // the cursor, and when a failing item is dropped. This function only applies
+  // what it returns.
+  // The items are already normalized by parsePollResult: normalizing them a
+  // second time read the wrong field names and lost the broker id, the subject
+  // and the payload.
+  const drained = await drainItems(
+    outcome.items,
+    outcome.nextCursor,
+    { cfg: rt.cfg, sinceMs: rt.sinceMs, seen: rt.seenSet, retry: rt.injectRetry, cursor: rt.cursor },
+    {
+      announce: (item) => announce($, rt, item),
+      inject: (item) => inject($, rt, item),
+      remember: (key) => remember(rt, key),
+    },
+  );
+  rt.injectRetry = drained.retry;
+  rt.historySkipped += drained.historySkipped;
+  if (drained.dropped > 0) {
+    rt.injectDropped += drained.dropped;
+    logLine($, rt, `dropped ${drained.dropped} event(s) after ${INJECT_MAX_ATTEMPTS} failed injections each`);
   }
-  if (cursorAdvances(rt.cursor, outcome.nextCursor)) {
-    rt.cursor = outcome.nextCursor;
+  if (drained.cursor !== undefined) {
+    rt.cursor = drained.cursor;
     await persistCursor($, rt);
   }
-  if (delivered > 0) showStatus($, rt);
+  if (drained.delivered > 0) showStatus($, rt);
 }
 
 function persistCursor($: EngineInterface, rt: Runtime): Promise<void> {
+  const value = rt.cursor === undefined ? { since: rt.sinceMs } : { cursor: rt.cursor, since: rt.sinceMs };
   return $.store
-    .set(storeKey(rt), { cursor: rt.cursor, seededAt: new Date().toISOString() })
+    .set(storeKey(rt), value)
     .catch((err: unknown) => logLine($, rt, `cursor persist failed (${errText(err)})`));
 }
 
 // --- delivery (hybrid) ---
 
-function deliver($: EngineInterface, rt: Runtime, item: NormalizedItem): void {
+/** Counts an arrival and toasts it. Every delivered item is announced, injected or not. */
+function announce($: EngineInterface, rt: Runtime, item: NormalizedItem): void {
   rt.eventsSeen++;
-  rt.lastEventTs = item.ts !== '' ? item.ts : new Date().toISOString();
+  rt.lastEventTs = headerField(item.ts !== '' ? item.ts : new Date().toISOString(), 140);
   try {
     $.ui.toast(toastLine(item.kind, item.body));
   } catch {
     // non-fatal
   }
-  if (!matchesKind(item.kind, rt.cfg.injectKinds)) return;
+}
+
+/**
+ * One injection attempt, awaited by the poll tick. AGENTK-266: broker text
+ * enters the conversation as a `system` notice — a channel the model never
+ * reads — never as a user-role row, closing the prompt-injection path. The
+ * provenance quoting and hygiene caps stay: a future engine that surfaces
+ * notices still meets an untrusted-data row, not instructions.
+ */
+async function inject($: EngineInterface, rt: Runtime, item: NormalizedItem): Promise<InjectOutcome> {
   const text = provenanceNotice(item, rt.sessionId, new Date().toISOString());
-  // The promise callbacks write to rt only — no $ crosses a closure.
-  void $.session
-    .append({ message: { type: 'user', content: [{ type: 'text', text }] } })
-    .then(
-      (res) => {
-        rt.lastInject = res.deny !== undefined ? `refused: ${res.deny}` : `stored (${res.uuid.slice(0, 8)})`;
-      },
-      (err: unknown) => {
-        rt.lastInject = `failed: ${errText(err)}`;
-      },
-    );
+  try {
+    const res = await $.session.append({ message: { type: 'system', content: [{ type: 'text', text }] } });
+    if (res.deny !== undefined) {
+      rt.lastInject = headerField(`refused: ${res.deny}`, 140);
+      return 'refused';
+    }
+    rt.lastInject = `stored (${res.uuid.slice(0, 8)})`;
+    return 'stored';
+  } catch (err) {
+    rt.lastInject = headerField(`failed: ${errText(err)}`, 140);
+    return 'failed';
+  }
 }
 
 // --- /pubsub command ---
@@ -529,15 +618,27 @@ async function runCommand($: EngineInterface, rt: Runtime, args: string): Promis
     `inject kinds: ${kinds}`,
     `transport: ${POLL_TOOL} — ${rt.transportNote}`,
     `poll every: ${rt.cfg.pollSeconds}s (broker delivers at most one non-empty batch per recipient per 5 min)`,
-    `cursor: ${rt.cursor === undefined ? '(unseeded)' : String(rt.cursor)} ${rt.seeded ? '(seeded)' : '(unseeded)'}`,
+    `cursor: ${rt.cursor === undefined ? '(none yet)' : String(rt.cursor)}`,
+    `delivering events newer than: ${
+      rt.sinceMs === 0
+        ? '(pending)'
+        : rt.sinceMs === NO_AGE_LIMIT_MS
+          ? 'the stored cursor (no age limit)'
+          : new Date(rt.sinceMs - HISTORY_SKEW_MS).toISOString()
+    }`,
     `batches received: ${rt.batchesReceived} · throttles hit: ${rt.throttlesHit} · events seen: ${rt.eventsSeen}`,
+    `history skipped: ${rt.historySkipped} · injections dropped: ${rt.injectDropped}`,
     `last poll ok: ${rt.lastPollOk === 0 ? '(never)' : new Date(rt.lastPollOk).toISOString()}`,
     `consecutive failures: ${rt.consecutiveFailures} · transport drops: ${rt.dropCount} · backoff until: ${rt.backoffUntil === 0 ? '-' : new Date(rt.backoffUntil).toISOString()}`,
     `circuit: ${rt.breakerOpenUntil > now ? `OPEN until ${new Date(rt.breakerOpenUntil).toISOString()}` : 'closed'} · opens at ${BREAKER_FAILURES_TO_OPEN} consecutive failures`,
     `last error: ${rt.lastError === '' ? '(none)' : rt.lastError}`,
     `last event: ${rt.lastEventTs === '' ? '(none)' : rt.lastEventTs}`,
     `last injection: ${rt.lastInject}`,
-    `remote config: ${rt.cfg.remoteConfigUrl === '' ? '(none)' : rt.cfg.remoteConfigUrl}`,
+    `remote config: ${
+      rt.cfg.remoteConfigUrl === ''
+        ? 'off'
+        : `${rt.cfg.remoteConfigUrl} · hosts ${rt.cfg.remoteConfigHosts.length === 0 ? 'NONE (allowlist empty — disabled)' : rt.cfg.remoteConfigHosts.join(', ')}`
+    }`,
     `state: ${rt.paused ? 'paused' : 'active'}`,
   ].join('\n');
 }
@@ -561,7 +662,8 @@ export const register: Register = (on, options) => {
 
   on('command.run', { command: 'pubsub' }, async ($, e) => {
     await ensureBoot($, rt);
-    return { text: await runCommand($, rt, e.args) };
+    // AGENTK-266: the answer is for the person alone; it goes in no model request.
+    return { text: await runCommand($, rt, e.args), isTextDisplayOnly: true };
   });
 
   on('session.end', ($, e, next) => {
