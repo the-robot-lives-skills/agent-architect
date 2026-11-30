@@ -11,3 +11,8 @@ skills/ai-agent-platforms/skill-evaluator	the-robot-lives-skills/skill-evaluator
 skills/content-services/technical-writer	the-robot-lives-skills/technical-writer	private	main	cec80b5f20124d9e62d31e6b0c6ac7790a583dbe
 skills/content-services/content-generator	the-robot-lives-skills/content-generator	private	main	17ce8eb63577733be7a21e055654555b99461e48
 skills/native-apps-games/game-design	the-robot-lives-skills/game-design	private	main	bbacb34437236522bc6812ce436fd7076cc360bc
+skills/ai-agent-platforms/mcp-engineer	the-robot-lives-skills/mcp-engineer	private	main	aacd26a75373e2936889d2cbf97f8d216958c16d
+skills/ai-agent-platforms/agents-sdk	the-robot-lives-skills/agents-sdk	private	main	3bba462e15f87b6a306dddcbf7388bb26b166917
+skills/infrastructure-systems/cloudflare	the-robot-lives-skills/cloudflare	private	main	06bb25f03afbb9952e689debff373ea51380f997
+skills/infrastructure-systems/turnstile-spin	the-robot-lives-skills/turnstile-spin	private	main	491ffa3e64c1177bc873e194e8fff18fc7305bde
+skills/infrastructure-systems/wrangler	the-robot-lives-skills/wrangler	private	main	c97714b08b82d47854b3c93bee6ff6a96ab560e0
