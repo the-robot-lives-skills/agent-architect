@@ -304,6 +304,7 @@ fi
 
 # ---------- real mode: pre-flight ----------
 command -v gh >/dev/null 2>&1 || die "gh CLI not found on PATH (required for step 2)"
+gh api "orgs/$ORG" --jq .login >/dev/null 2>&1 || die "org $ORG not found on GitHub"
 if git -C "$ROOT" show-ref --verify --quiet "refs/heads/split/${SKILL}"; then
   die "stale branch split/$SKILL exists — delete it first (git branch -D split/$SKILL)"
 fi

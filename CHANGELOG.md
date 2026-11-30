@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01
+
+- fix(skills): promote-skill.sh targets plural org the-robot-lives-skills (singular org does not exist on GitHub) + real-mode preflight `gh api orgs/$ORG` existence check — (PR pending)
+
 ## 2026-11-12
 
 - fix(mods): pubsub mod security hardening (AGENTK-266, mirrors skills#54 bot-review CRITICAL) — broker injections now append as `system` notices (engine's non-user row: the model never reads it; prompt-injection path closed), cursor advances only after every window item is injected (failed append retries next poll, refused append terminal), a first start records its start time and never delivers older events (no cursor seed; unreadable timestamps are not delivered), a failed append is retried then dropped after three attempts without re-storing delivered items, hostile header fields cannot forge provenance, remote `channels` are narrow-only, and remote config is double-gated OFF-by-default: built-in `agentonomi.com`/`*.noizu.com` family allowlist at resolution + explicit local `remoteConfigHosts` (https-only, exact-host, empty = disabled) re-checked at fetch; remote payloads may only NARROW injectKinds (intersection — widening structurally impossible) and can never repoint the URL or allowlists; + logic and hook-level tests, README security-model section — #57 → develop; second round: `/pubsub` output display-only, broker timestamp/cursor shape-checked, error text sanitized, batch cap of 20, one poll in flight with wait under the period (a poll stuck past 120 s no longer blocks the next), no port and 64 KiB cap on remote config, `·` and invisible characters stripped, README known limits
