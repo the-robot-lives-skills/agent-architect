@@ -2,6 +2,15 @@ prefix	repo	visibility	branch	graft_sha
 skills/knowledge-learning/knowledge-base	the-robot-lives-skills/knowledge-base	private	main	e80d9cc247c6dfaee47ed8b57b02119c98cac4a2
 skills/infrastructure-systems/elixir-engineer	the-robot-lives-skills/elixir-engineer	private	main	93e0d7385130feb5c15eedbf55b86b0701eac826
 skills/infrastructure-systems/noizu-frameworks	the-robot-lives-skills/noizu-frameworks	private	main	c7f2d2b42952fcfa8b8091b4df24751e9e47380f
+skills/content-services/audio-engineer	the-robot-lives-skills/audio-engineer	private	main	3599ba571bb3f2ea367cf990ec9aa01d812b44d6
+skills/ai-agent-platforms/claude-plugin-engineer	the-robot-lives-skills/claude-plugin-engineer	private	main	928eb62f712b23104f28258c85cbb55cdfd923f0
+skills/content-services/proposal-writer	the-robot-lives-skills/proposal-writer	private	main	3f170a6314b835b95762aa266326aa2a86ea9e17
+skills/product-experience/site-walkthrough	the-robot-lives-skills/site-walkthrough	private	main	34beefd77b1b21dd7578fe917a9ba1ddec9a4667
+skills/ai-agent-platforms/skill-engineer	the-robot-lives-skills/skill-engineer	private	main	96ac5f92076bc5dd5e4b9c566a7f557564f363b3
+skills/ai-agent-platforms/skill-evaluator	the-robot-lives-skills/skill-evaluator	private	main	85065ac738f8bc8908f164323b8502239e88fd22
+skills/content-services/technical-writer	the-robot-lives-skills/technical-writer	private	main	cec80b5f20124d9e62d31e6b0c6ac7790a583dbe
+skills/content-services/content-generator	the-robot-lives-skills/content-generator	private	main	17ce8eb63577733be7a21e055654555b99461e48
+skills/native-apps-games/game-design	the-robot-lives-skills/game-design	private	main	bbacb34437236522bc6812ce436fd7076cc360bc
 skills/ai-agent-platforms/mcp-engineer	the-robot-lives-skills/mcp-engineer	private	main	aacd26a75373e2936889d2cbf97f8d216958c16d
 skills/ai-agent-platforms/agents-sdk	the-robot-lives-skills/agents-sdk	private	main	3bba462e15f87b6a306dddcbf7388bb26b166917
 skills/infrastructure-systems/cloudflare	the-robot-lives-skills/cloudflare	private	main	06bb25f03afbb9952e689debff373ea51380f997
