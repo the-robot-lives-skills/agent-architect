@@ -6,3 +6,4 @@ skills/ai-agent-platforms/mcp-engineer	the-robot-lives-skills/mcp-engineer	priva
 skills/ai-agent-platforms/agents-sdk	the-robot-lives-skills/agents-sdk	private	main	3bba462e15f87b6a306dddcbf7388bb26b166917
 skills/infrastructure-systems/cloudflare	the-robot-lives-skills/cloudflare	private	main	06bb25f03afbb9952e689debff373ea51380f997
 skills/infrastructure-systems/turnstile-spin	the-robot-lives-skills/turnstile-spin	private	main	491ffa3e64c1177bc873e194e8fff18fc7305bde
+skills/infrastructure-systems/wrangler	the-robot-lives-skills/wrangler	private	main	c97714b08b82d47854b3c93bee6ff6a96ab560e0
