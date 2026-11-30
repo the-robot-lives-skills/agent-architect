@@ -534,7 +534,7 @@ game-project/
 ## Visual Direction Mockups
 
 Before committing to a visual style at an art-direction milestone, run the shared
-mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([references/mockup-direction-workflow.md](references/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
@@ -624,7 +624,7 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 | **Genre-specific quality gates** | `references/genre-checklists.md` |
 | **Staging a concept** | `references/game-concept-directory-spec.md`, `references/stage-promotion-checklist.md` |
 | **Writing media prompts** | `references/media-prompt-guide.md` |
-| **Planning game art direction** | `../../../shared/mockup-direction-workflow.md` |
+| **Planning game art direction** | `references/mockup-direction-workflow.md` |
 | **Designing retention** | `references/engagement-and-viral/retention-patterns.md` |
 | **Planning viral growth** | `references/engagement-and-viral/viral-mechanics.md` |
 | **Designing story** | `references/story-and-narrative/narrative-architecture.md` |
@@ -690,7 +690,7 @@ When a flesh concept is ready for production planning, it gets promoted to a ful
 
 **Media & Asset Generation**:
 - [media-prompt-templates.md](references/media-prompt-templates.md) — Game-specific `.media.prompt` templates for art, audio, video, mini-game prototypes, and diagrams
-- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore art style directions with generated boards before committing (see Visual Direction Mockups)
+- [references/mockup-direction-workflow.md](references/mockup-direction-workflow.md) — Shared mockup-direction loop: explore art style directions with generated boards before committing (see Visual Direction Mockups)
 
 **Worked Examples**:
 - [worked-example-mobile-rpg.md](references/worked-example-mobile-rpg.md) — End-to-end: concept through soft launch for a mobile RPG

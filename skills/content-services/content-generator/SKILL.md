@@ -21,7 +21,7 @@ ch-description: >-
 
 Research-driven content ideation, validation, and abstract creation pipeline for technical publishing.
 
-> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [../../business-growth/marketing/references/marketing-overview-schema.md](../../business-growth/marketing/references/marketing-overview-schema.md)) — audiences, voice profiles, positioning, and campaign/ads copy rules shape tone and framing for all generated content; don't overwrite marketing-owned fields — propose changes.
+> **Inputs:** read `marketing-overview.yaml` at the product repo root if present (schema: [references/marketing-overview-schema.md](references/marketing-overview-schema.md)) — audiences, voice profiles, positioning, and campaign/ads copy rules shape tone and framing for all generated content; don't overwrite marketing-owned fields — propose changes.
 
 ## Overview
 
@@ -247,7 +247,7 @@ Each solution file includes: installation, API overview, code examples, and use-
 ## Visual Direction Mockups
 
 Before committing to a visual style for article or social visuals, run the shared
-mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([references/mockup-direction-workflow.md](references/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
@@ -295,7 +295,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **Choosing visualization tools** | `references/media-reference.md` |
 | **Specific tool implementation** | `references/fim/solution/<tool>.md` |
 | **Media use-case overview** | `references/fim/use-case/<category>.md` |
-| **Planning visual/artwork style directions** | `../../../shared/mockup-direction-workflow.md` |
+| **Planning visual/artwork style directions** | `references/mockup-direction-workflow.md` |
 
 ## Related Skills
 
@@ -316,7 +316,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 - [content-calendar.md](references/content-calendar.md) — Monthly calendar, content pillar mapping, series planning, and cross-posting templates
 - [agent-playbook.claude-code.md](references/agent-playbook.claude-code.md) — Agent role definition and execution workflows for Claude Code
 - [media-reference.md](references/media-reference.md) — Index and decision tree for 179 visualization/media tools across 13 categories
-- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing (see Visual Direction Mockups)
+- [references/mockup-direction-workflow.md](references/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing (see Visual Direction Mockups)
 
 ### FIM Library (references/fim/)
 Detailed implementation guides for visualization tools, document formats, and media processing:
