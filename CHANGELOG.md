@@ -57,3 +57,5 @@
 - docs(hologram-engineer): deployment reference gains the scaffold secret/salt + source-map hygiene guardrail (#35), matching the hologram-start-app scaffold hardening.
 - docs(hologram-engineer): two CI traps that make a Hologram probe smoke fail (#34).
 - docs(hologram-engineer): settled the k8s probe pattern — readiness httpGet, liveness tcpSocket (#33).
+## 2026-12-01
+- epic/promo-passive-income: promoted 7 business-growth skills (ai-templates, content-publishing, conversion-engineer, market-intelligence, marketing, monetization-strategy, print-on-demand) to private the-robot-lives-skills repos and re-grafted as subtrees.
