@@ -1,6 +1,6 @@
 # monetization-strategy
 
->-
+ Choose and sequence passive-income models by matching skills, goals, time, and risk. Use for comparing business models or income streams, prioritizing side hustles or products, revenue planning, and deciding what to build first.
 
 ## Install
 

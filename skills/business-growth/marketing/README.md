@@ -1,6 +1,6 @@
 # marketing
 
->
+ Plan and execute positioning, messaging, GTM launches, announcements, social campaigns, demo scripts, landing copy, and landing-page conversion experiments (A/B and multi-armed bandit). Copy is audience-tailored: target audience and voice (tone, register, colloquialisms) are profiled before any copy is drafted. Use for launch, publicity, press kits, Product Hunt, Hacker News, changelog marketing, ads/campaigns, or conversion testing of landing pages; excludes SEO, pricing strategy, and page design.
 
 ## Install
 

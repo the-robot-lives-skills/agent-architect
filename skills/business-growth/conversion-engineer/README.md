@@ -1,6 +1,6 @@
 # conversion-engineer
 
->-
+ Coordinates passive-income portfolios across AI templates, content publishing, and print-on-demand. Use it to prioritize streams, sequence launches, exploit cross-promotion, set cadence, or review multi-stream strategy and performance.
 
 ## Install
 

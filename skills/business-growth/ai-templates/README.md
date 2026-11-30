@@ -1,6 +1,6 @@
 # ai-templates
 
->-
+ Build and sell AI templates—prompt libraries, automations, GPT/Claude bundles, and MCP packages. Use for Gumroad products, listing optimization, digital-product launches, or monetizing technical expertise.
 
 ## Install
 

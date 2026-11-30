@@ -1,6 +1,6 @@
 # content-publishing
 
->-
+ Create and monetize technical articles, newsletters, tutorials, and strategies for authority and recurring revenue. Use for Substack, Dev.to, Medium, SEO, content calendars, audience growth, subscriptions, sponsorships, or free-to-paid conversion.
 
 ## Install
 

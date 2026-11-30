@@ -1,6 +1,6 @@
 # market-intelligence
 
->-
+ Research, validate, and score niches, audiences, demand, and competitors to choose viable markets and ideas. Use for niche research, market validation, audience discovery, target-market selection, competitor analysis, or “will it sell?” decisions.
 
 ## Install
 
