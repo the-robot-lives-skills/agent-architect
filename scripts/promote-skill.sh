@@ -122,7 +122,10 @@ gate_note() { printf '  note: %s\n' "$*" >&2; }
 info "== gates for $PREFIX (visibility: $VIS) =="
 
 # ---------- cross-ref classification + vendoring guard ----------
-XREFS="$(grep -nE '(\.\./){2,}|shared/|run-plans' "$SKILL_DIR/SKILL.md" || true)"
+# Detection mirrors the vendorable token forms below: a shared/ hit only counts
+# when it is a real relative cross-ref ((...)+shared/), so prose mentions like
+# "shared/managed buffer" and code paths like "src/shared/ipc.ts" pass clean.
+XREFS="$(grep -nE '(\.\./){2,}|(\.\./)+shared/|run-plans' "$SKILL_DIR/SKILL.md" || true)"
 if [[ -n "$XREFS" ]]; then
   info "cross-references found in SKILL.md:"
   printf '%s\n' "$XREFS" | cut -c1-160 | sed 's/^/  /'
