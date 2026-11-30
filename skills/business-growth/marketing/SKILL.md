@@ -143,7 +143,7 @@ Landing copy
 ## Visual Direction Mockups
 
 Before committing to a visual style for campaign or launch creative, run the shared
-mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([references/mockup-direction-workflow.md](references/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (nano banana /
 `gemini-2.5-flash-image` preferred) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
@@ -208,7 +208,7 @@ Bypass: only on explicit "skip mockups" — note it in the project tracker.
 | **Test domain/name gut-feel with synthetic personas** | `focus-group-simulation.md` |
 | **See it all end-to-end** | `worked-example-devtool-launch.md` |
 | **Run a workflow as an agent** | `agent-playbook.claude-code.md` |
-| **Plan campaign/key-visual art direction** | `../../../shared/mockup-direction-workflow.md` (shared doc, outside `references/`) |
+| **Plan campaign/key-visual art direction** | `references/mockup-direction-workflow.md` (shared doc, outside `references/`) |
 
 All reference paths are relative to `references/`.
 
@@ -240,7 +240,7 @@ Consumer skills — **user-experience-engineer**, **graphic-designer**, **conten
 - [landing-experimentation.md](references/landing-experimentation.md) — A/B and multi-armed-bandit landing-page experiment design: variants, consent-gated sticky assignment, per-source funnels, share-stable URLs
 - [focus-group-simulation.md](references/focus-group-simulation.md) — Synthetic-persona focus groups for domain/product names: persona construction, standardized impression forms, randomized batching, aggregation, limitations
 - [worked-example-devtool-launch.md](references/worked-example-devtool-launch.md) — End-to-end launch of a fictional CLI product
-- [../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
+- [references/mockup-direction-workflow.md](references/mockup-direction-workflow.md) — Shared mockup-direction loop: explore visual style directions with generated mockups before committing campaign creative (see Visual Direction Mockups)
 
 ### Assets
 - [marketing-overview.template.yaml](assets/marketing-overview.template.yaml) — Fillable `marketing-overview.yaml` form (product, positioning, audiences + voice, demo, campaigns, ads, experiments)

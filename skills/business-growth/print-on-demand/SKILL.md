@@ -251,7 +251,7 @@ developer, debugging, programming, t-shirt, software-engineer, funny-shirt, comp
 ## Visual Direction Mockups
 
 Before committing to a visual style for a merch line or drop, run the shared
-mockup-direction workflow ([../../../shared/mockup-direction-workflow.md](../../../shared/mockup-direction-workflow.md)):
+mockup-direction workflow ([references/mockup-direction-workflow.md](references/mockup-direction-workflow.md)):
 plan 3–5 style directions → prepare `.media.prompt` prompts (image routing per the **media-generator** skill's provider matrix — there is no Grok image provider; `gemini-2.5-flash-image` is the only reference-image path, required for `role: reference` mockups) → **hard gate: user approves plan + prompts** →
 generate → agent critique + user feedback loop → proceed only with the
 user-selected direction. Tool detection: `generate-media-prompt` CLI first,
@@ -318,7 +318,7 @@ Skill `assets/` holds templates only; do not grow a second catalog there (`asset
 | `references/platform-research.md` | Reference | Marketplace vs fulfillment strategy, platform matrix |
 | `references/agent-playbook.md` | Reference | Niche discovery, product ideation, listing optimization, batch workflows |
 | `references/prompt-library.md` | Reference | AI image generation: style templates, negative prompts, technical specs |
-| `../../../shared/mockup-direction-workflow.md` | Reference | Mockup direction loop: explore art style directions with generated mockups before committing a line |
+| `references/mockup-direction-workflow.md` | Reference | Mockup direction loop: explore art style directions with generated mockups before committing a line |
 | `assets/CATALOG.md` | Pointer | Where the live PrintOnDemand project lives |
 | `assets/project-tracker.md` | Template (deprecated) | Prefer `PrintOnDemand/tracker/project-tracker.md` |
 

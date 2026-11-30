@@ -1,5 +1,12 @@
 prefix	repo	visibility	branch	graft_sha
 skills/knowledge-learning/knowledge-base	the-robot-lives-skills/knowledge-base	private	main	e80d9cc247c6dfaee47ed8b57b02119c98cac4a2
+skills/business-growth/ai-templates	the-robot-lives-skills/ai-templates	private	main	cd66ad73534418a4ffed3598d7d1f36ea846688f
+skills/business-growth/content-publishing	the-robot-lives-skills/content-publishing	private	main	f5e5648ab315ee9ad44bf3601b613761f9e428fd
+skills/business-growth/market-intelligence	the-robot-lives-skills/market-intelligence	private	main	74607d4caf402f964d80a497d054d65c9699197e
+skills/business-growth/monetization-strategy	the-robot-lives-skills/monetization-strategy	private	main	eb8331c6640c809b055ecdc331a491e6efc687f6
+skills/business-growth/conversion-engineer	the-robot-lives-skills/conversion-engineer	private	main	3f875f152ecbce3bd33494d6744b9faa79cd7dac
+skills/business-growth/marketing	the-robot-lives-skills/marketing	private	main	9c87301fdaed8e1a4e52b5c7893e63aa29a71300
+skills/business-growth/print-on-demand	the-robot-lives-skills/print-on-demand	private	main	6f459afb2c42f163d8249f2af8fc51cb665585b2
 skills/infrastructure-systems/elixir-engineer	the-robot-lives-skills/elixir-engineer	private	main	93e0d7385130feb5c15eedbf55b86b0701eac826
 skills/infrastructure-systems/noizu-frameworks	the-robot-lives-skills/noizu-frameworks	private	main	c7f2d2b42952fcfa8b8091b4df24751e9e47380f
 skills/content-services/audio-engineer	the-robot-lives-skills/audio-engineer	private	main	3599ba571bb3f2ea367cf990ec9aa01d812b44d6
