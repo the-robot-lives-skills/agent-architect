@@ -2,7 +2,7 @@
 
 ## 2026-12-01
 
-- fix(skills): promote-skill.sh targets plural org the-robot-lives-skills (singular org does not exist on GitHub) + real-mode preflight `gh api orgs/$ORG` existence check — (PR pending)
+- fix(skills): promote-skill.sh targets plural org the-robot-lives-skills (singular org does not exist on GitHub) + real-mode preflight `gh api orgs/$ORG` existence check (#61)
 
 ## 2026-11-12
 
