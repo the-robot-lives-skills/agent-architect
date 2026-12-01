@@ -161,7 +161,7 @@ DETAIL (loaded on demand from index):
     - Evaluated JWT vs OAuth2 vs session tokens
     - Chose OAuth2+PKCE for mobile support
     - Key constraint: must support offline-first mobile clients
-    - Decision owner: @keith
+    - Decision owner: @project-owner
 ```
 
 **Reported result:** 10x cost reduction compared to traditional RAG on long-context benchmarks (VentureBeat 2025).
@@ -176,7 +176,7 @@ A design pattern where each memory write is **tagged with identity scopes**:
 
 | Scope | Visibility | Example |
 |-------|-----------|---------|
-| User | Only this user | "Keith prefers terse output" |
+| User | Only this user | "User prefers terse output" |
 | Session | Only this conversation | "Currently debugging auth redirect" |
 | Project | All users in this project | "Auth service uses OAuth2+PKCE" |
 | Organization | All users in this org | "Company policy: no PII in logs" |

@@ -265,7 +265,7 @@ State: Productive tension | Triggered: none
 
 ```xml
 <npl-mindread>
-  <subject>Keith</subject>
+  <subject>User</subject>
   <signals>
     <signal type="tone">Short message, no pleasantries — time pressure</signal>
     <signal type="pattern">Third deploy question today — something is broken</signal>
